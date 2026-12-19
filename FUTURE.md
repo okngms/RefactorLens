@@ -4,7 +4,10 @@ Proje kapsamı teknik dokümanda kilitlidir. Buraya yazılan hiçbir şey projey
 eklenmez; amaç fikri kaybetmemek ama kapsamı şişirmemektir.
 
 ## Dil desteği
-- **C# desteği** (v2 için birincil aday). OO metrikleri C#'ta Python'dakinden
+> **2026-12-19:** sıra ve kapsam artık `docs/urun-yol-haritasi.md`'de. Bu
+> dosyadaki maddelerden yol haritasına alınanlar yanında belirtildi.
+
+- **C# desteği** (→ yol haritası Faz F, Python tarafı bittikten sonra). OO metrikleri C#'ta Python'dakinden
   daha doğal hesaplanır — `null` dönen metrik sayısı düşer.
 - Java desteği.
 
@@ -72,7 +75,8 @@ eklenmez; amaç fikri kaybetmemek ama kapsamı şişirmemektir.
   Python'a taşınması v1/v2'nin bilinen sınırlılığı; bunu düzeltmek ayrı bir
   araştırma sorusu ve v3 çerçevesine aittir.
 
-- **v2.4 prompt revizyonu için birikenler** (plan adıyla v3) (`advise/prompts.py` ve
+- **v2.4 prompt revizyonu için birikenler** (→ yol haritası Faz A2; dondurma
+  kalktı) (plan adıyla v3) (`advise/prompts.py` ve
   `validate_constraints` deney protokolü gereği donmuş):
   - LOC etiketi `# physical lines` şema 3'ten (K1) beri yanlış; model
     kullanıcıya aynen aktarıyor (friction F2).
@@ -89,7 +93,7 @@ eklenmez; amaç fikri kaybetmemek ama kapsamı şişirmemektir.
   aşılırsa ilk iş bu. Dosya başına tarama önbelleği **değil**: DCC ve Ca/Ce
   proje-geneli girdilere bağlı, dosya hash'i yetmez.
 
-- **Şema 4 paketi** (bir şema artışı, birlikte yapılacaklar; her biri
+- **Şema 4 paketi** (→ yol haritası Faz A3 ve A9; bir şema artışı, birlikte yapılacaklar; her biri
   kullanıcının `before` raporunu yeniden üretmesini gerektirir):
   - LOC imzaya gömülü belgeyi (PEP 727 `Doc(...)`) saymasın (STATUS açık
     sorunlar; fastapi'de kod satırlarının %38'i).
@@ -107,6 +111,37 @@ eklenmez; amaç fikri kaybetmemek ama kapsamı şişirmemektir.
 - **Action'ın Marketplace listelemesi.** Kullanıcı kararıyla yok (2026-10-03):
   action `action/` altında, `uses: okngms/RefactorLens/action@<tag>` ile
   kullanılır. Listeleme `action.yml`'i bir depo kökünde ister.
+
+## Deneyler
+- **LensBench v2.** Tetikleyici: yol haritasının **Faz E kararı** ("Python
+  tarafı tamam"; 2026-12-19'da 2.5.0'dan değişti, sürüm planı değiştiği için). Ürünün son haliyle, yeni bir ön kayıtla, sıfırdan koşulan deney;
+  v1'in kayıtları birleştirilmez. LensBench v1 pilot olarak kapandı
+  (kullanıcı kararı, 2026-11-11; `docs/lensbench-v1-onkayit.md` N9). Ön kayıt
+  v1'in pilot derslerini (aynı belge §10) madde olarak içerir: uzun girdi
+  seçim testi, ücretsiz kota süreleri ve bütçe planı, her birincil model için
+  önceden yazılmış yedek, bench'in dondurulmuş ayrı kopyadan koşulması.
+  FINDINGS-3 bu deneyle yazılır.
+  - **Meta-metrikler** (`docs/06` §3.1): Structural Opacity (metrik × model
+    başına 1 − doğruluk) ve Gameability Index (metrik başına iyileşmelerin
+    `suspicious` ya da kapı hatası olan payı). Yalnız benchmark raporunda,
+    doğrulama bölümüyle; v2'nin ön kaydında tanımlanır.
+  - **`expected_refactoring_type`** (`docs/02` §1.2): öneri şemasında modelin
+    beklediği tür; tür tespitiyle (`refactoring_types`) karşılaştırılır.
+    Öneri istemini değiştirir (`prompt_hash`), bu yüzden v2'nin ön kaydından
+    önce eklenir ya da reddedilir; koşu başladıktan sonra eklenmez.
+- **`advise` ensemble modu** (`--providers a,b,c` → uyuşma raporu; `docs/02`
+  §1.2, `docs/00` "Kabul (küçük)"). 2.4.0'a girmedi (2026-11-11). Bağımsız bir
+  özellik: aynı hedef için birden çok sağlayıcının önerileri ve tahminleri
+  arasındaki uyuşma oranı. Tetikleyici: v2.5 kapsamı planlanırken.
+
+## Kapsam dışı (kullanıcı kararı, 2026-11-16)
+- **Jupyter defterleri (`.ipynb`).** Defter kodunun kalite sorunları (hücre
+  sırası, hücreler arası global durum, yeniden üretilebilirlik) mevcut
+  metriklerle ölçülmez; `apply` defterde çalışmaz. Yeniden açılırsa sıra:
+  betik ağırlıklı korpusta ihtiyaç ölçümü, modül gövdesi ölçüsü, asgari
+  destek.
+- **Ölü kod, kod tekrarı, tek bir 0–100 kalite puanı.** Benzer araçlar
+  (pyscn, skylos) bu alanda çok ileride; puan ise tutturulacak sayıya dönüşür.
 
 ## Sağlayıcılar
 - Çekirdek Groq + Ollama'dır. Gemini ve Anthropic adapter'ları opsiyoneldir

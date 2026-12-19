@@ -50,10 +50,10 @@ structural effect of their own refactoring suggestions?**
 | v2.1 | Hardening against a 26-project corpus, `explain` (experimental) | done, released as v2.1.0 |
 | v2.2 | Python-specific measures, pre-registered (K11-K17) | done, released as v2.2.0 |
 | v2.3 | `explain --no-llm`, hardening blocks 2-5 (robustness, dogfooding, tests, docs) | done, released as v2.3.0 |
-| v2.4 | Closed loop and LensBench (`docs/02`, planned as v3) | in progress |
-| v2.5 | Time axis and platform (`docs/03`, planned as v4) | planned |
+| v2.4 | Closed loop and LensBench (`docs/02`, planned as v3) | code done, **not released**: ships together with the schema 4 metric fixes (roadmap Phase A-B); LensBench v1 closed as a pilot |
+| product | Product roadmap (`docs/urun-yol-haritasi.md`): schema 4, first-run experience, team use, time axis, then other languages | **active scope** |
 
-Published on PyPI as `refactorlens`. All four commands work end to end against
+Published on PyPI as `refactorlens` (latest release 2.3.0). All four commands work end to end against
 a real provider. ~1700 package tests plus the fixture's 91 behaviour tests,
 ruff clean.
 
@@ -61,6 +61,38 @@ The package figure is deliberately approximate: an exact count rots on every
 commit and nobody updates it, so it ends up lying to the next reader. The
 fixture's 91 is exact because it is a gold value — if that number moves,
 something changed in the fixture.
+
+---
+
+## Current focus — product first (owner's decision)
+
+The thesis work is paused. The goal is a solid, usable product in two layers:
+measurement at the base, the AI layer on top of it. The research is picked up
+again once the product reaches its milestone.
+
+- **Active scope is `docs/urun-yol-haritasi.md`.** Items marked "karar
+  verildi" are implemented; items marked "onay bekliyor" are not, and the
+  owner is asked when their turn comes; items marked "yapılmaz" are not
+  proposed.
+- **Python first.** Other languages (C#, then Java) start only after the
+  owner declares the Python side done (roadmap Phase E). Jupyter notebooks
+  are out of scope.
+- **LensBench v1 is closed as a pilot** (pre-registration N9, commit
+  `ad2ae5a`). Its records under `bench/results/` are kept untouched. The
+  pre-registration freeze is lifted: prompts, smell evidence fields and
+  `validate_constraints` may change for roadmap work. A future experiment
+  (LensBench v2) starts with a new pre-registration and a new freeze.
+- **The invariants below still hold.** They were written to protect the
+  thesis, and they are also what makes the product trustworthy: no raw
+  thresholds in the prompt, structured predictions, `null` instead of a
+  made-up number, no delta without passing behaviour tests.
+- **Locked decisions stay locked unless the owner changes them in writing in
+  the roadmap.** Already decided there: DAM and CAM leave the Python analyzer.
+  "Python only" and "only `ast`" are revisited when the multi-language phase
+  starts, not before.
+- **Ideas from other tools, not code.** Similar tools (pyscn, skylos,
+  repowise) may inspire measurement features; their code is never copied, and
+  nothing is taken from AGPL projects. RefactorLens is MIT.
 
 ---
 

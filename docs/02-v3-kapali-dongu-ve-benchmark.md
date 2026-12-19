@@ -27,6 +27,14 @@
 | `advise` | Öneri şemasına `confidence` (0-1) ve `expected_refactoring_type` alanları; ensemble modu (`--providers a,b,c` → uyuşma raporu); tip çıkarımı opsiyonel (`[typed]` extra) |
 | `verify` | Refactoring türü tespiti (AST diff), kalibrasyon puanı, davranış kapısı sonucu |
 
+> **2.4.0'a girmeyenler (2026-11-11, kullanıcı kararı).** `advise`'ın
+> `expected_refactoring_type` alanı ve ensemble modu (`--providers a,b,c` →
+> uyuşma raporu) yapılmadı; `FUTURE.md`'ye taşındı. `expected_refactoring_type`
+> öneri istemini değiştirir (`prompt_hash`); LensBench v2'nin ön kaydından önce
+> karara bağlanır. Tip çıkarımı ayrıca atlandı (Aşama 4). `docs/06`'daki
+> Structural Opacity ve Gameability Index de benchmark sonucu istediği için
+> LensBench v2'ye kaldı.
+
 ### 1.3 Yeni yatay özellikler
 - **Davranış kapısı 2.0:** kullanıcı test komutu + karakterizasyon testleri + opsiyonel property-based eşdeğerlik kontrolü.
 - **Refactoring türü tespiti:** Extract Method, Move Method, Extract Class, Inline, Rename (AST/imza diff ile).
@@ -274,6 +282,14 @@ Hedef seti dondurma, prosedür, `bench run/report`, en az 4 model (≥3 ücretsi
 **H3:** Modeller aşırı güvenlidir (Brier ve kova analizi); büyüklükle kalibrasyon değişir mi?
 **H4:** Tür bazında tahmin doğruluğu farklıdır (Extract Method vs Move Method).
 **Bitti ⇔** `FINDINGS-3.md` + benchmark tablosu README'de; ham veri `experiments/v3/`; **v3.0.0** PyPI'da; literatür bağı (SWE-Refactor, EMSE 2026, SpecBench) kurulmuş.
+
+> **Bitiş ölçütü değişikliği (2026-11-11, kullanıcı kararı).** LensBench v1
+> pilot olarak kapandı (`docs/lensbench-v1-onkayit.md` N9, §10): birincil set
+> iki kez değişti ve üçüncü model tamamlanamadı. Aşama 6 için yeni ölçüt:
+> `bench run/report` altyapısı, ön kayıt ve pilot kapanış notu; **2.4.0**
+> benchmark sonucu olmadan yayımlanır. `FINDINGS-3.md`, README'deki benchmark
+> tablosu ve ham veri yeni ön kayıtlı deneye (LensBench v2, 2.5.0
+> yayımlandığında; `FUTURE.md`) taşındı.
 
 ---
 

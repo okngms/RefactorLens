@@ -96,7 +96,7 @@ Aşağıdaki fikirler bu dokümanlar hazırlanırken yeniden değerlendirildi. H
 | **Refactoring türü tespiti** (AST diff → Extract Method vb.) | **Kabul (yeni)** | v3 | Tür bazında tahmin doğruluğu; literatürle karşılaştırılabilirlik |
 | **Kalibrasyon ölçümü** (model güven beyanı vs gerçek; Brier) | **Kabul (yeni)** | v3 | Self-prediction açısını derinleştirir; benchmark boyutu |
 | LensBench (benchmark) | **Kabul (isim değişti)** | v3 | RefactorBench adı dolu |
-| Çoklu model ensemble | **Kabul (küçük)** | v3 | Uyuşma oranı ucuz bir sinyal |
+| Çoklu model ensemble | **Kabul (küçük)** | v3 → ertelendi (2.4.0'a girmedi; `FUTURE.md`) | Uyuşma oranı ucuz bir sinyal |
 | GitHub Action / PR diff + ratchet | **Kabul** | v3 | Kullanıcı kazanımı için şart |
 | Tip çıkarımı (jedi/pyright) | **Kabul** | v3 (opsiyonel bağımlılık) | DCC/CAM'in en büyük sınırlılığı |
 | Git geçmişi trendi, hotspot (churn × karmaşıklık) | **Kabul** | v4 | Statik fotoğraftan zaman serisine |

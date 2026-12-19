@@ -1,12 +1,39 @@
-# STATUS — 2026-11-11
+# STATUS — 2026-12-19
 
 ## Sürüm
+**PyPI'daki son sürüm 2.3.0.** 2.4 komutları tek başına yayımlanmayacak
+(kullanıcı kararı, 2026-11-16): Faz A'nın şema 4 metrik düzeltmeleriyle aynı
+sürümde çıkacak (`docs/urun-yol-haritasi.md` Faz B). Aşağıdaki 2026-11-11
+hazırlığı yerelde commit'lenmemiş duruyor; Faz A0'da "yayımlanmamış" hale
+getirilir. Eski not: **2.4.0 hazırlandı (2026-11-11), henüz yayımlanmadı.** Kullanıcı `v2.4.0`
+tag'ini push edince GitHub Actions yayımlar (Trusted Publishing; yayın işi
+tag'i `__version__` ile karşılaştırır). İçerik: `CHANGELOG.md` 2.4.0. Önce:
 **v2.3.0 PyPI'da** (doğrulandı 2026-10-02). `v2.3.0` tag'i ile GitHub Actions
 üzerinden, Trusted Publishing (OIDC) ile; yayın işi tag ile `__version__`'ı
 derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: v2.2.0
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **2.4.0 yayına hazırlandı (2026-11-11).** Kullanıcı kararı: 2.4.0
+  benchmark sonucu olmadan yayımlanır. `__version__` 2.4.0; `CHANGELOG.md`
+  2.4.0 girdisi (eksik kalan Gemini/NVIDIA sağlayıcıları, `models.yaml`
+  `removed`, boş yanıt düzeltmesi eklendi; LensBench maddesi pilot notuyla).
+  README (durum, LensBench bölümü, sürüm tablosu, "Next"), AGENTS.md faz
+  tablosu, STRUCTURE.md (sağlayıcı dosyaları; "No Gemini … adapters yet"
+  düzeltildi), `docs/02` Aşama 6 bitiş ölçütü (gerekçesiyle) ve `docs/06`
+  2.4.0 notu güncellendi. Scan şeması 3, advice şeması 2 (değişmedi).
+  Dört kontrol yeşil: 1911 paket testi (10 atlandı), 91 fikstür testi.
+  - Yayın öncesi kapsam denetimi (`docs/02` §1 ve aşamalar, kodla):
+    kararı olmadan yapılmamış iki madde çıktı, `advise`'ın
+    `expected_refactoring_type` alanı ve ensemble modu; ayrıca `docs/06`'daki
+    Structural Opacity / Gameability Index. Kullanıcı kararıyla ertelendi:
+    `docs/02` §1.2 notu, `docs/06` ve `docs/00` satır notları, `FUTURE.md`
+    (ikisi LensBench v2 maddesinde, ensemble ayrı madde).
+    `expected_refactoring_type` istemi değiştirdiği için v2'nin ön kaydından
+    önce karara bağlanmalı.
+  - Paket derlendi (`refactorlens-2.4.0` wheel + sdist), temiz bir venv'e
+    kuruldu: `rlens --version` 2.4.0, `rlens scan` çalışıyor, sağlayıcılar
+    gemini/groq/nvidia/ollama.
 - **LensBench v1 pilot olarak kapatıldı (2026-11-11, kullanıcı kararı).**
   Ürün kilometre taşına ulaşınca, ürünün son haliyle yeni ön kayıtlı bir
   deney (LensBench v2) yapılacak. Boş yanıtı yakalayan adaptör düzeltmesi
@@ -1013,15 +1040,34 @@ framework deyiminden geliyor.**
   orkestrasyon modülleri.
 
 ## Sıradaki iş
+### Güncel (2026-12-19): ürün yol haritası
+
+Aktif kapsam belgesi **`docs/urun-yol-haritasi.md`**; bu bölümün altındaki
+eski notlarla çeliştiği yerde o belge geçerlidir. Özet: tez askıda, öncelik
+iki katmanlı sağlam bir ürün (ölçüm temel, yapay zekâ üstte); önce Python
+bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
+düzeltmeleriyle aynı sürümde yayımlanır.
+
+**Sıradaki iş: Faz A0** — yerelde commit'lenmemiş 2026-11-11 2.4.0
+hazırlığını "yayımlanmamış" hale getirmek (`__version__` 2.3.0,
+`CHANGELOG.md` "Unreleased", README'deki "v2.4.0 released" ifadeleri) ve
+`rlens diff`'teki `[yellow]+[/]` hatasını testle düzeltmek. Ardından sırayla
+**A1** (DAM ve CAM'in çıkarılması, şema 4'ün başlangıcı), A2, A3 …
+
+Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
+"(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak
+maddelerdir; uygulamadan önce özetinde bunu belirt.
+
+### Önceki notlar (tarihsel; yukarıdaki blokla çelişirse geçersiz)
+
 **v2.4 sürüyor** (planlanan v3; `docs/02`). Aşama 0-5 bitti (Aşama 4'ün
 tip çıkarımı ve Aşama 5'in Marketplace yayını kullanıcı kararıyla atlandı,
 `FUTURE.md`). LensBench v1 pilot olarak kapandı (ön kayıt N9).
 
-Sıradaki: **2.4.0 yayını**, sonra **v2.5 ürün işleri** (`docs/03`; önkoşul
-güncellendi). Yayından önce kullanıcı kararı gereken tek nokta: `docs/02`
-Aşama 6'nın "Bitti ⇔ FINDINGS-3.md + benchmark tablosu README'de" ölçütü
-hâlâ yazılı (aşağıda, "Açık kararlar"). LensBench v2 2.5.0
-yayımlandığında, yeni ön kayıtla (`FUTURE.md`).
+Sıradaki: **2.4.0'ı yayımlamak** (kullanıcı: commit, `git tag v2.4.0`,
+`git push --tags`; PyPI'da sürümü doğrulamak), sonra **v2.5 ürün işleri**
+(`docs/03`; önkoşul güncellendi). LensBench v2 2.5.0 yayımlandığında, yeni
+ön kayıtla (`FUTURE.md`).
 
 Bu arada açık kalan, küçük ve bağımsız işler: `analysis`'in `importlinter`
 çağrısını sınıra çekmek (Blok 5 ile; 14 çağrı yeri, giriş noktalarını
@@ -1071,6 +1117,11 @@ Projeler yerelde yoksa: `python experiments/hardening/corpus.py fetch`
 (~850 MB). Kohezyon betiği ayrıca `pip install cohesion==1.2.0` ister.
 
 ## Okunacak dokümanlar (sırayla)
+0. **`docs/urun-yol-haritasi.md`** — aktif kapsam (2026-12-19). Önce bunu oku;
+   aşağıdaki liste yalnızca yol haritasının işaret ettiği iş için gerekir
+   (Faz A1-A3 için: `docs/v2-tanim-kararlari.md` K7, K12, K18; FUTURE.md
+   "Şema 4 paketi" ve "v2.4 prompt revizyonu").
+
 AGENTS.md → bu dosya → docs/v2.2-python-metrikleri.md (§2, §3, §5b) →
 experiments/hardening/stateless-gate.md → experiments/hardening/density-gate.md
 → docs/v2-tanim-kararlari.md (K4, K7, K9, K10)
@@ -1084,12 +1135,13 @@ Deney protokolü: docs/v2-duzeltme-asama5.md. Metrik sınıfları:
 docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 
 ## Açık kararlar / bilinen sorunlar
-- **`docs/02` Aşama 6'nın bitiş ölçütü pilot kararıyla çelişiyor
-  (2026-11-11).** Ölçüt "`FINDINGS-3.md` + benchmark tablosu README'de; ham
-  veri `experiments/v3/`; v3.0.0 PyPI'da" diyor. v1 pilot olarak kapandı ve
-  FINDINGS-3 LensBench v2'ye kaldı; 2.4.0 bu ölçüt değişmeden yayımlanırsa
-  belge yayınla çelişir. Ölçütün nasıl değişeceği kullanıcı kararı;
-  değiştirilmedi.
+- **Sürüm numarası (kullanıcı kararı, Faz B'den önce).** Öneri 3.0.0: rapor
+  şeması değişiyor ve iki metrik çıkıyor.
+- **`bench/results/` altında takip edilmeyen 6 sonuç JSON'u** (gpt-oss-120b ve
+  gpt-oss-20b, 2026-10-18 ve 2026-10-21). `.gitignore` yalnızca
+  `journal.jsonl` ve log dosyalarını dışarıda tutuyor. Pilot kaydı olarak
+  commit'lenmeleri mi, `.gitignore`'a eklenmeleri mi kullanıcı kararı;
+  silinmez.
 - **Raporda bugün bir kimlik çakışması var** (K15 yan bulgusu): awscli
   `plugin.py`'de iki `_` fonksiyonu (`@...register`). `verify` fonksiyonları
   ada göre eşleştirdiği için ikisini aynı birim sayar. Korpusta tek örnek;

@@ -84,7 +84,10 @@ src/rlens/
 │
 ├── providers/              Talking to LLMs
 │   ├── base.py             Contract, error types, retry with backoff, .env
+│   ├── openai_compat.py    Shared OpenAI-compatible chat request
 │   ├── groq.py             Cloud provider
+│   ├── gemini.py           Optional cloud provider
+│   ├── nvidia.py           Optional cloud provider (NVIDIA NIM)
 │   ├── ollama.py           Local provider
 │   └── __init__.py         Name → adapter lookup
 │
@@ -451,7 +454,7 @@ be inspected without installing anything.
   would make the behaviour-test rule unenforceable.
 - **No hard-coded model names.** Provider catalogues change; a baked-in name
   breaks quietly when the package ages.
-- **No Gemini or Anthropic adapters yet.** The contract in `providers/base.py` is
-  about thirty lines to implement.
+- **No Anthropic adapter yet.** The contract in `providers/base.py` is
+  about thirty lines to implement; Gemini and NVIDIA are optional adapters.
 
 See [FUTURE.md](FUTURE.md) for the parking lot.

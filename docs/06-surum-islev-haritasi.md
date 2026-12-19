@@ -60,6 +60,12 @@ Katman **çıkarımı** (v2.1), tip çıkarımı, `apply`, Action, history.
 > **2.3.0 (2026-09-30):** `explain --no-llm`, sertleştirme Blok 2-5 (advise
 > bağlam bütçesi, `--format`, config hataları, mutation/property testleri,
 > K18). Katman çıkarımı yine girmedi. Sonraki faz v2.4 (planlanan v3).
+>
+> **2.4.0 (2026-11-11):** `apply`, `chartests`, `loop`, `diff` + ratchet,
+> GitHub Action, LensBench altyapısı; opsiyonel `gemini` ve `nvidia`
+> sağlayıcıları. LensBench v1 pilot olarak kapandı (ön kayıt N9);
+> FINDINGS-3 LensBench v2'ye (2.5.0 sonrası) kaldı. Tip çıkarımı ve
+> Marketplace listelemesi kullanıcı kararıyla atlandı (`FUTURE.md`).
 
 Konvansiyon + framework tanıma + bağımlılık yönü → katman + güven; `unknown`; `tentative` ihlaller. Kabul: 3 gerçek projede elle doğrulanmış doğruluk ≥%80; altında "weak signal".
 
@@ -80,9 +86,9 @@ FINDINGS-2: 5a (108 öneri-düzeyi çalıştırma: kısıt uyumu, `rejected`, `d
 | **`rlens chartests <path>`** (yeni) | Testsiz hedefler için LLM'e karakterizasyon testi ürettirir; refactoring **öncesi** mevcut kodda geçmek zorunda; kapı seviye 2 |
 | **`rlens diff <base>..<head>`** (yeni) | İki git ref'i arasında metrik/ihlal/koku deltası; `--format=pr-comment`; **ratchet** (`.rlens-baseline.json`, yalnız yeni ihlal/regresyon kırar); LLM gerektirmez |
 | **`rlens bench run/report`** (yeni) | **LensBench**: dondurulmuş hedef seti + prompt sürümü + koşullar (arch-context, metric-rules, loop 1/3) × modeller; ölçtükleri: tahmin doğruluğu (metrik ve Sınıf A/B başına), kalibrasyon, kısıt uyumu, `suspicious` oranı, kapı geçme, refactoring türü kırılımı; sonuç tablosu README'de |
-| `rlens advise` | + ensemble (`--providers a,b`, uyuşma raporu); `expected_refactoring_type`; opsiyonel `[typed]` extra ile jedi/pyright tip çıkarımı → DCC/CAM `resolution: typed` |
+| `rlens advise` | + ensemble (`--providers a,b`, uyuşma raporu); `expected_refactoring_type`; opsiyonel `[typed]` extra ile jedi/pyright tip çıkarımı → DCC/CAM `resolution: typed`. **2.4.0'a üçü de girmedi** (`docs/02` §1.2 notu, `FUTURE.md`) |
 | `rlens verify` | + refactoring türü tespiti (AST diff: Extract Method/Class, Move Method, Inline, Rename); `behavior_gate{level, passed}`; kalibrasyon model başına |
-| **Meta-metrikler** (rapor alanı) | **Structural Opacity**: metrik × model başına tahmin edilemezlik (1 − doğruluk, Sınıf A/B ile ilişkilendirilir); **Gameability Index**: metrik başına (iyileşme ∩ {suspicious ∪ kapı hatası}) / iyileşme. İkisi de yalnız benchmark raporunda, doğrulama bölümüyle (Weyuker/Briand özellikleri tartışması, boyut kontrolü, mutasyon kapsamı raporu) |
+| **Meta-metrikler** (rapor alanı) | **Structural Opacity**: metrik × model başına tahmin edilemezlik (1 − doğruluk, Sınıf A/B ile ilişkilendirilir); **Gameability Index**: metrik başına (iyileşme ∩ {suspicious ∪ kapı hatası}) / iyileşme. İkisi de yalnız benchmark raporunda, doğrulama bölümüyle (Weyuker/Briand özellikleri tartışması, boyut kontrolü, mutasyon kapsamı raporu). **2.4.0'a girmedi:** LensBench v1 pilot kapandı, LensBench v2'ye kaldı (`FUTURE.md`) |
 | GitHub Action | `action/`: `rlens diff` + PR yorumu + ratchet |
 
 ### 3.2 Bulgu

@@ -18,8 +18,16 @@
 - AGENTS.md'deki kilitli kararlar ve invariant'lar tartışmaya açılmaz.
 - Kapsam dışı fikir `FUTURE.md`'ye yazılır, uygulanmaz. Aktif sürüm kapsamı ve
   sıradaki iş `docs/STATUS.md`'nin gösterdiği dokümandır.
-- Deney protokolü başladıktan sonra `prompts.py`, `smells.py` kanıt alanları ve
-  `validate_constraints` değişmez.
+- **Aktif kapsam belgesi `docs/urun-yol-haritasi.md`'dir.** Orada "karar
+  verildi" yazan işler uygulanır; "onay bekliyor" yazan işler uygulanmaz,
+  sırası gelince kullanıcıya sorulur; "yapılmaz" yazanlar önerilmez.
+- LensBench v1 pilot olarak kapandı; ön kayıt §8'deki dondurma kalktı.
+  `prompts.py`, `smells.py` kanıt alanları ve `validate_constraints` yol
+  haritasındaki işler için değiştirilebilir. Yeni bir deney ön kaydı
+  yazılırsa dondurma o belgeyle yeniden başlar.
+- `bench/results/` altındaki pilot kayıtları silinmez, değiştirilmez.
+- Başka araçlardan kod kopyalanmaz (fikir ve tanım alınabilir, kaynağı
+  yazılır); AGPL lisanslı araçlardan hiç kod alınmaz.
 - Metrik anlamını değiştiren her karar `docs/v2-tanim-kararlari.md`'ye gerekçe,
   maliyet ve ölçülmüş etkiyle yazılır; alan anlamı değişirse `schema_version`
   artar (`docs/04` §1).

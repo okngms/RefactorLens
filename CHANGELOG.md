@@ -4,7 +4,15 @@ Scan, advice and explain reports carry their own `schema_version`; `verify`
 refuses to compare scan reports whose schema versions differ. After upgrading,
 regenerate any `before` report with the new version.
 
-## Unreleased
+## 2.4.0 — 2026-11-11
+
+The loop closes: `apply` writes a suggestion as a patch on an isolated git
+branch behind your tests, `loop` feeds the measured result back to the model,
+and `diff` compares two revisions with a ratchet for CI. Scan schema stays 3
+and advice schema 2, so 2.3.0 reports remain comparable with `verify`; the new
+reports (`apply`, `loop`, `diff`, baseline, bench) start at version 1. The
+LensBench harness ships, but its first run was closed as a pilot and no
+benchmark results are published.
 
 ### Added
 
@@ -37,7 +45,17 @@ regenerate any `before` report with the new version.
   projects, without a response cache, journalling each run so an interrupted
   benchmark resumes; the report gives per-model, per-metric and per-condition
   accuracy and the pre-registered verdicts. Suite `bench/lensbench-v1`.
-  `--dry-run` states the call count. No results are included yet.
+  `--dry-run` states the call count. The first run (LensBench v1) was
+  closed as a pilot before its third primary model finished, so no results
+  are published; a new pre-registered run is planned after 2.5.0.
+- A models file for `rlens bench run --models` / `rlens bench report
+  --models`: verdicts use only its pre-registered (`primary`) models; models
+  added later appear in the tables only. Models under `removed` are not run;
+  the report reads their journals (`--root`) and shows them apart as
+  incomplete, never in a verdict.
+- Optional providers `gemini` (`GEMINI_API_KEY`) and `nvidia` (NVIDIA NIM,
+  `NVIDIA_API_KEY`). Groq and Ollama stay the core providers; `nvidia` shares
+  Groq's OpenAI-compatible request code.
 - `rlens loop` takes the `advise` A/B conditions (architectural context,
   metric rules) and records each applied suggestion's status.
 - A GitHub Action in `action/` that runs `rlens diff` on pull requests,
@@ -60,6 +78,9 @@ regenerate any `before` report with the new version.
 
 ### Fixed
 
+- A reply with no text content (`content: null`, returned by an NVIDIA model
+  on long prompts) crashed `advise` with a `TypeError`; it is now a provider
+  error that describes the reply.
 - A reply cut off at the model's output limit passed silently. Groq returned
   `finish_reason: length` and the text was treated as complete: in `advise` a
   cut-off JSON reply counted as the model ignoring the contract
