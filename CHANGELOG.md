@@ -4,7 +4,7 @@ Scan, advice and explain reports carry their own `schema_version`; `verify`
 refuses to compare scan reports whose schema versions differ. After upgrading,
 regenerate any `before` report with the new version.
 
-## 2.4.0 — 2026-11-11
+## Unreleased
 
 The loop closes: `apply` writes a suggestion as a patch on an isolated git
 branch behind your tests, `loop` feeds the measured result back to the model,

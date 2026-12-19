@@ -135,6 +135,35 @@ class TestCli:
         assert payload["accepted_from"] == "base"
         assert len(payload["new_findings"]) == 2
 
+    def test_table_markers_are_rendered_not_printed_as_markup(self, repo):
+        """`markup=False` yüzünden satırlar `[yellow]+[/] smell ...` basılıyordu."""
+        added = runner.invoke(app, ["diff", "v1..HEAD", "--path", str(repo)])
+        assert added.exit_code == 0, added.output
+        assert "  + smell too_many_params @ app.shop.ship" in added.stdout.splitlines()
+        fixed = runner.invoke(app, ["diff", "HEAD..v1", "--path", str(repo)])
+        assert fixed.exit_code == 0, fixed.output
+        assert "  - smell too_many_params @ app.shop.ship" in fixed.stdout.splitlines()
+        for output in (added.output, fixed.output):
+            assert "[yellow]" not in output
+            assert "[green]" not in output
+            assert "[/]" not in output
+
+    def test_brackets_in_a_finding_survive_the_table(self, repo, monkeypatch):
+        """İşaret renklendirilirken bulgu metni biçim etiketi sayılmamalı."""
+
+        def with_brackets(*args, **kwargs):
+            result = run_diff(*args, **kwargs)
+            result.new_findings[:] = ["smell x @ app[key]"]
+            result.fixed_findings[:] = ["smell y @ app[red]"]
+            return result
+
+        monkeypatch.setattr("rlens.cli.run_diff", with_brackets)
+        result = runner.invoke(app, ["diff", "v1..HEAD", "--path", str(repo)])
+        assert result.exit_code == 0, result.output
+        lines = result.stdout.splitlines()
+        assert "  + smell x @ app[key]" in lines
+        assert "  - smell y @ app[red]" in lines
+
     def test_fail_on_new_violation(self, repo):
         args = ["diff", "v1..HEAD", "--path", str(repo), "--fail-on", "new-violation"]
         assert runner.invoke(app, args).exit_code == 1

@@ -21,6 +21,7 @@ from typing import Annotated
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 
 from rlens import __version__
 from rlens.advise.advisor import AdviceDocument, request_advice
@@ -1204,9 +1205,9 @@ def diff_command(
         source = "the baseline" if result.accepted_from == "baseline" else base
         console.print(f"[bold]{len(result.new_findings)} new finding(s)[/bold] (not in {source})")
         for item in result.new_findings:
-            console.print(f"  [yellow]+[/] {item}", markup=False, highlight=False)
+            console.print(f"  [yellow]+[/] {escape(item)}", highlight=False)
         for item in result.fixed_findings:
-            console.print(f"  [green]-[/] {item}", markup=False, highlight=False)
+            console.print(f"  [green]-[/] {escape(item)}", highlight=False)
         for item in result.refactorings:
             console.print(
                 f"  {item.kind} {item.source} -> {item.target} ({item.confidence:.2f})",

@@ -3,17 +3,30 @@
 ## Sürüm
 **PyPI'daki son sürüm 2.3.0.** 2.4 komutları tek başına yayımlanmayacak
 (kullanıcı kararı, 2026-11-16): Faz A'nın şema 4 metrik düzeltmeleriyle aynı
-sürümde çıkacak (`docs/urun-yol-haritasi.md` Faz B). Aşağıdaki 2026-11-11
-hazırlığı yerelde commit'lenmemiş duruyor; Faz A0'da "yayımlanmamış" hale
-getirilir. Eski not: **2.4.0 hazırlandı (2026-11-11), henüz yayımlanmadı.** Kullanıcı `v2.4.0`
-tag'ini push edince GitHub Actions yayımlar (Trusted Publishing; yayın işi
-tag'i `__version__` ile karşılaştırır). İçerik: `CHANGELOG.md` 2.4.0. Önce:
+sürümde çıkacak (`docs/urun-yol-haritasi.md` Faz B). Depo buna göre duruyor
+(Faz A0, 2026-12-19): `__version__` 2.3.0, 2.4 işleri `CHANGELOG.md`
+"Unreleased" altında. **`v2.4.0` tag'i atılmaz**; sürüm numarası Faz B'de
+kullanıcı kararı.
 **v2.3.0 PyPI'da** (doğrulandı 2026-10-02). `v2.3.0` tag'i ile GitHub Actions
 üzerinden, Trusted Publishing (OIDC) ile; yayın işi tag ile `__version__`'ı
 derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: v2.2.0
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Faz A0 bitti (2026-12-19).** 2.4.0 hazırlığı yayımlanmamış hale getirildi
+  ve `rlens diff` tablo hatası düzeltildi.
+  - `__version__` 2.3.0; `CHANGELOG.md` "Unreleased"; README durum notu,
+    bölüm başlıkları ve sürüm tablosu (2.4 komutlarının PyPI'da olmadığı
+    yazılı); `docs/06` 2.4 notu.
+  - `action/README.md` ve `action/action.yml` var olmayan `v2.4.0` etiketini
+    gösteriyordu; `<release-tag>` yapıldı ve Action'ın sonraki sürüme kadar
+    çalışmayacağı yazıldı (PyPI'daki 2.3.0'da `diff` yok). **Faz B'de gerçek
+    etiketle doldurulacak.**
+  - `cli.py`: `diff` satırları `[yellow]+[/]` yazısını düz metin basıyordu
+    (`markup=False`). İşaret artık renkli; bulgu metni `escape()` ile
+    korunuyor. İki yeni test (`tests/test_diff_command.py`), düzeltmeden önce
+    ikisi de kırmızıydı.
+  - Dört kontrol yeşil: 1913 paket testi (10 atlandı), 91 fikstür testi.
 - **2.4.0 yayına hazırlandı (2026-11-11).** Kullanıcı kararı: 2.4.0
   benchmark sonucu olmadan yayımlanır. `__version__` 2.4.0; `CHANGELOG.md`
   2.4.0 girdisi (eksik kalan Gemini/NVIDIA sağlayıcıları, `models.yaml`
@@ -1048,11 +1061,10 @@ iki katmanlı sağlam bir ürün (ölçüm temel, yapay zekâ üstte); önce Pyt
 bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
-**Sıradaki iş: Faz A0** — yerelde commit'lenmemiş 2026-11-11 2.4.0
-hazırlığını "yayımlanmamış" hale getirmek (`__version__` 2.3.0,
-`CHANGELOG.md` "Unreleased", README'deki "v2.4.0 released" ifadeleri) ve
-`rlens diff`'teki `[yellow]+[/]` hatasını testle düzeltmek. Ardından sırayla
-**A1** (DAM ve CAM'in çıkarılması, şema 4'ün başlangıcı), A2, A3 …
+**Sıradaki iş: Faz A1** — DAM ve CAM Python analizöründen çıkar; şema 4
+bu işle başlar (`data_class` DAM'sız yeniden tanımlanır; ikisi prompt'tan,
+izinli tahmin metriklerinden ve rapordan çıkar; tanım kararı K19'dan devam).
+Ardından sırayla A2, A3 … A0 bitti (2026-12-19).
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak

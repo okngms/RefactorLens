@@ -61,7 +61,8 @@ Katman **çıkarımı** (v2.1), tip çıkarımı, `apply`, Action, history.
 > bağlam bütçesi, `--format`, config hataları, mutation/property testleri,
 > K18). Katman çıkarımı yine girmedi. Sonraki faz v2.4 (planlanan v3).
 >
-> **2.4.0 (2026-11-11):** `apply`, `chartests`, `loop`, `diff` + ratchet,
+> **2.4 (kod hazır, yayımlanmadı; Faz A'nın şema 4 düzeltmeleriyle aynı
+> sürümde çıkacak, `docs/urun-yol-haritasi.md`):** `apply`, `chartests`, `loop`, `diff` + ratchet,
 > GitHub Action, LensBench altyapısı; opsiyonel `gemini` ve `nvidia`
 > sağlayıcıları. LensBench v1 pilot olarak kapandı (ön kayıt N9);
 > FINDINGS-3 LensBench v2'ye (2.5.0 sonrası) kaldı. Tip çıkarımı ve

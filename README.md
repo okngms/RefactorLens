@@ -25,14 +25,15 @@ Class metrics
 8 items over threshold.
 ```
 
-> **Status: v2.4.0 released.** Four core commands: `scan` measures,
+> **Status: v2.3.0 released.** Four core commands: `scan` measures,
 > `arch` maps layers and violations, `advise` asks an LLM for advice grounded in
 > both, and `verify` checks whether the model's own prediction came true. A
 > fifth, `explain`, is experimental. v2.1 checked every metric against a
 > 26-project calibration corpus; v2.2 added Python-specific descriptive
-> measures (dynamic opacity, duck-typing coupling); v2.4 closes the loop
-> (`apply` on an isolated branch, `loop`, `diff` with a ratchet and a
-> GitHub Action, and the LensBench harness); see the
+> measures (dynamic opacity, duck-typing coupling). The main branch also has
+> commands that are **not on PyPI yet**: `apply` on an isolated branch,
+> `chartests`, `loop`, `diff` with a ratchet (`baseline`) and a GitHub Action,
+> and the LensBench harness (`bench`). They ship in the next release; see the
 > [changelog](https://github.com/okngms/RefactorLens/blob/main/CHANGELOG.md).
 > Two experiments are done — [FINDINGS.md](https://github.com/okngms/RefactorLens/blob/main/FINDINGS.md) and
 > [FINDINGS-2.md](https://github.com/okngms/RefactorLens/blob/main/FINDINGS-2.md).
@@ -268,7 +269,7 @@ changed the meaning of `loc`, of `lcom4` for classes without methods (`null`,
 previously `0`) and of `dcc`; see
 [v2-tanim-kararlari.md](https://github.com/okngms/RefactorLens/blob/main/docs/v2-tanim-kararlari.md).
 
-### Applying a suggestion on a branch (new, v2.4)
+### Applying a suggestion on a branch (unreleased)
 
 ```bash
 rlens apply . --advice reports/advice-....json          # suggestion 1 of the only target
@@ -346,7 +347,7 @@ chartests:
 RefactorLens is installed with pipx, your dependencies are not in its
 environment.
 
-### Feeding the result back: `loop` (new, v2.4)
+### Feeding the result back: `loop` (unreleased)
 
 ```bash
 rlens loop . --target app.orders:Orders               # up to loop.max_iter (3) iterations
@@ -368,7 +369,7 @@ prediction accuracy, whether the tests passed, the suspicious rate, the Brier
 score of the stated confidences, and the number of calls. Each iteration that
 passes the tests leaves its own branch.
 
-### Comparing two revisions: `diff` and the ratchet (new, v2.4)
+### Comparing two revisions: `diff` and the ratchet (unreleased)
 
 ```bash
 rlens diff origin/main..HEAD                          # tables
@@ -391,7 +392,7 @@ already has, but nothing new gets in. `--fail-on regression` fails when a
 metric got worse. A GitHub Action that comments on pull requests lives in
 [`action/`](https://github.com/okngms/RefactorLens/tree/main/action).
 
-### LensBench (new, v2.4; pilot, no results)
+### LensBench (unreleased; pilot, no results)
 
 ```bash
 rlens bench run --suite bench/lensbench-v1/suite.yaml --dry-run       # plan and call count
@@ -801,8 +802,8 @@ run, three targets: an example, not a finding. Details:
 | v2 | `arch`, smells, architectural context, calibration, second experiment | v2.0.0 |
 | v2.1 | Metrics checked against a 26-project corpus: scan schema 3, percentile-based defaults, `explain` (experimental) | v2.1.0 |
 | v2.2 | Python-specific measures, each pre-registered and checked on the corpus: dynamic opacity, duck-typing coupling | v2.2.0 |
-| v2.3 | `explain --no-llm`; hardening on real projects: `advise` context budget, `--format`, config errors, mutation and property tests | v2.3.0 |
-| **v2.4** | **Closed loop: `apply` on an isolated branch behind your tests, `loop`, `diff` and the ratchet, a GitHub Action, the LensBench harness (first run closed as a pilot)** | **v2.4.0** |
+| **v2.3** | **`explain --no-llm`; hardening on real projects: `advise` context budget, `--format`, config errors, mutation and property tests** | **v2.3.0** |
+| v2.4 | Closed loop: `apply` on an isolated branch behind your tests, `loop`, `diff` and the ratchet, a GitHub Action, the LensBench harness (first run closed as a pilot) | unreleased; ships with the next metric fixes |
 
 Phases 3 and 4 shipped together in v0.2.0. Both experiments live in
 [`experiments/`](https://github.com/okngms/RefactorLens/tree/main/experiments), with the raw data committed alongside them.
