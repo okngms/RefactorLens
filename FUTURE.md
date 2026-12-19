@@ -75,6 +75,12 @@ eklenmez; amaç fikri kaybetmemek ama kapsamı şişirmemektir.
   Python'a taşınması v1/v2'nin bilinen sınırlılığı; bunu düzeltmek ayrı bir
   araştırma sorusu ve v3 çerçevesine aittir.
 
+- **K16'yı düzeltilmiş import çözümüyle yeniden ölç.** Reddedilen modül
+  kohezyonu adaylarının betiği (`experiments/hardening/module_cohesion.py`)
+  göreli import'ları `_absolute_name` ile çeviriyor; o fonksiyon
+  `__init__.py`'de bir seviye fazla yukarı çıkıyor (K21 Karar 5). Hatanın K16'nın
+  ret sonucunu etkileyip etkilemediği incelenmedi.
+
 - **Paralel ölçüm.** Sınıf/fonksiyon ölçümü proje-geneli sözlükler (sınıf
   adları, modül kümesi) kurulduktan sonra modül başına bağımsız; süreç
   havuzuyla paralel çalışabilir. Bugün gerekmiyor: en büyük korpus projesinde

@@ -13,6 +13,26 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Faz A4: K21 onaylandı (2026-12-19), kodlanmadı.** Ürün kodu değişmedi.
+  Karar 5 ve 6 kullanıcının.
+  - `LV-CYCLE` yalnızca modül başı import'larla (korpusta 44 döngü, 252 modül,
+    16 proje); geri kalanı `violations` dışında ertelenmiş döngü (39 / 2 536 /
+    20), kapatan import'un dosya ve satırıyla. D1/D2 kuralı yeni sayılarla
+    tekrar uygulandı: D1.
+  - Karar 4: mutlak `import typing` paketin içindeki `typing.py`'ye
+    bağlanmaz (635 sahte kenar); standart kütüphane listesi sabit.
+  - Karar 5: göreli import Python'un kuralıyla tam ada çevrilir. Bugünkü
+    `_absolute_name` `__init__.py`'de bir seviye fazla çıkıyor (1 013 kayıp, 74
+    yanlış kenar). İlk ölçüm aynı fonksiyonu kullandığı için görmemişti.
+  - Karar 6: kökün kendi `__init__`'ine de kenar kurulur; sonuç tarama köküne
+    bağlı olmasın.
+  - **Kullanıcı kararı bekleyen nokta:** Karar 4'ün istisnası (kök paketken
+    `botocore`, `graphql` gibi adlar) Karar 6'nın ilkesini awscli ve saleor'da
+    bozuyor (K21 "Açık nokta").
+  - Açık: K16'nın betiği de aynı hatalı fonksiyonu kullandı (`FUTURE.md`).
+  - Yeni: `experiments/hardening/cycle_kinds.py`, `stdlib_names.py`,
+    `results/cycle-kinds.json`, `tests/test_hardening_cycle_kinds.py`.
+  - Dört kontrol yeşil: 2031 paket testi (10 atlandı), 91 fikstür testi.
 - **Faz A3 bitti (2026-12-19): `Doc(...)` LOC'tan çıktı, koku hedefi
   `modül:fonk`.** Öneri maddesiydi, kullanıcı onayladı. İkisi de şema 4'te.
   - K20: imzadaki `Annotated[T, Doc("...")]` belgesi LOC'a girmez
@@ -1098,8 +1118,10 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 
 **Sıradaki iş: Faz A4** — döngülerde ayrım: modül başı import'larla oluşan
 kesin döngü / yalnızca fonksiyon içi, koşullu ya da `TYPE_CHECKING` altındaki
-import'la kapanan döngü (bilgi düzeyi, dosya ve satırıyla). Önce tanım kararı
-(K21) ve korpus ölçümü. Sonra A5 … A0–A3 bitti (2026-12-19). Scan şeması 4
+import'la kapanan döngü (bilgi düzeyi, dosya ve satırıyla). K21
+onaylandı; kullanıcı taslağı commit'leyince **kodlanır**. Kodda: aynı paket
+kendi klasöründen ve üst klasöründen taranınca aynı kenar ve döngüler (test);
+Ca/Ce, katman ihlali ve DCC etkisi korpusta ölçülür. Sonra A5 … A0–A3 bitti (2026-12-19). Scan şeması 4
 yayımlanmadı: A4 ve sonrası aynı şemaya girer, sayı artmaz.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
