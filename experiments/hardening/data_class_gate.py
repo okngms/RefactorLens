@@ -10,8 +10,10 @@ Ortak koşul: NOM <= 5, WMC <= NOM + 2, public metotların en az %70'i erişimci
     Y2   ortak koşul, ama erişimci yalnızca sınıfın kendi attribute'unu
          döndüren örnek (ya da sınıf) metodudur
 
-Eski kural ve sayıları burada sabittir: DAM ürün kodundan çıktıktan sonra da
-betik aynı sonucu üretmelidir.
+Eski kural, şema 3'ün gevşek erişimci tanımı (`loose_accessors`) ve şema 3
+envanterinin sayıları (`SCHEMA_3_COUNTS`) burada sabittir: ürün kodu değişti,
+betik aynı sonucu üretmelidir. Y2 ürünün bugünkü kuralıdır ve envanterle
+karşılaştırılır.
 
     python experiments/hardening/data_class_gate.py
 
@@ -39,7 +41,6 @@ from rlens.analysis.class_metrics import (
     iter_module_classes,
     lcom4,
     nom,
-    self_parameter,
     wmc,
 )
 from rlens.analysis.interface import public_interface
@@ -55,6 +56,9 @@ SAMPLE_SIZE = 40
 SEED = 20261219
 WORKERS = 4
 RULES = ("old", "Y0", "Y1", "Y2")
+
+#: Şema 3 taramasının proje başına `data_class` sayısı (listede yoksa 0).
+SCHEMA_3_COUNTS = {"pydantic": 1, "fastapi": 1, "click": 1, "black": 2, "httpie": 1, "awscli": 6}
 
 
 @dataclass(frozen=True)
@@ -87,23 +91,31 @@ class Candidate:
         raise ValueError(rule)
 
 
-def own_accessors(node: ast.ClassDef) -> set[str]:
-    """Erişimcilerden, döndürdüğü attribute'u bu sınıfın kendisi tanımlayanlar.
+def loose_accessors(node: ast.ClassDef) -> set[str]:
+    """Şema 3'ün erişimcisi: tek `return <ilk parametre>.<attr>` olan public metot.
 
-    `@staticmethod`'un alıcısı yoktur: `return root.x` başka bir nesnenin
-    verisidir. `_is_accessor` ilk parametreyi alıcı saydığı için onu ayırmaz.
+    `@staticmethod`'un ilk parametresini de alıcı sayar ve döndürülen adın
+    sınıfta tanımlı olmasını istemez; Y1'in reddedilme nedeni bu ikisidir.
     """
-    accessors = set(public_interface(node).accessors)
-    own = assigned_attributes(node)
     found = set()
     for method in class_methods(node):
-        if method.name not in accessors or self_parameter(method) is None:
+        body = [
+            statement
+            for statement in method.body
+            if not (
+                isinstance(statement, ast.Expr)
+                and isinstance(statement.value, ast.Constant)
+                and isinstance(statement.value.value, str)
+            )
+        ]
+        positional = method.args.posonlyargs + method.args.args
+        if method.name.startswith("_") or len(body) != 1 or not positional:
             continue
-        last = method.body[-1]
+        value = body[0].value if isinstance(body[0], ast.Return) else None
         if (
-            isinstance(last, ast.Return)
-            and isinstance(last.value, ast.Attribute)
-            and last.value.attr in own
+            isinstance(value, ast.Attribute)
+            and isinstance(value.value, ast.Name)
+            and value.value.id == positional[0].arg
         ):
             found.add(method.name)
     return found
@@ -114,8 +126,8 @@ def candidate(node: ast.ClassDef, *, project: str, kind: str, path: str) -> Cand
     if methods > MAX_NOM or complexity > methods + WMC_SLACK:
         return None
     interface = public_interface(node)
-    ratio = interface.accessor_ratio
-    if ratio is None or ratio < MIN_ACCESSOR_RATIO:
+    loose = loose_accessors(node)
+    if not interface.methods or round(len(loose) / len(interface.methods), 4) < MIN_ACCESSOR_RATIO:
         return None
     attributes = assigned_attributes(node)
     return Candidate(
@@ -129,8 +141,8 @@ def candidate(node: ast.ClassDef, *, project: str, kind: str, path: str) -> Cand
         lcom4=lcom4(node),
         attributes=len(attributes),
         private=sum(name.startswith("_") for name in attributes),
-        accessors=len(interface.accessors),
-        own_accessors=len(own_accessors(node)),
+        accessors=len(loose),
+        own_accessors=len(interface.accessors),
         public_methods=len(interface.methods),
     )
 
@@ -176,15 +188,19 @@ def main() -> int:
     with ProcessPoolExecutor(max_workers=WORKERS) as pool:
         measured = {name: (n, found) for name, n, found in pool.map(measure, order)}
 
-    # Sağlama: aynı sınıflar sayıldı mı, eski kural ürünün saydığını veriyor mu.
+    # Sağlama: aynı sınıflar sayıldı mı; eski kural şema 3'ün, Y2 ürünün sayısını veriyor mu.
     problems = []
     for project in corpus:
         classes, found = measured[project.name]
         entry = inventory[project.name]
-        old = sum(c.fires("old") for c in found)
-        expected = (entry["classes"], entry["smells"].get("data_class", 0))
-        if (classes, old) != expected:
-            problems.append(f"{project.name}: got {(classes, old)}, inventory {expected}")
+        old, new = (sum(c.fires(rule) for c in found) for rule in ("old", "Y2"))
+        expected = (
+            entry["classes"],
+            SCHEMA_3_COUNTS.get(project.name, 0),
+            entry["smells"].get("data_class", 0),
+        )
+        if (classes, old, new) != expected:
+            problems.append(f"{project.name}: got {(classes, old, new)}, expected {expected}")
 
     everything = [c for p in corpus for c in measured[p.name][1]]
     result = {

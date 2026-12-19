@@ -72,7 +72,6 @@ class TestDataClass:
         customer = classes["Customer"]
         assert customer.nom <= 5
         assert customer.wmc <= customer.nom + 2
-        assert customer.dam >= 0.5
 
     def test_accessor_ratio(self, classes):
         """5 metodun 4'ü tek satırlık erişimci."""

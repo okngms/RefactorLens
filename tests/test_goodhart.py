@@ -19,7 +19,7 @@ def report(*classes, schema=2):
 
 
 def cls(name="C", interface=None, **metrics):
-    base = {"name": name, "nom": 5, "wmc": 10, "lcom4": 2, "dam": 0.5, "dcc": 3, "cam": None}
+    base = {"name": name, "nom": 5, "wmc": 10, "lcom4": 2, "dcc": 3}
     base.update(metrics)
     if interface is not None:
         base["public_interface"] = {

@@ -15,7 +15,8 @@ K12 bir adayı reddeder; hiçbir şey değiştirmez.
 K13 v2.2'nin ikinci yeni ölçüsüdür; alan ekler.
 K14 üçüncüsüdür; alan ekler. K15 K5'i ölçümle kapatır;
 hiçbir şey değiştirmez. K16 §3'ün dördüncü ölçüsünü reddeder.
-K17 kör etiketlerle R4'ü değerlendirir; hiçbir şey değiştirmez. Blok 1b'nin dağılım tablosu metrik değerlerini
+K17 kör etiketlerle R4'ü değerlendirir; hiçbir şey değiştirmez.
+K19 şema 4'ü başlatır: DAM ve CAM çıkar, `data_class` yeniden tanımlanır. Blok 1b'nin dağılım tablosu metrik değerlerini
 ölçeceği için bu sorular **tablodan önce** kapanmalıydı; yoksa tablo iki kez
 üretilirdi. Beşi burada birlikte karara bağlandı ve metrik anlamını değiştiren
 üçü tek bir `schema_version` artışıyla (2 → 3) uygulandı.
@@ -182,6 +183,8 @@ API yüzeyinden geliyor ve eşik kararının konusu.
 
 ## K7 — CAM ve DAM tutulur; ayrım sorunu belgelenir
 
+> **Şema 4'te K19 ile değişti: DAM ve CAM çıktı.** Aşağıdaki ölçüm geçerlidir.
+>
 > Karara bağlandı 2026-09-21. Metrik, alan ve eşik değişmez; şema 3 aynen.
 > Ölçüm: `experiments/hardening/coverage.md`.
 
@@ -414,6 +417,8 @@ aynı (bütün testler, uç durum testleri dahil, değişmeden geçti).
 
 ## K12 — DAM kalır; fiili açıklık (EXP) adayı reddedildi
 
+> **Şema 4'te K19 ile değişti: DAM çıktı.** EXP'nin reddi geçerlidir.
+>
 > Karara bağlandı 2026-09-22. Kod, metrik, alan ve şema değişmez. Ön kayıt ve
 > ölçüm: `experiments/hardening/exposure.md`.
 
@@ -625,9 +630,9 @@ modül fonksiyonu kokusu (`experiments/hardening/self/scan-*.json`); hepsi
 
 ## K19 — DAM ve CAM Python'dan çıkar; `data_class` DAM'sız tanımlanır; şema 4
 
-> **Durum: taslak, kullanıcı onayı bekliyor** (2026-12-19). DAM ve CAM'in
+> **Durum: onaylandı (2026-12-19).** Uygulama aynı tarihli. DAM ve CAM'in
 > çıkması kullanıcı kararıdır (2026-11-16, `docs/urun-yol-haritasi.md`); yeni
-> `data_class` tanımı (**Y2**) öneridir. Ürün kodu henüz değişmedi. Y0, Y1 ve
+> `data_class` tanımını (**Y2**) kullanıcı ölçümü görerek onayladı. Y0, Y1 ve
 > ret koşulu ölçümden önce yazıldı; Y1 reddedildi, **Y2 ölçüm görüldükten
 > sonra** tanımlandı. Betik: `experiments/hardening/data_class_gate.py`.
 
@@ -694,7 +699,7 @@ raporlarını reddeder; kullanıcı `before` raporunu yeniden üretir.
 - 15'i netbox'ın strawberry tipleri: `def scope(self): return self.scope`.
   Sınıf `scope` adında bir attribute tanımlamıyor.
 
-**Karar 2 (öneri): `data_class`'ın yeni tanımı Y2.** NOM ≤ 5 **ve**
+**Karar 2: `data_class`'ın yeni tanımı Y2.** NOM ≤ 5 **ve**
 WMC ≤ NOM + 2 **ve** public metotların ≥ %70'i **kendi erişimcisi**: alıcısı
 olan (statik olmayan) ve gövdesi, sınıfın kendi tanımladığı bir attribute'u
 döndüren tek bir `return` olan metot. DAM koşulu kalkar; "en az bir
@@ -715,6 +720,26 @@ yalnızca 5'inde yapıyor. Eski kuraldan gelen iki zayıf örnek sürüyor: awsc
 ama işleri iç içe fonksiyonlarda (WMC onları görmüyor; yol haritası A5).
 Üst sınıfta tanımlı bir attribute'u döndüren erişimci sayılmaz; kaç sınıfı
 etkilediği ayrıca ölçülmedi.
+
+**Uygulama.**
+
+- Erişimci tanımı `analysis/interface.py`'de değişti; `public_interface`'in
+  `accessors` alanı da bu yüzden yeni anlamı taşır.
+- Korpus ürün koduyla yeniden tarandı (`results/corpus-inventory.json`): 26
+  projede `data_class` toplam 22 ve proje proje Y2 ile aynı; envanterde başka
+  hiçbir sayı değişmedi.
+- DAM ve CAM'in tanımı silinmedi, `experiments/hardening/retired_metrics.py`'ye
+  taşındı. K7, K8 ve K11'in betikleri bu tanımla yeniden koşuldu: `coverage.json`
+  ve `annotation-coverage.json`'da yalnızca `schema_version`,
+  `metric-distribution.json`'da ek olarak yalnızca `data_class` oranı değişti.
+  Commit'teki dosyalar şema 3 halinde bırakıldı, çünkü belgeler onları
+  alıntılıyor.
+- Kalkan iki config anahtarı "unknown key" yerine nedenini söyleyen bir hatayla
+  reddedilir. Maliyeti: README'nin eski örnek config'ini kopyalamış kullanıcı
+  o satırları silmek zorunda.
+- advice şeması 2'de kalır: alan yapısı değişmedi, izinli metrik adları azaldı.
+  Eski bir öneri belgesindeki DAM/CAM tahmini "doğrulanamaz" sayılır, ıska
+  sayılmaz.
 
 ## Korpustaki etki
 
@@ -738,3 +763,11 @@ etkilediği ayrıca ölçülmedi.
 `verify`, şema 2 ve 3 raporlarını karşılaştırmayı reddeder (invariant). Bir
 projeyi yeni sürüme geçiren kullanıcı `before` raporunu yeni sürümle yeniden
 üretmelidir.
+
+## Şema 3 → 4 özeti (yayımlanmadı; Faz A sürdükçe eklenir)
+
+| Alan | Şema 3 | Şema 4 | Karar |
+|---|---|---|---|
+| `classes[].dam`, `dam_strict`, `cam`, `cam_skipped_reason` | var | yok | K19 |
+| `data_class` kokusu | DAM ≥ 0.5 ister | erişimci sınıfın kendi attribute'unu döndürmeli | K19 |
+| `classes[].public_interface.accessors` | ilk parametreden okuyan her tek satırlık metot | yalnızca kendi attribute'unu döndürenler | K19 |

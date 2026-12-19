@@ -44,6 +44,7 @@
       "methods": 496,
       "skipped_files": {},
       "smells": {
+        "data_class": 1,
         "feature_envy_candidate": 39,
         "god_class": 4,
         "long_method": 26,
@@ -170,6 +171,7 @@
       "methods": 3143,
       "skipped_files": {},
       "smells": {
+        "data_class": 1,
         "feature_envy_candidate": 201,
         "god_class": 33,
         "long_method": 215,
@@ -206,6 +208,7 @@
       "methods": 3671,
       "skipped_files": {},
       "smells": {
+        "data_class": 2,
         "feature_envy_candidate": 447,
         "god_class": 17,
         "long_method": 270,
@@ -313,6 +316,7 @@
       "methods": 2610,
       "skipped_files": {},
       "smells": {
+        "data_class": 4,
         "feature_envy_candidate": 243,
         "god_class": 3,
         "long_method": 77,
@@ -331,6 +335,7 @@
       "methods": 3957,
       "skipped_files": {},
       "smells": {
+        "data_class": 1,
         "feature_envy_candidate": 429,
         "god_class": 7,
         "long_method": 162,
@@ -367,6 +372,7 @@
       "methods": 1092,
       "skipped_files": {},
       "smells": {
+        "data_class": 1,
         "feature_envy_candidate": 107,
         "god_class": 1,
         "long_method": 25,

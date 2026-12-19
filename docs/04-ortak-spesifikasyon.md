@@ -24,6 +24,7 @@
 | Rapor | Sürüm | Tarih | Değişen | Kaynak |
 |---|---|---|---|---|
 | scan | 3 | 2026-09-16 (yayın: 2.1.0) | alan yapısı aynı; `loc` boş/yorum/docstring saymaz, metotsuz sınıfta `lcom4` `null`, `dcc` kendi iç içe sınıflarını saymaz | `docs/v2-tanim-kararlari.md` K1-K3 |
+| scan | 4 | 2026-12-19 (yayımlanmadı) | `dam`, `dam_strict`, `cam`, `cam_skipped_reason` çıktı; `data_class` DAM istemez; `public_interface.accessors` yalnızca sınıfın kendi attribute'unu döndüren metotları sayar. Yol haritası Faz A'nın sonraki değişiklikleri de bu sürüme girer | K19 |
 
 advice sürümünün artması salt alan eklemekten değil, **tüketim tarafından**
 gelir: kalibrasyon `confidence` alanına dayanır, v1 raporlarında bu alan yoktur
@@ -42,11 +43,9 @@ Sınıf gövdesinde doğrudan tanımlı metotlar; dunder'lar hariç; `@property/
 | NOM | Sayılan metot adedi | ≥0 | — | — |
 | WMC | Sayılan metotların CC toplamı | ≥0 | — | — |
 | LCOM4 | Metot–attribute paylaşım grafiğinde bağlı bileşen sayısı | ≥1 (metot yoksa null) | attribute kümesi: sınıf düzeyi atama/annotation, herhangi metotta `self.x = …`, `__slots__` | metot yok |
-| DAM | private attribute / tüm attribute | 0-1 | `dam`: `_x` ve `__x`; `dam_strict`: yalnız `__x` | attribute yok |
 | DCC | Referans verilen farklı proje-içi sınıf sayısı | ≥0 | isim tabanlı (`resolution: inferred`); tip çıkarımıyla `typed`; string annotation ve proje-içi import takma adları çözülür; sınıfın kendisi ve kendi iç içe sınıfları sayılmaz (şema 3) | — |
-| CAM | Metot parametre tiplerinin sınıf-genel tip kümesine oranının ortalaması | 0-1 | yalnız annotation kapsamı ≥ `cam_min_annotation_coverage` | kapsam yetersiz → null, nedeni raporda |
 | PUBLIC_IF | Public arayüz kümesi (v2+) | küme | dunder hariç, `_` öneksiz metot ve attribute'lar | — |
-| ANN (`annotation_coverage`) | Raporlanan metotların parametre yuvalarında annotation'lı payı (CAM'in iç kapsamı); betimsel, eşiksiz (K11) | 0-1 | yuvalar `param_count` ile aynı; string annotation ve `Any` sayılır; `.pyi` okunmaz | parametre yuvası yok |
+| ANN (`annotation_coverage`) | Raporlanan metotların parametre yuvalarında annotation'lı payı; betimsel, eşiksiz (K11) | 0-1 | yuvalar `param_count` ile aynı; string annotation ve `Any` sayılır; `.pyi` okunmaz | parametre yuvası yok |
 | HOOK (`dynamic_attribute_hooks`) | Sınıf gövdesinde `__getattr__`/`__getattribute__`/`__setattr__` tanımlı mı (K13) | evet/hayır | — | — |
 
 ### 2.3 Fonksiyon düzeyi
@@ -70,7 +69,7 @@ Sınıf gövdesinde doğrudan tanımlı metotlar; dunder'lar hariç; `@property/
 
 ### 2.5 Metrik sınıfları (deney analizinde kullanılır)
 - **Aritmetik:** CC, WMC, PARAMS, LOC, NOM — ölçülen varlık üzerinde sayma/toplama.
-- **Yapısal:** LCOM4, DCC, CAM, DAM, Ca/Ce — varlıklar arası ilişki gerektirir.
+- **Yapısal:** LCOM4, DCC, Ca/Ce (ve şema 3'e kadar CAM, DAM) — varlıklar arası ilişki gerektirir.
 v1 bulgusu bu ayrıma dayanır; tüm FINDINGS'ler tahmin doğruluğunu bu iki sınıf için ayrı raporlar.
 
 ## 3. Eşikler (varsayılan)
@@ -94,7 +93,7 @@ v1 bulgusu bu ayrıma dayanır; tüm FINDINGS'ler tahmin doğruluğunu bu iki s�
 Kural: uyarı eşiği payı ≤ %6.9, kritik ≤ %1.2 olan en küçük tamsayıdır; kural gürültüye üst sınırdır, daha tutucu eşikler düşürülmez. LCOM4 v2.0.0'da 2/4 idi (%32.1 / %7.5). Gerekçe ve ölçüm: `docs/v2-tanim-kararlari.md` K8, `experiments/hardening/thresholds.md`, `experiments/hardening/metric-distribution.md`. Eşik değişikliği yalnızca bir kokuya girdiğinde `verify` koku deltasının anlamını değiştirir; LCOM4 eşiği hiçbir kokuya girmez, şema sürümü artmadı.
 
 ## 4. Koku kuralları (v2+, varsayılan)
-`god_class`: NOM≥20 ∧ WMC≥50 ∧ LCOM4≥3 ∧ sınıf taslak arayüz değil (metot adlarının yarısından azının gövdesi taslak: `pass`, `...`, `return None`, `raise NotImplementedError`; alan `stub_methods`, gerekçe `v2-tanim-kararlari.md` K10). Kanıt alanları değişmez. `data_class`: NOM≤5 ∧ WMC≤NOM+2 ∧ DAM≥0.5 ∧ erişimci oranı≥0.7. `feature_envy_candidate` (metot): dış tek sınıfa erişim / kendi erişimi ≥ 2. `long_method`: CC≥warn ∧ LOC≥40. `too_many_params`: PARAMS≥warn ∧ fonksiyon framework giriş noktası değil (`entry_point` alanı `null`; tanıma kuralları `analysis/entry_points.py`, gerekçe `v2-tanim-kararlari.md` K6). Giriş noktasında metrik ve eşik rengi değişmez, yalnızca koku verilmez ve `advise` parametre eşiğini hedef gerekçesi saymaz. `layer_misfit`: katman güveni ≥0.7 ve katman-koku uyumsuzluğu. Her etiket `evidence` ile.
+`god_class`: NOM≥20 ∧ WMC≥50 ∧ LCOM4≥3 ∧ sınıf taslak arayüz değil (metot adlarının yarısından azının gövdesi taslak: `pass`, `...`, `return None`, `raise NotImplementedError`; alan `stub_methods`, gerekçe `v2-tanim-kararlari.md` K10). Kanıt alanları değişmez. `data_class`: NOM≤5 ∧ WMC≤NOM+2 ∧ erişimci oranı≥0.7 (erişimci: alıcısı olan ve gövdesi, sınıfın kendi tanımladığı bir attribute'u döndüren tek bir `return` olan metot; K19). `feature_envy_candidate` (metot): dış tek sınıfa erişim / kendi erişimi ≥ 2. `long_method`: CC≥warn ∧ LOC≥40. `too_many_params`: PARAMS≥warn ∧ fonksiyon framework giriş noktası değil (`entry_point` alanı `null`; tanıma kuralları `analysis/entry_points.py`, gerekçe `v2-tanim-kararlari.md` K6). Giriş noktasında metrik ve eşik rengi değişmez, yalnızca koku verilmez ve `advise` parametre eşiğini hedef gerekçesi saymaz. `layer_misfit`: katman güveni ≥0.7 ve katman-koku uyumsuzluğu. Her etiket `evidence` ile.
 
 ## 5. Katman konvansiyonları (v2+, varsayılan)
 | Katman | Dizin adları | Sınıf sonekleri |

@@ -105,13 +105,15 @@ def detect_data_class(node: ast.ClassDef, report: ClassReport, rules: SmellsConf
     Bu etiketin asıl işi LCOM4'ü **bağlama oturtmaktır**. FINDINGS-1'de
     belgelendiği gibi LCOM4, alan başına bir erişimcisi olan sınıfları
     kohezyonsuz gösterir. Sayı doğrudur; sorunu olduğu yorumu yanlıştır.
+
+    Attribute adının `_` ile başlaması aranmaz (K19); erişimcinin sınıfın
+    kendi attribute'unu döndürmesi aranır (`interface._returned_attribute`).
     """
     small = (
         report.nom is not None
         and report.nom <= rules.data_class_max_nom
         and report.wmc is not None
         and report.wmc <= report.nom + 2
-        and _meets(report.dam, rules.data_class_min_dam)
     )
     # Arayüz yalnızca küçük sınıfta hesaplanır: saf bir fonksiyon, sonuç aynı;
     # yt-dlp taramasında (2323 sınıf) her sınıf için ikinci kez kuruluyordu.
@@ -129,7 +131,6 @@ def detect_data_class(node: ast.ClassDef, report: ClassReport, rules: SmellsConf
         evidence={
             "nom": report.nom,
             "wmc": report.wmc,
-            "dam": report.dam,
             "accessor_ratio": ratio,
             "accessors": list(interface.accessors),
             "lcom4": report.lcom4,

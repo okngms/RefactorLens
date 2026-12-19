@@ -6,8 +6,8 @@ bu modül "AI'nın kendi önerisi hakkındaki tahmini tuttu mu" sorusunu sayıya
 
 İki kural sonucun dürüstlüğünü belirler:
 
-1. **Doğrulanamayan tahmin yanlış sayılmaz.** Model "CAM düşecek" der ve CAM
-   zaten hesaplanamıyorsa, bu modelin hatası değil bizim ölçüm boşluğumuzdur.
+1. **Doğrulanamayan tahmin yanlış sayılmaz.** Model "LCOM4 düşecek" der ve
+   LCOM4 hesaplanamıyorsa (metot kalmadı), bu modelin hatası değil bizim ölçüm boşluğumuzdur.
    Bunlar ayrı sayılır ve isabet oranının **paydasına girmez**; aksi halde
    modeli kendi eksiğimiz yüzünden cezalandırmış olurduk.
 

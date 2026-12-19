@@ -106,7 +106,7 @@ class TestCollectFromPredictions:
         from rlens.verify.diff import diff_reports
         from rlens.verify.prediction import check_predictions
 
-        def report(lcom4, cam=0.5, schema=2):
+        def report(lcom4, schema=2):
             return {
                 "schema_version": schema,
                 "generated_at": "2026-01-01T00:00:00+00:00",
@@ -120,9 +120,7 @@ class TestCollectFromPredictions:
                                 "nom": 5,
                                 "wmc": 5,
                                 "lcom4": lcom4,
-                                "dam": 0.5,
                                 "dcc": 1,
-                                "cam": cam,
                             }
                         ],
                         "functions": [],

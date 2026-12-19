@@ -28,7 +28,12 @@ from typing import Any
 #: `lcom4` `null`'dır, `0` değil (K2); `dcc` sınıfın kendi iç içe sınıflarını
 #: saymaz (K3). Aynı kod iki şemada farklı sayı verir, bu yüzden `verify` 2 ile
 #: 3'ü karşılaştırmaz.
-SCHEMA_VERSION = 3
+#:
+#: v4 (K19): sınıflardan `dam`, `dam_strict`, `cam`, `cam_skipped_reason` çıktı.
+#: `public_interface.accessors` ve `data_class` yalnızca sınıfın kendi
+#: attribute'unu döndüren metotları sayar; `data_class` DAM istemez. Yayımlanmadı:
+#: yol haritası Faz A'nın sonraki değişiklikleri de 4'e girer, sayı artmaz.
+SCHEMA_VERSION = 4
 
 #: Mimari raporu formatı sürümü. Tarama ve öneri şemalarından **ayrıdır**:
 #: ihlal tespiti değişmeden metrik kuralları değişebilir, ya da tersi. Tek sayaç
@@ -100,9 +105,7 @@ class FunctionReport:
 class ClassReport:
     """Bir sınıf için ölçülen metrikler (Aşama 1'de doldurulur).
 
-    `None` değerler "hesaplanamadı" demektir, "sıfır" değil. CAM'in atlanma
-    nedeni ayrı bir alanda taşınır ki rapor okuyucusu neden `null` olduğunu
-    bilsin.
+    `None` değerler "hesaplanamadı" demektir, "sıfır" değil.
     """
 
     name: str
@@ -111,14 +114,10 @@ class ClassReport:
     nom: int | None = None
     wmc: int | None = None
     lcom4: int | None = None
-    dam: float | None = None
-    dam_strict: float | None = None
     dcc: int | None = None
-    cam: float | None = None
-    cam_skipped_reason: str | None = None
     annotation_coverage: float | None = None
     """Raporlanan metotların bütün parametre yuvaları üzerinden annotation payı;
-    CAM'in iç kapsamının aynısı, ama yuva yoksa `None` (K11)."""
+    yuva yoksa `None` (K11)."""
     dynamic_attribute_hooks: bool = False
     """Sınıf gövdesinde `__getattr__`, `__getattribute__` ya da `__setattr__`
     tanımlı mı: attribute erişimi statik olarak izlenemez (K13)."""

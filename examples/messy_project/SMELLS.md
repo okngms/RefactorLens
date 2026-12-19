@@ -6,18 +6,18 @@ değişirse testler kırılır.
 
 ## Sınıf düzeyi — ölçülen değerler
 
-| Sınıf | Dosya | NOM | WMC | LCOM4 | DCC | DAM | CAM |
-|---|---|---|---|---|---|---|---|
-| `OrderManager` | `god.py` | 25 | 49 | **4** | **8** | 1.0 | `null` |
-| `ReportBuilder` | `reporting.py` | 6 | 7 | 2 | 0 | 1.0 | `null` |
-| `Customer` | `models.py` | 6 | 6 | 3 | 0 | 0.2 | 1.0 |
-| `Product` | `models.py` | 4 | 5 | 2 | 0 | 0.0 | 1.0 |
-| `OrderLine` | `models.py` | 3 | 3 | 1 | 1 | 0.0 | 1.0 |
-| `Order` | `services.py` | 4 | 6 | 2 | 2 | 0.0 | `null` |
-| `Invoice` | `services.py` | 1 | 1 | 1 | 0 | 0.0 | `null` |
-| `AuditEntry` | `services.py` | 1 | 1 | 1 | 0 | 0.0 | `null` |
-| `EmailNotifier` | `services.py` | 1 | 1 | 1 | 0 | 0.0 | 1.0 |
-| `ShippingCalculator` | `services.py` | 1 | 2 | 1 | 0 | 0.0 | 1.0 |
+| Sınıf | Dosya | NOM | WMC | LCOM4 | DCC |
+|---|---|---|---|---|---|
+| `OrderManager` | `god.py` | 25 | 49 | **4** | **8** |
+| `ReportBuilder` | `reporting.py` | 6 | 7 | 2 | 0 |
+| `Customer` | `models.py` | 6 | 6 | 3 | 0 |
+| `Product` | `models.py` | 4 | 5 | 2 | 0 |
+| `OrderLine` | `models.py` | 3 | 3 | 1 | 1 |
+| `Order` | `services.py` | 4 | 6 | 2 | 2 |
+| `Invoice` | `services.py` | 1 | 1 | 1 | 0 |
+| `AuditEntry` | `services.py` | 1 | 1 | 1 | 0 |
+| `EmailNotifier` | `services.py` | 1 | 1 | 1 | 0 |
+| `ShippingCalculator` | `services.py` | 1 | 2 | 1 | 0 |
 
 ### `OrderManager` — ana denek
 Dört ayrık sorumluluk tek sınıfta. Bileşenler birbirini **hiç çağırmaz**; bu
@@ -62,11 +62,10 @@ Temiz ile kirli arasındaki asıl ayrım LCOM4'te değil **WMC ve DCC'de** gör�
 `classify_order` yüksek karmaşıklığa rağmen **düz**dür (iç içelik 1); ardışık
 `if` zinciri derinlik üretmez. İki metriğin farklı şeyler ölçtüğünün kanıtı.
 
-## CAM kapsama vakaları
-Fikstür CAM'in **her iki yolunu** da kapsar:
-- **Hesaplanır:** `models.py` (annotation kapsamı %100)
-- **`null` döner:** `god.py` (kapsam %0 → `no_annotated_parameters`) ve
-  `reporting.py` (kapsam %33 → `insufficient_annotations`)
+## Annotation kapsamı vakaları
+`models.py` %100, `god.py` %0, `reporting.py` %33
+(`tests/test_annotation_coverage.py`). DAM ve CAM şema 4'te çıktı
+(`docs/v2-tanim-kararlari.md` K19).
 
 ## Değiştirme kuralı
 Bu tablodaki bir sayıyı değiştiren her fikstür düzenlemesi, aynı commit'te altın

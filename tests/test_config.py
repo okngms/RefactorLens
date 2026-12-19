@@ -23,7 +23,6 @@ class TestDefaults:
         assert config.loaded_from_file is False
         assert config.provider.name == DEFAULTS["provider"]["name"]
         assert config.advise.top_n == 3
-        assert config.metrics.cam_min_annotation_coverage == 0.7
 
     def test_model_is_not_hardcoded(self, tmp_path):
         """Model adı koda gömülmez; varsayılan boştur."""
@@ -89,9 +88,17 @@ class TestValidation:
         with pytest.raises(ConfigError, match="critical"):
             load_config(search_from=tmp_path)
 
-    def test_cam_coverage_out_of_range(self, tmp_path):
-        write_config(tmp_path, "metrics:\n  cam_min_annotation_coverage: 1.4\n")
-        with pytest.raises(ConfigError, match="must be between"):
+    @pytest.mark.parametrize(
+        ("text", "removed"),
+        [
+            ("metrics:\n  cam_min_annotation_coverage: 0.7\n", "CAM"),
+            ("smells:\n  data_class: {max_nom: 5, min_dam: 0.5}\n", "DAM"),
+        ],
+    )
+    def test_settings_removed_with_dam_and_cam_say_so(self, tmp_path, text, removed):
+        """Şema 4 (K19): eski config yazım hatası gibi değil, nedeniyle reddedilir."""
+        write_config(tmp_path, text)
+        with pytest.raises(ConfigError, match=f"removed.*{removed}.*no longer measured"):
             load_config(search_from=tmp_path)
 
     def test_top_n_must_be_positive(self, tmp_path):
@@ -232,7 +239,7 @@ class TestThreshold:
         assert Threshold(warn=2, critical=4).level(value) == expected
 
     def test_none_value_never_violates(self):
-        """Hesaplanamayan metrik (CAM null) ihlal üretmez."""
+        """Hesaplanamayan metrik (metotsuz sınıfta LCOM4 null) ihlal üretmez."""
         assert Threshold(warn=2, critical=4).level(None) is None
 
     def test_warn_only_threshold(self):
@@ -444,7 +451,7 @@ class TestSmellRules:
             load_config(search_from=tmp_path)
 
     def test_ratio_range_is_validated(self, tmp_path):
-        write_config(tmp_path, "smells:\n  data_class: {min_dam: 2.0}\n")
+        write_config(tmp_path, "smells:\n  data_class: {accessor_ratio: 2.0}\n")
         with pytest.raises(ConfigError, match="between"):
             load_config(search_from=tmp_path)
 

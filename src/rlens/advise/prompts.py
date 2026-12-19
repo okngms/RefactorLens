@@ -25,9 +25,7 @@ VALID_METRICS = (
     "NOM",
     "WMC",
     "LCOM4",
-    "DAM",
     "DCC",
-    "CAM",
     "CC",
     "LOC",
     "PARAMS",
@@ -61,9 +59,7 @@ _METRIC_GLOSSARY = {
     "NOM": "number of methods (dunders excluded)",
     "WMC": "sum of cyclomatic complexity over those methods",
     "LCOM4": "connected components in the method-attribute graph; 1 is cohesive",
-    "DAM": "ratio of private attributes, 0..1",
     "DCC": "number of distinct project-internal classes referenced",
-    "CAM": "cohesion among methods by parameter type, 0..1",
     "CC": "cyclomatic complexity",
     "LOC": "physical lines",
     "PARAMS": "parameter count",
@@ -110,9 +106,7 @@ EVIDENCE_KEYS = frozenset(
         "nom",
         "wmc",
         "lcom4",
-        "dam",
         "dcc",
-        "cam",
         "cc",
         "loc",
         "params",
@@ -203,9 +197,6 @@ Every metric below is measured **on this entity alone**, not across the project.
   left behind as a wrapper still touches whatever attribute it delegates through.
 - DCC: distinct project-internal classes referenced **by this class**. Moving a
   collaborator out lowers it; the project gaining a class does not raise it.
-- DAM: ratio of private attributes on this class.
-- CAM: parameter-type cohesion; reported only when annotation coverage is high
-  enough, otherwise null.
 - CC / LOC / PARAMS / NESTING: measured on the function itself. Lines moved to a
   helper leave this function.
 """

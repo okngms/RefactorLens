@@ -1,6 +1,6 @@
-"""Sınıf düzeyi metrikler: NOM, WMC, DAM, LCOM4, DCC, CAM.
+"""Sınıf düzeyi metrikler: NOM, WMC, LCOM4, DCC.
 
-**Ortak metot kümesi.** Altı metriğin tamamı aynı metot kümesi üzerinde çalışır:
+**Ortak metot kümesi.** Dört metriğin tamamı aynı metot kümesi üzerinde çalışır:
 sınıf gövdesinde doğrudan tanımlı, dunder olmayan metotlar. Bu tutarlılık
 bilinçlidir — WMC'nin "NOM'daki metotların karmaşıklık toplamı" olması, iki
 metriğin birlikte okunabilmesi için gereklidir.
@@ -11,14 +11,16 @@ bütün metotlarını tek bileşende birleştirir ve metriği tamamen işlevsiz
 bırakırdı. Klasik LCOM4 tanımı da kurucuları bu sebeple dışlar.
 
 **Hesaplanamayan metrik uydurulmaz.** Bir metrik güvenilir hesaplanamıyorsa
-`None` döner ve mümkünse nedeni raporlanır (bkz. CAM).
+`None` döner, sıfır değil (metotsuz sınıfta LCOM4, K2).
+
+**DAM ve CAM yok.** Şema 4'te çıktılar (`docs/v2-tanim-kararlari.md` K19);
+tanımları eski ölçümler için `experiments/hardening/retired_metrics.py`'de.
 """
 
 from __future__ import annotations
 
 import ast
 from collections.abc import Callable, Iterator, Mapping
-from dataclasses import dataclass
 
 from rlens.analysis.func_metrics import (
     FunctionNode,
@@ -29,12 +31,6 @@ from rlens.analysis.func_metrics import (
     parameter_slots,
 )
 from rlens.analysis.model import ClassReport
-
-#: CAM atlandığında rapora yazılan neden.
-CAM_INSUFFICIENT_ANNOTATIONS = "insufficient_annotations"
-
-#: Hiç annotate parametre bulunmadığında yazılan neden.
-CAM_NO_PARAMETERS = "no_annotated_parameters"
 
 
 def is_dunder(name: str) -> bool:
@@ -154,7 +150,7 @@ def wmc(node: ast.ClassDef) -> int:
 
 
 # --------------------------------------------------------------------------- #
-# Attribute toplama (DAM ve LCOM4'ün ortak temeli)
+# Attribute toplama (LCOM4 ve erişimci tanımının ortak temeli)
 # --------------------------------------------------------------------------- #
 
 
@@ -330,45 +326,6 @@ def called_methods(method: FunctionNode, known_methods: set[str]) -> set[str]:
         and child.value.id == receiver
         and child.attr in known_methods
     }
-
-
-# --------------------------------------------------------------------------- #
-# DAM — Data Access Metric
-# --------------------------------------------------------------------------- #
-
-
-def _is_private(name: str) -> bool:
-    """`_x` ve `__x` private sayılır; dunder'lar zaten kümede yoktur."""
-    return name.startswith("_")
-
-
-def _is_strictly_private(name: str) -> bool:
-    """Yalnızca `__x` — Python'un ad değiştirme (name mangling) mekanizması."""
-    return name.startswith("__")
-
-
-def dam(node: ast.ClassDef) -> tuple[float | None, float | None]:
-    """Private attribute oranı.
-
-    İki değer döner:
-
-    * `dam` — `_x` ve `__x` birlikte. Python konvansiyonunda `_` öneki
-      "dışarıdan kullanmayın" demektir ve fiilen private sayılır.
-    * `dam_strict` — yalnızca `__x`. Dilin gerçekten koruma sağladığı hal.
-
-    İkisi birlikte verilir çünkü "konvansiyon mu, gerçek koruma mu" sorusu
-    tartışmalıdır ve okuyucunun kendi kararını verebilmesi gerekir.
-
-    Attribute yoksa ikisi de `None` — bölme yapılamaz, sıfır da anlamsız olur.
-    """
-    attributes = assigned_attributes(node)
-    if not attributes:
-        return None, None
-
-    total = len(attributes)
-    loose = sum(1 for name in attributes if _is_private(name)) / total
-    strict = sum(1 for name in attributes if _is_strictly_private(name)) / total
-    return round(loose, 4), round(strict, 4)
 
 
 # --------------------------------------------------------------------------- #
@@ -600,24 +557,8 @@ def collect_class_names(trees: list[ast.Module]) -> frozenset[str]:
 
 
 # --------------------------------------------------------------------------- #
-# CAM — Cohesion Among Methods (koşullu)
+# Dinamik erişim ve annotation kapsamı
 # --------------------------------------------------------------------------- #
-
-
-@dataclass(frozen=True)
-class CamResult:
-    value: float | None
-    skipped_reason: str | None
-    annotation_coverage: float
-
-
-def _annotation_key(annotation: ast.expr) -> str:
-    """Annotation'ı karşılaştırılabilir bir metne çevirir.
-
-    `list[str]` ile `list[int]` farklı tiplerdir; `ast.unparse` bu ayrımı
-    korur. Takma adlar (`Vector = list[float]`) çözülmez — en-iyi-çaba.
-    """
-    return ast.unparse(annotation)
 
 
 _ATTRIBUTE_HOOKS = ("__getattr__", "__getattribute__", "__setattr__")
@@ -634,8 +575,7 @@ def has_attribute_hooks(node: ast.ClassDef) -> bool:
 def class_annotation_coverage(node: ast.ClassDef) -> float | None:
     """Raporlanan metotların bütün parametre yuvaları üzerinden annotation payı.
 
-    CAM'in içeride hesapladığı kapsamın aynısı; tek fark yuvası olmayan
-    sınıfta `None` dönmesi (CAM orada `0.0` taşır). Ön kayıt:
+    Yuvası olmayan sınıfta `None` döner. Ön kayıt:
     `experiments/hardening/annotation-coverage.md`.
     """
     slots = [
@@ -644,66 +584,6 @@ def class_annotation_coverage(node: ast.ClassDef) -> float | None:
     if not slots:
         return None
     return round(sum(1 for slot in slots if slot.annotation is not None) / len(slots), 4)
-
-
-def cam(node: ast.ClassDef, min_annotation_coverage: float = 0.7) -> CamResult:
-    """Metotların parametre tiplerinin sınıf geneline oranlarının ortalaması.
-
-    Klasik tanım **parametre tipleri** üzerinedir. Parametre *isimleri* bambaşka
-    bir şey ölçer ve sonucu literatürle karşılaştırılamaz hale getirir; bu yüzden
-    isim benzerliğine asla düşülmez.
-
-    Python kod tabanlarının büyük kısmı annotation'sızdır. Böyle bir projede
-    CAM'i yine de bir sayıya zorlamak, LLM'e kanıt diye gürültü vermek olurdu —
-    bu da aracın ana tezini içeriden çürütürdü. Bu nedenle annotation kapsamı
-    eşiğin altındaysa `None` döner ve nedeni raporlanır.
-
-    Parametresiz metotlar ortalamaya katılmaz; tip çeşitliliği hakkında bilgi
-    taşımazlar.
-    """
-    methods = class_methods(node)
-
-    annotated = 0
-    total_params = 0
-    per_method_types: list[set[str]] = []
-
-    for method in methods:
-        receiver = self_parameter(method)
-        arguments = method.args.posonlyargs + method.args.args + method.args.kwonlyargs
-        if receiver in ("self", "cls") and arguments:
-            arguments = arguments[1:]
-        for extra in (method.args.vararg, method.args.kwarg):
-            if extra is not None:
-                arguments.append(extra)
-
-        if not arguments:
-            continue
-
-        types = set()
-        for argument in arguments:
-            total_params += 1
-            if argument.annotation is not None:
-                annotated += 1
-                types.add(_annotation_key(argument.annotation))
-        per_method_types.append(types)
-
-    if total_params == 0:
-        return CamResult(None, CAM_NO_PARAMETERS, 0.0)
-
-    coverage = annotated / total_params
-    if annotated == 0:
-        return CamResult(None, CAM_NO_PARAMETERS, 0.0)
-    if coverage < min_annotation_coverage:
-        return CamResult(None, CAM_INSUFFICIENT_ANNOTATIONS, round(coverage, 4))
-
-    union: set[str] = set()
-    for types in per_method_types:
-        union |= types
-    if not union:  # pragma: no cover - annotated > 0 ise union boş olamaz
-        return CamResult(None, CAM_NO_PARAMETERS, round(coverage, 4))
-
-    ratios = [len(types) / len(union) for types in per_method_types if types]
-    return CamResult(round(sum(ratios) / len(ratios), 4), None, round(coverage, 4))
 
 
 # --------------------------------------------------------------------------- #
@@ -716,7 +596,6 @@ def measure_class(
     *,
     module: str,
     project_classes: frozenset[str] = frozenset(),
-    cam_min_annotation_coverage: float = 0.7,
     aliases: Mapping[str, str] | None = None,
     code_lines: frozenset[int],
 ) -> ClassReport:
@@ -726,9 +605,6 @@ def measure_class(
     (`class_aliases`); verilmezse DCC takma adları çözemez. `code_lines`,
     modülün `func_metrics.code_lines(source)` sonucudur (metotların LOC'u için).
     """
-    loose_dam, strict_dam = dam(node)
-    cam_result = cam(node, cam_min_annotation_coverage)
-
     return ClassReport(
         name=node.name,
         module=module,
@@ -736,11 +612,7 @@ def measure_class(
         nom=nom(node),
         wmc=wmc(node),
         lcom4=lcom4(node),
-        dam=loose_dam,
-        dam_strict=strict_dam,
         dcc=dcc(node, project_classes, aliases),
-        cam=cam_result.value,
-        cam_skipped_reason=cam_result.skipped_reason,
         annotation_coverage=class_annotation_coverage(node),
         dynamic_attribute_hooks=has_attribute_hooks(node),
         stub_methods=len(stub_method_names(node)),

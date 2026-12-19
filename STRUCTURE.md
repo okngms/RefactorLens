@@ -57,7 +57,7 @@ src/rlens/
 │   ├── parser.py           File discovery and ast parsing
 │   ├── entry_points.py     Framework entry points (click/typer, routes, signals, fixtures)
 │   ├── func_metrics.py     CC, LOC, parameter count, nesting depth
-│   ├── class_metrics.py    NOM, WMC, DAM, LCOM4, DCC, CAM
+│   ├── class_metrics.py    NOM, WMC, LCOM4, DCC
 │   ├── imports.py          Import extraction; module → module edges
 │   ├── graph.py            Ca, Ce, instability, cycles
 │   ├── architecture.py     Layer assignment and violations → ArchReport
@@ -158,10 +158,10 @@ formatter leaking into `verify/`.
 examples/messy_project/
 ├── SMELLS.md               Inventory of the deliberate smells, with measured values
 ├── rlens.yaml              The fixture's own config
-├── models.py               Clean, fully annotated classes (CAM is computable here)
+├── models.py               Clean, fully annotated classes
 ├── services.py             Small helper classes
 ├── god.py                  The god class — the main subject
-├── reporting.py            Partially annotated class (CAM falls below threshold)
+├── reporting.py            Partially annotated class
 ├── utils.py                Function-level smells
 └── tests/                  BEHAVIOUR tests — 91 of them
     ├── conftest.py         Makes the fixture importable as a flat project
@@ -265,6 +265,7 @@ tests/
 ├── test_hardening_stateless_gate.py  Stateful graphs, R1-R4 rules, refutation conditions
 ├── test_hardening_god_class_sample.py  Stratified pick, blindness, verdict checks, weighting
 ├── test_stub_interfaces.py  K10: stub bodies, stub names, no god_class on interfaces
+├── test_retired_metrics.py  DAM and CAM, kept for the old measurements (K19)
 ├── test_annotation_coverage.py  K11: slots, null rule, CAM agreement, fixture gold values
 ├── test_hardening_annotations.py  Pre-registered refutations, py.typed detection
 ├── test_exposure.py        EXP candidate: index, external access, eta squared
@@ -289,7 +290,7 @@ experiments/hardening/
 ├── distribution.py         Per-project percentiles and where default thresholds fall
 ├── metric-distribution.md  The distribution table and what it says about thresholds
 ├── coverage.py             Per metric: computable, fixed by definition, informative, spread
-├── coverage.md             The coverage table; why CAM and DAM are kept (K7)
+├── coverage.md             The coverage table; why CAM and DAM were kept (K7), then dropped (K19)
 ├── thresholds.py           Threshold candidates: LCOM4 shares, user-visible effect, kw-only params
 ├── thresholds.md           The threshold rule and why LCOM4 became 5/10 (K8)
 ├── density_gate.py         god_class gate candidates: LCOM3-HM, TCC, stateless methods
@@ -334,6 +335,7 @@ experiments/hardening/
 ├── entry-points.md         Why the rule is narrow, and what it changed
 ├── compare_radon.py        CC vs radon per function; classifies every difference
 ├── dcc_sample.py           DCC manual count: stratified sample, worksheet, summary
+├── retired_metrics.py      DAM and CAM as schema 3 defined them; used only by these scripts (K19)
 ├── cam_coverage.py         How often CAM is computable, and informative
 ├── compare_cohesion.py     LCOM4 vs the cohesion tool: Spearman, deviations, god_class gate
 ├── dcc-verdicts.json       Human verdicts per reference, with file and line

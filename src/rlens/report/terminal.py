@@ -44,12 +44,6 @@ SMELL_SHORT = {
     "layer_misfit": "misfit",
 }
 
-#: CAM'in atlanma nedenlerinin kullanıcıya gösterilen karşılıkları.
-_CAM_REASON_LABELS = {
-    "insufficient_annotations": "annotation coverage below threshold",
-    "no_annotated_parameters": "no annotated parameters",
-}
-
 
 def _plural(count: int, singular: str, plural: str | None = None) -> str:
     """ "1 class" / "2 classes" — yayınlanan bir araçta çoğul eki göze batar."""
@@ -94,7 +88,7 @@ def build_class_table(report: ProjectReport, config: Config) -> Table:
     table.add_column("Class", overflow="fold")
     if report.arch_enabled:
         table.add_column("Layer")
-    for column in ("NOM", "WMC", "LCOM4", "DCC", "DAM", "CAM"):
+    for column in ("NOM", "WMC", "LCOM4", "DCC"):
         table.add_column(column, justify="right")
     if report.arch_enabled:
         table.add_column("Smells")
@@ -118,8 +112,6 @@ def build_class_table(report: ProjectReport, config: Config) -> Table:
             _styled(cls.wmc, levels.get("wmc")),
             _styled(cls.lcom4, levels.get("lcom4")),
             _styled(cls.dcc, levels.get("dcc")),
-            _format(cls.dam, decimals=2),
-            _format(cls.cam, decimals=2),
         ]
         if report.arch_enabled:
             labels = [SMELL_SHORT.get(s["label"], s["label"]) for s in cls.smells]
@@ -225,19 +217,6 @@ def build_function_table(report: ProjectReport, config: Config) -> Table | None:
     return table
 
 
-def _cam_notes(report: ProjectReport) -> list[str]:
-    """CAM'in neden `null` döndüğüne dair özet."""
-    reasons: dict[str, int] = {}
-    for cls in report.iter_classes():
-        if cls.cam is None and cls.cam_skipped_reason:
-            reasons[cls.cam_skipped_reason] = reasons.get(cls.cam_skipped_reason, 0) + 1
-
-    return [
-        f"CAM not computed for {_plural(count, 'class')} ({_CAM_REASON_LABELS.get(reason, reason)})"
-        for reason, count in sorted(reasons.items())
-    ]
-
-
 def _render_skipped(report: ProjectReport, console: Console) -> None:
     """Atlanan dosyaları listeler. Kullanıcı neyin ölçülmediğini bilmelidir."""
     if not report.skipped_files:
@@ -289,8 +268,6 @@ def render_report(report: ProjectReport, config: Config, console: Console) -> in
         console.print(modules)
         console.print()
 
-    for note in _cam_notes(report):
-        console.print(f"[dim]{NULL_DISPLAY} {note}[/dim]")
     for note in _smell_notes(report):
         console.print(f"[dim]{note}[/dim]")
     for note in report.arch_notes:

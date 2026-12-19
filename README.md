@@ -13,15 +13,14 @@ rlens scan .
 your-project/src — 12 modules, 14 classes, 68 functions
 
 Class metrics
-┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━┳━━━━━┳━━━━━━━┳━━━━━┳━━━━━━┳━━━━━━┓
-┃ Class                       ┃ NOM ┃ WMC ┃ LCOM4 ┃ DCC ┃  DAM ┃  CAM ┃
-┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━╇━━━━━╇━━━━━━━╇━━━━━╇━━━━━━╇━━━━━━┩
-│ orders:OrderManager         │  25 │  49 │     4 │   8 │ 1.00 │    — │
-│ reporting:ReportBuilder     │   6 │   7 │     2 │   0 │ 1.00 │    — │
-│ models:Customer             │   6 │   6 │     3 │   0 │ 0.20 │ 1.00 │
-└─────────────────────────────┴─────┴─────┴───────┴─────┴──────┴──────┘
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━┳━━━━━┳━━━━━━━┳━━━━━┓
+┃ Class                       ┃ NOM ┃ WMC ┃ LCOM4 ┃ DCC ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━╇━━━━━╇━━━━━━━╇━━━━━┩
+│ orders:OrderManager         │  25 │  49 │     4 │   8 │
+│ reporting:ReportBuilder     │   6 │   7 │     2 │   0 │
+│ models:Customer             │   6 │   6 │     3 │   0 │
+└─────────────────────────────┴─────┴─────┴───────┴─────┘
 
-— CAM not computed for 2 classes (no annotated parameters)
 8 items over threshold.
 ```
 
@@ -106,8 +105,8 @@ rlens --version
 - **Functions over threshold** — only the ones that exceed a limit, because
   printing every function makes the output useless
 
-Values shown as `—` were **not computed**, which is different from zero. The
-footnote below the table says why.
+Values shown as `—` were **not computed**, which is different from zero: a
+class without methods has no LCOM4.
 
 The **Smells** column labels patterns that need more than one number. Each
 label carries its evidence in the JSON report:
@@ -115,7 +114,7 @@ label carries its evidence in the JSON report:
 | Label | When |
 |---|---|
 | `god_class` | NOM ≥ 20, WMC ≥ 50 and LCOM4 ≥ 3 together; not for interfaces (at least half the methods are stubs) |
-| `data_class` | NOM ≤ 5, WMC ≤ NOM + 2, DAM ≥ 0.5, and at least 70% of public methods are accessors |
+| `data_class` | NOM ≤ 5, WMC ≤ NOM + 2, and at least 70% of public methods are accessors: a single `return` of an attribute the class itself defines |
 | `feature_envy_candidate` | a method touches one other object at least twice as often as its own class (and at least 3 times) |
 | `long_method` | CC and lines of code both over their limits |
 | `too_many_params` | PARAMS over its limit, except framework entry points (click/typer commands, route handlers, fixtures) |
@@ -266,7 +265,8 @@ treated as low confidence.
 code produces different numbers under different metric rules. After upgrading
 RefactorLens, regenerate the `before` report with the new version. Schema 3
 changed the meaning of `loc`, of `lcom4` for classes without methods (`null`,
-previously `0`) and of `dcc`; see
+previously `0`) and of `dcc`. Schema 4 (unreleased) drops DAM and CAM and
+redefines `data_class`; see
 [v2-tanim-kararlari.md](https://github.com/okngms/RefactorLens/blob/main/docs/v2-tanim-kararlari.md).
 
 ### Applying a suggestion on a branch (unreleased)
@@ -473,9 +473,6 @@ scan:
   exclude: ["tests/", ".venv/", "migrations/"]
   output_dir: reports/
 
-metrics:
-  cam_min_annotation_coverage: 0.7     # below this, CAM reports null
-
 thresholds:
   cyclomatic_complexity: {warn: 10, critical: 20}
   max_params: {warn: 5}
@@ -543,7 +540,7 @@ hidden.
 
 ### Shared rule: which methods count
 
-All six class metrics operate on the same method set: methods defined directly
+All four class metrics operate on the same method set: methods defined directly
 in the class body, excluding dunder methods. `@property`, `@staticmethod` and
 `@classmethod` are included. Nested functions and nested classes are not.
 
@@ -559,12 +556,10 @@ constructors for the same reason.
 | **NOM** | Methods in the class | Dunders excluded |
 | **WMC** | Sum of cyclomatic complexity over those methods | Same method set as NOM, for consistency |
 | **LCOM4** | Connected components in the method–attribute graph | See limitation below |
-| **DAM** | Ratio of private attributes | Reported twice: `dam` counts `_x` and `__x`; `dam_strict` counts only `__x` |
 | **DCC** | Distinct project-internal classes referenced | Name-based resolution; see below |
-| **CAM** | Mean ratio of each method's parameter types to the class-wide set | Computed only when annotation coverage is sufficient |
 | `annotation_coverage` | Share of the class's method parameters that carry a type annotation | Descriptive only: no threshold, no smell; `null` when there are no parameters |
 
-**Attribute set (used by DAM and LCOM4)** is the union of: class-level
+**Attribute set (used by LCOM4 and `data_class`)** is the union of: class-level
 assignments and annotations, `self.x = ...` in *any* method (not just
 `__init__`), and names listed in `__slots__`. Names that are only ever read are
 not attributes.
@@ -596,37 +591,24 @@ class across the `dcc` threshold. What goes wrong:
 Method, per-reference verdicts and the full breakdown:
 [metric-accuracy.md](https://github.com/okngms/RefactorLens/blob/main/experiments/hardening/metric-accuracy.md).
 
-**CAM is conditional.** The classic definition uses parameter *types*. Parameter
-*names* measure something else entirely and would make the result incomparable
-to the literature, so name similarity is never used as a fallback. Most Python
-codebases on our calibration corpus are mostly annotated (median 82% of
-parameters), but a large minority is not — 7 of 26 projects annotate fewer than
-3%. Forcing a number out of those would feed the model
-noise dressed up as evidence. If annotation coverage falls below
-`metrics.cam_min_annotation_coverage` (default 0.7), CAM reports `null` and the
-report records why.
+### Why DAM and CAM are not measured
 
-### Known limitation: DAM and CAM on real code
+Earlier versions reported two more QMOOD metrics. Scan schema 4 (unreleased)
+drops both, because on a 26-project calibration corpus they said more about a
+project's habits than about its classes:
 
-Measured on a 26-project calibration corpus (per-project medians):
+- **DAM** (ratio of private attributes) follows the project's naming
+  convention. In 7 of 19 projects with enough data it did not separate classes
+  at all.
+- **CAM** (parameter types shared between methods) needs type annotations. It
+  carried information for about one class in six.
 
-- **DAM largely reflects a project's naming convention.** Among classes with at
-  least two attributes, a typical project puts 86.5% on a single DAM value, and
-  in 17 of 19 projects that value is 0. Differences between projects explain
-  between half (each project weighted equally) and three quarters (weighted by
-  class count) of DAM's variance. In four of five
-  web applications (and in fastapi, pipx, yolov5) DAM does not separate classes
-  at all: at least 90% of them have no `_`-prefixed attribute. In six of seven
-  libraries it does vary between classes. Read DAM against the project's own
-  convention, not as an absolute score.
-- **CAM is computed for about a quarter of classes** and carries information
-  (two or more methods with parameters) for about one in six; in projects
-  without annotations (yt-dlp, awscli, netbox) it is almost always `null`.
-  Where it is computed, it does discriminate.
-
-Both are kept rather than dropped: removing a field would invalidate earlier
-reports and the experiment data built on them. Measurement:
-[coverage.md](https://github.com/okngms/RefactorLens/blob/main/experiments/hardening/coverage.md).
+`annotation_coverage` stays. An `rlens.yaml` that still sets
+`metrics.cam_min_annotation_coverage` or `smells.data_class.min_dam` is
+rejected with a message that says so. Measurement:
+[coverage.md](https://github.com/okngms/RefactorLens/blob/main/experiments/hardening/coverage.md);
+decision: K19 in
+[v2-tanim-kararlari.md](https://github.com/okngms/RefactorLens/blob/main/docs/v2-tanim-kararlari.md).
 
 ### Known limitation: `god_class` and stateless methods
 

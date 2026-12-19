@@ -50,10 +50,6 @@ FUNCTION_THRESHOLDS = (
     ("max_nesting", "NESTING", "max_nesting"),
 )
 
-_CAM_REASONS = {
-    "insufficient_annotations": "annotation coverage below threshold",
-    "no_annotated_parameters": "no annotated parameters",
-}
 _LEVEL_WORDS = {"warn": "warning", "critical": "critical"}
 
 
@@ -121,7 +117,7 @@ def _data_class(target: str, e: dict) -> str:
     accessors = ", ".join(e.get("accessors", []))
     return (
         f"{target} is flagged data_class: {_count(e['nom'], 'method', 'methods')}, "
-        f"WMC {_num(e['wmc'])}, DAM {_num(e['dam'])}, and {e['accessor_ratio']:.0%} of its "
+        f"WMC {_num(e['wmc'])}, and {e['accessor_ratio']:.0%} of its "
         f"public methods are accessors ({accessors}). An LCOM4 of {_num(e['lcom4'])} is "
         "expected here: accessors of different fields share no state."
     )
@@ -160,7 +156,7 @@ def _layer_misfit(target: str, e: dict) -> str:
 #: Koku etiketi → (kalıp, ilgili metrikler).
 SMELL_TEMPLATES: dict[str, tuple[Callable[[str, dict], str], tuple[str, ...]]] = {
     "god_class": (_god_class, ("NOM", "WMC", "LCOM4")),
-    "data_class": (_data_class, ("NOM", "WMC", "DAM", "LCOM4")),
+    "data_class": (_data_class, ("NOM", "WMC", "LCOM4")),
     "feature_envy_candidate": (_feature_envy, ()),
     "long_method": (_long_method, ("CC", "LOC")),
     "too_many_params": (_too_many_params, ("PARAMS",)),
@@ -223,7 +219,6 @@ def _collect_sentences(modules, config):
     sentences: list[Sentence] = []
     smell_counts: Counter[str] = Counter()
     nulls: Counter[str] = Counter()
-    cam_reasons: Counter[str] = Counter()
     classes = functions = 0
 
     for module in modules:
@@ -248,10 +243,6 @@ def _collect_sentences(modules, config):
                 sentence = _threshold_sentence(subject, label, value, threshold)
                 if sentence:
                     sentences.append(sentence)
-            if cls.get("dam") is None:
-                nulls["DAM"] += 1
-            if cls.get("cam") is None:
-                cam_reasons[cls.get("cam_skipped_reason") or "unknown"] += 1
             for method in cls.get("methods", []):
                 functions += 1
                 method_subject = f"{subject}.{method['name']}"
@@ -259,7 +250,7 @@ def _collect_sentences(modules, config):
             for smell in cls.get("smells", []):
                 smell_counts[smell["label"]] += 1
                 sentences.append(_smell_sentence(smell))
-    return sentences, smell_counts, nulls, cam_reasons, classes, functions
+    return sentences, smell_counts, nulls, classes, functions
 
 
 def _build_summary(modules, classes, functions, findings, smell_counts, payload):
@@ -276,21 +267,16 @@ def _build_summary(modules, classes, functions, findings, smell_counts, payload)
     return summary
 
 
-def _build_not_computed(nulls, cam_reasons):
+def _build_not_computed(nulls):
     """Hesaplanamayan metrikler, nedenleriyle."""
     not_computed = []
-    reasons = {"LCOM4": "no methods", "DCC": "not resolvable", "DAM": "no attributes"}
-    for label in ("LCOM4", "DCC", "DAM"):
+    reasons = {"LCOM4": "no methods", "DCC": "not resolvable"}
+    for label in ("LCOM4", "DCC"):
         if nulls[label]:
             not_computed.append(
                 f"{label} was not computed for {_count(nulls[label], 'class', 'classes')} "
                 f"({reasons[label]})."
             )
-    for reason, count in sorted(cam_reasons.items()):
-        not_computed.append(
-            f"CAM was not computed for {_count(count, 'class', 'classes')} "
-            f"({_CAM_REASONS.get(reason, reason)})."
-        )
     for label in ("NOM", "WMC"):
         if nulls[label]:
             not_computed.append(
@@ -302,12 +288,10 @@ def _build_not_computed(nulls, cam_reasons):
 def translate(payload: dict, config: Config) -> TemplateReading:
     """Bir tarama raporunu (sözlük) şablon cümlelerine çevirir."""
     modules = payload.get("modules", [])
-    sentences, smell_counts, nulls, cam_reasons, classes, functions = _collect_sentences(
-        modules, config
-    )
+    sentences, smell_counts, nulls, classes, functions = _collect_sentences(modules, config)
     order = {"threshold": 0, "smell": 1}
     sentences.sort(key=lambda s: (s.subject, order[s.kind], s.text))
     findings = sum(1 for s in sentences if s.kind == "threshold")
     summary = _build_summary(modules, classes, functions, findings, smell_counts, payload)
-    not_computed = _build_not_computed(nulls, cam_reasons)
+    not_computed = _build_not_computed(nulls)
     return TemplateReading(tuple(summary), tuple(sentences), tuple(not_computed))

@@ -53,9 +53,6 @@ def _cls(name, module="m", smells=(), **metrics):
         "wmc": 1,
         "lcom4": 1,
         "dcc": 0,
-        "dam": 0.0,
-        "cam": None,
-        "cam_skipped_reason": "no_annotated_parameters",
         "layer": None,
         "methods": [],
         "smells": list(smells),
@@ -65,7 +62,7 @@ def _cls(name, module="m", smells=(), **metrics):
 
 def _payload(classes=(), functions=(), module_smells=()):
     return {
-        "schema_version": 3,
+        "schema_version": 4,
         "rlens_version": "x",
         "modules": [
             {
@@ -133,12 +130,11 @@ class TestSmellTemplates:
             {
                 "nom": 3,
                 "wmc": 3,
-                "dam": 1.0,
                 "accessor_ratio": 1.0,
                 "accessors": ["a", "b"],
                 "lcom4": 3,
             },
-            "m:C is flagged data_class: 3 methods, WMC 3, DAM 1, and 100% of its public "
+            "m:C is flagged data_class: 3 methods, WMC 3, and 100% of its public "
             "methods are accessors (a, b). An LCOM4 of 3 is expected here: accessors of "
             "different fields share no state.",
         ),
@@ -204,14 +200,13 @@ class TestThresholds:
 class TestNotComputed:
     def test_reasons_are_counted(self, config):
         classes = [
-            _cls("A", cam_skipped_reason="insufficient_annotations"),
-            _cls("B", cam_skipped_reason="no_annotated_parameters"),
-            _cls("C", cam_skipped_reason="no_annotated_parameters", dam=None),
+            _cls("A", lcom4=None),
+            _cls("B", lcom4=None),
+            _cls("C", dcc=None),
         ]
         notes = translate(_payload(classes), config).not_computed
-        assert "CAM was not computed for 2 classes (no annotated parameters)." in notes
-        assert "CAM was not computed for 1 class (annotation coverage below threshold)." in notes
-        assert "DAM was not computed for 1 class (no attributes)." in notes
+        assert "LCOM4 was not computed for 2 classes (no methods)." in notes
+        assert "DCC was not computed for 1 class (not resolvable)." in notes
 
 
 class TestIsolation:

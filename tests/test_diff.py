@@ -33,7 +33,7 @@ def report(*classes, functions=(), schema=SCHEMA_VERSION, at="2026-01-01T00:00:0
 
 
 def cls(name="C", **metrics):
-    base = {"name": name, "nom": 1, "wmc": 1, "lcom4": 1, "dam": 0.5, "dcc": 1, "cam": 0.5}
+    base = {"name": name, "nom": 1, "wmc": 1, "lcom4": 1, "dcc": 1}
     base.update(metrics)
     return base
 
@@ -57,30 +57,22 @@ class TestMetricDelta:
         assert MetricDelta("LCOM4", 4, 1).improved is True
         assert MetricDelta("LCOM4", 1, 4).improved is False
 
-    def test_higher_is_better_for_dam(self):
-        """Yön tek başına yetmez; DAM'de yükselmek iyileşmedir."""
-        assert MetricDelta("DAM", 0.2, 0.8).improved is True
-        assert MetricDelta("DAM", 0.8, 0.2).improved is False
-
-    def test_higher_is_better_for_cam(self):
-        assert MetricDelta("CAM", 0.4, 0.9).improved is True
-
     def test_unchanged_has_no_verdict(self):
         assert MetricDelta("NOM", 3, 3).improved is None
 
     def test_none_before_is_not_comparable(self):
         """`None` hesaplanamadı demektir; sıfır sayıp çıkarmak uydurma olur."""
-        delta = MetricDelta("CAM", None, 0.8)
+        delta = MetricDelta("LCOM4", None, 3)
         assert delta.comparable is False
         assert delta.change is None
         assert delta.direction is None
         assert delta.improved is None
 
     def test_none_after_is_not_comparable(self):
-        assert MetricDelta("CAM", 0.8, None).comparable is False
+        assert MetricDelta("LCOM4", 3, None).comparable is False
 
     def test_both_none(self):
-        assert MetricDelta("CAM", None, None).comparable is False
+        assert MetricDelta("LCOM4", None, None).comparable is False
 
     def test_serialisation(self):
         payload = MetricDelta("LCOM4", 4, 1).to_dict()
@@ -180,9 +172,15 @@ class TestDiffReports:
         assert delta.before_generated_at.startswith("2026-01")
         assert delta.after_generated_at.startswith("2026-02")
 
-    def test_cam_null_does_not_produce_a_verdict(self):
-        delta = diff_reports(report(cls(cam=None)), report(cls(cam=0.9)))
-        assert delta.by_name("m:C").metrics["CAM"].improved is None
+    def test_a_null_metric_does_not_produce_a_verdict(self):
+        delta = diff_reports(report(cls(lcom4=None)), report(cls(lcom4=3)))
+        assert delta.by_name("m:C").metrics["LCOM4"].improved is None
+
+    def test_a_schema_3_report_is_refused(self):
+        """Şema 3 raporunda DAM ve CAM var, `data_class` başka tanımlı (K19)."""
+        delta = diff_reports(report(cls(), schema=3), report(cls(), schema=4))
+        assert delta.comparable is False
+        assert "3" in delta.incompatibility and "4" in delta.incompatibility
 
     def test_serialisation_round_trip(self):
         payload = diff_reports(report(cls(lcom4=4)), report(cls(lcom4=1))).to_dict()
@@ -207,8 +205,7 @@ class TestEmptyReports:
         ("NOM", 25, 12, True),
         ("WMC", 49, 20, True),
         ("DCC", 4, 8, False),
-        ("DAM", 0.0, 1.0, True),
-        ("CAM", 0.9, 0.3, False),
+        ("LCOM4", 1, 3, False),
     ],
 )
 def test_polarity_table(metric, before, after, expected):

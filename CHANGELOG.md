@@ -8,8 +8,9 @@ regenerate any `before` report with the new version.
 
 The loop closes: `apply` writes a suggestion as a patch on an isolated git
 branch behind your tests, `loop` feeds the measured result back to the model,
-and `diff` compares two revisions with a ratchet for CI. Scan schema stays 3
-and advice schema 2, so 2.3.0 reports remain comparable with `verify`; the new
+and `diff` compares two revisions with a ratchet for CI. DAM and CAM are no
+longer measured. **Scan schema is now 4**: `verify` refuses 2.3.0 scan reports,
+so regenerate the `before` report. Advice schema stays 2; the new
 reports (`apply`, `loop`, `diff`, baseline, bench) start at version 1. The
 LensBench harness ships, but its first run was closed as a pilot and no
 benchmark results are published.
@@ -75,6 +76,25 @@ benchmark results are published.
 - `provider.max_output_tokens`: the per-reply output limit sent to the
   provider (by default the provider's own). `apply.max_output_tokens`
   (16384) is used for patch requests.
+
+### Changed
+
+- `data_class` no longer looks at attribute naming (it required DAM ≥ 0.5).
+  An accessor must now return an attribute the class itself defines, and a
+  `@staticmethod` returning `root.x` is not an accessor. On the 26-project
+  corpus the label goes from 12 to 22 classes; all 12 keep it. The report's
+  `public_interface.accessors` follows the same rule.
+
+### Removed
+
+- DAM and CAM: the report fields `dam`, `dam_strict`, `cam` and
+  `cam_skipped_reason`, their table columns, and their place in the `advise`
+  and `explain` prompts and in the metrics a model may predict. An old advice
+  file that predicts them can still be scored: those predictions count as
+  unverifiable, not as misses.
+- The settings `metrics.cam_min_annotation_coverage` and
+  `smells.data_class.min_dam`. A config that still has them is rejected with
+  a message that says why; delete them.
 
 ### Fixed
 

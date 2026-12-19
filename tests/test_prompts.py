@@ -5,6 +5,7 @@ Goodhart azaltmasının temelidir ve sessizce bozulabilecek bir özelliktir.
 """
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -49,7 +50,16 @@ class TestEvidence:
 
     def test_uncomputed_metrics_are_not_shown_as_zero(self, god_context):
         context, _ = god_context
-        assert "CAM = not computed" in format_evidence(context)
+        target = replace(context.target, metrics={**context.target.metrics, "LCOM4": None})
+        assert "LCOM4 = not computed" in format_evidence(replace(context, target=target))
+
+    def test_dam_and_cam_left_the_prompt(self, god_context):
+        """Şema 4 (K19): ne ölçülür, ne gösterilir, ne de tahmin edilebilir."""
+        context, _ = god_context
+        prompt = SYSTEM_INSTRUCTION + METRIC_RULES + build_user_prompt(context)
+        for metric in ("DAM", "CAM"):
+            assert metric not in prompt
+            assert metric not in VALID_METRICS
 
     def test_glossary_explains_each_metric(self, god_context):
         context, _ = god_context

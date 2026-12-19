@@ -61,9 +61,7 @@ _METRIC_GLOSSARY = {
     "NOM": "number of methods (dunders excluded)",
     "WMC": "sum of cyclomatic complexity over those methods",
     "LCOM4": "connected components in the method-attribute graph; 1 is cohesive",
-    "DAM": "ratio of private attributes; 0.0 means none are private, 1.0 means all are",
     "DCC": "number of distinct project-internal classes referenced",
-    "CAM": "cohesion among methods by parameter type, 0..1",
 }
 
 
@@ -166,14 +164,9 @@ def build_user_prompt(report: dict, *, max_classes: int = 25) -> str:
             "NOM": cls.get("nom"),
             "WMC": cls.get("wmc"),
             "LCOM4": cls.get("lcom4"),
-            "DAM": cls.get("dam"),
             "DCC": cls.get("dcc"),
-            "CAM": cls.get("cam"),
         }
         lines.append(f"- {module.get('module')}:{cls.get('name')} — {format_metrics(metrics)}")
-        reason = cls.get("cam_skipped_reason")
-        if reason:
-            lines.append(f"    CAM not computed: {reason}")
         for smell in cls.get("smells", []):
             lines.append(f"    smell: {format_smell(smell['label'], smell.get('evidence', {}))}")
 

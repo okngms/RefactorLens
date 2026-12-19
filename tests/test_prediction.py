@@ -34,7 +34,7 @@ def report(*classes, functions=(), schema=SCHEMA_VERSION):
 
 
 def cls(name="C", **metrics):
-    base = {"name": name, "nom": 5, "wmc": 10, "lcom4": 4, "dam": 0.5, "dcc": 3, "cam": 0.5}
+    base = {"name": name, "nom": 5, "wmc": 10, "lcom4": 4, "dcc": 3}
     base.update(metrics)
     return base
 
@@ -99,23 +99,23 @@ class TestUnverifiableIsNotAMiss:
     """Ölçemediğimiz tahmin, modelin hatası değildir."""
 
     def test_uncomputable_metric_is_unverifiable(self):
-        delta = diff_reports(report(cls(cam=None)), report(cls(cam=None)))
-        check = check_predictions(advice(("CAM", "up")), delta).scores[0].checks[0]
+        delta = diff_reports(report(cls(lcom4=None)), report(cls(lcom4=None)))
+        check = check_predictions(advice(("LCOM4", "down")), delta).scores[0].checks[0]
         assert check.outcome == UNVERIFIABLE
         assert "could not be computed" in check.reason
 
     def test_unverifiable_is_excluded_from_accuracy(self):
         """Payda doğrulanabilir tahminlerden oluşur."""
-        delta = diff_reports(report(cls(lcom4=4, cam=None)), report(cls(lcom4=1, cam=None)))
-        result = check_predictions(advice(("LCOM4", "down"), ("CAM", "up")), delta)
+        delta = diff_reports(report(cls(wmc=9, lcom4=None)), report(cls(wmc=4, lcom4=None)))
+        result = check_predictions(advice(("WMC", "down"), ("LCOM4", "down")), delta)
         assert result.hits == 1
         assert result.unverifiable == 1
         assert result.accuracy == 1.0  # 1/1, 1/2 değil
 
     def test_no_verifiable_predictions_gives_none_not_zero(self):
         """Sıfır 'hepsi yanlış' demek olurdu; doğrusu 'ölçemedik'."""
-        delta = diff_reports(report(cls(cam=None)), report(cls(cam=None)))
-        result = check_predictions(advice(("CAM", "up")), delta)
+        delta = diff_reports(report(cls(lcom4=None)), report(cls(lcom4=None)))
+        result = check_predictions(advice(("LCOM4", "down")), delta)
         assert result.accuracy is None
 
     def test_metric_not_applicable_to_kind(self):
@@ -124,6 +124,13 @@ class TestUnverifiableIsNotAMiss:
         check = check_predictions(advice(("CC", "down")), delta).scores[0].checks[0]
         assert check.outcome == UNVERIFIABLE
         assert "not measured for a class" in check.reason
+
+    @pytest.mark.parametrize("metric", ["DAM", "CAM"])
+    def test_advice_from_before_schema_4_can_still_be_scored(self, metric):
+        """Eski öneri belgesi çıkan metriği tahmin etmiş olabilir: ıska sayılmaz."""
+        delta = diff_reports(report(cls()), report(cls()))
+        result = check_predictions(advice((metric, "up")), delta)
+        assert (result.misses, result.unverifiable) == (0, 1)
 
     def test_removed_target_is_unverifiable(self):
         """Sınıf tamamen kaldırıldıysa metrikleri yoktur."""

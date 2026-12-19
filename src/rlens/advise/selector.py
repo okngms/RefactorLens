@@ -78,8 +78,6 @@ def _class_metrics(report: ClassReport) -> dict[str, float | int | None]:
         "WMC": report.wmc,
         "LCOM4": report.lcom4,
         "DCC": report.dcc,
-        "DAM": report.dam,
-        "CAM": report.cam,
     }
 
 

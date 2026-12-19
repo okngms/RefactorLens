@@ -57,9 +57,6 @@ DEFAULTS: dict[str, Any] = {
         "max_context_tokens": 12000,
         "temperature": 0.2,
     },
-    "metrics": {
-        "cam_min_annotation_coverage": 0.7,
-    },
     "arch": {
         "enabled": True,
         "scheme": {
@@ -80,7 +77,7 @@ DEFAULTS: dict[str, Any] = {
     },
     "smells": {
         "god_class": {"nom": 20, "wmc": 50, "lcom4": 3},
-        "data_class": {"max_nom": 5, "min_dam": 0.5, "accessor_ratio": 0.7},
+        "data_class": {"max_nom": 5, "accessor_ratio": 0.7},
         "feature_envy": {"ratio": 2.0, "min_accesses": 3},
         "long_method": {"loc": 40},
     },
@@ -144,11 +141,6 @@ class AdviseConfig:
     top_n: int
     max_context_tokens: int
     temperature: float
-
-
-@dataclass(frozen=True)
-class MetricsConfig:
-    cam_min_annotation_coverage: float
 
 
 @dataclass(frozen=True)
@@ -223,7 +215,6 @@ class SmellsConfig:
     god_class_wmc: int
     god_class_lcom4: int
     data_class_max_nom: int
-    data_class_min_dam: float
     data_class_accessor_ratio: float
     feature_envy_ratio: float
     feature_envy_min_accesses: int
@@ -287,7 +278,6 @@ class Config:
     provider: ProviderConfig
     scan: ScanConfig
     advise: AdviseConfig
-    metrics: MetricsConfig
     thresholds: dict[str, Threshold] = field(default_factory=dict)
     by_layer_thresholds: dict[str, dict[str, Threshold]] = field(default_factory=dict)
     arch: ArchConfig | None = None
@@ -458,12 +448,33 @@ def _unknown_threshold(label: str, metric: str, valid) -> ConfigError:
     )
 
 
+def _reject_removed_keys(raw: dict[str, Any]) -> None:
+    """DAM ve CAM ile birlikte kalkan ayarlar (K19).
+
+    Sıradan "unknown key" mesajı yazım hatası sanılır; README'nin örnek
+    config'ini kopyalamış kullanıcı neyin neden kalktığını görmeli.
+    """
+    smells = raw.get("smells")
+    data_class = smells.get("data_class") if isinstance(smells, dict) else None
+    if "metrics" in raw:
+        raise ConfigError(
+            "The `metrics` section was removed: its only setting, "
+            "`cam_min_annotation_coverage`, belonged to CAM, which is no longer measured. "
+            "Delete the section."
+        )
+    if isinstance(data_class, dict) and "min_dam" in data_class:
+        raise ConfigError(
+            "`smells.data_class.min_dam` was removed: DAM is no longer measured. Delete the key."
+        )
+
+
 def _reject_unknown_keys(raw: dict[str, Any]) -> None:
     """Yazım hatalarını sessizce yutmamak için bilinmeyen anahtarları reddeder.
 
     Mesaj neyin, nerede yanlış olduğunu ve geçerli seçenekleri söyler; tek bir
     yanlış ad varsa en yakın geçerli adı önerir (sertleştirme Blok 5).
     """
+    _reject_removed_keys(raw)
     unknown_top = set(raw) - set(DEFAULTS)
     if unknown_top:
         raise ConfigError(
@@ -484,7 +495,6 @@ def _reject_unknown_keys(raw: dict[str, Any]) -> None:
         "provider",
         "scan",
         "advise",
-        "metrics",
         "arch",
         "budget",
         "cache",
@@ -627,16 +637,6 @@ def _build(data: dict[str, Any], source: Path | None) -> Config:
         temperature=_as_float(advise_raw["temperature"], "advise.temperature", low=0.0, high=2.0),
     )
 
-    metrics_raw = data["metrics"]
-    metrics = MetricsConfig(
-        cam_min_annotation_coverage=_as_float(
-            metrics_raw["cam_min_annotation_coverage"],
-            "metrics.cam_min_annotation_coverage",
-            low=0.0,
-            high=1.0,
-        )
-    )
-
     thresholds: dict[str, Threshold] = {}
     for metric, spec in data["thresholds"].items():
         if metric == "by_layer":
@@ -664,9 +664,6 @@ def _build(data: dict[str, Any], source: Path | None) -> Config:
         god_class_lcom4=_as_int(smells_raw["god_class"]["lcom4"], "smells.god_class.lcom4"),
         data_class_max_nom=_as_int(
             smells_raw["data_class"]["max_nom"], "smells.data_class.max_nom"
-        ),
-        data_class_min_dam=_as_float(
-            smells_raw["data_class"]["min_dam"], "smells.data_class.min_dam", low=0.0, high=1.0
         ),
         data_class_accessor_ratio=_as_float(
             smells_raw["data_class"]["accessor_ratio"],
@@ -749,7 +746,6 @@ def _build(data: dict[str, Any], source: Path | None) -> Config:
         provider=provider,
         scan=scan,
         advise=advise,
-        metrics=metrics,
         thresholds=thresholds,
         by_layer_thresholds=by_layer,
         arch=arch,

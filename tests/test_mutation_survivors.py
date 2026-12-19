@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 
 from rlens.analysis.architecture import LV_CYCLE, LV_DIR, LV_SKIP, analyse, classify_edge
-from rlens.analysis.class_metrics import assigned_attributes, cam, dcc, is_stub_body, measure_class
+from rlens.analysis.class_metrics import assigned_attributes, dcc, is_stub_body, measure_class
 from rlens.analysis.entry_points import CLI, decorator_kind
 from rlens.analysis.func_metrics import code_lines, function_loc
 from rlens.analysis.graph import module_metrics
@@ -163,13 +163,6 @@ class TestClassMetrics:
         """`isinstance(element, Constant) and ...` → `or` (AttributeError)."""
         source = "NAME = 'b'\nclass C:\n    __slots__ = ('a', NAME)\n"
         assert assigned_attributes(the_class(source)) == {"a"}
-
-    def test_cam_at_exactly_the_coverage_threshold(self):
-        """`coverage < min` → `<=`: 7/10 parametre annotation'lı, eşik 0.7."""
-        params = ", ".join([f"a{i}: int" for i in range(7)] + [f"b{i}" for i in range(3)])
-        source = f"class C:\n    def f(self, {params}):\n        return 1\n"
-        result = cam(the_class(source), 0.7)
-        assert result.value is not None
 
 
 # --------------------------------------------------------------------------- #

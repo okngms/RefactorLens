@@ -30,8 +30,9 @@ from coverage import (  # noqa: E402
     trivial_value_violations,
 )
 from distribution import MIN_VALUES  # noqa: E402
+from retired_metrics import attach, cam, dam  # noqa: E402
 
-from rlens.analysis.class_metrics import cam, dam, lcom4  # noqa: E402
+from rlens.analysis.class_metrics import lcom4  # noqa: E402
 
 
 def _class(source: str) -> ast.ClassDef:
@@ -238,7 +239,9 @@ def _scan(tmp_path, source):
     (tmp_path / "pkg" / "mod.py").write_text(source)
     config_path = tmp_path / "rlens.yaml"
     config_path.write_text("scan:\n  include: ['.']\n")
-    return scan_project_with_sources(tmp_path, load_config(config_path))
+    result = scan_project_with_sources(tmp_path, load_config(config_path))
+    attach(result)
+    return result
 
 
 class TestCollect:

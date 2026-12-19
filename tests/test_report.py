@@ -7,7 +7,13 @@ from pathlib import Path
 import pytest
 from rich.console import Console
 
-from rlens.analysis.model import SCHEMA_VERSION, ClassReport, FunctionReport, ProjectReport
+from rlens.analysis.model import (
+    SCHEMA_VERSION,
+    ClassReport,
+    FunctionReport,
+    ModuleReport,
+    ProjectReport,
+)
 from rlens.analysis.scanner import scan_project
 from rlens.analysis.thresholds import class_violations, function_violations
 from rlens.config import load_config
@@ -19,7 +25,7 @@ from rlens.report.files import (
     report_filename,
     write_report,
 )
-from rlens.report.terminal import NULL_DISPLAY, render_report
+from rlens.report.terminal import NULL_DISPLAY, build_class_table, render_report
 
 MESSY_PROJECT = Path(__file__).resolve().parent.parent / "examples" / "messy_project"
 
@@ -197,15 +203,19 @@ class TestTerminalOutput:
         text = render_to_text(report, cfg)
         assert text.index("OrderManager") < text.index("Invoice")
 
-    def test_null_cam_is_not_shown_as_zero(self, messy):
-        report, cfg = messy
-        text = render_to_text(report, cfg)
-        assert NULL_DISPLAY in text
+    def test_a_null_metric_is_not_shown_as_zero(self, config):
+        """Metotsuz sınıfta LCOM4 `null`dır (K2)."""
+        report = ProjectReport(root="r", generated_at="t", rlens_version="0")
+        report.modules = [ModuleReport(path="m.py", module="m")]
+        report.modules[0].classes = [ClassReport("A", "m", 1, nom=0, wmc=0, dcc=0)]
+        table = build_class_table(report, config)
+        (lcom4,) = next(c for c in table.columns if c.header == "LCOM4").cells
+        assert lcom4 == NULL_DISPLAY
 
-    def test_cam_footnote_explains_the_reason(self, messy):
+    def test_dam_and_cam_are_not_shown(self, messy):
         report, cfg = messy
         text = render_to_text(report, cfg)
-        assert "CAM not computed" in text
+        assert "DAM" not in text and "CAM" not in text
 
     def test_violating_functions_are_listed(self, messy):
         report, cfg = messy
@@ -410,14 +420,8 @@ class TestNoArchIsV1:
         """Asıl garanti: mimari analizi metrikleri değiştirmez."""
         with_arch, _ = layered
         without, _ = layered_no_arch
-        a = {
-            c.qualified_name: (c.nom, c.wmc, c.lcom4, c.dcc, c.dam, c.cam)
-            for c in with_arch.iter_classes()
-        }
-        b = {
-            c.qualified_name: (c.nom, c.wmc, c.lcom4, c.dcc, c.dam, c.cam)
-            for c in without.iter_classes()
-        }
+        a = {c.qualified_name: (c.nom, c.wmc, c.lcom4, c.dcc) for c in with_arch.iter_classes()}
+        b = {c.qualified_name: (c.nom, c.wmc, c.lcom4, c.dcc) for c in without.iter_classes()}
         assert a == b
 
     def test_layer_information_is_absent(self, layered_no_arch):

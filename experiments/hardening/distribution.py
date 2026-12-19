@@ -39,6 +39,7 @@ from pathlib import Path
 from compare_cohesion import god_class_gate
 from compare_radon import HERE, PROJECTS_FILE, load_projects
 from corpus import PROJECT_TYPES, accuracy_set_mismatches, load_corpus, project_config
+from retired_metrics import attach
 
 JSON_FILE = HERE / "results" / "metric-distribution.json"
 TABLES_FILE = HERE / "results" / "metric-distribution-tables.md"
@@ -211,6 +212,7 @@ def main() -> int:
         for project in corpus:
             config = project_config(project, Path(workdir))
             result = scan_project_with_sources(project.scan_root, config)
+            attach(result)
             collected = collect_report(result.report)
             entry = {"type": project.type, "metrics": {}, "exceedance": {}}
             for name, _, _ in ALL_METRICS:

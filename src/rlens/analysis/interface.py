@@ -18,7 +18,11 @@ from __future__ import annotations
 import ast
 from dataclasses import dataclass, field
 
-from rlens.analysis.class_metrics import self_parameter, walk_receiver_scope
+from rlens.analysis.class_metrics import (
+    assigned_attributes,
+    self_parameter,
+    walk_receiver_scope,
+)
 from rlens.analysis.func_metrics import is_overload_stub
 
 
@@ -29,7 +33,7 @@ class PublicInterface:
     methods: tuple[str, ...] = ()
     attributes: tuple[str, ...] = ()
     accessors: tuple[str, ...] = ()
-    """Tek satırda bir attribute döndüren metotlar. `data_class` bunu kullanır."""
+    """Sınıfın kendi attribute'unu tek satırda döndüren metotlar. `data_class` bunu kullanır."""
 
     @property
     def names(self) -> frozenset[str]:
@@ -84,12 +88,14 @@ def is_public(name: str) -> bool:
     return not name.startswith("_")
 
 
-def _is_accessor(node: ast.FunctionDef | ast.AsyncFunctionDef) -> bool:
-    """Gövdesi tek bir `return self.<attr>` olan metot.
+def _returned_attribute(node: ast.FunctionDef | ast.AsyncFunctionDef) -> str | None:
+    """Gövdesi tek bir `return self.<attr>` ise `<attr>`, değilse `None`.
 
     Docstring'e izin verilir: belgelenmiş bir erişimci hâlâ erişimcidir.
     Hesaplama yapan, koşul içeren ya da başka nesneye dokunan metot değildir.
+    `@staticmethod`'un alıcısı yoktur: `return root.x` başka nesnenin verisidir.
     """
+    receiver = self_parameter(node)
     body = [
         statement
         for statement in node.body
@@ -99,22 +105,26 @@ def _is_accessor(node: ast.FunctionDef | ast.AsyncFunctionDef) -> bool:
             and isinstance(statement.value.value, str)
         )
     ]
-    if len(body) != 1 or not isinstance(body[0], ast.Return):
-        return False
-
+    if receiver is None or len(body) != 1 or not isinstance(body[0], ast.Return):
+        return None
     value = body[0].value
-    positional = node.args.posonlyargs + node.args.args
-    receiver = positional[0].arg if positional else None
-    return (
+    if (
         isinstance(value, ast.Attribute)
         and isinstance(value.value, ast.Name)
         and value.value.id == receiver
-    )
+    ):
+        return value.attr
+    return None
 
 
 def _collect_methods_and_accessors(node: ast.ClassDef) -> tuple[list[str], list[str]]:
-    """Public metotlar ve erişimciler, ilk görülme sırasıyla ve tekrarsız."""
-    methods, accessors = [], []
+    """Public metotlar ve erişimciler, ilk görülme sırasıyla ve tekrarsız.
+
+    Erişimci, sınıfın **kendi tanımladığı** bir attribute'u döndürür (K19):
+    `def scope(self): return self.scope` sınıfın tuttuğu bir değeri vermez.
+    """
+    methods: list[str] = []
+    returned: dict[str, str] = {}
     for item in node.body:
         if (
             isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef))
@@ -123,9 +133,12 @@ def _collect_methods_and_accessors(node: ast.ClassDef) -> tuple[list[str], list[
         ):
             if item.name not in methods:
                 methods.append(item.name)
-            if _is_accessor(item) and item.name not in accessors:
-                accessors.append(item.name)
-    return methods, accessors
+            attribute = _returned_attribute(item)
+            if attribute is not None:
+                returned.setdefault(item.name, attribute)
+    # Attribute kümesi sınıfı baştan gezer; yalnızca aday varsa hesaplanır.
+    own = assigned_attributes(node) if returned else set()
+    return methods, [name for name, attribute in returned.items() if attribute in own]
 
 
 def _collect_class_attributes(node: ast.ClassDef) -> set[str]:

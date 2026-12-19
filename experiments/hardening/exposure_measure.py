@@ -26,6 +26,7 @@ from compare_radon import HERE, PROJECTS_FILE, load_projects
 from corpus import accuracy_set_mismatches, load_corpus, project_config
 from coverage import class_nodes
 from distribution import MIN_VALUES, median_of, percentile
+from retired_metrics import attach
 
 from rlens.analysis.class_metrics import assigned_attributes, iter_module_classes
 
@@ -164,6 +165,7 @@ def measure(force: bool) -> int:
             result = scan_project_with_sources(
                 project.scan_root, project_config(project, Path(workdir))
             )
+            attach(result)
             trees = [(m.module, m.tree) for m in result.modules]
             paths = {m.module: m.path for m in result.report.modules}
             index = attribute_index(trees)

@@ -99,29 +99,41 @@ class TestDataClass:
     )
 
     def test_accessor_heavy_class_is_a_data_class(self, config):
-        smell = detect_data_class(
-            parse(self.ACCESSORS), cls(nom=5, wmc=5, dam=1.0, lcom4=4), config.smells
-        )
+        smell = detect_data_class(parse(self.ACCESSORS), cls(nom=5, wmc=5, lcom4=4), config.smells)
         assert smell is not None and smell.label == DATA_CLASS
 
     def test_note_explains_the_lcom4_reading(self, config):
-        smell = detect_data_class(
-            parse(self.ACCESSORS), cls(nom=5, wmc=5, dam=1.0, lcom4=4), config.smells
-        )
+        smell = detect_data_class(parse(self.ACCESSORS), cls(nom=5, wmc=5, lcom4=4), config.smells)
         assert "LCOM4" in smell.note
         assert smell.evidence["lcom4"] == 4
 
     def test_too_many_methods(self, config):
-        assert (
-            detect_data_class(parse(self.ACCESSORS), cls(nom=9, wmc=9, dam=1.0), config.smells)
-            is None
-        )
+        assert detect_data_class(parse(self.ACCESSORS), cls(nom=9, wmc=9), config.smells) is None
 
-    def test_public_attributes_fail_the_dam_test(self, config):
-        assert (
-            detect_data_class(parse(self.ACCESSORS), cls(nom=5, wmc=5, dam=0.0), config.smells)
-            is None
+    def test_public_attributes_do_not_matter(self, config):
+        """DAM koşulu kalktı (K19): `_` öneki veri taşıyıcısının ölçütü değil."""
+        node = parse(
+            "class C:\n"
+            "    def __init__(self, a, b):\n        self.a_value = a\n        self.b_value = b\n"
+            "    def a(self):\n        return self.a_value\n"
+            "    def b(self):\n        return self.b_value"
         )
+        smell = detect_data_class(node, cls(nom=2, wmc=2, lcom4=2), config.smells)
+        assert smell.evidence["accessors"] == ["a", "b"]
+        assert "dam" not in smell.evidence
+
+    def test_static_resolvers_are_not_a_data_class(self, config):
+        """saleor'un graphene tipleri: veri `root`'un, sınıfın değil (K19, Y1'in reddi)."""
+        node = parse(
+            "class C:\n    brand = String()\n"
+            "    @staticmethod\n    def resolve_brand(root, info):\n        return root.brand"
+        )
+        assert detect_data_class(node, cls(nom=1, wmc=1), config.smells) is None
+
+    def test_returning_an_undefined_field_is_not_a_data_class(self, config):
+        """netbox'ın strawberry tipleri: `scope` sınıfta tanımlı değil (K19, Y1'in reddi)."""
+        node = parse("class C:\n    vlans: list\n    def scope(self):\n        return self.scope")
+        assert detect_data_class(node, cls(nom=1, wmc=1), config.smells) is None
 
     def test_computation_heavy_class_is_not_a_data_class(self, config):
         node = parse(
@@ -130,7 +142,7 @@ class TestDataClass:
             "    def total(self):\n        return self._a * 2\n"
             "    def label(self):\n        return str(self._a)"
         )
-        assert detect_data_class(node, cls(nom=2, wmc=2, dam=1.0), config.smells) is None
+        assert detect_data_class(node, cls(nom=2, wmc=2), config.smells) is None
 
 
 class TestFeatureEnvy:
@@ -243,7 +255,6 @@ def smells_of(project: Path) -> list:
                 node,
                 module=module.module,
                 project_classes=registry,
-                cam_min_annotation_coverage=config.metrics.cam_min_annotation_coverage,
                 code_lines=code_lines(module.source),
             )
             found.extend(detect_class_smells(node, report, config))

@@ -81,7 +81,7 @@ eklenmez; amaç fikri kaybetmemek ama kapsamı şişirmemektir.
   - LOC etiketi `# physical lines` şema 3'ten (K1) beri yanlış; model
     kullanıcıya aynen aktarıyor (friction F2).
   - Fonksiyon hedefi için izinli metrik listesi sınıf metriklerini de
-    (DCC, LCOM4, NOM, WMC, DAM, CAM) içeriyor; bu tahminler hiçbir zaman
+    (DCC, LCOM4, NOM, WMC) içeriyor; bu tahminler hiçbir zaman
     doğrulanamaz (friction F3). Hedef türüne göre liste.
 
 - **Paralel ölçüm.** Sınıf/fonksiyon ölçümü proje-geneli sözlükler (sınıf

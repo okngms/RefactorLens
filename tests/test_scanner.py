@@ -62,9 +62,6 @@ class TestMetricsAreWiredThrough:
     def test_god_class_metrics(self, messy_report):
         god = next(c for c in messy_report.iter_classes() if c.name == "OrderManager")
         assert (god.nom, god.wmc, god.lcom4, god.dcc) == (25, 49, 4, 8)
-        assert god.dam == 1.0
-        assert god.cam is None
-        assert god.cam_skipped_reason == "no_annotated_parameters"
 
     def test_dcc_requires_the_second_pass(self, messy_report):
         """DCC>0 ancak proje geneli sınıf sözlüğü kurulduysa mümkündür."""
@@ -87,20 +84,6 @@ class TestMetricsAreWiredThrough:
             "notes",
             "label",
         }
-
-
-class TestCamThresholdIsHonoured:
-    def test_lower_threshold_enables_cam(self, tmp_path):
-        """Eşik düşürülünce kısmi annotation'lı sınıf için CAM hesaplanır."""
-        (tmp_path / "rlens.yaml").write_text(
-            "scan:\n  include: ['.']\n  exclude: ['tests/']\n"
-            "metrics:\n  cam_min_annotation_coverage: 0.2\n",
-            encoding="utf-8",
-        )
-        config = load_config(search_from=tmp_path)
-        report = scan_project(MESSY_PROJECT, config)
-        builder = next(c for c in report.iter_classes() if c.name == "ReportBuilder")
-        assert builder.cam is not None
 
 
 class TestEdgeCases:
@@ -144,12 +127,13 @@ def layered_report():
 
 
 class TestArchitectureIntegration:
-    def test_schema_version_is_three(self, layered_report):
-        """Şema 3: `loc`, metotsuz `lcom4` ve `dcc` anlam değiştirdi (docs/v2-tanim-kararlari.md).
+    def test_schema_version_is_four(self, layered_report):
+        """Şema 4: DAM ve CAM çıktı, `data_class` yeniden tanımlandı (K19)."""
+        assert layered_report.schema_version == 4
 
-        v2 → v3 raporları karşılaştırılamaz; aynı kod iki şemada farklı sayı verir.
-        """
-        assert layered_report.schema_version == 3
+    def test_dam_and_cam_left_the_report(self, layered_report):
+        for cls in layered_report.to_dict()["modules"][0]["classes"]:
+            assert not {"dam", "dam_strict", "cam", "cam_skipped_reason"} & set(cls)
 
     def test_classes_carry_their_layer(self, layered_report):
         service = next(c for c in layered_report.iter_classes() if c.name == "OrderService")

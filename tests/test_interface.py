@@ -75,13 +75,14 @@ class TestAttributes:
 
 class TestAccessors:
     def test_single_return_of_an_attribute(self):
-        node = parse("class C:\n    def name(self):\n        return self._name")
+        node = parse("class C:\n    _name = None\n    def name(self):\n        return self._name")
         assert public_interface(node).accessors == ("name",)
 
     def test_docstring_is_allowed(self):
         """Belgelenmiş bir erişimci hâlâ erişimcidir."""
         node = parse(
-            'class C:\n    def name(self):\n        """The name."""\n        return self._n'
+            "class C:\n    _n = None\n"
+            '    def name(self):\n        """The name."""\n        return self._n'
         )
         assert public_interface(node).accessors == ("name",)
 
@@ -101,9 +102,32 @@ class TestAccessors:
         node = parse("class C:\n    def v(self, other):\n        return other.value")
         assert public_interface(node).accessors == ()
 
+    def test_a_static_method_is_not_an_accessor(self):
+        """Alıcısı yok: `root.x` başka bir nesnenin verisi (K19, Y1'in reddi)."""
+        node = parse(
+            "class C:\n    x = 1\n"
+            "    @staticmethod\n    def resolve_x(root):\n        return root.x"
+        )
+        assert public_interface(node).accessors == ()
+
+    def test_returning_a_field_the_class_does_not_define_is_not_an_accessor(self):
+        """Değeri sınıf tutmuyor (K19, Y1'in reddi)."""
+        node = parse("class C:\n    y: int\n    def x(self):\n        return self.x")
+        assert public_interface(node).accessors == ()
+
+    def test_every_source_of_own_attributes_counts(self):
+        node = parse(
+            "class C:\n    __slots__ = ('a',)\n    b: int\n"
+            "    def __init__(self):\n        self._c = 1\n"
+            "    def get_a(self):\n        return self.a\n"
+            "    def get_b(self):\n        return self.b\n"
+            "    def get_c(self):\n        return self._c"
+        )
+        assert public_interface(node).accessors == ("get_a", "get_b", "get_c")
+
     def test_ratio(self):
         node = parse(
-            "class C:\n"
+            "class C:\n    _a = _b = 0\n"
             "    def a(self):\n        return self._a\n"
             "    def b(self):\n        return self._b\n"
             "    def c(self):\n        return self._a + self._b"

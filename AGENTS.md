@@ -87,7 +87,7 @@ again once the product reaches its milestone.
   thresholds in the prompt, structured predictions, `null` instead of a
   made-up number, no delta without passing behaviour tests.
 - **Locked decisions stay locked unless the owner changes them in writing in
-  the roadmap.** Already decided there: DAM and CAM leave the Python analyzer.
+  the roadmap.** Already decided there: DAM and CAM left the Python analyzer (K19).
   "Python only" and "only `ast`" are revisited when the multi-language phase
   starts, not before.
 - **Ideas from other tools, not code.** Similar tools (pyscn, skylos,
@@ -213,16 +213,15 @@ vanished, in the other they moved.
 
 ### Unverifiable predictions are excluded from the accuracy ratio
 
-If the model predicts "CAM down" and CAM was never computable, that is our
+If the model predicts "LCOM4 down" and LCOM4 cannot be computed in one of the
+reports (a class left without methods), that is our
 measurement gap, not the model's error. Counting it as a miss would bias every
 number in phase 5 against the model. They are counted separately and shown.
 
 ### Uncomputable metrics report `null`, never zero
 
-Much Python code is unannotated (7 of 26 calibration projects annotate under
-3% of parameters) and many classes have no parameters at all, so CAM often
-cannot be computed: in a typical project it is computed for only 27.7% of
-classes. Forcing a
+A class without methods has no LCOM4 (46% of the corpus classes, K2), and a
+function without parameters has no annotation coverage. Forcing a
 number would feed the model noise dressed as evidence — which would undermine the
 project's own thesis from the inside. `null` propagates through the report, the
 terminal (`—`), and the delta logic (not comparable).

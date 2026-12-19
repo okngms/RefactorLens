@@ -53,6 +53,7 @@ from corpus import (
     project_config,
 )
 from distribution import ALL_METRICS, CLASS_METRICS, MIN_VALUES, median_of, percentile
+from retired_metrics import attach
 
 JSON_FILE = HERE / "results" / "coverage.json"
 TABLES_FILE = HERE / "results" / "coverage-tables.md"
@@ -274,6 +275,7 @@ def main() -> int:
         for project in corpus:
             config = project_config(project, Path(workdir))
             result = scan_project_with_sources(project.scan_root, config)
+            attach(result)
             collected = collect(result)
             for name, count in trivial_value_violations(result).items():
                 violations[name] += count

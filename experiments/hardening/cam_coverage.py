@@ -4,7 +4,9 @@ Sertleştirme Blok 1, madde 2 (CAM). CAM parametre **tipleri** üzerinden
 tanımlıdır ve annotation kapsamı `cam_min_annotation_coverage` (0.7) altındaysa
 `null` döner. Soru: bu kural gerçek kodda CAM'i ne kadar kullanılabilir bırakıyor?
 
-Rapordaki `cam_skipped_reason` iki değer alır, ama bunlardan
+CAM şema 4'te üründen çıktı (K19); tanımı `retired_metrics.py`'de.
+
+`cam`'in `skipped_reason` alanı iki değer alır, ama bunlardan
 `no_annotated_parameters` iki farklı durumu kapsar: sınıfın hiç parametresi
 yoktur, **ya da** parametreleri vardır ama hiçbiri annotation'lı değildir.
 İkincisi "annotation yazılmamış kod"dur; birincisi "CAM'in anlamı yok" demektir.
@@ -36,8 +38,9 @@ from collections import Counter
 from dataclasses import dataclass
 
 from compare_radon import ALWAYS_EXCLUDED, HERE, load_projects
+from retired_metrics import cam
 
-from rlens.analysis.class_metrics import cam, class_methods, iter_module_classes, self_parameter
+from rlens.analysis.class_metrics import class_methods, iter_module_classes, self_parameter
 from rlens.analysis.parser import parse_project
 
 RESULTS_FILE = HERE / "results" / "cam-coverage.json"

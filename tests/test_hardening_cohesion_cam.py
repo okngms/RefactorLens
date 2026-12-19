@@ -44,8 +44,9 @@ from compare_cohesion import (  # noqa: E402
     god_class_gate,
     spearman,
 )
+from retired_metrics import cam  # noqa: E402
 
-from rlens.analysis.class_metrics import cam, lcom4  # noqa: E402
+from rlens.analysis.class_metrics import lcom4  # noqa: E402
 
 
 def klass(source: str) -> ast.ClassDef:

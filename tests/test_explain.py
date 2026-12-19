@@ -34,10 +34,7 @@ def report() -> dict:
                         "nom": 26,
                         "wmc": 56,
                         "lcom4": 5,
-                        "dam": 0.4,
                         "dcc": 4,
-                        "cam": None,
-                        "cam_skipped_reason": "no_annotated_parameters",
                         "smells": [
                             {
                                 "label": "god_class",
@@ -92,12 +89,20 @@ class TestNoRawThresholds:
 
 class TestUncomputableMetrics:
     def test_none_is_not_printed_as_zero(self):
-        line = format_metrics({"CAM": None, "NOM": 3})
-        assert f"CAM={NOT_COMPUTED}" in line
-        assert "CAM=0" not in line
+        line = format_metrics({"LCOM4": None, "NOM": 3})
+        assert f"LCOM4={NOT_COMPUTED}" in line
+        assert "LCOM4=0" not in line
 
-    def test_the_reason_reaches_the_prompt(self, report):
-        assert "no_annotated_parameters" in build_user_prompt(report)
+    def test_a_schema_3_report_is_read_without_dam_and_cam(self, report):
+        """Şema 4'te çıkan alanlar eski raporda durur; prompt'a girmez (K19)."""
+        report["modules"][0]["classes"][0] |= {
+            "dam": 0.4,
+            "cam": None,
+            "cam_skipped_reason": "no_annotated_parameters",
+        }
+        prompt = build_user_prompt(report)
+        assert "DAM" not in prompt and "CAM" not in prompt
+        assert "no_annotated_parameters" not in prompt
 
     def test_the_model_is_told_not_to_read_it_as_low(self):
         assert "never describe it as low" in SYSTEM_INSTRUCTION
@@ -153,8 +158,8 @@ class TestGradedLanguage:
         assert graded_terms("LCOM4=4 means four groups share no attribute") == []
 
     def test_the_finding_is_kept_and_tagged(self):
-        reply = """{"findings": [{"statement": "DAM=0.2 is low.",
-            "subjects": ["a:B"], "metric_link": ["DAM"]}]}"""
+        reply = """{"findings": [{"statement": "LCOM4=2 is low.",
+            "subjects": ["a:B"], "metric_link": ["LCOM4"]}]}"""
         explanation, warnings = parse_explanation(reply)
         assert len(explanation.findings) == 1
         assert explanation.findings[0].graded == ["low"]

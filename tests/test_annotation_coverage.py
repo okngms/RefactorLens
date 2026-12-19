@@ -8,12 +8,22 @@ Beklenen değerler kodu yazmadan önce elle hesaplandı. Sabitlenenler:
 """
 
 import ast
+import sys
 from pathlib import Path
 
 import pytest
 
-from rlens.analysis.class_metrics import cam, class_annotation_coverage
-from rlens.analysis.func_metrics import annotation_coverage, param_count, returns_annotated
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "experiments" / "hardening"))
+
+from retired_metrics import cam  # noqa: E402
+
+from rlens.analysis.class_metrics import class_annotation_coverage  # noqa: E402
+from rlens.analysis.func_metrics import (  # noqa: E402
+    annotation_coverage,
+    param_count,
+    returns_annotated,
+)
 
 
 def _fn(source: str):

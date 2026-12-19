@@ -21,7 +21,7 @@ def report(*classes, schema=SCHEMA_VERSION, at="2026-01-01T00:00:00+00:00"):
 
 
 def cls(name="C", **metrics):
-    base = {"name": name, "nom": 5, "wmc": 10, "lcom4": 4, "dam": 0.5, "dcc": 3, "cam": 0.5}
+    base = {"name": name, "nom": 5, "wmc": 10, "lcom4": 4, "dcc": 3}
     base.update(metrics)
     return base
 
@@ -106,14 +106,14 @@ class TestPredictionOutput:
         assert "prediction accuracy: 1/1 (100%)" in render_to_text(delta, predictions)
 
     def test_unverifiable_count_is_disclosed(self):
-        delta = diff_reports(report(cls(cam=None)), report(cls(cam=None)))
-        predictions = check_predictions(advice(("CAM", "up")), delta)
+        delta = diff_reports(report(cls(lcom4=None)), report(cls(lcom4=None)))
+        predictions = check_predictions(advice(("LCOM4", "down")), delta)
         text = render_to_text(delta, predictions)
         assert "could not be verified" in text
 
     def test_no_verifiable_prediction_does_not_print_zero_percent(self):
-        delta = diff_reports(report(cls(cam=None)), report(cls(cam=None)))
-        predictions = check_predictions(advice(("CAM", "up")), delta)
+        delta = diff_reports(report(cls(lcom4=None)), report(cls(lcom4=None)))
+        predictions = check_predictions(advice(("LCOM4", "down")), delta)
         text = render_to_text(delta, predictions)
         assert "0%" not in text
 
@@ -139,8 +139,8 @@ class TestMarkdown:
         assert "| `m:C` | improved |" in verify_markdown(improved)
 
     def test_prediction_table_with_reasons(self):
-        delta = diff_reports(report(cls(cam=None)), report(cls(cam=None)))
-        predictions = check_predictions(advice(("CAM", "up")), delta)
+        delta = diff_reports(report(cls(lcom4=None)), report(cls(lcom4=None)))
+        predictions = check_predictions(advice(("LCOM4", "down")), delta)
         markdown = verify_markdown(delta, predictions)
         assert "unverifiable" in markdown
         assert "could not be computed" in markdown

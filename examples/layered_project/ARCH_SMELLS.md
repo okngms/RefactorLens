@@ -59,7 +59,7 @@ findings with separate fixes — stop importing the type, or stop exposing it.
 | Label | Where | Measured | Rule |
 |---|---|---|---|
 | `god_class` | `services.order_service:OrderService` | NOM 26, WMC 56, LCOM4 5 | NOM≥20 ∧ WMC≥50 ∧ LCOM4≥3 |
-| `data_class` | `domain.entities:Customer` | NOM 5, WMC 5, DAM 1.0, 4 of 5 accessors | NOM≤5 ∧ WMC≤NOM+2 ∧ DAM≥0.5 ∧ accessors≥0.7 |
+| `data_class` | `domain.entities:Customer` | NOM 5, WMC 5, 4 of 5 accessors | NOM≤5 ∧ WMC≤NOM+2 ∧ accessors≥0.7 |
 | `feature_envy_candidate` | `api.report_view:ReportView.describe_customer` | 4 foreign accesses, 1 own | ratio ≥ 2 and ≥ 3 accesses |
 | `feature_envy_candidate` | `services.order_service:OrderService.close` | 3 accesses to `order`, 1 own | same rule |
 

@@ -11,14 +11,10 @@ from pathlib import Path
 import pytest
 
 from rlens.analysis.class_metrics import (
-    CAM_INSUFFICIENT_ANNOTATIONS,
-    CAM_NO_PARAMETERS,
     accessed_attributes,
     assigned_attributes,
-    cam,
     class_methods,
     collect_class_names,
-    dam,
     dcc,
     iter_module_classes,
     lcom4,
@@ -156,43 +152,6 @@ class TestAssignedAttributes:
 
 
 # --------------------------------------------------------------------------- #
-# DAM
-# --------------------------------------------------------------------------- #
-
-
-class TestDam:
-    def test_all_public(self):
-        node = parse_class(
-            "class C:\n    def __init__(self):\n        self.a = 1\n        self.b = 2"
-        )
-        assert dam(node) == (0.0, 0.0)
-
-    def test_all_private(self):
-        node = parse_class(
-            "class C:\n    def __init__(self):\n        self._a = 1\n        self._b = 2"
-        )
-        assert dam(node) == (1.0, 0.0)
-
-    def test_mixed(self):
-        node = parse_class(
-            "class C:\n    def __init__(self):\n        self.a = 1\n        self._b = 2"
-        )
-        assert dam(node) == (0.5, 0.0)
-
-    def test_strict_counts_only_name_mangled(self):
-        node = parse_class(
-            "class C:\n    def __init__(self):\n        self.__a = 1\n        self._b = 2"
-        )
-        loose, strict = dam(node)
-        assert loose == 1.0
-        assert strict == 0.5
-
-    def test_no_attributes_returns_none(self):
-        """Bölme yapılamaz; sıfır da yanıltıcı olurdu."""
-        assert dam(parse_class("class C:\n    def m(self):\n        return 1")) == (None, None)
-
-
-# --------------------------------------------------------------------------- #
 # LCOM4
 # --------------------------------------------------------------------------- #
 
@@ -310,77 +269,6 @@ def test_collect_class_names_includes_nested():
 
 
 # --------------------------------------------------------------------------- #
-# CAM
-# --------------------------------------------------------------------------- #
-
-
-class TestCam:
-    def test_single_type_gives_one(self):
-        node = parse_class(
-            "class C:\n"
-            "    def a(self, x: int) -> None:\n        pass\n"
-            "    def b(self, y: int) -> None:\n        pass\n"
-        )
-        assert cam(node).value == 1.0
-
-    def test_disjoint_types_give_half(self):
-        node = parse_class(
-            "class C:\n"
-            "    def a(self, x: int) -> None:\n        pass\n"
-            "    def b(self, y: str) -> None:\n        pass\n"
-        )
-        # Birleşim {int, str}; her metot 1/2 → ortalama 0.5
-        assert cam(node).value == 0.5
-
-    def test_parameterless_methods_are_skipped(self):
-        node = parse_class(
-            "class C:\n"
-            "    def a(self, x: int) -> None:\n        pass\n"
-            "    def b(self) -> int:\n        return 1\n"
-        )
-        assert cam(node).value == 1.0
-
-    def test_generic_types_are_distinct(self):
-        node = parse_class(
-            "class C:\n"
-            "    def a(self, x: list[str]) -> None:\n        pass\n"
-            "    def b(self, y: list[int]) -> None:\n        pass\n"
-        )
-        assert cam(node).value == 0.5
-
-    def test_no_annotations_returns_none(self):
-        node = parse_class("class C:\n    def a(self, x):\n        return x")
-        result = cam(node)
-        assert result.value is None
-        assert result.skipped_reason == CAM_NO_PARAMETERS
-
-    def test_below_coverage_threshold_returns_none(self):
-        node = parse_class(
-            "class C:\n"
-            "    def a(self, x: int) -> None:\n        pass\n"
-            "    def b(self, y) -> None:\n        pass\n"
-            "    def c(self, z) -> None:\n        pass\n"
-        )
-        result = cam(node)
-        assert result.value is None
-        assert result.skipped_reason == CAM_INSUFFICIENT_ANNOTATIONS
-        assert result.annotation_coverage == 0.3333  # 4 haneye yuvarlanır
-
-    def test_threshold_is_configurable(self):
-        node = parse_class(
-            "class C:\n"
-            "    def a(self, x: int) -> None:\n        pass\n"
-            "    def b(self, y) -> None:\n        pass\n"
-        )
-        assert cam(node, min_annotation_coverage=0.9).value is None
-        assert cam(node, min_annotation_coverage=0.4).value is not None
-
-    def test_class_without_parameters_returns_none(self):
-        node = parse_class("class C:\n    def a(self) -> int:\n        return 1")
-        assert cam(node).skipped_reason == CAM_NO_PARAMETERS
-
-
-# --------------------------------------------------------------------------- #
 # Altın değerler — examples/messy_project
 # --------------------------------------------------------------------------- #
 
@@ -422,12 +310,6 @@ class TestGoldenOrderManager:
         classes, registry = messy_classes
         assert dcc(classes["OrderManager"], registry) == 8
 
-    def test_all_attributes_are_underscore_private(self, messy_classes):
-        classes, _ = messy_classes
-        loose, strict = dam(classes["OrderManager"])
-        assert loose == 1.0
-        assert strict == 0.0
-
     def test_attribute_set(self, messy_classes):
         classes, _ = messy_classes
         assert assigned_attributes(classes["OrderManager"]) == {
@@ -440,15 +322,9 @@ class TestGoldenOrderManager:
             "_sent",
         }
 
-    def test_cam_is_none_without_annotations(self, messy_classes):
-        classes, _ = messy_classes
-        result = cam(classes["OrderManager"])
-        assert result.value is None
-        assert result.annotation_coverage == 0.0
-
 
 class TestGoldenCleanClasses:
-    """models.py — düşük coupling, hesaplanabilir CAM, düşük karmaşıklık.
+    """models.py — düşük coupling, tam annotation, düşük karmaşıklık.
 
     **Önemli bulgu:** Bu sınıfların LCOM4'ü 1 değildir. `Customer`'ın her alanı
     için ayrı erişimcisi vardır (`rename` → `name`, `promote` → `tier`,
@@ -496,27 +372,13 @@ class TestGoldenCleanClasses:
         classes, registry = messy_classes
         assert dcc(classes["OrderLine"], registry) == 1
 
-    @pytest.mark.parametrize("name", ["Customer", "Product", "OrderLine"])
-    def test_annotated_classes_have_cam(self, messy_classes, name):
-        classes, _ = messy_classes
-        result = cam(classes[name])
-        assert result.value is not None
-        assert result.annotation_coverage == 1.0
-
 
 class TestGoldenGreyZone:
-    """reporting.py — kısmi annotation, CAM eşiğinin altında."""
+    """reporting.py — kısmi annotation."""
 
     def test_lcom4_is_2(self, messy_classes):
         classes, _ = messy_classes
         assert lcom4(classes["ReportBuilder"]) == 2
-
-    def test_cam_skipped_for_insufficient_coverage(self, messy_classes):
-        classes, _ = messy_classes
-        result = cam(classes["ReportBuilder"])
-        assert result.value is None
-        assert result.skipped_reason == CAM_INSUFFICIENT_ANNOTATIONS
-        assert 0 < result.annotation_coverage < 0.7
 
 
 class TestMeasureClass:
@@ -532,8 +394,6 @@ class TestMeasureClass:
         assert report.nom == 25
         assert report.lcom4 == 4
         assert report.dcc == 8
-        assert report.cam is None
-        assert report.cam_skipped_reason is not None
         assert len(report.methods) == 25
 
     def test_method_reports_exclude_self_from_params(self, messy_classes):

@@ -97,7 +97,6 @@ def scan_project_with_sources(root: Path, config: Config, *, no_arch: bool = Fal
                 node,
                 module=module.module,
                 project_classes=project_classes,
-                cam_min_annotation_coverage=config.metrics.cam_min_annotation_coverage,
                 aliases=aliases,
                 code_lines=lines,
             )

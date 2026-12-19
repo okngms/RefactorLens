@@ -23,9 +23,9 @@ from pathlib import Path
 from compare_radon import HERE, PROJECTS_FILE, load_projects
 from corpus import PROJECT_TYPES, accuracy_set_mismatches, load_corpus, project_config
 from distribution import median_of
+from retired_metrics import cam
 
 from rlens.analysis.class_metrics import (
-    cam,
     class_annotation_coverage,
     class_methods,
     iter_module_classes,

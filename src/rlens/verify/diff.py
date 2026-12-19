@@ -7,8 +7,8 @@
    sessizce yanlış delta üretir — sayılar tutarlı görünür ama anlamları farklıdır.
    Bu yüzden uyumsuzluk sessizce geçiştirilmez.
 
-2. **Hangi yön iyileşmedir?** Her metrik için aynı değildir: LCOM4 düşerse iyi,
-   DAM yükselirse iyi. Bu tabloya bağlanmadan "iyileşti" denemez.
+2. **Hangi yön iyileşmedir?** Her metrik için aynı değildir: bugünkü
+   metriklerin hepsinde düşük değer iyidir, ama bu tabloya bağlanmadan "iyileşti" denemez.
 
 3. **Refactoring sınıf ekler ve siler.** "Sınıfı böl" önerisi uygulandığında
    yeni sınıflar doğar, bazen hedef sınıf tamamen kaybolur. Yalnızca eşleşen
@@ -21,14 +21,12 @@ from dataclasses import dataclass, field
 from typing import Any
 
 #: Metrik → yükselmesi iyileşme mi?
-#: DAM ve CAM dışında hepsinde düşük değer daha iyidir.
+#: Bugün hepsinde düşük değer daha iyidir (DAM ve CAM şema 4'te çıktı, K19).
 HIGHER_IS_BETTER = {
     "NOM": False,
     "WMC": False,
     "LCOM4": False,
     "DCC": False,
-    "DAM": True,
-    "CAM": True,
     "CC": False,
     "LOC": False,
     "PARAMS": False,
@@ -40,9 +38,7 @@ CLASS_METRIC_FIELDS = {
     "nom": "NOM",
     "wmc": "WMC",
     "lcom4": "LCOM4",
-    "dam": "DAM",
     "dcc": "DCC",
-    "cam": "CAM",
 }
 
 #: Fonksiyon raporundaki alan adı → metrik adı.
@@ -74,8 +70,8 @@ class MetricDelta:
     def comparable(self) -> bool:
         """Hesaplanamayan bir değer varsa fark alınamaz.
 
-        `None` "hesaplanamadı" demektir; sıfır kabul edip çıkarmak, CAM'i olmayan
-        bir sınıfı "CAM'i 0.8 düştü" diye raporlamak olurdu.
+        `None` "hesaplanamadı" demektir; sıfır kabul edip çıkarmak, metotsuz
+        kalan bir sınıfı "LCOM4'ü 3 düştü" diye raporlamak olurdu.
         """
         return self.before is not None and self.after is not None
 
