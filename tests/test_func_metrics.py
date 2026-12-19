@@ -211,6 +211,92 @@ class TestFunctionLoc:
         """
         assert loc(source) == 8
 
+    def test_embedded_signature_docs_are_excluded(self):
+        """K20, elle sayıldı: 12 kod satırı, `Doc(` ... `),` beşi belge, kalan 7.
+
+        `b`'nin belgesi satırını tiple paylaşıyor: satır koddur, sayılır.
+        """
+        source = '''
+        def f(
+            a: Annotated[
+                int,
+                Doc(
+                    """
+                    Belge.
+                    """
+                ),
+            ],
+            b: Annotated[int, Doc("kısa")] = 1,
+        ) -> int:
+            return a
+        '''
+        assert loc(source) == 7
+
+    def test_deleting_embedded_docs_does_not_lower_loc(self):
+        """Goodhart gerekçesi (K1): belgeyi silmek ölçüyü iyileştirmemeli."""
+        source = '''
+        def f(
+            a: Annotated[
+                int,
+                Doc(
+                    """Belge."""
+                ),
+            ],
+        ):
+            return a
+        '''
+        without = """
+        def f(
+            a: Annotated[
+                int,
+            ],
+        ):
+            return a
+        """
+        assert loc(source) == loc(without) == 6
+
+    @pytest.mark.parametrize(
+        ("annotation", "expected"),
+        [
+            # `]` belgenin son satırında: o satır kod, üstündeki ikisi belge.
+            ('Annotated[int,\n    Doc(\n    "x"\n    )]', 5),
+            # `Doc(` satırı tiple paylaşılıyor: kod; ortadaki satır belge.
+            ('Annotated[int, Doc(\n    "x"\n    ),\n    ]', 5),
+            ('te.Annotated[int,\n    te.Doc("x"),\n    ]', 5),
+            # Belgeden sonra aynı satırda başka bir işaret.
+            ('Annotated[int,\n    Doc("x"), Gt(0),\n    ]', 6),
+            ('Annotated[int,\n    Doc("x"), Doc("y"),\n    ]', 5),
+            ('Annotated[int,\n    Doc("x"),\n    ] | None', 5),
+            # PEP 727 belgesi değil: kod sayılır.
+            ('Annotated[int,\n    Help("x"),\n    ]', 6),
+            ("Annotated[int,\n    Doc(TEXT),\n    ]", 6),
+            ('Union[int,\n    Doc("x"),\n    ]', 6),
+        ],
+    )
+    def test_embedded_doc_boundaries(self, annotation, expected):
+        assert loc(f"def f(\n    a: {annotation},\n):\n    return a") == expected
+
+    def test_docs_in_returns_and_nested_signatures(self):
+        """12 kod satırı, ikisi belge."""
+        source = """
+        def f() -> Annotated[
+            int,
+            Doc("dönen"),
+        ]:
+            def g(
+                x: Annotated[
+                    int,
+                    Doc("iç"),
+                ],
+            ):
+                return x
+            return g(1)
+        """
+        assert loc(source) == 10
+
+    def test_doc_call_in_the_body_is_code(self):
+        assert loc('def f():\n    x = Doc(\n        "y"\n    )\n    return x') == 5
+
     def test_decorator_is_excluded(self):
         assert loc("@decorator\ndef f():\n    return 1") == 2
 

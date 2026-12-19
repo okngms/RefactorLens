@@ -88,7 +88,7 @@ class TestDiffScript:
         values, comment = self.run(repo, tmp_path, "new-violation")
         assert values["exit-code"] == "1"
         assert comment.startswith("## RefactorLens")
-        assert "`smell too_many_params @ app.shop.ship`" in comment
+        assert "`smell too_many_params @ app.shop:ship`" in comment
 
     def test_fail_on_none_passes(self, repo, tmp_path):
         values, _ = self.run(repo, tmp_path, "none")

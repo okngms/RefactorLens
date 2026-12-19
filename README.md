@@ -677,8 +677,9 @@ Nested function definitions are never entered. A function containing a closure
 does not inherit the closure's complexity.
 
 LOC counts lines that contain code, from the `def` line to the last line.
-Blank lines, comment-only lines and docstrings are not counted; decorators are
-excluded. A tool that reports "improved" should not reward deleting a
+Blank lines, comment-only lines and docstrings are not counted, and neither is
+documentation embedded in the signature as `Annotated[T, Doc("...")]` (PEP 727,
+used by FastAPI); decorators are excluded. A tool that reports "improved" should not reward deleting a
 function's documentation, and physical line counts do exactly that. Before scan
 schema 3 LOC counted physical lines; on the calibration corpus the median
 function is 15% shorter under the new rule, and a quarter of `long_method`

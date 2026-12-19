@@ -208,11 +208,16 @@ def detect_feature_envy(node: ast.ClassDef, module: str, rules: SmellsConfig) ->
 def detect_function_smells(report: FunctionReport, owner: str, config: Config) -> list[Smell]:
     """`long_method` ve `too_many_params`.
 
+    `owner` metotta sınıfın nitelikli adı (`modül:Sınıf`), modül fonksiyonunda
+    modüldür. Hedef adı raporun geri kalanıyla aynıdır: `modül:Sınıf.metot`,
+    `modül:fonk` (K18).
+
     `long_method` iki koşul ister: uzun **ve** dallanmalı. Uzun ama düz bir
     fonksiyon (uzun bir eşleme tablosu gibi) sorun değildir.
     """
     rules = config.smells
     found: list[Smell] = []
+    target = f"{owner}.{report.name}" if ":" in owner else f"{owner}:{report.name}"
     complexity_threshold = config.thresholds.get("cyclomatic_complexity")
     params_threshold = config.thresholds.get("max_params")
 
@@ -224,7 +229,7 @@ def detect_function_smells(report: FunctionReport, owner: str, config: Config) -
         found.append(
             Smell(
                 label=LONG_METHOD,
-                target=f"{owner}.{report.name}",
+                target=target,
                 evidence={
                     "cc": report.cyclomatic_complexity,
                     "loc": report.loc,
@@ -247,7 +252,7 @@ def detect_function_smells(report: FunctionReport, owner: str, config: Config) -
         found.append(
             Smell(
                 label=TOO_MANY_PARAMS,
-                target=f"{owner}.{report.name}",
+                target=target,
                 evidence={
                     "params": report.param_count,
                     "thresholds": {"params": params_threshold.warn},

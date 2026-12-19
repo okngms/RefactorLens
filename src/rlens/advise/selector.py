@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from rlens.analysis.model import ClassReport, FunctionReport, ProjectReport
+from rlens.analysis.model import ClassReport, FunctionReport, ModuleReport, ProjectReport
 from rlens.analysis.thresholds import class_violations, function_violations
 from rlens.config import Config
 
@@ -110,6 +110,12 @@ def _advice_violations(report: FunctionReport, config: Config) -> dict[str, str]
     return violations
 
 
+def _function_smells(module: ModuleReport, function: FunctionReport) -> list[dict]:
+    """Modül fonksiyonunun kokuları; hedef adı `modül:fonk` ile tam eşleşir."""
+    name = f"{module.module}:{function.name}"
+    return [smell for smell in module.smells if smell["target"] == name]
+
+
 def collect_targets(report: ProjectReport, config: Config) -> list[AdviceTarget]:
     """En az bir eşiği aşan tüm hedefler, puanlarıyla birlikte.
 
@@ -163,7 +169,7 @@ def collect_targets(report: ProjectReport, config: Config) -> list[AdviceTarget]
                         layer=module.layer,
                         layer_source=module.layer_source,
                         layer_confidence=module.layer_confidence,
-                        smells=[s for s in module.smells if s["target"].endswith(f".{fn.name}")],
+                        smells=_function_smells(module, fn),
                         violations=list(related),
                     )
                 )
@@ -258,7 +264,7 @@ def target_for(report: ProjectReport, config: Config, qualified_name: str) -> Ad
                 layer=module.layer,
                 layer_source=module.layer_source,
                 layer_confidence=module.layer_confidence,
-                smells=[s for s in module.smells if s["target"].endswith(f".{function.name}")],
+                smells=_function_smells(module, function),
                 violations=list(related),
             )
     return None

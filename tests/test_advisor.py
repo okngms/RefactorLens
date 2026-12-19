@@ -122,6 +122,20 @@ class TestParseAdvice:
         assert advice.suggestions[0].expected_effect == []
         assert any("unknown metric" in w for w in warnings)
 
+    def test_effect_not_measured_for_the_target_kind_is_dropped(self):
+        """Fonksiyonda LCOM4 ölçülmez; tahmini hiçbir zaman denetlenemez (friction F3)."""
+        payload = json.loads(json.dumps(VALID_REPLY))
+        payload["suggestions"][0]["expected_effect"] = [
+            {"metric": "LCOM4", "direction": "down"},
+            {"metric": "CC", "direction": "down"},
+        ]
+        from rlens.advise.selector import AdviceTarget
+
+        target = AdviceTarget(kind="function", module="m", name="f", lineno=1)
+        advice, warnings = parse_advice(json.dumps(payload), "m:f", advice_target=target)
+        assert advice.suggestions[0].expected_effect == [ExpectedEffect("CC", "down")]
+        assert "LCOM4 in expected_effect is not measured for a function target" in warnings
+
     def test_invalid_direction_is_dropped_and_reported(self):
         payload = json.loads(json.dumps(VALID_REPLY))
         payload["suggestions"][0]["expected_effect"] = [

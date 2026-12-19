@@ -104,7 +104,7 @@ class TestGoldenMessyProject:
     def test_too_many_params(self, messy):
         payload, config = messy
         texts = [s.text for s in translate(payload, config).sentences]
-        assert "utils.build_shipping_label takes 7 parameters (threshold 5)." in texts
+        assert "utils:build_shipping_label takes 7 parameters (threshold 5)." in texts
 
     def test_deterministic(self, messy):
         payload, config = messy

@@ -79,7 +79,7 @@ class TestDiff:
         result = diff(repo)
         statuses = {e.qualified_name: e.status for e in result.delta.entities}
         assert statuses["app.shop:ship"] == "added"
-        assert "smell too_many_params @ app.shop.ship" in result.new_findings
+        assert "smell too_many_params @ app.shop:ship" in result.new_findings
         assert "threshold app.shop:ship PARAMS" in result.new_findings
         assert result.accepted_from == "base"
 
@@ -113,7 +113,7 @@ class TestRatchet:
 
     def test_a_fixed_finding_is_reported(self, repo):
         result = diff(repo, "HEAD..v1")
-        assert "smell too_many_params @ app.shop.ship" in result.fixed_findings
+        assert "smell too_many_params @ app.shop:ship" in result.fixed_findings
         assert result.new_findings == []
 
 
@@ -139,10 +139,10 @@ class TestCli:
         """`markup=False` yüzünden satırlar `[yellow]+[/] smell ...` basılıyordu."""
         added = runner.invoke(app, ["diff", "v1..HEAD", "--path", str(repo)])
         assert added.exit_code == 0, added.output
-        assert "  + smell too_many_params @ app.shop.ship" in added.stdout.splitlines()
+        assert "  + smell too_many_params @ app.shop:ship" in added.stdout.splitlines()
         fixed = runner.invoke(app, ["diff", "HEAD..v1", "--path", str(repo)])
         assert fixed.exit_code == 0, fixed.output
-        assert "  - smell too_many_params @ app.shop.ship" in fixed.stdout.splitlines()
+        assert "  - smell too_many_params @ app.shop:ship" in fixed.stdout.splitlines()
         for output in (added.output, fixed.output):
             assert "[yellow]" not in output
             assert "[green]" not in output

@@ -163,6 +163,19 @@ class TestExplicitTargets:
         assert "utils:classify_order" in names
         assert names == sorted(names)
 
+    def test_function_smells_travel_with_the_target(self, tmp_path):
+        """Koku hedefi ile fonksiyonun adı aynı biçimde (`modül:fonk`, K18)."""
+        (tmp_path / "shop.py").write_text(
+            "def ship(a, b, c, d, e, f, g):\n    return a\n", encoding="utf-8"
+        )
+        config = load_config(search_from=tmp_path)
+        report = scan_project(tmp_path, config)
+        (selected,) = collect_targets(report, config)
+        named = target_for(report, config, "shop:ship")
+        for target in (selected, named):
+            assert target.smell_labels == ["too_many_params"]
+            assert target.smells[0]["target"] == target.qualified_name == "shop:ship"
+
     def test_layer_and_smells_travel_with_the_target(self):
         from pathlib import Path
 

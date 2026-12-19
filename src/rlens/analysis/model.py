@@ -31,8 +31,10 @@ from typing import Any
 #:
 #: v4 (K19): sınıflardan `dam`, `dam_strict`, `cam`, `cam_skipped_reason` çıktı.
 #: `public_interface.accessors` ve `data_class` yalnızca sınıfın kendi
-#: attribute'unu döndüren metotları sayar; `data_class` DAM istemez. Yayımlanmadı:
-#: yol haritası Faz A'nın sonraki değişiklikleri de 4'e girer, sayı artmaz.
+#: attribute'unu döndüren metotları sayar; `data_class` DAM istemez. `loc`
+#: imzadaki `Doc("...")` belgesini saymaz (K20). Modül fonksiyonunun koku hedefi
+#: `modül:fonk` (K18; v3'te `modül.fonk`). Yayımlanmadı: yol haritası Faz A'nın
+#: sonraki değişiklikleri de 4'e girer, sayı artmaz.
 SCHEMA_VERSION = 4
 
 #: Mimari raporu formatı sürümü. Tarama ve öneri şemalarından **ayrıdır**:

@@ -28,6 +28,7 @@ from typing import Any
 
 from rlens.advise.context import PromptContext
 from rlens.advise.prompts import (
+    METRICS_BY_KIND,
     SYSTEM_INSTRUCTION,
     VALID_DIRECTIONS,
     VALID_METRICS,
@@ -271,8 +272,12 @@ def extract_json_object(text: str) -> str:
     raise AdviceParseError("Unbalanced braces in the reply.")
 
 
-def _validate_effects(raw: Any, errors: list[str]) -> list[ExpectedEffect]:
-    """`expected_effect` doğrulaması. Geçersiz girdiler atılır ve raporlanır."""
+def _validate_effects(raw: Any, errors: list[str], kind: str | None = None) -> list[ExpectedEffect]:
+    """`expected_effect` doğrulaması. Geçersiz girdiler atılır ve raporlanır.
+
+    `kind` hedefin türüdür; verilirse o türde ölçülmeyen metriğin tahmini de
+    atılır. Prompt yalnızca ölçülenleri izinli sayar.
+    """
     effects: list[ExpectedEffect] = []
     if not isinstance(raw, list):
         errors.append("expected_effect must be a list")
@@ -286,6 +291,9 @@ def _validate_effects(raw: Any, errors: list[str]) -> list[ExpectedEffect]:
         direction = str(item.get("direction", "")).strip().lower()
         if metric not in VALID_METRICS:
             errors.append(f"unknown metric in expected_effect: {metric or '(empty)'}")
+            continue
+        if kind is not None and metric not in METRICS_BY_KIND[kind]:
+            errors.append(f"{metric} in expected_effect is not measured for a {kind} target")
             continue
         if direction not in VALID_DIRECTIONS:
             errors.append(f"invalid direction for {metric}: {direction or '(empty)'}")
@@ -412,6 +420,7 @@ def parse_advice(
     if not isinstance(payload, dict):
         raise AdviceParseError("Top-level JSON value must be an object.")
 
+    kind = advice_target.kind if advice_target is not None else None
     warnings: list[str] = []
     suggestions: list[Suggestion] = []
 
@@ -424,7 +433,7 @@ def parse_advice(
             warnings.append("skipped a suggestion that was not an object")
             continue
         links = _validate_links(item.get("rationale_metric_link"))
-        effects = _validate_effects(item.get("expected_effect"), warnings)
+        effects = _validate_effects(item.get("expected_effect"), warnings, kind)
         reason, agreement, notes = validate_constraints(item, advice_target, scheme)
 
         if reason:
@@ -582,7 +591,12 @@ def request_advice(
             # İlk prompt'ta mimari blok varsa onarım şeması da onu taşımalı;
             # aksi halde onarılan cevap kısıt alanlarını sessizce düşürür ve
             # 5a'nın `rejected` istatistiği koşullar arasında eşitsiz kirlenir.
-            build_repair_prompt(raw, first_error, architectural=scheme is not None),
+            build_repair_prompt(
+                raw,
+                first_error,
+                kind=context.target.kind,
+                architectural=scheme is not None,
+            ),
             config,
             cache,
             budget,

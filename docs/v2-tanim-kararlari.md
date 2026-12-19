@@ -628,6 +628,11 @@ modül fonksiyonu kokusu (`experiments/hardening/self/scan-*.json`); hepsi
 
 **Etki.** Yok: kod ve şema değişmedi.
 
+**Ek (2026-12-19, yol haritası A3): Karar 2 uygulandı.** Şema 4'te modül
+fonksiyonunun koku hedefi `modül:fonk`. `advise` kokuyu fonksiyona artık son ek
+aramasıyla değil tam adla bağlıyor. `verify` şema 3 ile 4'ü zaten
+karşılaştırmadığı için sahte "gitti + geldi" deltası oluşmaz.
+
 ## K19 — DAM ve CAM Python'dan çıkar; `data_class` DAM'sız tanımlanır; şema 4
 
 > **Durum: onaylandı (2026-12-19).** Uygulama aynı tarihli. DAM ve CAM'in
@@ -741,6 +746,52 @@ etkilediği ayrıca ölçülmedi.
   Eski bir öneri belgesindeki DAM/CAM tahmini "doğrulanamaz" sayılır, ıska
   sayılmaz.
 
+## K20 — LOC: imzaya gömülü `Doc("...")` belgesi sayılmaz
+
+> Karara bağlandı 2026-12-19 (yol haritası A3, kullanıcı onayı). Şema 4.
+> Betik: `experiments/hardening/signature_docs.py`.
+
+**Karar.** Parametre ya da dönüş annotation'ındaki `Annotated[T, Doc("...")]`
+içinde, `Doc(` ile kapanış parantezi arasındaki satırlar LOC'a girmez. İç içe
+fonksiyonların imzaları da dahildir. K1'in docstring kuralıyla aynı sınır: satır
+`Annotated`'ın başka bir parçasıyla paylaşılıyorsa (`b: Annotated[int, Doc("x")]`)
+koddur ve sayılır.
+
+Tanıma dardır: adı `Doc` (ya da `x.Doc`) olan, tek argümanı düz metin olan ve
+`Annotated`'ın meta verisinde duran çağrı. Gövdedeki `Doc(...)`, değişken
+alan `Doc(TEXT)`, f-string ve tırnaklı annotation kod sayılır.
+
+**Gerekçe.** K1 ile aynı (Goodhart): belgeyi silmek ölçüyü iyileştirmemeli.
+PEP 727 belgeyi docstring'den imzaya taşır; K1 docstring'i dışlarken bunu
+sayıyordu.
+
+**Maliyet.**
+- İsimle tanınır: kullanıcının kendi `Doc` sınıfı da belge sayılır, başka adla
+  import edilen (`Doc as D`) tanınmaz.
+- Belge için açılan `Annotated[` ve `],` satırları sayılmaya devam eder;
+  belgeyi `Annotated` sarmalayıcısıyla birlikte silmek LOC'u hâlâ biraz
+  düşürür.
+
+**Etki.** 26 projenin yalnızca birinde, fastapi'de (25'inde hiçbir fonksiyon
+değişmedi):
+
+| fastapi (134 fonksiyon ve metot) | Şema 3 | Şema 4 |
+|---|---:|---:|
+| Toplam LOC | 11 315 | 5 464 (−%51.7) |
+| LOC ≥ 40 | 49 | 47 |
+| `long_method` | 11 | 11 |
+| `FastAPI.get` | 357 | 98 |
+| `param_functions.Query` | 300 | 133 |
+
+40 fonksiyon değişti. Hiçbir `long_method` uyarısı kalkmadı: 40'ın altına
+inen iki fonksiyon dallanma koşulunu zaten karşılamıyordu. Eşikler yeniden kalibre
+edilmedi: diğer 25 projede dağılım aynı.
+
+Önceki not (`metric-distribution.md` §5) 11 fonksiyonun 40 satırı yalnızca bu
+yüzden aştığını söylüyordu; bu ölçümde 2 (`Security` 46 → 13,
+`FastAPI.websocket` 41 → 22). Eski sayının betiği depoda yok, farkın nedeni
+incelenmedi.
+
 ## Korpustaki etki
 
 26 projelik kalibrasyon korpusunda (13 738 sınıf, 39 485 fonksiyon+metot) şema
@@ -771,3 +822,5 @@ projeyi yeni sürüme geçiren kullanıcı `before` raporunu yeni sürümle yeni
 | `classes[].dam`, `dam_strict`, `cam`, `cam_skipped_reason` | var | yok | K19 |
 | `data_class` kokusu | DAM ≥ 0.5 ister | erişimci sınıfın kendi attribute'unu döndürmeli | K19 |
 | `classes[].public_interface.accessors` | ilk parametreden okuyan her tek satırlık metot | yalnızca kendi attribute'unu döndürenler | K19 |
+| `functions[].loc`, `methods[].loc` | imzadaki `Doc("...")` belgesi dahil | hariç | K20 |
+| `modules[].smells[].target` | `modül.fonk` | `modül:fonk` | K18 |

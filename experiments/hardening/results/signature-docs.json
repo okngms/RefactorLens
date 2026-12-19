@@ -1,0 +1,79 @@
+{
+  "unchanged_projects": [
+    "attrs",
+    "awscli",
+    "black",
+    "click",
+    "detectron2",
+    "flask",
+    "healthchecks",
+    "httpie",
+    "httpx",
+    "mealie",
+    "mypy",
+    "nanogpt",
+    "netbox",
+    "pandas",
+    "pipx",
+    "pydantic",
+    "redash",
+    "requests",
+    "rich",
+    "saleor",
+    "segment-anything",
+    "sqlalchemy",
+    "whisper",
+    "yolov5",
+    "yt-dlp"
+  ],
+  "projects": {
+    "fastapi": {
+      "functions": 134,
+      "changed": 40,
+      "schema_3": {
+        "total_loc": 11315,
+        "median_loc": 16.0,
+        "loc_at_least_40": 49,
+        "long_method": 11
+      },
+      "schema_4": {
+        "total_loc": 5464,
+        "median_loc": 15.5,
+        "loc_at_least_40": 47,
+        "long_method": 11
+      },
+      "largest_changes": [
+        {
+          "name": "applications:FastAPI.delete",
+          "cc": 1,
+          "schema_3": 357,
+          "schema_4": 98
+        },
+        {
+          "name": "applications:FastAPI.get",
+          "cc": 1,
+          "schema_3": 357,
+          "schema_4": 98
+        },
+        {
+          "name": "applications:FastAPI.head",
+          "cc": 1,
+          "schema_3": 357,
+          "schema_4": 98
+        },
+        {
+          "name": "applications:FastAPI.options",
+          "cc": 1,
+          "schema_3": 357,
+          "schema_4": 98
+        },
+        {
+          "name": "applications:FastAPI.patch",
+          "cc": 1,
+          "schema_3": 357,
+          "schema_4": 98
+        }
+      ]
+    }
+  }
+}

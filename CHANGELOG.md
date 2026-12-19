@@ -85,6 +85,21 @@ benchmark results are published.
   corpus the label goes from 12 to 22 classes; all 12 keep it. The report's
   `public_interface.accessors` follows the same rule.
 
+- The `advise` prompt describes LOC as lines of code without blank lines,
+  comments and docstrings; it still said "physical lines", the rule before
+  schema 3. The allowed metrics and the example reply now follow the target:
+  NOM, WMC, LCOM4 and DCC for a class, CC, LOC, PARAMS and NESTING for a
+  function. A prediction for a metric the target does not have could never be
+  checked; it is now dropped with a warning in the report. Cached replies to
+  the old prompt are not reused.
+
+- LOC no longer counts documentation embedded in a signature as
+  `Annotated[T, Doc("...")]` (PEP 727), for the same reason it skips
+  docstrings. On the 26-project corpus only FastAPI changes: its functions go
+  from 11,315 to 5,464 lines in total; no `long_method` finding changes.
+- The smell target of a module-level function is `module:function`, the name
+  used everywhere else; it was `module.function`.
+
 ### Removed
 
 - DAM and CAM: the report fields `dam`, `dam_strict`, `cam` and

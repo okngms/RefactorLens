@@ -197,14 +197,67 @@ def _docstring_lines(node: ast.AST, first_code_line: int) -> set[int]:
     return set(range(first.lineno, (first.end_lineno or first.lineno) + 1))
 
 
+def _named(node: ast.expr, name: str) -> bool:
+    """`name` ya da `x.name` mi."""
+    return (isinstance(node, ast.Name) and node.id == name) or (
+        isinstance(node, ast.Attribute) and node.attr == name
+    )
+
+
+def _is_doc_call(node: ast.expr) -> bool:
+    """`Doc("...")`: PEP 727'nin belge işareti, düz metin argümanıyla."""
+    return (
+        isinstance(node, ast.Call)
+        and _named(node.func, "Doc")
+        and len(node.args) == 1
+        and not node.keywords
+        and isinstance(node.args[0], ast.Constant)
+        and isinstance(node.args[0].value, str)
+    )
+
+
+def _signature_doc_lines(node: FunctionNode) -> set[int]:
+    """İmzadaki `Annotated[T, Doc("...")]` belgelerinin satırları (K20).
+
+    `Doc(` ile kapanışı arasındaki satırlar; ilk ya da son satırı `Annotated`'ın
+    başka bir parçasıyla paylaşılıyorsa o satır koddur ve listeye girmez.
+    """
+    arguments = node.args
+    slots = arguments.posonlyargs + arguments.args + arguments.kwonlyargs
+    slots += [extra for extra in (arguments.vararg, arguments.kwarg) if extra is not None]
+    annotations = [slot.annotation for slot in slots] + [node.returns]
+
+    lines: set[int] = set()
+    for annotation in annotations:
+        if annotation is None:
+            continue
+        for child in ast.walk(annotation):
+            if not (
+                isinstance(child, ast.Subscript)
+                and _named(child.value, "Annotated")
+                and isinstance(child.slice, ast.Tuple)
+            ):
+                continue
+            items = child.slice.elts
+            for index, item in enumerate(items):
+                if index == 0 or not _is_doc_call(item):
+                    continue
+                shared = {items[index - 1].end_lineno, child.end_lineno}
+                if index + 1 < len(items) and not _is_doc_call(items[index + 1]):
+                    shared.add(items[index + 1].lineno)
+                lines |= set(range(item.lineno, item.end_lineno + 1)) - shared
+    return lines
+
+
 def function_loc(node: FunctionNode, code_lines: frozenset[int]) -> int:
-    """Fonksiyonun kod satırı sayısı (şema 3, `docs/v2-tanim-kararlari.md` K1).
+    """Fonksiyonun kod satırı sayısı (`docs/v2-tanim-kararlari.md` K1, K20).
 
     `def` satırından son satıra kadar, **en az bir kod token'ı içeren**
     satırlar. Sayılmayanlar: boş satırlar, yalnızca yorum içeren satırlar,
-    fonksiyonun ve içindeki iç içe tanımların docstring'leri. Dekoratörler
-    hariçtir — dekoratör fonksiyonun uzunluğu değildir. İmza satırları, `else:`
-    ve yalnızca kapanış parantezi içeren satırlar koddur.
+    fonksiyonun ve içindeki iç içe tanımların docstring'leri ve imzalarına
+    gömülü `Doc("...")` belgeleri (şema 4). Dekoratörler hariçtir — dekoratör
+    fonksiyonun uzunluğu değildir. İmzanın geri kalanı, `else:` ve yalnızca
+    kapanış parantezi içeren satırlar koddur.
 
     **Neden fiziksel satır değil.** RefactorLens refactoring önerir ve metrik
     iyileşmesini raporlar. Fiziksel sayımda yorum ve docstring silmek LOC'u
@@ -221,6 +274,8 @@ def function_loc(node: FunctionNode, code_lines: frozenset[int]) -> int:
     for child in ast.walk(node):
         if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             excluded |= _docstring_lines(child, child.lineno)
+        if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            excluded |= _signature_doc_lines(child)
     return len((span & code_lines) - excluded)
 
 

@@ -20,17 +20,18 @@ import json
 
 from rlens.advise.context import PromptContext
 
-#: `expected_effect` ve `rationale_metric_link` alanlarında kabul edilen adlar.
-VALID_METRICS = (
-    "NOM",
-    "WMC",
-    "LCOM4",
-    "DCC",
-    "CC",
-    "LOC",
-    "PARAMS",
-    "NESTING",
-)
+#: Hedef türü → o hedefte ölçülen metrikler.
+#:
+#: `verify` bir tahmini ancak hedefin türünde ölçülen metrikle denetleyebilir.
+#: Fonksiyon hedefinde LCOM4 tahmini istemek, doğrulanamayacak bir iddia
+#: istemektir (`experiments/hardening/friction.md` F3).
+METRICS_BY_KIND = {
+    "class": ("NOM", "WMC", "LCOM4", "DCC"),
+    "function": ("CC", "LOC", "PARAMS", "NESTING"),
+}
+
+#: Aracın bütün metrik adları, hedef türünden bağımsız.
+VALID_METRICS = METRICS_BY_KIND["class"] + METRICS_BY_KIND["function"]
 
 #: `expected_effect.direction` alanında kabul edilen değerler.
 VALID_DIRECTIONS = ("up", "down", "same")
@@ -61,25 +62,34 @@ _METRIC_GLOSSARY = {
     "LCOM4": "connected components in the method-attribute graph; 1 is cohesive",
     "DCC": "number of distinct project-internal classes referenced",
     "CC": "cyclomatic complexity",
-    "LOC": "physical lines",
+    "LOC": "lines of code; blank lines, comments and docstrings excluded",
     "PARAMS": "parameter count",
     "NESTING": "deepest nesting level",
 }
 
 
-def output_schema(*, architectural: bool = False) -> dict:
-    """Modelden istenen JSON yapısı, örnek değerlerle.
+#: Şemadaki örnek: (gerekçe metrikleri, tahminler). Örnek yalnızca o türde
+#: ölçülen metrikleri kullanır; model şemadaki değerleri kopyalayabiliyor.
+_SCHEMA_EXAMPLE = {
+    "class": (["LCOM4", "DCC"], [("LCOM4", "down", 0.8), ("DCC", "up", 0.5)]),
+    "function": (["CC", "NESTING"], [("CC", "down", 0.8), ("PARAMS", "same", 0.5)]),
+}
+
+
+def output_schema(*, kind: str = "class", architectural: bool = False) -> dict:
+    """Modelden istenen JSON yapısı, hedef türüne uygun örnek değerlerle.
 
     `confidence` **opsiyoneldir** ve yokluğu öneriyi düşürmez: kalibrasyon
     ölçümü değerlidir ama zorunlu tutmak, veremeyeceği bir sayıyı uyduran
     modellerle sonucu kirletir.
     """
+    links, effects = _SCHEMA_EXAMPLE[kind]
     suggestion = {
         "title": "Short imperative title",
-        "rationale_metric_link": ["LCOM4", "DCC"],
+        "rationale_metric_link": list(links),
         "expected_effect": [
-            {"metric": "LCOM4", "direction": "down", "confidence": 0.8},
-            {"metric": "DCC", "direction": "up", "confidence": 0.5},
+            {"metric": metric, "direction": direction, "confidence": confidence}
+            for metric, direction, confidence in effects
         ],
         "sketch": "How to carry out the change, in prose or brief code.",
     }
@@ -262,6 +272,7 @@ def build_user_prompt(
             `--no-arch-context` bunu düşürür (5a'nın A/B ekseni).
         metric_rules: Hesaplama kuralları bloğu eklensin mi (5b'nin A/B ekseni).
     """
+    kind = context.target.kind
     architecture = format_architecture(context.target, scheme) if scheme else ""
 
     parts = [format_evidence(context)]
@@ -271,15 +282,17 @@ def build_user_prompt(
         parts.append(METRIC_RULES)
     parts += [
         "Code:\n```python\n" + context.as_text() + "\n```",
-        "Allowed metric names: " + ", ".join(VALID_METRICS),
+        "Allowed metric names: " + ", ".join(METRICS_BY_KIND[kind]),
         "Allowed directions: " + ", ".join(VALID_DIRECTIONS),
         "Reply with exactly this JSON structure:\n"
-        + json.dumps(output_schema(architectural=bool(architecture)), indent=2),
+        + json.dumps(output_schema(kind=kind, architectural=bool(architecture)), indent=2),
     ]
     return "\n\n".join(parts)
 
 
-def build_repair_prompt(raw_reply: str, error: str, *, architectural: bool = False) -> str:
+def build_repair_prompt(
+    raw_reply: str, error: str, *, kind: str = "class", architectural: bool = False
+) -> str:
     """Bozuk JSON için tek seferlik onarım isteği.
 
     Yeni bir öneri istenmez — yalnızca var olan cevabın geçerli JSON'a
@@ -293,7 +306,7 @@ def build_repair_prompt(raw_reply: str, error: str, *, architectural: bool = Fal
         "structure below. Do not add new suggestions, do not change the meaning, "
         "do not wrap it in markdown fences.\n\n"
         "Required structure:\n"
-        + json.dumps(output_schema(architectural=architectural), indent=2)
+        + json.dumps(output_schema(kind=kind, architectural=architectural), indent=2)
         + "\n\n"
         f"Your previous reply:\n{raw_reply}"
     )

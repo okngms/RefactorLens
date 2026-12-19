@@ -13,6 +13,29 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Faz A3 bitti (2026-12-19): `Doc(...)` LOC'tan çıktı, koku hedefi
+  `modül:fonk`.** Öneri maddesiydi, kullanıcı onayladı. İkisi de şema 4'te.
+  - K20: imzadaki `Annotated[T, Doc("...")]` belgesi LOC'a girmez
+    (`func_metrics._signature_doc_lines`). Ölçüm
+    (`experiments/hardening/signature_docs.py`): fastapi'de toplam LOC
+    11 315 → 5 464, LOC ≥ 40 49 → 47, `long_method` 11 → 11; diğer 25
+    projede değişiklik yok. Eski notun "11 fonksiyon" ve "%38" sayıları
+    yeniden üretilemedi (`metric-distribution.md` §5 düzeltme notu).
+  - K18 Karar 2: modül fonksiyonunun koku hedefi `modül:fonk`; `advise`
+    kokuyu fonksiyona tam adla bağlar (önce son ek aramasıydı).
+  - Dört kontrol yeşil: 1951 paket testi (10 atlandı), 91 fikstür testi.
+- **Faz A2 bitti (2026-12-19): prompt hataları.** Öneri maddesiydi, kullanıcı
+  onayladı.
+  - LOC etiketi "physical lines" yerine gerçek tanımı (K1) söylüyor.
+  - İzinli metrik listesi ve JSON örneği hedef türüne göre
+    (`advise/prompts.py::METRICS_BY_KIND`); `verify`'ın ölçtükleriyle aynı
+    olduğu testle sabit. Listede olmayan tahmin uyarıyla atılır.
+    `rationale_metric_link` denetimi değişmedi.
+  - `SYSTEM_INSTRUCTION` ve `--metric-rules` bloğu değişmedi; ikisi hâlâ sınıf
+    metriklerinin adını da anıyor.
+  - Bulgu: `bench.suite.prompt_hash` bu değişikliği görmüyor (`FUTURE.md`,
+    LensBench v2).
+  - Dört kontrol yeşil: 1934 paket testi (10 atlandı), 91 fikstür testi.
 - **Faz A1 bitti (2026-12-19): DAM ve CAM çıktı, scan şeması 4.** K19
   kullanıcı tarafından onaylandı.
   - Rapor, tablo, `advise`/`explain` prompt'ları, izinli tahmin metrikleri ve
@@ -1073,11 +1096,11 @@ iki katmanlı sağlam bir ürün (ölçüm temel, yapay zekâ üstte); önce Pyt
 bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
-**Sıradaki iş: Faz A2 (öneri)** — prompt hataları: LOC etiketi
-`# physical lines` yanlış (K1'den beri); fonksiyon hedefinde izinli metrik
-listesi sınıf metriklerini de içeriyor, hedef türüne göre liste. Sonra A3, A4 …
-A0 ve A1 bitti (2026-12-19). Scan şeması 4 yayımlanmadı: A3 ve sonrası aynı
-şemaya girer, sayı artmaz.
+**Sıradaki iş: Faz A4** — döngülerde ayrım: modül başı import'larla oluşan
+kesin döngü / yalnızca fonksiyon içi, koşullu ya da `TYPE_CHECKING` altındaki
+import'la kapanan döngü (bilgi düzeyi, dosya ve satırıyla). Önce tanım kararı
+(K21) ve korpus ölçümü. Sonra A5 … A0–A3 bitti (2026-12-19). Scan şeması 4
+yayımlanmadı: A4 ve sonrası aynı şemaya girer, sayı artmaz.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak
@@ -1209,10 +1232,7 @@ docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
   `scan.include`" uyarısı veriliyor) ama kafa karıştırıcı. Korpus betikleri aynı
   tuzağa karşı config'i açıkça yazıyor (`corpus.py`). Yolları config dosyasının
   dizinine göre çözmek bir davranış değişikliğidir; tasarım kararı gerekir.
-- **K1 LOC imzaya gömülü belgeyi görmüyor.** PEP 727 tarzı
-  `Annotated[T, Doc("""...""")]` string'leri kod sayılıyor; fastapi'de kod
-  satırlarının %38'i. Şema 4 gerektirir; tek proje ailesi (fastapi, typer). Bir
-  sonraki tanım gözden geçirmesine girdi.
+- ~~**K1 LOC imzaya gömülü belgeyi görmüyor.**~~ Şema 4 K20 ile düzeltildi.
 - **`examples/sample_reports/` şema 1'de ve v0.2.0'dan kalma.** v2.0.0'dan beri
   bayat, hiçbir test onlara bağlı değil; şema 3'le yeniden üretilmeli. Blok 5
   (dokümantasyon) işi.

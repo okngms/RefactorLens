@@ -217,6 +217,11 @@ class TestFunctionSmells:
         report = FunctionReport(name="f", lineno=1, param_count=7)
         assert detect_function_smells(report, "m:C", config)[0].target == "m:C.f"
 
+    def test_module_function_target_uses_the_report_name(self, config):
+        """Şema 4 (K18): `modül:fonk`, raporun geri kalanındaki adla aynı."""
+        report = FunctionReport(name="f", lineno=1, param_count=7)
+        assert detect_function_smells(report, "pkg.m", config)[0].target == "pkg.m:f"
+
 
 class TestLayerMisfit:
     """İki koşul birden: ihlal kaynağı olmak ve kuplajı eşik üstü olmak."""

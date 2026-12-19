@@ -13,6 +13,7 @@ import pytest
 from rlens.advise.context import build_context
 from rlens.advise.prompts import (
     METRIC_RULES,
+    METRICS_BY_KIND,
     SYSTEM_INSTRUCTION,
     VALID_DIRECTIONS,
     VALID_METRICS,
@@ -64,6 +65,55 @@ class TestEvidence:
     def test_glossary_explains_each_metric(self, god_context):
         context, _ = god_context
         assert "connected components" in format_evidence(context)
+
+
+@pytest.fixture(scope="module")
+def function_context():
+    config = load_config(search_from=MESSY_PROJECT)
+    result = scan_project_with_sources(MESSY_PROJECT, config)
+    target = next(t for t in select_targets(result.report, config, 50) if t.kind == "function")
+    return build_context(target, result.modules, result.project_classes, 100_000), config
+
+
+def _allowed(prompt: str) -> list[str]:
+    line = next(x for x in prompt.splitlines() if x.startswith("Allowed metric names: "))
+    return line.removeprefix("Allowed metric names: ").split(", ")
+
+
+class TestMetricsByTargetKind:
+    """Model yalnızca hedefinde ölçülen metriği tahmin edebilir (friction F3)."""
+
+    def test_lists_match_what_verify_can_check(self):
+        """İki liste ayrışırsa prompt yine doğrulanamaz tahmin istemeye başlar."""
+        from rlens.verify.diff import CLASS_METRIC_FIELDS, FUNCTION_METRIC_FIELDS
+
+        assert set(METRICS_BY_KIND["class"]) == set(CLASS_METRIC_FIELDS.values())
+        assert set(METRICS_BY_KIND["function"]) == set(FUNCTION_METRIC_FIELDS.values())
+
+    def test_class_target(self, god_context):
+        assert _allowed(build_user_prompt(god_context[0])) == ["NOM", "WMC", "LCOM4", "DCC"]
+
+    def test_function_target_never_names_a_class_metric(self, function_context):
+        prompt = build_user_prompt(function_context[0])
+        assert _allowed(prompt) == ["CC", "LOC", "PARAMS", "NESTING"]
+        around_code = prompt.split("Code:")[0] + prompt.split("Allowed metric names:")[1]
+        for metric in METRICS_BY_KIND["class"]:
+            assert metric not in around_code
+
+    @pytest.mark.parametrize("kind", ["class", "function"])
+    def test_schema_example_uses_only_that_kind(self, kind):
+        suggestion = output_schema(kind=kind)["suggestions"][0]
+        named = {effect["metric"] for effect in suggestion["expected_effect"]}
+        assert named | set(suggestion["rationale_metric_link"]) <= set(METRICS_BY_KIND[kind])
+
+    def test_repair_schema_follows_the_kind(self):
+        assert "LCOM4" not in build_repair_prompt("broken", "err", kind="function")
+
+    def test_loc_label_matches_the_definition(self, function_context):
+        """K1'den beri LOC fiziksel satır değildir (friction F2)."""
+        evidence = format_evidence(function_context[0])
+        assert "physical" not in evidence
+        assert "blank lines, comments and docstrings excluded" in evidence
 
 
 class TestNoRawThresholds:

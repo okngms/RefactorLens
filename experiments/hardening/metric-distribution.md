@@ -177,6 +177,12 @@ girdi. PARAMS'taki yükseklik ise ölçü hatası değil: `Query` gerçekten 29
 parametre alıyor — framework'ün bildirimsel API yüzeyi. Bu madde 4'ün
 (framework giriş noktaları) konusu.
 
+> **Düzeltme (2026-12-19, K20).** Şema 4 bu belgeyi saymıyor. Yeniden ölçümde
+> (`signature_docs.py`, `results/signature-docs.json`) 40 satırı yalnızca bu
+> yüzden aşan fonksiyon 11 değil 2 çıktı ve %38 de yeniden üretilemedi (modül
+> kod satırlarının %33,7'si `Doc()` string'lerinde). Yukarıdaki sayıların betiği
+> depoda yok; farkın nedeni incelenmedi. Bu belgenin tabloları şema 3'tedir.
+
 ### 6. CAM ve DAM tabloda da ayırt edici değil
 
 - **CAM:** yalnızca 12 proje yeterli değer taşıyor; p75'ten itibaren her

@@ -75,15 +75,6 @@ eklenmez; amaç fikri kaybetmemek ama kapsamı şişirmemektir.
   Python'a taşınması v1/v2'nin bilinen sınırlılığı; bunu düzeltmek ayrı bir
   araştırma sorusu ve v3 çerçevesine aittir.
 
-- **v2.4 prompt revizyonu için birikenler** (→ yol haritası Faz A2; dondurma
-  kalktı) (plan adıyla v3) (`advise/prompts.py` ve
-  `validate_constraints` deney protokolü gereği donmuş):
-  - LOC etiketi `# physical lines` şema 3'ten (K1) beri yanlış; model
-    kullanıcıya aynen aktarıyor (friction F2).
-  - Fonksiyon hedefi için izinli metrik listesi sınıf metriklerini de
-    (DCC, LCOM4, NOM, WMC) içeriyor; bu tahminler hiçbir zaman
-    doğrulanamaz (friction F3). Hedef türüne göre liste.
-
 - **Paralel ölçüm.** Sınıf/fonksiyon ölçümü proje-geneli sözlükler (sınıf
   adları, modül kümesi) kurulduktan sonra modül başına bağımsız; süreç
   havuzuyla paralel çalışabilir. Bugün gerekmiyor: en büyük korpus projesinde
@@ -93,12 +84,8 @@ eklenmez; amaç fikri kaybetmemek ama kapsamı şişirmemektir.
   aşılırsa ilk iş bu. Dosya başına tarama önbelleği **değil**: DCC ve Ca/Ce
   proje-geneli girdilere bağlı, dosya hash'i yetmez.
 
-- **Şema 4 paketi** (→ yol haritası Faz A3 ve A9; bir şema artışı, birlikte yapılacaklar; her biri
-  kullanıcının `before` raporunu yeniden üretmesini gerektirir):
-  - LOC imzaya gömülü belgeyi (PEP 727 `Doc(...)`) saymasın (STATUS açık
-    sorunlar; fastapi'de kod satırlarının %38'i).
-  - Modül fonksiyonlarının koku hedefi `modül.fonk` → `modül:fonk`, sınıf ve
-    metotlarla aynı ayraç (K18).
+- **Şema 4 paketinden kalan** (→ yol haritası Faz A9; kullanıcının `before`
+  raporunu yeniden üretmesini gerektirir):
   - İstenirse `root_package`: içe aktarma adı `pyproject.toml`'dan okunur ve
     yalnızca orada yazıyorsa önek kırpılır (K18, dosya sisteminden tahmin
     edilmez).
@@ -121,6 +108,10 @@ eklenmez; amaç fikri kaybetmemek ama kapsamı şişirmemektir.
   seçim testi, ücretsiz kota süreleri ve bütçe planı, her birincil model için
   önceden yazılmış yedek, bench'in dondurulmuş ayrı kopyadan koşulması.
   FINDINGS-3 bu deneyle yazılır.
+  - **`bench.suite.prompt_hash` yalnızca sabit talimatları özetler**; metrik
+    açıklamaları, izinli metrik listesi ve şema örneği özete girmez. Faz A1 ve
+    A2 prompt'u değiştirdi, özet bunu göstermez. v2 başlamadan önce özete
+    kullanıcı mesajı şablonu da girmeli.
   - **Meta-metrikler** (`docs/06` §3.1): Structural Opacity (metrik × model
     başına 1 − doğruluk) ve Gameability Index (metrik başına iyileşmelerin
     `suspicious` ya da kapı hatası olan payı). Yalnız benchmark raporunda,

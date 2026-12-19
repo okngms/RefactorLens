@@ -52,7 +52,7 @@ Sınıf gövdesinde doğrudan tanımlı metotlar; dunder'lar hariç; `@property/
 | Metrik | Tanım |
 |---|---|
 | CC | 1 + `if/elif`, döngüler, `except`, ternary, ek `and/or` operandı, comprehension koşulu, `match` case. `else/with/try` eklemez. İç içe fonksiyon girilmez. |
-| LOC | `def` satırından son satıra kadar en az bir kod token'ı içeren satır sayısı; boş satır, yalnız yorum satırı ve docstring (iç içe tanımlarınkiler dahil) hariç, dekoratör hariç (şema 3; şema 2 fiziksel satır sayıyordu) |
+| LOC | `def` satırından son satıra kadar en az bir kod token'ı içeren satır sayısı; boş satır, yalnız yorum satırı ve docstring (iç içe tanımlarınkiler dahil) hariç, imzadaki `Annotated[T, Doc("...")]` belgesi hariç (şema 4, K20), dekoratör hariç (şema 3; şema 2 fiziksel satır sayıyordu) |
 | PARAMS | Parametre sayısı (`self/cls` hariç) |
 | NESTING | Maksimum blok derinliği; `elif` zinciri düz |
 | ANN (`annotation_coverage`) | Annotation'lı parametre yuvası payı; yuvalar PARAMS ile aynı; yuva yoksa `null`. Betimsel, eşiksiz (K11) |
@@ -140,9 +140,8 @@ Varsayılan izin: presentation→{application, domain}; application→{domain}; 
 
 **Hedef adı (K18).** Sınıf ve modül fonksiyonu `modül:Ad`, metot
 `modül:Sınıf.metot`; modül adı taranan köke göre yoldan türer, `src/`
-kırpılmaz. `scan`, `advise`, `verify --applied` aynı adı kullanır. Modül
-fonksiyonunun koku hedefi bugün `modül.fonk` biçimindedir; `:`'ya geçiş şema
-4'e ertelendi.
+kırpılmaz. `scan`, `advise`, `verify --applied` ve koku hedefleri aynı adı
+kullanır (modül fonksiyonunun koku hedefi şema 3'te `modül.fonk` idi).
 
 **`--format`.** `scan` ve `arch` için `table|json`, `verify` için
 `table|json|markdown`. Yük, yazılan rapor dosyasıyla aynıdır; yeni alan yok.
