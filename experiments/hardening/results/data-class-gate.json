@@ -1,0 +1,1243 @@
+{
+  "classes": 13738,
+  "inventory_mismatches": [],
+  "total": {
+    "old": {
+      "classes": 12,
+      "lcom4_at_least_2": 4
+    },
+    "Y0": {
+      "classes": 45,
+      "lcom4_at_least_2": 14
+    },
+    "Y1": {
+      "classes": 44,
+      "lcom4_at_least_2": 13
+    },
+    "Y2": {
+      "classes": 22,
+      "lcom4_at_least_2": 5
+    }
+  },
+  "by_type": {
+    "cli": {
+      "old": {
+        "classes": 9,
+        "lcom4_at_least_2": 2
+      },
+      "Y0": {
+        "classes": 11,
+        "lcom4_at_least_2": 3
+      },
+      "Y1": {
+        "classes": 11,
+        "lcom4_at_least_2": 3
+      },
+      "Y2": {
+        "classes": 11,
+        "lcom4_at_least_2": 3
+      }
+    },
+    "library": {
+      "old": {
+        "classes": 3,
+        "lcom4_at_least_2": 2
+      },
+      "Y0": {
+        "classes": 6,
+        "lcom4_at_least_2": 3
+      },
+      "Y1": {
+        "classes": 5,
+        "lcom4_at_least_2": 2
+      },
+      "Y2": {
+        "classes": 5,
+        "lcom4_at_least_2": 2
+      }
+    },
+    "ml_research": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "web_app": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 28,
+        "lcom4_at_least_2": 8
+      },
+      "Y1": {
+        "classes": 28,
+        "lcom4_at_least_2": 8
+      },
+      "Y2": {
+        "classes": 6,
+        "lcom4_at_least_2": 0
+      }
+    }
+  },
+  "by_project": {
+    "requests": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "httpx": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "rich": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "pydantic": {
+      "old": {
+        "classes": 1,
+        "lcom4_at_least_2": 1
+      },
+      "Y0": {
+        "classes": 1,
+        "lcom4_at_least_2": 1
+      },
+      "Y1": {
+        "classes": 1,
+        "lcom4_at_least_2": 1
+      },
+      "Y2": {
+        "classes": 1,
+        "lcom4_at_least_2": 1
+      }
+    },
+    "fastapi": {
+      "old": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "attrs": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "click": {
+      "old": {
+        "classes": 1,
+        "lcom4_at_least_2": 1
+      },
+      "Y0": {
+        "classes": 1,
+        "lcom4_at_least_2": 1
+      },
+      "Y1": {
+        "classes": 1,
+        "lcom4_at_least_2": 1
+      },
+      "Y2": {
+        "classes": 1,
+        "lcom4_at_least_2": 1
+      }
+    },
+    "flask": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "sqlalchemy": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "pandas": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 2,
+        "lcom4_at_least_2": 1
+      },
+      "Y1": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "black": {
+      "old": {
+        "classes": 2,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 2,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 2,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 2,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "mypy": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 2,
+        "lcom4_at_least_2": 1
+      },
+      "Y1": {
+        "classes": 2,
+        "lcom4_at_least_2": 1
+      },
+      "Y2": {
+        "classes": 2,
+        "lcom4_at_least_2": 1
+      }
+    },
+    "httpie": {
+      "old": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "yt-dlp": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "awscli": {
+      "old": {
+        "classes": 6,
+        "lcom4_at_least_2": 2
+      },
+      "Y0": {
+        "classes": 6,
+        "lcom4_at_least_2": 2
+      },
+      "Y1": {
+        "classes": 6,
+        "lcom4_at_least_2": 2
+      },
+      "Y2": {
+        "classes": 6,
+        "lcom4_at_least_2": 2
+      }
+    },
+    "pipx": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "healthchecks": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "netbox": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 19,
+        "lcom4_at_least_2": 4
+      },
+      "Y1": {
+        "classes": 19,
+        "lcom4_at_least_2": 4
+      },
+      "Y2": {
+        "classes": 4,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "saleor": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 8,
+        "lcom4_at_least_2": 4
+      },
+      "Y1": {
+        "classes": 8,
+        "lcom4_at_least_2": 4
+      },
+      "Y2": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "redash": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "mealie": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 1,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "nanogpt": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "yolov5": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "detectron2": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "whisper": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    },
+    "segment-anything": {
+      "old": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y0": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y1": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      },
+      "Y2": {
+        "classes": 0,
+        "lcom4_at_least_2": 0
+      }
+    }
+  },
+  "candidates": [
+    {
+      "project": "rich",
+      "type": "library",
+      "path": "rich/progress.py",
+      "name": "RenderableColumn",
+      "line": 551,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "pydantic",
+      "type": "library",
+      "path": "pydantic/types.py",
+      "name": "_SecretBase",
+      "line": 1499,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 2,
+      "attributes": 1,
+      "private": 1,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "fastapi",
+      "type": "library",
+      "path": "fastapi/exceptions.py",
+      "name": "ValidationException",
+      "line": 149,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 1,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "click",
+      "type": "library",
+      "path": "src/click/testing.py",
+      "name": "_NamedTextIOWrapper",
+      "line": 65,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 2,
+      "attributes": 2,
+      "private": 2,
+      "accessors": 2,
+      "own_accessors": 2,
+      "public_methods": 2
+    },
+    {
+      "project": "pandas",
+      "type": "library",
+      "path": "pandas/core/_numba/extensions.py",
+      "name": "IlocType",
+      "line": 523,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "pandas",
+      "type": "library",
+      "path": "pandas/core/computation/ops.py",
+      "name": "Constant",
+      "line": 191,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 2,
+      "attributes": 0,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "black",
+      "type": "cli",
+      "path": "src/black/rusty.py",
+      "name": "Ok",
+      "line": 12,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 1,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "black",
+      "type": "cli",
+      "path": "src/black/rusty.py",
+      "name": "Err",
+      "line": 20,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 1,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "mypy",
+      "type": "cli",
+      "path": "mypy/nodes.py",
+      "name": "RefExpr",
+      "line": 1805,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 1,
+      "attributes": 8,
+      "private": 1,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "mypy",
+      "type": "cli",
+      "path": "mypy/nodes.py",
+      "name": "TypeVarLikeExpr",
+      "line": 2506,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 2,
+      "attributes": 6,
+      "private": 2,
+      "accessors": 2,
+      "own_accessors": 2,
+      "public_methods": 2
+    },
+    {
+      "project": "httpie",
+      "type": "cli",
+      "path": "httpie/utils.py",
+      "name": "JsonDictPreservingDuplicateKeys",
+      "line": 27,
+      "nom": 2,
+      "wmc": 3,
+      "lcom4": 1,
+      "attributes": 2,
+      "private": 1,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "awscli",
+      "type": "cli",
+      "path": "awscli/alias.py",
+      "name": "BaseAliasCommand",
+      "line": 211,
+      "nom": 4,
+      "wmc": 4,
+      "lcom4": 2,
+      "attributes": 4,
+      "private": 4,
+      "accessors": 2,
+      "own_accessors": 2,
+      "public_methods": 2
+    },
+    {
+      "project": "awscli",
+      "type": "cli",
+      "path": "awscli/autoprompt/factory.py",
+      "name": "PromptToolkitKeyBindings",
+      "line": 218,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 1,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "awscli",
+      "type": "cli",
+      "path": "awscli/botocore/configprovider.py",
+      "name": "ConstantProvider",
+      "line": 710,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 1,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "awscli",
+      "type": "cli",
+      "path": "awscli/botocore/useragent.py",
+      "name": "RawStringUserAgentComponent",
+      "line": 283,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 1,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "awscli",
+      "type": "cli",
+      "path": "awscli/customizations/logs/ui.py",
+      "name": "LiveTailKeyBindings",
+      "line": 178,
+      "nom": 3,
+      "wmc": 3,
+      "lcom4": 1,
+      "attributes": 7,
+      "private": 7,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "awscli",
+      "type": "cli",
+      "path": "awscli/s3transfer/crt.py",
+      "name": "CRTTransferMeta",
+      "line": 380,
+      "nom": 3,
+      "wmc": 3,
+      "lcom4": 3,
+      "attributes": 3,
+      "private": 3,
+      "accessors": 3,
+      "own_accessors": 3,
+      "public_methods": 3
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/circuits/graphql/types.py",
+      "name": "CircuitTerminationType",
+      "line": 76,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/circuits/graphql/types.py",
+      "name": "CircuitGroupAssignmentType",
+      "line": 147,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/dcim/graphql/types.py",
+      "name": "CableTerminationType",
+      "line": 213,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/dcim/graphql/types.py",
+      "name": "InventoryItemTemplateType",
+      "line": 409,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 2,
+      "attributes": 3,
+      "private": 0,
+      "accessors": 2,
+      "own_accessors": 0,
+      "public_methods": 2
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/dcim/graphql/types.py",
+      "name": "MACAddressType",
+      "line": 533,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/dcim/graphql/types.py",
+      "name": "InventoryItemType",
+      "line": 605,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 2,
+      "attributes": 3,
+      "private": 0,
+      "accessors": 2,
+      "own_accessors": 0,
+      "public_methods": 2
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/dcim/graphql/types.py",
+      "name": "ModuleBayType",
+      "line": 738,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 3,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/ipam/graphql/types.py",
+      "name": "FHRPGroupAssignmentType",
+      "line": 136,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/ipam/graphql/types.py",
+      "name": "ServiceType",
+      "line": 305,
+      "nom": 3,
+      "wmc": 3,
+      "lcom4": 3,
+      "attributes": 2,
+      "private": 0,
+      "accessors": 3,
+      "own_accessors": 0,
+      "public_methods": 3
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/ipam/graphql/types.py",
+      "name": "ServiceTemplateType",
+      "line": 343,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 2,
+      "attributes": 1,
+      "private": 0,
+      "accessors": 2,
+      "own_accessors": 0,
+      "public_methods": 2
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/ipam/graphql/types.py",
+      "name": "VLANType",
+      "line": 361,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 10,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/ipam/graphql/types.py",
+      "name": "VLANGroupType",
+      "line": 385,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 4,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/netbox/navigation/__init__.py",
+      "name": "MenuItemButton",
+      "line": 21,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 1,
+      "attributes": 6,
+      "private": 1,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/netbox/navigation/__init__.py",
+      "name": "MenuItem",
+      "line": 44,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 1,
+      "attributes": 7,
+      "private": 1,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/netbox/plugins/navigation.py",
+      "name": "PluginMenuItem",
+      "line": 31,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 1,
+      "attributes": 7,
+      "private": 1,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/netbox/plugins/navigation.py",
+      "name": "PluginMenuButton",
+      "line": 73,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 1,
+      "attributes": 6,
+      "private": 1,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/virtualization/graphql/types.py",
+      "name": "ClusterType",
+      "line": 57,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 5,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/vpn/graphql/types.py",
+      "name": "L2VPNTerminationType",
+      "line": 155,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "netbox",
+      "type": "web_app",
+      "path": "netbox/wireless/graphql/types.py",
+      "name": "WirelessLANType",
+      "line": 44,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 4,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "saleor",
+      "type": "web_app",
+      "path": "saleor/graphql/discount/types/discounts.py",
+      "name": "OrderDiscount",
+      "line": 54,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 2,
+      "attributes": 2,
+      "private": 0,
+      "accessors": 2,
+      "own_accessors": 0,
+      "public_methods": 2
+    },
+    {
+      "project": "saleor",
+      "type": "web_app",
+      "path": "saleor/graphql/payment/types.py",
+      "name": "CardPaymentMethodDetails",
+      "line": 497,
+      "nom": 5,
+      "wmc": 5,
+      "lcom4": 5,
+      "attributes": 6,
+      "private": 0,
+      "accessors": 5,
+      "own_accessors": 0,
+      "public_methods": 5
+    },
+    {
+      "project": "saleor",
+      "type": "web_app",
+      "path": "saleor/graphql/payment/types.py",
+      "name": "StoredPaymentMethod",
+      "line": 980,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 8,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "saleor",
+      "type": "web_app",
+      "path": "saleor/graphql/plugins/types.py",
+      "name": "Plugin",
+      "line": 46,
+      "nom": 4,
+      "wmc": 5,
+      "lcom4": 4,
+      "attributes": 5,
+      "private": 0,
+      "accessors": 3,
+      "own_accessors": 0,
+      "public_methods": 4
+    },
+    {
+      "project": "saleor",
+      "type": "web_app",
+      "path": "saleor/graphql/product/types/products.py",
+      "name": "PreorderData",
+      "line": 288,
+      "nom": 2,
+      "wmc": 2,
+      "lcom4": 2,
+      "attributes": 3,
+      "private": 0,
+      "accessors": 2,
+      "own_accessors": 0,
+      "public_methods": 2
+    },
+    {
+      "project": "saleor",
+      "type": "web_app",
+      "path": "saleor/graphql/shop/types.py",
+      "name": "RefundSettings",
+      "line": 94,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "saleor",
+      "type": "web_app",
+      "path": "saleor/graphql/shop/types.py",
+      "name": "ReturnSettings",
+      "line": 109,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 0,
+      "public_methods": 1
+    },
+    {
+      "project": "saleor",
+      "type": "web_app",
+      "path": "saleor/shipping/models.py",
+      "name": "ShippingMethodChannelListing",
+      "line": 299,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 9,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    },
+    {
+      "project": "mealie",
+      "type": "web_app",
+      "path": "mealie/services/openai/openai.py",
+      "name": "OpenAIImageExternal",
+      "line": 79,
+      "nom": 1,
+      "wmc": 1,
+      "lcom4": 1,
+      "attributes": 1,
+      "private": 0,
+      "accessors": 1,
+      "own_accessors": 1,
+      "public_methods": 1
+    }
+  ]
+}

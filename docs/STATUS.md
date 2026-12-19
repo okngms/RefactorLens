@@ -13,6 +13,12 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Faz A1 başladı: K19 taslağı ve `data_class` ölçümü (2026-12-19).** Ürün
+  kodu değişmedi. Önceden yazılan aday Y1 kendi ret koşuluna takıldı (yeni
+  32 sınıfta 10 isabet); yerine Y2 öneriliyor: erişimci, sınıfın kendi
+  attribute'unu döndürmeli. Korpusta eski kural 12, Y2 22 sınıf.
+  `experiments/hardening/data_class_gate.py`, elle kararlar
+  `data-class-verdicts.json`.
 - **Faz A0 bitti (2026-12-19).** 2.4.0 hazırlığı yayımlanmamış hale getirildi
   ve `rlens diff` tablo hatası düzeltildi.
   - `__version__` 2.3.0; `CHANGELOG.md` "Unreleased"; README durum notu,
@@ -1061,7 +1067,8 @@ iki katmanlı sağlam bir ürün (ölçüm temel, yapay zekâ üstte); önce Pyt
 bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
-**Sıradaki iş: Faz A1** — DAM ve CAM Python analizöründen çıkar; şema 4
+**Sıradaki iş: Faz A1'in kodu; önce kullanıcı K19'daki Y2 tanımını
+onaylamalı** (`docs/v2-tanim-kararlari.md` K19, taslak). Kapsam: DAM ve CAM Python analizöründen çıkar; şema 4
 bu işle başlar (`data_class` DAM'sız yeniden tanımlanır; ikisi prompt'tan,
 izinli tahmin metriklerinden ve rapordan çıkar; tanım kararı K19'dan devam).
 Ardından sırayla A2, A3 … A0 bitti (2026-12-19).

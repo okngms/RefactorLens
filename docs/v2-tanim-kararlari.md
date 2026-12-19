@@ -623,6 +623,99 @@ modül fonksiyonu kokusu (`experiments/hardening/self/scan-*.json`); hepsi
 
 **Etki.** Yok: kod ve şema değişmedi.
 
+## K19 — DAM ve CAM Python'dan çıkar; `data_class` DAM'sız tanımlanır; şema 4
+
+> **Durum: taslak, kullanıcı onayı bekliyor** (2026-12-19). DAM ve CAM'in
+> çıkması kullanıcı kararıdır (2026-11-16, `docs/urun-yol-haritasi.md`); yeni
+> `data_class` tanımı (**Y2**) öneridir. Ürün kodu henüz değişmedi. Y0, Y1 ve
+> ret koşulu ölçümden önce yazıldı; Y1 reddedildi, **Y2 ölçüm görüldükten
+> sonra** tanımlandı. Betik: `experiments/hardening/data_class_gate.py`.
+
+**Karar 1: DAM ve CAM çıkar.** `classes[].dam`, `dam_strict`, `cam` ve
+`cam_skipped_reason` alanları Python raporundan, `advise` ve `explain`
+prompt'larından, izinli tahmin metriklerinden, `verify` deltasından ve
+terminal tablosundan çıkar. CAM'e özgü `null` nedeni ve dipnotu da gider.
+`annotation_coverage` (K11) kalır; kendi başına bir ölçüdür.
+
+Gerekçe, daha önce ölçülmüş sayılarla: CAM sınıfların %15.9'unda bilgi
+taşıyor, gerisinde projenin annotation alışkanlığını gösteriyor (K7). DAM
+uygun 19 projenin 7'sinde sınıfları hiç ayırmıyor; yerine aranan EXP adayı da
+reddedildi (K12). K7 ikisini tutarken şema artışını, donmuş `prompts.py` ve
+`smells.py`'yi gerekçe göstermişti. Dondurma kalktı, şema zaten artıyor.
+**K7'nin ve K12'nin "kalır" kararları bu kararla geçersizdir**; ölçümleri
+geçerlidir.
+
+**İlk aday Y1 (ölçümden önce yazıldı, reddedildi).** DAM koşulu, "sınıfın en az
+bir kendi attribute'u var" koşuluyla değişir:
+
+| Koşul | Şema 3 | Şema 4 (Y1) |
+|---|---|---|
+| NOM ≤ 5 | var | aynı |
+| WMC ≤ NOM + 2 | var | aynı |
+| public metotların ≥ %70'i erişimci | var | aynı |
+| DAM ≥ 0.5 | var | **yok** |
+| en az bir kendi attribute'u | DAM `null` değilse örtük | **açık koşul** |
+
+Kendi attribute'u: `class_metrics.assigned_attributes` (sınıf düzeyi atama
+ya da annotation, `self.x = ...`, `__slots__`).
+
+Gerekçe: etiketin işi yüksek LCOM4'ü bağlama oturtmaktır. Bunu yaratan şey
+attribute başına bir erişimcidir; attribute'un `_` ile başlaması değil.
+Attribute koşulu kalır, çünkü verisi olmayan sınıf veri taşıyıcısı değildir.
+Koşulsuz hali (**Y0**) karşılaştırma için ölçülür.
+
+**Ret koşulu (ölçümden önce).** Y1'in yeni etiketlediği sınıflar elle okunur
+(40'tan çoksa tohumlu 40'lık örnek). Soru: sınıfın public metotları başlıca
+kendi tuttuğu değerleri mi dışarı veriyor? "Evet" payı %80'in altındaysa Y1
+reddedilir.
+
+**Karar 3: şema 4.** Alan kaldırmak ve `data_class`'ın anlamını değiştirmek
+`schema_version`'ı 3'ten 4'e çıkarır (`docs/04` §1). Faz A'nın sonraki işleri
+aynı yayımlanmamış şema 4'e girer, sürümü yeniden artırmaz. `verify` şema 3
+raporlarını reddeder; kullanıcı `before` raporunu yeniden üretir.
+
+**Ölçüm** (26 proje, 13 738 sınıf; `results/data-class-gate.json`). Eski kural
+26 projenin hepsinde envanterdeki `data_class` sayısını birebir veriyor.
+
+| Kural | Etiketli sınıf | library | cli | web_app | ml_research | LCOM4 ≥ 2 olan |
+|---|---:|---:|---:|---:|---:|---:|
+| Şema 3 (DAM ≥ 0.5) | 12 | 3 | 9 | 0 | 0 | 4 |
+| Y0 (yalnızca DAM'sız) | 45 | 6 | 11 | 28 | 0 | 14 |
+| Y1 (+ kendi attribute'u) | 44 | 5 | 11 | 28 | 0 | 13 |
+| **Y2 (erişimci kendi attribute'unu döndürür)** | **22** | 5 | 11 | 6 | 0 | 5 |
+
+**Y1 reddedildi.** Yeni etiketlediği 32 sınıfın tamamı okundu
+(`data-class-verdicts.json`); 10'u (%31) kendi verisini dışarı veriyor, koşul
+%80'di. Kalan 22'nin nedeni erişimci tanımının gevşekliği:
+
+- 7'si saleor'un graphene tipleri: `@staticmethod` içinde `return root.x`.
+  `interface._is_accessor` ilk parametreyi alıcı sayıyor, oysa statik metodun
+  alıcısı yok; okunan veri başka nesnenin.
+- 15'i netbox'ın strawberry tipleri: `def scope(self): return self.scope`.
+  Sınıf `scope` adında bir attribute tanımlamıyor.
+
+**Karar 2 (öneri): `data_class`'ın yeni tanımı Y2.** NOM ≤ 5 **ve**
+WMC ≤ NOM + 2 **ve** public metotların ≥ %70'i **kendi erişimcisi**: alıcısı
+olan (statik olmayan) ve gövdesi, sınıfın kendi tanımladığı bir attribute'u
+döndüren tek bir `return` olan metot. DAM koşulu kalkar; "en az bir
+attribute" koşulu tanımın içindedir, ayrıca yazılmaz.
+
+- `smells.data_class.min_dam` config anahtarı ve `dam` kanıt alanı kalkar;
+  yeni eşik ya da kanıt alanı eklenmez.
+- Eski kuralın 12 sınıfının hepsi etiketli kalır, 10 sınıf eklenir. Onunun
+  onu da yukarıdaki okumada "evet" idi.
+- Fikstürlerin altın değeri değişmez: `layered_project`'te yalnızca `Customer`
+  etiketli.
+
+**Sınırlar.** Y2 bu korpusa bakılarak tanımlandı; %100'lük isabet bağımsız bir
+doğrulama değildir. Okumayı Claude yaptı, insan etiketi yok. Etiket seyrek
+kalıyor (13 738 sınıfın 22'si) ve asıl işini, yani yüksek LCOM4'ü açıklamayı,
+yalnızca 5'inde yapıyor. Eski kuraldan gelen iki zayıf örnek sürüyor: awscli'nin
+`PromptToolkitKeyBindings` ve `LiveTailKeyBindings` sınıfları tek erişimcili,
+ama işleri iç içe fonksiyonlarda (WMC onları görmüyor; yol haritası A5).
+Üst sınıfta tanımlı bir attribute'u döndüren erişimci sayılmaz; kaç sınıfı
+etkilediği ayrıca ölçülmedi.
+
 ## Korpustaki etki
 
 26 projelik kalibrasyon korpusunda (13 738 sınıf, 39 485 fonksiyon+metot) şema

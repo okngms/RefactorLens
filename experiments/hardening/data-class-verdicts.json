@@ -1,0 +1,258 @@
+[
+  {
+    "project": "mealie",
+    "path": "mealie/services/openai/openai.py",
+    "name": "OpenAIImageExternal",
+    "line": 79,
+    "exposes_own_data": true,
+    "reason": "every public method returns an attribute the class itself assigns or declares"
+  },
+  {
+    "project": "mypy",
+    "path": "mypy/nodes.py",
+    "name": "RefExpr",
+    "line": 1805,
+    "exposes_own_data": true,
+    "reason": "every public method returns an attribute the class itself assigns or declares"
+  },
+  {
+    "project": "mypy",
+    "path": "mypy/nodes.py",
+    "name": "TypeVarLikeExpr",
+    "line": 2506,
+    "exposes_own_data": true,
+    "reason": "every public method returns an attribute the class itself assigns or declares"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/circuits/graphql/types.py",
+    "name": "CircuitTerminationType",
+    "line": 76,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/circuits/graphql/types.py",
+    "name": "CircuitGroupAssignmentType",
+    "line": 147,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/dcim/graphql/types.py",
+    "name": "CableTerminationType",
+    "line": 213,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/dcim/graphql/types.py",
+    "name": "InventoryItemTemplateType",
+    "line": 409,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/dcim/graphql/types.py",
+    "name": "MACAddressType",
+    "line": 533,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/dcim/graphql/types.py",
+    "name": "InventoryItemType",
+    "line": 605,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/dcim/graphql/types.py",
+    "name": "ModuleBayType",
+    "line": 738,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/ipam/graphql/types.py",
+    "name": "FHRPGroupAssignmentType",
+    "line": 136,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/ipam/graphql/types.py",
+    "name": "ServiceType",
+    "line": 305,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/ipam/graphql/types.py",
+    "name": "ServiceTemplateType",
+    "line": 343,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/ipam/graphql/types.py",
+    "name": "VLANType",
+    "line": 361,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/ipam/graphql/types.py",
+    "name": "VLANGroupType",
+    "line": 385,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/netbox/navigation/__init__.py",
+    "name": "MenuItemButton",
+    "line": 21,
+    "exposes_own_data": true,
+    "reason": "every public method returns an attribute the class itself assigns or declares"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/netbox/navigation/__init__.py",
+    "name": "MenuItem",
+    "line": 44,
+    "exposes_own_data": true,
+    "reason": "every public method returns an attribute the class itself assigns or declares"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/netbox/plugins/navigation.py",
+    "name": "PluginMenuItem",
+    "line": 31,
+    "exposes_own_data": true,
+    "reason": "every public method returns an attribute the class itself assigns or declares"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/netbox/plugins/navigation.py",
+    "name": "PluginMenuButton",
+    "line": 73,
+    "exposes_own_data": true,
+    "reason": "every public method returns an attribute the class itself assigns or declares"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/virtualization/graphql/types.py",
+    "name": "ClusterType",
+    "line": 57,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/vpn/graphql/types.py",
+    "name": "L2VPNTerminationType",
+    "line": 155,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "netbox",
+    "path": "netbox/wireless/graphql/types.py",
+    "name": "WirelessLANType",
+    "line": 44,
+    "exposes_own_data": false,
+    "reason": "returns self.<its own name>, which the class does not define; the value lives on the Django model"
+  },
+  {
+    "project": "pandas",
+    "path": "pandas/core/_numba/extensions.py",
+    "name": "IlocType",
+    "line": 523,
+    "exposes_own_data": true,
+    "reason": "every public method returns an attribute the class itself assigns or declares"
+  },
+  {
+    "project": "rich",
+    "path": "rich/progress.py",
+    "name": "RenderableColumn",
+    "line": 551,
+    "exposes_own_data": true,
+    "reason": "every public method returns an attribute the class itself assigns or declares"
+  },
+  {
+    "project": "saleor",
+    "path": "saleor/graphql/discount/types/discounts.py",
+    "name": "OrderDiscount",
+    "line": 54,
+    "exposes_own_data": false,
+    "reason": "staticmethod: returns an attribute of `root`, another object; the class holds schema fields"
+  },
+  {
+    "project": "saleor",
+    "path": "saleor/graphql/payment/types.py",
+    "name": "CardPaymentMethodDetails",
+    "line": 497,
+    "exposes_own_data": false,
+    "reason": "staticmethod: returns an attribute of `root`, another object; the class holds schema fields"
+  },
+  {
+    "project": "saleor",
+    "path": "saleor/graphql/payment/types.py",
+    "name": "StoredPaymentMethod",
+    "line": 980,
+    "exposes_own_data": false,
+    "reason": "staticmethod: returns an attribute of `root`, another object; the class holds schema fields"
+  },
+  {
+    "project": "saleor",
+    "path": "saleor/graphql/plugins/types.py",
+    "name": "Plugin",
+    "line": 46,
+    "exposes_own_data": false,
+    "reason": "staticmethod: returns an attribute of `root`, another object; the class holds schema fields"
+  },
+  {
+    "project": "saleor",
+    "path": "saleor/graphql/product/types/products.py",
+    "name": "PreorderData",
+    "line": 288,
+    "exposes_own_data": false,
+    "reason": "staticmethod: returns an attribute of `root`, another object; the class holds schema fields"
+  },
+  {
+    "project": "saleor",
+    "path": "saleor/graphql/shop/types.py",
+    "name": "RefundSettings",
+    "line": 94,
+    "exposes_own_data": false,
+    "reason": "staticmethod: returns an attribute of `root`, another object; the class holds schema fields"
+  },
+  {
+    "project": "saleor",
+    "path": "saleor/graphql/shop/types.py",
+    "name": "ReturnSettings",
+    "line": 109,
+    "exposes_own_data": false,
+    "reason": "staticmethod: returns an attribute of `root`, another object; the class holds schema fields"
+  },
+  {
+    "project": "saleor",
+    "path": "saleor/shipping/models.py",
+    "name": "ShippingMethodChannelListing",
+    "line": 299,
+    "exposes_own_data": true,
+    "reason": "every public method returns an attribute the class itself assigns or declares"
+  }
+]

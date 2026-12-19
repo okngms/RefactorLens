@@ -272,6 +272,7 @@ tests/
 ├── test_dynamic_opacity.py  K13: opaque site kinds, hooks, refutation rules, fixture gold values
 ├── test_duck_coupling.py   K14: pairs, rebinding forms, members, fixture gold values
 ├── test_hardening_unreported.py  Conditional units, duplicate identities, logic sets
+├── test_hardening_data_class_gate.py  Old data_class rule and candidates Y0-Y2 (K19)
 ├── test_module_cohesion.py  Module globals, components, exact expectation
 ├── test_entry_points.py    Entry point recognition; no too_many_params, no advice on params
 └── test_cli.py             Every command end to end, --format, one name per target
@@ -318,6 +319,9 @@ experiments/hardening/
 ├── duck-sample.json        30 parameter-attribute pairs drawn for the precision check
 ├── duck-verdicts.json      Per-pair verdicts with file, line and reason
 ├── unreported.py           Code no unit covers: conditional definitions, module-level code
+├── data_class_gate.py      data_class without DAM: old rule vs candidates on the corpus (K19)
+├── data-class-sample.json  Classes candidate Y1 newly labels, read by hand
+├── data-class-verdicts.json Per-class verdicts with the reason
 ├── module_cohesion.py      Module cohesion candidates and the importer-usage signal
 ├── module-cohesion.md      Pre-registration and result; both variants rejected (K16)
 ├── friction.md             Rough edges found using the tool on itself, each with a decision
@@ -343,6 +347,7 @@ experiments/hardening/
 ├── results/coverage.json, coverage-tables.md
 ├── results/threshold-candidates.json, threshold-candidates-tables.md
 ├── results/density-gate.json, density-gate-tables.md
+├── results/data-class-gate.json  Counts per rule, type and project
 ├── results/stateless-gate.json, stateless-gate-tables.md
 ├── results/god-class-strata.json  Strata of the sample
 ├── results/god-class-summary.json  Weighted precision and recall per gate
