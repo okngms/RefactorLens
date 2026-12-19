@@ -22,10 +22,11 @@ from pathlib import Path
 from compare_radon import HERE, PROJECTS_FILE, load_projects
 from corpus import PROJECT_TYPES, accuracy_set_mismatches, load_corpus, project_config
 from distribution import MIN_VALUES, median_of, percentile
+from retired_imports import _absolute_name, _Resolver
 
 from rlens.analysis.class_metrics import iter_module_classes
 from rlens.analysis.func_metrics import iter_module_functions
-from rlens.analysis.imports import _absolute_name, _Resolver, root_package_name
+from rlens.analysis.imports import root_package_name
 
 JSON_FILE = HERE / "results" / "module-cohesion.json"
 TABLES_FILE = HERE / "results" / "module-cohesion-tables.md"

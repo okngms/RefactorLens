@@ -145,14 +145,14 @@ class TestModuleMetrics:
             tmp_path,
             {
                 "a.py": "import b\n",
-                "b.py": "def f():\n    import a\n    return a\n",
+                "b.py": "import a\n",
             },
         )
         metrics = module_metrics(graph)
         assert metrics["a"].in_cycle is True
 
-    def test_weak_edges_can_be_excluded(self, tmp_path):
-        """Zayıf import hariç tutulunca döngü kaybolabilir."""
+    def test_a_deferred_import_does_not_make_a_cycle(self, tmp_path):
+        """`in_cycle` yalnızca kesin döngü (K21); Ca/Ce ertelenmiş import'u sayar."""
         graph = graph_from(
             tmp_path,
             {
@@ -160,7 +160,9 @@ class TestModuleMetrics:
                 "b.py": "def f():\n    import a\n    return a\n",
             },
         )
-        assert module_metrics(graph, include_weak=False)["a"].in_cycle is False
+        metrics = module_metrics(graph)["a"]
+        assert (metrics.in_cycle, metrics.ca, metrics.ce) == (False, 1, 1)
+        assert module_metrics(graph, include_weak=False)["a"].ca == 0
 
     def test_serialisation(self, tmp_path):
         graph = graph_from(tmp_path, {"a.py": "import b\n", "b.py": "x = 1\n"})

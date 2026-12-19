@@ -278,6 +278,13 @@ def render_report(report: ProjectReport, config: Config, console: Console) -> in
         console.print(
             f"[red]{len(blocking)} architecture violation(s)[/] — run `rlens arch` for details."
         )
+    if report.deferred_cycles:
+        count = len(report.deferred_cycles)
+        console.print(
+            f"[dim]· {count} deferred import {'cycle' if count == 1 else 'cycles'} "
+            f"(not {'a violation' if count == 1 else 'violations'}) — run `rlens arch` "
+            f"for the imports that close {'it' if count == 1 else 'them'}.[/dim]"
+        )
 
     _render_skipped(report, console)
 

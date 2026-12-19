@@ -126,6 +126,16 @@ def cycles(adjacency: dict[str, set[str]]) -> list[frozenset[str]]:
     return found
 
 
+def reachable(adjacency: dict[str, set[str]], start: str) -> set[str]:
+    """`start`'tan kenar yönünde ulaşılan modüller, kendisi dahil."""
+    seen, stack = {start}, [start]
+    while stack:
+        for target in adjacency.get(stack.pop(), set()) - seen:
+            seen.add(target)
+            stack.append(target)
+    return seen
+
+
 def condensation_depths(adjacency: dict[str, set[str]]) -> dict[str, int]:
     """Her modülün bağımlılık zincirindeki derinliği.
 
@@ -174,10 +184,15 @@ def condensation_depths(adjacency: dict[str, set[str]]) -> dict[str, int]:
 
 
 def module_metrics(graph: ImportGraph, *, include_weak: bool = True) -> dict[str, ModuleMetrics]:
-    """Her modül için Ca, Ce, instability ve derinlik."""
+    """Her modül için Ca, Ce, instability ve derinlik.
+
+    `in_cycle` her zaman kesin döngüyü (`LV-CYCLE`, yalnızca modül başı
+    import'lar) gösterir; diğerleri bütün import'ları sayar (K21).
+    """
     adjacency = graph.adjacency(include_weak=include_weak)
+    strict = graph.adjacency(include_weak=False)
     depths = condensation_depths(adjacency)
-    cyclic = {module for component in cycles(adjacency) for module in component}
+    cyclic = {module for component in cycles(strict) for module in component}
 
     result: dict[str, ModuleMetrics] = {}
     for module in graph.modules:

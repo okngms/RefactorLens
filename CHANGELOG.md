@@ -100,6 +100,22 @@ benchmark results are published.
 - The smell target of a module-level function is `module:function`, the name
   used everywhere else; it was `module.function`.
 
+- `LV-CYCLE` covers only cycles made of imports at module top level. A cycle
+  that closes through an import inside a function, under `TYPE_CHECKING`, in a
+  `__main__` block or behind another condition is reported apart in
+  `deferred_cycles` (scan and arch reports), with the file, line and kind of
+  every import that closes it; it is not a violation and does not affect
+  `--fail-on-violation`, the ratchet or prompts. `in_cycle` follows the same
+  rule. Ca, Ce and layer rules still count every import. On the 26-project
+  corpus: 42 cycles of 247 modules, and 39 deferred ones. A CI that failed on a
+  deferred cycle may now pass. **Arch schema is now 2.**
+- `verify` and `diff` report a `LV-CYCLE` that became a deferred cycle as
+  "deferred, not resolved" instead of gone or resolved.
+- Imports resolve by Python 3's rules, and a package gives the same edges
+  whether it is scanned from its own directory or its parent. Ca, Ce and
+  instability change in 1,912 of the 5,237 corpus modules. A package exposed
+  under a bare name at run time (awscli's `botocore`) loses its edges.
+
 ### Removed
 
 - DAM and CAM: the report fields `dam`, `dam_strict`, `cam` and
@@ -113,6 +129,11 @@ benchmark results are published.
 
 ### Fixed
 
+- A bare `import typing` inside a package was bound to that package's own
+  `typing.py`, and a relative import in an `__init__.py` was resolved one level
+  too high, so edges were lost or pointed at the wrong module. `from . import x`
+  in the scanned package's root was ignored, and imports of the root package
+  itself had no edge.
 - A reply with no text content (`content: null`, returned by an NVIDIA model
   on long prompts) crashed `advise` with a `TypeError`; it is now a provider
   error that describes the reply.

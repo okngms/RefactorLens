@@ -265,6 +265,8 @@ tests/
 ├── test_hardening_stateless_gate.py  Stateful graphs, R1-R4 rules, refutation conditions
 ├── test_hardening_god_class_sample.py  Stratified pick, blindness, verdict checks, weighting
 ├── test_stub_interfaces.py  K10: stub bodies, stub names, no god_class on interfaces
+├── test_import_cycles.py   Import resolution, firm and deferred cycles, scan-root independence (K21)
+├── test_import_fix_effect.py  The K21 before/after script on a hand-checked package
 ├── test_hardening_cycle_kinds.py  Import kinds, stricter name resolution, deferred cycles (K21)
 ├── test_hardening_signature_docs.py  The frozen schema 3 LOC and the before/after summary (K20)
 ├── test_retired_metrics.py  DAM and CAM, kept for the old measurements (K19)
@@ -324,7 +326,9 @@ experiments/hardening/
 ├── unreported.py           Code no unit covers: conditional definitions, module-level code
 ├── data_class_gate.py      data_class without DAM: old rule vs candidates on the corpus (K19)
 ├── cycle_kinds.py          Import cycles split into load-time and deferred, on the corpus (K21)
-├── stdlib_names.py         Fixed list of standard library names, Python 3.11-3.14 (K21)
+├── import_fix_effect.py    Ca/Ce, layer violations and DCC before and after K21's import rules
+├── retired_imports.py      Import resolution before K21; used only by these scripts
+├── stdlib_names.py         Fixed list of standard library names, for a rejected K21 variant
 ├── signature_docs.py       LOC with and without Doc("...") in signatures, on the corpus (K20)
 ├── data-class-sample.json  Classes candidate Y1 newly labels, read by hand
 ├── data-class-verdicts.json Per-class verdicts with the reason
@@ -356,6 +360,7 @@ experiments/hardening/
 ├── results/density-gate.json, density-gate-tables.md
 ├── results/data-class-gate.json  Counts per rule, type and project
 ├── results/cycle-kinds.json  Cycle counts per candidate, project and resolver
+├── results/import-fix-effect.json  Coupling, DCC and layer changes, per project
 ├── results/signature-docs.json  LOC before and after K20, per project
 ├── results/stateless-gate.json, stateless-gate-tables.md
 ├── results/god-class-strata.json  Strata of the sample

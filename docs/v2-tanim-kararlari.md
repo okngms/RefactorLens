@@ -794,15 +794,16 @@ incelenmedi.
 
 ## K21 — Döngüler: yükleme anında kapanan (kesin) ve ertelenmiş
 
-> **Durum: onaylandı (2026-12-19), kodlanmadı.** Karar 4 sabit liste şartıyla
-> onaylandı; Karar 5'i kullanıcı buldu, Karar 6'yı kullanıcı ekledi. Tek açık
-> nokta Karar 6'nın sonundaki istisna. Yol haritası A4. Betik: `experiments/hardening/cycle_kinds.py`, çıktı:
-> `results/cycle-kinds.json`. D1, D2 ve seçim kuralı ölçümden önce yazıldı;
-> `script` türü ve Karar 4-6 **ölçüm görüldükten sonra** eklendi.
+> **Durum: onaylandı ve uygulandı (2026-12-19).** Karar 5'i kullanıcı buldu,
+> Karar 6'yı ve Karar 4'ün istisnasız halini kullanıcı koydu. Yol haritası A4.
+> Betikler: `experiments/hardening/cycle_kinds.py` (çıktı
+> `results/cycle-kinds.json`) ve `import_fix_effect.py`
+> (`results/import-fix-effect.json`). D1, D2 ve seçim kuralı ölçümden önce
+> yazıldı; `script` türü ve Karar 4-6 **ölçüm görüldükten sonra** eklendi.
 
-**Soru.** Bugün `LV-CYCLE` bütün import'ları eşit sayar. Fonksiyon içindeki ya
+**Soru.** `LV-CYCLE` bütün import'ları eşit sayıyordu. Fonksiyon içindeki ya
 da `TYPE_CHECKING` altındaki import çoğunlukla döngüyü kırmak için oradadır;
-araç onu modül başı import'la aynı ağırlıkta, kesin ihlal olarak gösteriyor.
+araç onu modül başı import'la aynı ağırlıkta, kesin ihlal olarak gösteriyordu.
 
 **Karar 1: kesin döngü (D1).** `LV-CYCLE`, yalnızca modül gövdesinin en üst
 düzeyindeki import'larla oluşan döngüdür. Kesin ihlal olarak kalır ve
@@ -822,31 +823,40 @@ bulunabilir; o ayrıca `LV-CYCLE` olarak raporlanır.
   (pandas'ta tek döngüyü 186 import kapatıyor).
 
 **Karar 3: ertelemek çözmek değildir.** Modül başı import'u fonksiyona taşımak
-kesin döngüyü kaldırır ama bağımlılık durur. Bugünkü `verify` ve `diff` bunu
+kesin döngüyü kaldırır ama bağımlılık durur. Eski `verify` ve `diff` bunu
 "ihlal çözüldü" diye gösterirdi (Goodhart). Kaybolan bir `LV-CYCLE`'ın bütün
 üyeleri sonraki raporda tek bir ertelenmiş döngünün içindeyse "deferred, not
-resolved" diye ayrı gösterilir.
+resolved" diye ayrı gösterilir; `violations.removed` ve `fixed_findings`'te yer
+almaz.
 
 **Karar 4: paket içindeki modül önekinsiz import'a bağlanmaz.** Ölçüm bir hata
 gösterdi: flask'taki `import typing` `flask/typing.py`'ye, saleor'daki
-`from prices import Money` `saleor/core/prices.py`'ye kenar kuruyor. Mutlak
+`from prices import Money` `saleor/core/prices.py`'ye kenar kuruyordu. Mutlak
 import'ta iki eşleme kalkar:
 
 - **Sonek:** `json` → `pkg.json`, `pkg` bir paketse (`__init__.py` taşıyorsa).
   `src/` gibi paket olmayan köklerde sonek eşleşmesi aynen kalır.
-- **Standart kütüphane adı:** tarama kökünün kendisi paketse, `typing` gibi bir
-  ad kökteki aynı adlı modüle bağlanmaz. Ad listesi **sabittir**:
-  `sys.stdlib_module_names` Python sürümüne göre değişir, sonuç değişmemeli.
-  Liste desteklenen sürümlerin (3.11-3.14) birleşimidir; 3.12 ve 3.13'te
-  kaldırılan `distutils`, `cgi` gibi adlar içindedir
-  (`experiments/hardening/stdlib_names.py`, uygulamada pakete taşınır). Yeni bir
-  Python sürümü listeye elle eklenir.
+- **Kök paketken tam ad:** önekinsiz mutlak import, tarama kökü paket olsa da
+  kökteki aynı adlı modüle bağlanmaz (Python 3'ün mutlak import kuralı).
+  `flask/` taranırken `import typing` `flask/typing.py` değildir; kod kökün
+  modülünü ancak tam adıyla (`flask.typing`) ya da göreli import'la alır. Alt
+  paket kökünde de yalnızca tam zincir (`pandas.core.frame`) kırpılır, son
+  parça (`core.frame`) değil.
 
-Bu olmadan Karar 1 anlamını yitirir: pydantic, rich, flask, click ve redash'teki
-bugünkü modül başı döngülerin **tamamı** bu sahte kenarlardan oluşuyor.
+> **Kaldırılan istisna.** İlk taslak kök paketken yalnızca standart kütüphane
+> adlarını reddediyor, diğerlerini (`botocore`, `graphql`) bağlıyordu. Bu, Karar
+> 6'nın ilkesini bozuyordu: aynı paket üst klasörden taranınca awscli'de 473,
+> saleor'da 56 kenar farklıydı. Kullanıcı kararıyla istisna yok. Böylece
+> standart kütüphane listesine de gerek kalmadı: sonuç Python sürümünden liste
+> olmadan bağımsız. `stdlib_names.py` pakete **taşınmadı**; yalnızca K21
+> tablosunun ara sütunlarını yeniden üretmek için deney klasöründe duruyor.
 
-**Karar 5: göreli import tam ada çevrilir ve yalnızca tam eşleşir.** Bugünkü
-`_absolute_name` iki yerde yanlış:
+Karar 4 olmadan Karar 1 anlamını yitirir: pydantic, rich, flask, click ve
+redash'teki eski modül başı döngülerin **tamamı** bu sahte kenarlardan
+oluşuyordu.
+
+**Karar 5: göreli import tam ada çevrilir ve yalnızca tam eşleşir.** Eski
+`_absolute_name` iki yerde yanlıştı:
 
 - `__init__.py`'yi sıradan modül sayıp bir seviye fazla yukarı çıkıyor.
   `pkg/a/__init__.py`'deki `from .models import A`, `pkg.a.models` yerine
@@ -872,34 +882,31 @@ olmamalı. Bu kenar olmadan requests, fastapi, click, flask ve redash paket
 klasöründen taranınca 0, üst klasörden taranınca 1 kesin döngü gösteriyor.
 
 Betik bunu sınar (`scan_root_differences`): aynı dosyalar üst klasörden taranmış
-gibi adlandırılır, kenarlar (tür ve satırla) karşılaştırılır. Kökü paket olan 22
-projenin 20'sinde fark yok.
-
-> **Açık nokta: Karar 4'ün istisnası bu ilkeyi bozuyor.** Kök paketken
-> standart kütüphanede olmayan önekinsiz ad (`botocore`, `graphql`) kökteki aynı
-> adlı modüle bağlanıyor; üst klasörden taranınca bağlanmıyor. Fark awscli'de
-> 473, saleor'da 56 kenar. İstisna kalkarsa 22 projenin hepsinde fark sıfır
-> olur: saleor'un yanlış `graphql` kenarları gider, ama awscli'nin takma adla
-> kurduğu gerçek `botocore`/`s3transfer` kenarları da gider (468 modül çifti,
-> kesin döngüleri 7 / 23 → 5 / 18). Toplam kesin döngü 42 / 247 / 16 olur,
-> ertelenmiş değişmez, D1/D2 sonucu değişmez. **Kullanıcı kararı bekliyor**;
-> aşağıdaki sayılar istisna dururken.
+gibi adlandırılır, kenarlar (tür ve satırla) karşılaştırılır. **Kökü paket olan
+22 projenin 22'sinde fark sıfır**, hem betiğin kenarlarında hem ürünün
+grafiğinde. `tests/test_import_cycles.py` bunu üç yerde sabitler: kayıtlı ölçüm,
+korpus indirilmişse 22 projenin her biri ürünün bugünkü koduyla, ve korpussuz
+çalışan küçük bir paketin iki kökten `arch` çıktısı (kenar, kesin ve ertelenmiş
+döngü, Ca/Ce).
 
 **Değişmeyenler.** Ca, Ce, instability ve derinlik bütün import'ları saymaya
-devam eder (Karar 4-6 oradaki kenarları da değiştirir). Katman ihlalleri
-(`LV-DIR`, `LV-SKIP`) ertelenmiş import'ta da ihlaldir. `in_cycle` yalnızca kesin
+devam eder (Karar 4-6 oradaki kenarları da değiştirir, ölçümü aşağıda). Katman
+ihlalleri (`LV-DIR`, `LV-SKIP`) ertelenmiş import'ta da ihlaldir. `in_cycle` yalnızca kesin
 döngüyü gösterir. Scan şeması 4'te kalır, arch şeması 1 → 2 olur.
 
 **Etki (26 proje).** Hücreler döngü sayısı / modül sayısı / proje sayısı:
 
-| | Bugün | Karar 4 | Karar 4 + 5 | **Karar 4 + 5 + 6** |
-|---|---:|---:|---:|---:|
-| Bugünkü `LV-CYCLE` (bütün import'lar) | 53 / 1 037 / 22 | 54 / 957 / 22 | 62 / 1 582 / 22 | 59 / 2 609 / 24 |
-| **D1: kesin döngü** | 33 / 425 / 16 | 25 / 311 / 11 | 40 / 191 / 11 | **44 / 252 / 16** |
-| D2: kesin döngü | 34 / 428 / 16 | 26 / 313 / 12 | 41 / 193 / 12 | 45 / 254 / 16 |
-| **D1 ile ertelenmiş döngü** | 39 / 982 / 20 | 40 / 904 / 19 | 43 / 1 516 / 19 | **39 / 2 536 / 20** |
-| Kenar | 25 728 | 25 093 | 26 032 | 26 314 |
+| | Eski | Karar 4 (istisnalı) | + Karar 5 | + Karar 6 | **istisnasız (ürün)** |
+|---|---:|---:|---:|---:|---:|
+| Eski `LV-CYCLE` tanımı (bütün import'lar) | 53 / 1 037 / 22 | 54 / 957 / 22 | 62 / 1 582 / 22 | 59 / 2 609 / 24 | 57 / 2 604 / 24 |
+| **D1: kesin döngü** | 33 / 425 / 16 | 25 / 311 / 11 | 40 / 191 / 11 | 44 / 252 / 16 | **42 / 247 / 16** |
+| D2: kesin döngü | 34 / 428 / 16 | 26 / 313 / 12 | 41 / 193 / 12 | 45 / 254 / 16 | 43 / 249 / 16 |
+| **D1 ile ertelenmiş döngü** | 39 / 982 / 20 | 40 / 904 / 19 | 43 / 1 516 / 19 | 39 / 2 536 / 20 | **39 / 2 536 / 20** |
+| Kenar | 25 728 | 25 093 | 26 032 | 26 314 | 25 795 |
 
+- Betik, ürünün grafiğini ve ertelenmiş döngülerini her projede son sütunla
+  karşılaştırır ve fark varsa durur; 26 projede fark yok. "Eski" sütunu
+  dondurulmuş eski koddan (`experiments/hardening/retired_imports.py`).
 - Kullanıcının bağımsız ölçümü (40 / 191 / 11 ve 43 / 1 516 / 19) üçüncü
   sütunla aynı; kök kenarını bilerek dışarıda bırakmıştı.
 - Karar 4, 635 kenar siliyor, eklemiyor. 349'u saleor'da, 94'ü pydantic'te.
@@ -912,6 +919,9 @@ döngüyü gösterir. Scan şeması 4'te kalır, arch şeması 1 → 2 olur.
 - Karar 6, 282 kenar ekliyor. Kesin döngüsü olan projelere requests, fastapi,
   click, flask ve redash katılıyor; sqlalchemy'nin iki döngüsü (9 modül) tek
   döngüde birleşiyor (35 modül).
+- İstisnanın kalkması 519 kenar siliyor: awscli'de 468, saleor'da 51.
+  saleor'unkiler yanlış `graphql` kenarlarıydı; awscli'ninkiler gerçekti
+  (Maliyet).
 - Ertelenmiş modül sayısı yüksek: yt-dlp'nin ertelenmiş döngüleri 986 modül (Karar 6 olmadan
   53), saleor'unkiler 825. Bunlar ihlal değil bilgi; raporun asıl
   içeriği modül listesi değil kapatan import'lardır.
@@ -920,19 +930,33 @@ döngüyü gösterir. Scan şeması 4'te kalır, arch şeması 1 → 2 olur.
   kapatan en az bir import var. 39 döngünün 13'ü içinde kesin bir döngü de
   taşıyor.
 - Yol haritasındaki 53 / 1 037 ve 33 / 425 ilk sütunla aynı. "571 fonksiyon
-  içi import'un 220'si döngü gizliyor" yeniden üretilemedi: bugünkü ad
-  çözümüyle 626'da 276, Karar 4-6 ile 640'ta 307. Eski tanım bilinmiyor,
+  içi import'un 220'si döngü gizliyor" yeniden üretilemedi: eski ad
+  çözümüyle 626'da 276, ürünün çözümüyle 639'da 307. Eski tanım bilinmiyor,
   farkın nedeni incelenmedi.
-- Karar 4-6'nın Ca/Ce, katman ihlali ve DCC (Karar 4; takma ad çözümü aynı
-  çözücüyü kullanır) üzerindeki etkisi henüz ölçülmedi; kodla birlikte
-  ölçülecek. K16'nın betiği (`module_cohesion.py`) de hatalı `_absolute_name`'i
-  kullandı; sonucuna etkisi incelenmedi (`FUTURE.md`).
+
+**Ca/Ce, katman ve DCC etkisi** (eski ve yeni import çözümü, aynı kod):
+
+- **Ca/Ce:** 5 237 modülün 1 912'sinde (%36,5) en az biri değişti, 24 projede.
+  Ca 937 modülde arttı, 171'inde azaldı; Ce 437'de arttı, 633'te azaldı.
+  En büyük düşüşler sahte kenarlardan (pydantic `typing` Ca 55 → 0, saleor
+  `graphql.product.types.collections` Ca 125 → 2), en büyük artışlar kökün
+  `__init__`'inden (redash 0 → 68). awscli'de `botocore.exceptions` Ca 74 → 2
+  ise gerçek kayıptır (Maliyet). nanoGPT ve segment-anything'de değişiklik yok.
+- **Katman ihlali:** korpusta katman beyan eden proje yok, orada ölçülemez.
+  Beyanı olan iki yerde değişmedi: `examples/layered_project` 4 → 4, bu depo
+  12 → 12 (`LV-DIR` + `LV-SKIP`, kümeler aynı).
+- **DCC:** 13 738 sınıftan birinde değişti: awscli
+  `botocore.args:ClientArgsCreator` 10 → 9 (`EndpointResolverBuiltins as
+  EPRBuiltins` takma adı artık proje içi sayılmıyor). Uyarı eşiğinin aynı
+  tarafında kalıyor. Takma ad kararı toplam 6 adda değişti.
+- K16'nın betiği (`module_cohesion.py`) dondurulmuş eski çözücüyle çalışır,
+  sonucu değişmedi. Hatanın K16'nın kararına etkisi incelenmedi (`FUTURE.md`).
 
 **Reddedilen adaylar.**
 - **D2** (modül düzeyindeki `if`/`try` import'ları da kesin sayılsın). Çalışma
   zamanı açısından daha doğru, ama önceden yazılan kural en az 3 projede fark
-  istiyordu. Kural Karar 6'dan sonra yeniden uygulandı: fark yine yalnızca
-  click'te (`_compat` ↔ `_winconsole`, Windows'a özel dal), D1 seçildi. Bugünkü
+  istiyordu. Kural Karar 6'dan ve istisnanın kalkmasından sonra yeniden
+  uygulandı: fark yine yalnızca click'te (`_compat` ↔ `_winconsole`, Windows'a özel dal), D1 seçildi. Eski
   ad çözümüyle de 2 projede.
 - **`tentative: true` ile `violations`'ta bırakmak.** `tentative` katman
   atamasındaki belirsizliktir; ertelenmiş döngü belirsiz değil, farklı bir
@@ -944,12 +968,16 @@ döngüyü gösterir. Scan şeması 4'te kalır, arch şeması 1 → 2 olur.
 - Kendi dizininden betik olarak çalıştırılan dosyanın komşu modülünü önekinsiz
   import etmesi artık kenar kurmaz. Korpusta tek örnek: yolov5
   `log_dataset.py` → `wandb_utils`.
-- Tarama kökü paketse, standart kütüphanede olmayan bir üçüncü taraf adı
-  kökteki aynı adlı modüle hâlâ bağlanır (saleor `graphql`). Bunu da
-  kesmek awscli'nin gerçek `botocore` ve `s3transfer` kenarlarını silerdi:
-  awscli bu iki paketi takma adla önekinsiz sunuyor (Karar 6, açık nokta).
+- **awscli'nin `botocore`/`s3transfer` kenarları kaybolur.** awscli bu iki
+  paketi kendi içinde taşıyor ve takma adla önekinsiz sunuyor; kenarlar gerçekti.
+  468 modül çifti gider, kesin döngüleri 7 / 23'ten 5 / 18'e iner. `sys.modules` ya da
+  `sys.path` ile takma ad veren her projede aynı olur. Çözümü tahmin değil beyan:
+  `FUTURE.md` "takma ad beyanı".
+- Paket olmadığı halde kökünde `__init__.py` duran bir depo paket sayılır;
+  oradan önekinsiz import'lar kenar kurmaz. Korpusta kaç projede olduğu
+  ölçülmedi.
 - `from paket import altmodül` pakete de kenar kurar. Yalnızca
-  alt modül alan import'ların paket kenarı sayılmasa kesin döngü 44 yerine 29
+  alt modül alan import'ların paket kenarı sayılmasa kesin döngü 42 yerine 27
   olurdu. Paketin `__init__`'i gerçekten
   yüklendiği için kenar kalır.
 - 2.x kullanıcısının CI'ında bazı `LV-CYCLE` ihlalleri kalkar.
@@ -986,3 +1014,6 @@ projeyi yeni sürüme geçiren kullanıcı `before` raporunu yeni sürümle yeni
 | `classes[].public_interface.accessors` | ilk parametreden okuyan her tek satırlık metot | yalnızca kendi attribute'unu döndürenler | K19 |
 | `functions[].loc`, `methods[].loc` | imzadaki `Doc("...")` belgesi dahil | hariç | K20 |
 | `modules[].smells[].target` | `modül.fonk` | `modül:fonk` | K18 |
+| `violations[]` içinde `LV-CYCLE` | bütün import'larla oluşan döngü | yalnızca modül başı import'larla oluşan | K21 |
+| `deferred_cycles[]` | yok | ertelenmiş import'la kapanan döngüler ve kapatan import'lar | K21 |
+| `modules[].ca`, `ce`, `instability` | paket içi modül önekinsiz ada bağlanır, `__init__.py`'de göreli import bir seviye fazla çıkar | Python'un import kuralı | K21 |

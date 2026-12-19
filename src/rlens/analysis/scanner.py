@@ -159,6 +159,7 @@ def scan_project_with_sources(root: Path, config: Config, *, no_arch: bool = Fal
         skipped_files=[item.to_dict() for item in skipped],
         arch_enabled=architecture is not None,
         violations=architecture.violations if architecture else [],
+        deferred_cycles=architecture.deferred_cycles if architecture else [],
         arch_notes=architecture.notes if architecture else [],
     )
     return ScanResult(report=report, modules=modules, project_classes=project_classes)
@@ -175,6 +176,7 @@ class _ArchitectureContext:
     assignments: dict
     metrics: dict
     violations: list[dict]
+    deferred_cycles: list[dict]
     notes: list[str]
     violating_modules: set[str]
 
@@ -204,6 +206,7 @@ def _architecture_context(
         assignments=report.assignments,
         metrics=module_metrics(graph),
         violations=[v.to_dict() for v in report.violations],
+        deferred_cycles=[c.to_dict() for c in report.deferred_cycles],
         notes=notes + report.notes,
         violating_modules=violating,
     )

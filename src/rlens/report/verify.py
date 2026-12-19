@@ -102,6 +102,12 @@ def build_prediction_table(report: PredictionReport) -> Table | None:
     return table
 
 
+#: Kesin döngüden ertelenmişe düşen ihlal: "gone" değildir (K21 Karar 3).
+DEFERRED = "deferred, not resolved"
+
+_SET_STYLES = {"gone": "green", "new": "red", DEFERRED: "yellow"}
+
+
 def build_set_table(delta: ProjectDelta) -> Table | None:
     """Mimari ihlal ve koku farkı. İkisi de değişmediyse None."""
     rows: list[tuple[str, str, str]] = []
@@ -110,6 +116,7 @@ def build_set_table(delta: ProjectDelta) -> Table | None:
             rows.append((name, "gone", item))
         for item in change.added:
             rows.append((name, "new", item))
+    rows += [("violations", DEFERRED, item) for item in delta.deferred_not_resolved]
     if not rows:
         return None
 
@@ -118,7 +125,7 @@ def build_set_table(delta: ProjectDelta) -> Table | None:
     table.add_column("Change")
     table.add_column("Item", overflow="fold")
     for kind, change, item in rows:
-        style = "green" if change == "gone" else "red"
+        style = _SET_STYLES[change]
         table.add_row(kind, f"[{style}]{change}[/{style}]", item)
     return table
 
@@ -342,6 +349,7 @@ def verify_markdown(
         or delta.violations.added
         or delta.smells.removed
         or delta.smells.added
+        or delta.deferred_not_resolved
     ):
         lines += ["## Architecture and smells", ""]
         for name, change in (("Violations", delta.violations), ("Smells", delta.smells)):
@@ -349,6 +357,12 @@ def verify_markdown(
                 lines.append(f"- **{name} gone:** {', '.join(change.removed)}")
             if change.added:
                 lines.append(f"- **{name} new:** {', '.join(change.added)}")
+        if delta.deferred_not_resolved:
+            lines.append(
+                f"- **Violations deferred, not resolved:** "
+                f"{', '.join(delta.deferred_not_resolved)}. The import moved off module top "
+                f"level; the dependency is still there."
+            )
         lines.append("")
 
     if goodhart is not None and goodhart.any_suspicious:

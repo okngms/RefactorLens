@@ -21,8 +21,10 @@ Ayrım şema sırasına dayanır: `arch.scheme.layers` listesindeki komşuluk
 "bir adım" tanımını verir. Bu yüzden liste sırası anlamlıdır ve config
 doğrulaması bunu belgeler.
 
-* **LV-CYCLE** — import döngüsü. Yapısal bir gerçektir, katman güveninden
-  bağımsızdır, **asla `tentative` değildir.**
+* **LV-CYCLE** — modül başı import'larla oluşan döngü. Yapısal bir gerçektir,
+  katman güveninden bağımsızdır, **asla `tentative` değildir.** Fonksiyon,
+  `TYPE_CHECKING` ya da koşul içindeki import'la kapanan döngü ihlal değildir;
+  `deferred_cycles`'ta ayrı raporlanır (K21).
 * **LV-LEAK** — alt katman tipinin üst katmanın public imzasında görünmesi.
   Yalnızca annotation varsa tespit edilebilir; annotation'sız kodda sessiz
   kalır ve bu sınırlılık raporlanır.
@@ -41,8 +43,13 @@ import ast
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from rlens.analysis.graph import ModuleMetrics, cycles, module_metrics
-from rlens.analysis.imports import ImportGraph, build_import_graph, root_package_name
+from rlens.analysis.graph import ModuleMetrics, cycles, module_metrics, reachable
+from rlens.analysis.imports import (
+    DeferredImport,
+    ImportGraph,
+    build_import_graph,
+    root_package_name,
+)
 from rlens.analysis.model import ARCH_SCHEMA_VERSION
 from rlens.analysis.parser import ParsedModule, parse_project
 from rlens.config import ArchConfig, Config, SchemeConfig
@@ -140,12 +147,41 @@ class Violation:
         }
 
 
+@dataclass(frozen=True)
+class DeferredCycle:
+    """Ancak ertelenmiş import'lar da sayılınca oluşan döngü. İhlal değildir."""
+
+    members: tuple[str, ...]
+    closing_imports: tuple[DeferredImport, ...] = ()
+    """Modül başı import'ların kurduğu yolu tek başına kapatanlar; hiçbiri
+    tek başına kapatmıyorsa boştur."""
+
+    paths: dict[str, str] = field(default_factory=dict, compare=False)
+    """Kapatan import'ların dosyaları: modül → köke göre yol."""
+
+    def to_dict(self) -> dict:
+        return {
+            "members": list(self.members),
+            "closing_imports": [
+                {
+                    "source": item.source,
+                    "target": item.target,
+                    "path": self.paths.get(item.source, ""),
+                    "lineno": item.lineno,
+                    "kind": item.kind,
+                }
+                for item in self.closing_imports
+            ],
+        }
+
+
 @dataclass
 class ArchitectureReport:
     """Katman haritası, ihlaller ve tespitin sınırlılıkları."""
 
     assignments: dict[str, LayerAssignment] = field(default_factory=dict)
     violations: list[Violation] = field(default_factory=list)
+    deferred_cycles: list[DeferredCycle] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     """Neyin ölçülemediği. Sessiz kalmak yanıltıcı olurdu."""
 
@@ -307,11 +343,11 @@ def detect_edge_violations(
 def detect_cycles(graph: ImportGraph, assignments: dict[str, LayerAssignment]) -> list[Violation]:
     """`LV-CYCLE`. Yapısal bir gerçektir; katman bilgisine ihtiyaç duymaz.
 
-    Bu yüzden **asla `tentative` değildir** ve katmanı bilinmeyen modüllerde de
-    raporlanır.
+    Yalnızca modül başı import'lar sayılır (K21 Karar 1). **Asla `tentative`
+    değildir** ve katmanı bilinmeyen modüllerde de raporlanır.
     """
     found: list[Violation] = []
-    for component in cycles(graph.adjacency()):
+    for component in cycles(graph.adjacency(include_weak=False)):
         members = tuple(sorted(component))
         found.append(
             Violation(
@@ -323,6 +359,45 @@ def detect_cycles(graph: ImportGraph, assignments: dict[str, LayerAssignment]) -
                 detail=f"import cycle of {len(members)} modules: {' → '.join(members)}",
                 tentative=False,
                 members=members,
+            )
+        )
+    return found
+
+
+def detect_deferred_cycles(graph: ImportGraph, paths: dict[str, str]) -> list[DeferredCycle]:
+    """Aynı modül kümesiyle kesin döngü olmayan döngüler (K21 Karar 2).
+
+    `u → v` ertelenmiş import'u, modül başı import'larla `v`'den `u`'ya yol
+    varsa döngüyü kapatır. İki ucu aynı kesin döngüde olan import sayılmaz: o
+    döngüyü bu import kapatmıyor.
+    """
+    strict = graph.adjacency(include_weak=False)
+    firm = set(cycles(strict))
+    owner = {module: component for component in firm for module in component}
+    reach: dict[str, set[str]] = {}
+
+    def closes(item: DeferredImport) -> bool:
+        if item.source in owner and owner[item.source] is owner.get(item.target):
+            return False
+        if item.target not in reach:
+            reach[item.target] = reachable(strict, item.target)
+        return item.source in reach[item.target]
+
+    found: list[DeferredCycle] = []
+    for component in cycles(graph.adjacency()):
+        if component in firm:
+            continue
+        closing = tuple(
+            item
+            for item in graph.deferred_imports
+            if item.source in component and item.target in component and closes(item)
+        )
+        sources = {item.source for item in closing}
+        found.append(
+            DeferredCycle(
+                members=tuple(sorted(component)),
+                closing_imports=closing,
+                paths={module: path for module, path in paths.items() if module in sources},
             )
         )
     return found
@@ -466,6 +541,9 @@ def analyse(
 
     report.violations.extend(detect_edge_violations(graph, report.assignments, arch.scheme))
     report.violations.extend(detect_cycles(graph, report.assignments))
+    report.deferred_cycles = detect_deferred_cycles(
+        graph, {module.module: module.relative_path for module in modules}
+    )
     leaks, notes = detect_interface_leaks(modules, report.assignments, arch.scheme)
     report.violations.extend(leaks)
     report.notes.extend(notes)
@@ -510,6 +588,7 @@ class ArchitectureResult:
             ],
             "graph": self.graph.to_dict(),
             "violations": [v.to_dict() for v in self.report.violations],
+            "deferred_cycles": [c.to_dict() for c in self.report.deferred_cycles],
             "notes": list(self.report.notes),
             "skipped_files": list(self.skipped_files),
         }

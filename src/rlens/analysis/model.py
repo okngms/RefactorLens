@@ -33,15 +33,22 @@ from typing import Any
 #: `public_interface.accessors` ve `data_class` yalnızca sınıfın kendi
 #: attribute'unu döndüren metotları sayar; `data_class` DAM istemez. `loc`
 #: imzadaki `Doc("...")` belgesini saymaz (K20). Modül fonksiyonunun koku hedefi
-#: `modül:fonk` (K18; v3'te `modül.fonk`). Yayımlanmadı: yol haritası Faz A'nın
-#: sonraki değişiklikleri de 4'e girer, sayı artmaz.
+#: `modül:fonk` (K18; v3'te `modül.fonk`). `LV-CYCLE` yalnızca modül başı
+#: import'larla oluşan döngü, kalanı `deferred_cycles`'ta; import çözümü
+#: Python'un kuralıyla, Ca/Ce ve DCC'nin takma adları değişir (K21).
+#: Yayımlanmadı: yol haritası Faz A'nın sonraki değişiklikleri de 4'e girer,
+#: sayı artmaz.
 SCHEMA_VERSION = 4
 
 #: Mimari raporu formatı sürümü. Tarama ve öneri şemalarından **ayrıdır**:
 #: ihlal tespiti değişmeden metrik kuralları değişebilir, ya da tersi. Tek sayaç
 #: kullanılsaydı birinin değişmesi diğerinin geçmiş raporlarını gereksiz yere
 #: geçersiz kılardı.
-ARCH_SCHEMA_VERSION = 1
+#:
+#: v2 (K21): `LV-CYCLE` yalnızca modül başı import'larla oluşan döngü;
+#: `deferred_cycles` alanı eklendi; modül adları Python'un import kuralıyla
+#: çözülür, kenarlar ve Ca/Ce değişir.
+ARCH_SCHEMA_VERSION = 2
 
 #: Öneri raporu formatı sürümü. Taramadan **ayrıdır**: metrik kuralları
 #: değişmeden öneri formatı değişebilir, ya da tersi. Tek bir sayı kullanılsaydı
@@ -174,6 +181,9 @@ class ProjectReport:
 
     violations: list[dict] = field(default_factory=list)
     """Mimari ihlaller. `--no-arch` ile boş kalır."""
+
+    deferred_cycles: list[dict] = field(default_factory=list)
+    """Ertelenmiş import'la kapanan döngüler; ihlal değildir (K21)."""
 
     arch_notes: list[str] = field(default_factory=list)
     arch_enabled: bool = False

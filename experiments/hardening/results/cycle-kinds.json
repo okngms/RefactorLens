@@ -270,6 +270,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "top": 50,
@@ -525,6 +526,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "conditional": 1,
@@ -820,6 +822,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "conditional": 2,
@@ -1130,6 +1133,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "conditional": 5,
@@ -1421,6 +1425,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "conditional": 1,
@@ -1712,6 +1717,7 @@
         "root": null,
         "root_strict": null
       },
+      "product_scan_root_differences": null,
       "current": {
         "edges_by_kind": {
           "function": 1,
@@ -1967,6 +1973,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "conditional": 1,
@@ -2267,6 +2274,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "function": 4,
@@ -2557,6 +2565,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "function": 1,
@@ -2843,6 +2852,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "conditional": 3,
@@ -3138,6 +3148,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "function": 1,
@@ -3401,6 +3412,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "conditional": 2,
@@ -3693,6 +3705,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "function": 20,
@@ -3983,6 +3996,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "conditional": 2,
@@ -4278,6 +4292,7 @@
         "root": 473,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "function": 14,
@@ -4533,6 +4548,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "function": 1,
@@ -4793,6 +4809,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "conditional": 1,
@@ -5084,6 +5101,7 @@
         "root": null,
         "root_strict": null
       },
+      "product_scan_root_differences": null,
       "current": {
         "edges_by_kind": {
           "function": 116,
@@ -5374,6 +5392,7 @@
         "root": 56,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "conditional": 2,
@@ -5669,6 +5688,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "conditional": 4,
@@ -5950,6 +5970,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "function": 19,
@@ -6240,6 +6261,7 @@
         "root": null,
         "root_strict": null
       },
+      "product_scan_root_differences": null,
       "current": {
         "edges_by_kind": {
           "top": 3
@@ -6490,6 +6512,7 @@
         "root": null,
         "root_strict": null
       },
+      "product_scan_root_differences": null,
       "current": {
         "edges_by_kind": {
           "conditional": 5,
@@ -6775,6 +6798,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "function": 9,
@@ -7061,6 +7085,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "function": 2,
@@ -7351,6 +7376,7 @@
         "root": 0,
         "root_strict": 0
       },
+      "product_scan_root_differences": 0,
       "current": {
         "edges_by_kind": {
           "top": 23

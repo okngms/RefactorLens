@@ -116,6 +116,52 @@ def build_violation_table(result: ArchitectureResult, prefix: str = "") -> Table
     return table
 
 
+#: Terminalde döngü başına gösterilen modül ve kapatan import; tamamı JSON'da.
+MAX_CYCLE_ITEMS = 5
+
+_KIND_TEXT = {
+    "function": "inside a function",
+    "type_checking": "under TYPE_CHECKING",
+    "script": "under `if __name__ == ...`",
+    "conditional": "conditional",
+}
+
+
+def render_deferred_cycles(result: ArchitectureResult, console: Console, prefix: str = "") -> None:
+    """Ertelenmiş döngüler: ihlal değil bilgi (K21 Karar 2).
+
+    Asıl içerik modül listesi değil, döngüyü kapatan import'lardır.
+    """
+    found = result.report.deferred_cycles
+    if not found:
+        return
+    console.print()
+    console.print(f"[bold]Deferred import cycles: {len(found)}[/bold] [dim](not violations)[/dim]")
+    console.print(
+        "[dim]Closed only by imports that do not run at module top level; "
+        "the dependency is still there.[/dim]"
+    )
+    for cycle in found:
+        names = " ↔ ".join(_shorten(m, prefix) for m in cycle.members[:MAX_CYCLE_ITEMS])
+        hidden = len(cycle.members) - MAX_CYCLE_ITEMS
+        more = f" … and {hidden} more" if hidden > 0 else ""
+        console.print(
+            f"  {len(cycle.members)} modules: {names}{more}", markup=False, highlight=False
+        )
+        if not cycle.closing_imports:
+            console.print("    no single import closes it", highlight=False)
+        for item in cycle.closing_imports[:MAX_CYCLE_ITEMS]:
+            console.print(
+                f"    {cycle.paths.get(item.source, item.source)}:{item.lineno} imports "
+                f"{_shorten(item.target, prefix)} ({_KIND_TEXT[item.kind]})",
+                markup=False,
+                highlight=False,
+            )
+        hidden = len(cycle.closing_imports) - MAX_CYCLE_ITEMS
+        if hidden > 0:
+            console.print(f"    … and {hidden} more (see the JSON report)", highlight=False)
+
+
 def build_module_table(result: ArchitectureResult, prefix: str = "") -> Table:
     """Ca / Ce / instability / derinlik.
 
@@ -171,6 +217,8 @@ def render_architecture(result: ArchitectureResult, console: Console) -> int:
     else:
         console.print()
         console.print(violations)
+
+    render_deferred_cycles(result, console, prefix)
 
     console.print()
     console.print(build_module_table(result, prefix))

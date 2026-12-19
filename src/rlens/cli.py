@@ -1208,6 +1208,10 @@ def diff_command(
             console.print(f"  [yellow]+[/] {escape(item)}", highlight=False)
         for item in result.fixed_findings:
             console.print(f"  [green]-[/] {escape(item)}", highlight=False)
+        for item in result.deferred_findings:
+            console.print(
+                f"  [yellow]~[/] {escape(item)} (deferred, not resolved)", highlight=False
+            )
         for item in result.refactorings:
             console.print(
                 f"  {item.kind} {item.source} -> {item.target} ({item.confidence:.2f})",

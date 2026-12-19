@@ -121,8 +121,8 @@ class TestJsonReport:
         """Mimari şeması tarama şemasından bağımsız sürümlenir.
 
         v2'de tarama şeması 2'ye çıktı (katman, koku, arayüz alanları) ama
-        ihlal tespiti değişmedi; mimari şeması 1'de kaldı. Tek sayaç
-        kullanılsaydı geçmiş mimari raporları gereksiz yere geçersiz olurdu.
+        ihlal tespiti değişmedi; mimari şeması 1'de kaldı (2'ye K21 çıkardı).
+        Tek sayaç kullanılsaydı geçmiş mimari raporları gereksiz yere geçersiz olurdu.
         """
         payload = json.loads(write_arch(result, tmp_path).read_text(encoding="utf-8"))
         assert payload["schema_version"] == ARCH_SCHEMA_VERSION

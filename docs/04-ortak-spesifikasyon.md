@@ -146,8 +146,8 @@ kullanır (modül fonksiyonunun koku hedefi şema 3'te `modül.fonk` idi).
 **`--format`.** `scan` ve `arch` için `table|json`, `verify` için
 `table|json|markdown`. Yük, yazılan rapor dosyasıyla aynıdır; yeni alan yok.
 - **scan:** `{schema_version, project, generated_at, classes: [{qualname, module, layer?, layer_confidence?, metrics{…}, smells[]?, public_interface[]?, violations[]?}], functions: […], modules: [{path, layer?, layer_source?, layer_confidence?, ca, ce, instability}]?, summary{…}}`
-- **arch (v2+):** `{schema_version, scheme, modules[], classes[], graph{edges:[[from,to,weak]]}, violations:[{code, from, to, layers, confidence, tentative}]}`
-- **verify:** `{schema_version, before_ref, after_ref, classes:[{qualname, deltas{metric:{before,after,dir}}, outcome}], predictions:[{metric, predicted, actual, correct|unverifiable}], accuracy{arithmetic, structural, overall}, calibration{brier, buckets[]}?, behavior_gate{level, passed}?, interface_delta?, violation_deltas?, smell_deltas?, refactoring_type?}`
+- **arch (v2+):** `{schema_version, scheme, modules[], classes[], graph{edges:[[from,to,weak]]}, violations:[{code, from, to, layers, confidence, tentative}], deferred_cycles:[{members[], closing_imports:[{source, target, path, lineno, kind}]}]}`. Şema 2 (K21): `LV-CYCLE` ve `in_cycle` yalnızca modül başı import'larla; `kind` = `function|type_checking|script|conditional`. `deferred_cycles` scan şeması 4'te de aynı biçimde vardır.
+- **verify:** `{schema_version, before_ref, after_ref, classes:[{qualname, deltas{metric:{before,after,dir}}, outcome}], predictions:[{metric, predicted, actual, correct|unverifiable}], accuracy{arithmetic, structural, overall}, calibration{brier, buckets[]}?, behavior_gate{level, passed}?, interface_delta?, violation_deltas?, smell_deltas?, deferred_not_resolved[]?, refactoring_type?}`
 - **history (v4):** `{schema_version, points:[{ref, date, summary{…}, classes{…}}], lineage:{…}}`
 - Dil eklentileri (v4) `scan` ve `arch` şemasını üretir; `capabilities{metrics[], arch, interface, adaptations{metric: note}}` ekler.
 

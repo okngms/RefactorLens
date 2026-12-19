@@ -51,7 +51,7 @@ Varsayılan katmanlar (bağımlılık yönü üst → alt): `presentation → ap
 |---|---|---|
 | `LV-DIR` | Ters yön (domain → infrastructure) | iki uçtan biri inferred ve güven < 0.7 |
 | `LV-SKIP` | Katman atlama (presentation → infrastructure); `arch.allow_skip` ile kapatılabilir | aynı |
-| `LV-CYCLE` | Import döngüsü (SCC boyutu > 1) | hiçbir zaman (yapısal gerçek) |
+| `LV-CYCLE` | Modül başı import'larla oluşan döngü (SCC boyutu > 1); ertelenmiş import'la kapananlar ihlal değil, `deferred_cycles`'ta (K21) | hiçbir zaman (yapısal gerçek) |
 | `LV-LEAK` | Alt katman tipinin üst katmanın public imzasında görünmesi; yalnızca annotation varsa | aynı |
 `tentative` ihlaller `--fail-on-violation` kapsamına girmez.
 

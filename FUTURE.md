@@ -77,9 +77,19 @@ eklenmez; amaç fikri kaybetmemek ama kapsamı şişirmemektir.
 
 - **K16'yı düzeltilmiş import çözümüyle yeniden ölç.** Reddedilen modül
   kohezyonu adaylarının betiği (`experiments/hardening/module_cohesion.py`)
-  göreli import'ları `_absolute_name` ile çeviriyor; o fonksiyon
+  göreli import'ları eski `_absolute_name` ile çeviriyor (dondurulmuş hali
+  `retired_imports.py`'de); o fonksiyon
   `__init__.py`'de bir seviye fazla yukarı çıkıyor (K21 Karar 5). Hatanın K16'nın
   ret sonucunu etkileyip etkilemediği incelenmedi.
+
+- **Takma ad beyanı.** Bazı projeler içindeki bir paketi önekinsiz adla sunar
+  (awscli: `botocore` aslında `awscli.botocore`). K21'den beri bu import'lar
+  kenar kurmaz; awscli'de 468 modül çifti kayboluyor. Aday: `rlens.yaml`'da
+  `import_aliases` (ör. `botocore: awscli.botocore`). **Beyan tahminden önce
+  gelir**; araç takma adı kendisi tahmin etmez (`sys.modules` ve `sys.path`
+  oynamaları `ast`'ten güvenle okunamaz). Beyan edilen hedef taranan modüllerde
+  yoksa config hatası olmalı; DCC'nin takma ad çözümü de aynı beyanı
+  kullanmalı.
 
 - **Paralel ölçüm.** Sınıf/fonksiyon ölçümü proje-geneli sözlükler (sınıf
   adları, modül kümesi) kurulduktan sonra modül başına bağımsız; süreç

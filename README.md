@@ -141,7 +141,7 @@ layer rule.
 |---|---|---|
 | `LV-DIR` | back-call | an import against the direction the scheme allows |
 | `LV-SKIP` | skip-call | a layer reaches past its neighbour |
-| `LV-CYCLE` | cyclic | modules import each other in a cycle |
+| `LV-CYCLE` | cyclic | modules import each other in a cycle through imports at module top level |
 | `LV-LEAK` | leak | a public signature exposes a type from a lower layer (visible only where annotated) |
 
 The aliases follow the names used in the architecture-erosion literature
@@ -149,6 +149,20 @@ The aliases follow the names used in the architecture-erosion literature
 smell. RefactorLens reports Ca, Ce and instability per module but raises no
 unstable-dependency smell from them, and it does not detect hub-like
 dependencies.
+
+A cycle that only closes through an import inside a function, under
+`TYPE_CHECKING`, in an `if __name__ == "__main__"` block or behind another
+condition is not a violation. `arch` lists it apart as a *deferred import
+cycle*, with the file and line of the imports that close it, and it never fails
+CI. Deferring an import does not remove the dependency: when a `LV-CYCLE` turns
+into a deferred cycle, `verify` and `diff` say "deferred, not resolved" instead
+of counting it as fixed.
+
+Imports are resolved by Python 3's rules, so scanning a package from its own
+directory or from its parent gives the same edges. Two consequences: a file's
+bare `import json` is never your package's own `json.py`, and a vendored package
+exposed under a bare name at run time (through `sys.path` or `sys.modules`)
+gets no edges.
 
 The `Certainty` column separates `firm` from `tentative` violations; only firm
 ones count for `--fail-on-violation`. Today every violation is firm:

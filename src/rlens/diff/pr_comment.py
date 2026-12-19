@@ -71,6 +71,15 @@ def pr_comment(result: DiffResult) -> str:
             *_limited([f"- `{item}`" for item in result.fixed_findings]),
             "",
         ]
+    if result.deferred_findings:
+        lines += [
+            f"### Deferred, not resolved ({len(result.deferred_findings)})",
+            "",
+            "The cycle no longer closes at module top level, but the dependency is still there:",
+            "",
+            *_limited([f"- `{item}`" for item in result.deferred_findings]),
+            "",
+        ]
     if result.refactorings:
         rows = []
         for item in result.refactorings:

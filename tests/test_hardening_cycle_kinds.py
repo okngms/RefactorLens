@@ -18,9 +18,9 @@ from cycle_kinds import (  # noqa: E402
     relative_name,
     scan_root_differences,
 )
+from retired_imports import _Resolver  # noqa: E402
 from stdlib_names import STDLIB_NAMES  # noqa: E402
 
-from rlens.analysis.imports import _Resolver  # noqa: E402
 from rlens.analysis.parser import parse_project  # noqa: E402
 
 

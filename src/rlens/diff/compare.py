@@ -34,6 +34,9 @@ class DiffResult:
     refactorings: list[Detection] = field(default_factory=list)
     new_findings: list[str] = field(default_factory=list)
     fixed_findings: list[str] = field(default_factory=list)
+    deferred_findings: list[str] = field(default_factory=list)
+    """Artık modül başında kapanmayan ama çözülmemiş döngüler (K21 Karar 3)."""
+
     accepted_from: str = "base"
     """`baseline` ya da `base`: yeni bulgular neye göre yeni."""
 
@@ -54,6 +57,7 @@ class DiffResult:
             "accepted_from": self.accepted_from,
             "new_findings": list(self.new_findings),
             "fixed_findings": list(self.fixed_findings),
+            "deferred_findings": list(self.deferred_findings),
         }
 
 
@@ -84,6 +88,7 @@ def run_diff(
     delta = diff_reports(before, after)
     accepted = load_baseline(baseline) if baseline else findings(before, config)
     current = findings(after, config)
+    deferred = {f"violation {key}" for key in delta.deferred_not_resolved}
     return DiffResult(
         base=base,
         head=head,
@@ -93,6 +98,7 @@ def run_diff(
         goodhart=goodhart_module.detect(before, after, delta.entities),
         refactorings=refactorings,
         new_findings=sorted(current - accepted),
-        fixed_findings=sorted(findings(before, config) - current),
+        fixed_findings=sorted(findings(before, config) - current - deferred),
+        deferred_findings=sorted(deferred),
         accepted_from="baseline" if baseline else "base",
     )

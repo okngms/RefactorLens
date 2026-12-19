@@ -13,26 +13,27 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
-- **Faz A4: K21 onaylandı (2026-12-19), kodlanmadı.** Ürün kodu değişmedi.
-  Karar 5 ve 6 kullanıcının.
-  - `LV-CYCLE` yalnızca modül başı import'larla (korpusta 44 döngü, 252 modül,
-    16 proje); geri kalanı `violations` dışında ertelenmiş döngü (39 / 2 536 /
-    20), kapatan import'un dosya ve satırıyla. D1/D2 kuralı yeni sayılarla
-    tekrar uygulandı: D1.
-  - Karar 4: mutlak `import typing` paketin içindeki `typing.py`'ye
-    bağlanmaz (635 sahte kenar); standart kütüphane listesi sabit.
-  - Karar 5: göreli import Python'un kuralıyla tam ada çevrilir. Bugünkü
-    `_absolute_name` `__init__.py`'de bir seviye fazla çıkıyor (1 013 kayıp, 74
-    yanlış kenar). İlk ölçüm aynı fonksiyonu kullandığı için görmemişti.
-  - Karar 6: kökün kendi `__init__`'ine de kenar kurulur; sonuç tarama köküne
-    bağlı olmasın.
-  - **Kullanıcı kararı bekleyen nokta:** Karar 4'ün istisnası (kök paketken
-    `botocore`, `graphql` gibi adlar) Karar 6'nın ilkesini awscli ve saleor'da
-    bozuyor (K21 "Açık nokta").
-  - Açık: K16'nın betiği de aynı hatalı fonksiyonu kullandı (`FUTURE.md`).
-  - Yeni: `experiments/hardening/cycle_kinds.py`, `stdlib_names.py`,
-    `results/cycle-kinds.json`, `tests/test_hardening_cycle_kinds.py`.
-  - Dört kontrol yeşil: 2031 paket testi (10 atlandı), 91 fikstür testi.
+- **Faz A4 bitti (2026-12-19): kesin ve ertelenmiş döngü, import çözümü
+  (K21).** Arch şeması 2; scan şeması 4'te kaldı.
+  - `LV-CYCLE` yalnızca modül başı import'larla (korpusta 42 döngü, 247 modül,
+    16 proje). Kalanı `deferred_cycles`'ta (39 / 2 536 / 20), kapatan import'un
+    dosya, satır ve türüyle; CI'ı, ratchet'i ve prompt'ları etkilemez.
+  - Kesin döngü ertelenmişe düşünce `verify`, `diff` ve PR yorumu "deferred, not
+    resolved" der, çözülmüş saymaz.
+  - Import'lar Python 3'ün kuralıyla çözülür: önekinsiz ad paketin içindeki
+    modüle bağlanmaz (istisna yok, kullanıcı kararı), göreli import tam eşleşir,
+    kökün `__init__`'ine kenar kurulur. Standart kütüphane listesine gerek
+    kalmadı, ürüne girmedi.
+  - Tarama kökünden bağımsızlık testle sabit: 22/22 projede fark sıfır
+    (`tests/test_import_cycles.py`).
+  - Ölçülen etki: 5 237 modülün 1 912'sinde Ca ya da Ce değişti; DCC tek
+    sınıfta (10 → 9); katman ihlali fikstürde (4) ve bu depoda (12) aynı,
+    korpusta katman beyan eden proje yok.
+  - Maliyet: awscli'nin takma adla sunduğu `botocore`/`s3transfer` kenarları
+    (468 çift). `FUTURE.md` "takma ad beyanı".
+  - Yeni: `retired_imports.py` (eski çözücü, dondurulmuş), `import_fix_effect.py`.
+  - Dört kontrol yeşil: 2146 paket testi (10 atlandı), 91 fikstür testi.
+    Korpus indirilmemişse 22 test daha atlanır.
 - **Faz A3 bitti (2026-12-19): `Doc(...)` LOC'tan çıktı, koku hedefi
   `modül:fonk`.** Öneri maddesiydi, kullanıcı onayladı. İkisi de şema 4'te.
   - K20: imzadaki `Annotated[T, Doc("...")]` belgesi LOC'a girmez
@@ -1116,13 +1117,10 @@ iki katmanlı sağlam bir ürün (ölçüm temel, yapay zekâ üstte); önce Pyt
 bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
-**Sıradaki iş: Faz A4** — döngülerde ayrım: modül başı import'larla oluşan
-kesin döngü / yalnızca fonksiyon içi, koşullu ya da `TYPE_CHECKING` altındaki
-import'la kapanan döngü (bilgi düzeyi, dosya ve satırıyla). K21
-onaylandı; kullanıcı taslağı commit'leyince **kodlanır**. Kodda: aynı paket
-kendi klasöründen ve üst klasöründen taranınca aynı kenar ve döngüler (test);
-Ca/Ce, katman ihlali ve DCC etkisi korpusta ölçülür. Sonra A5 … A0–A3 bitti (2026-12-19). Scan şeması 4
-yayımlanmadı: A4 ve sonrası aynı şemaya girer, sayı artmaz.
+**Sıradaki iş: Faz A5** — iç içe fonksiyonların karmaşıklığı: CC'nin anlamı
+değişmez, dış fonksiyona "içtekilerle birlikte" ikinci bir değer eklenir; önce
+tanım kararı yazılır (K22). A0–A4 bitti (2026-12-19). Scan şeması 4
+yayımlanmadı: A5 ve sonrası aynı şemaya girer, sayı artmaz.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak
@@ -1205,6 +1203,11 @@ Deney protokolü: docs/v2-duzeltme-asama5.md. Metrik sınıfları:
 docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 
 ## Açık kararlar / bilinen sorunlar
+- **Windows'ta borulanan tablo çıktısı çökebiliyor** (2026-12-19'da görüldü, A4
+  öncesinden). `rlens arch ... | tail`, çıktı kodlaması cp1254 iken ihlal
+  tablosundaki `→` yüzünden `UnicodeEncodeError` veriyor;
+  `PYTHONIOENCODING=utf-8` ile çalışıyor. Düzeltilmedi; Faz B'nin ilk kullanım
+  işlerine aday.
 - **Sürüm numarası (kullanıcı kararı, Faz B'den önce).** Öneri 3.0.0: rapor
   şeması değişiyor ve iki metrik çıkıyor.
 - **`bench/results/` altında takip edilmeyen 6 sonuç JSON'u** (gpt-oss-120b ve

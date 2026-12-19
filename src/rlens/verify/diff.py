@@ -208,6 +208,13 @@ class ProjectDelta:
     violations: SetDelta = field(default_factory=SetDelta)
     """Mimari ihlal farkı. v1 raporlarında ihlal alanı yoktur ve boş kalır."""
 
+    deferred_not_resolved: tuple[str, ...] = ()
+    """Kaybolan ama üyeleri hâlâ ertelenmiş bir döngüde duran `LV-CYCLE`'lar.
+
+    Import'u fonksiyona taşımak bağımlılığı çözmez (K21 Karar 3); bunlar
+    `violations.removed`'da yer almaz.
+    """
+
     smells: SetDelta = field(default_factory=SetDelta)
 
     def by_name(self, qualified_name: str) -> EntityDelta | None:
@@ -236,6 +243,7 @@ class ProjectDelta:
             "incompatibility": self.incompatibility,
             "entities": [entity.to_dict() for entity in self.entities],
             "violations": self.violations.to_dict(),
+            "deferred_not_resolved": list(self.deferred_not_resolved),
             "smells": self.smells.to_dict(),
         }
 
@@ -256,6 +264,14 @@ def _violation_keys(report: dict) -> set[str]:
                 f"{violation['code']} {violation.get('source', '')} → {violation.get('target', '')}"
             )
     return keys
+
+
+def _deferred_not_resolved(before: dict, after: dict) -> tuple[str, ...]:
+    """Kesinlikten ertelenmişe düşmüş döngülerin ihlal kimlikleri."""
+    remaining = [set(cycle["members"]) for cycle in after.get("deferred_cycles", [])]
+    cyclic = [v for v in before.get("violations", []) if v.get("members")]
+    deferred = [v for v in cyclic if any(set(v["members"]) <= members for members in remaining)]
+    return tuple(sorted(_violation_keys({"violations": deferred}) - _violation_keys(after)))
 
 
 def _smell_keys(report: dict) -> set[str]:
@@ -360,13 +376,15 @@ def diff_reports(before: dict, after: dict) -> ProjectDelta:
             )
         )
 
+    deferred = _deferred_not_resolved(before, after)
     return ProjectDelta(
         before_generated_at=before.get("generated_at", ""),
         after_generated_at=after.get("generated_at", ""),
         comparable=incompatibility is None,
         incompatibility=incompatibility,
         entities=entities,
-        violations=_set_delta(_violation_keys(before), _violation_keys(after)),
+        violations=_set_delta(_violation_keys(before) - set(deferred), _violation_keys(after)),
+        deferred_not_resolved=deferred,
         smells=_set_delta(_smell_keys(before), _smell_keys(after)),
     )
 

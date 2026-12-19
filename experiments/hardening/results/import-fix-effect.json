@@ -1,0 +1,755 @@
+{
+  "modules": 5237,
+  "modules_changed": 1912,
+  "projects_changed": 24,
+  "ca_up": 937,
+  "ca_down": 171,
+  "ce_up": 437,
+  "ce_down": 633,
+  "classes": 13738,
+  "aliases_changed": 6,
+  "dcc_changed": 1,
+  "projects_with_layers": [],
+  "layered_fixture": {
+    "old": 4,
+    "new": 4,
+    "lost": [],
+    "gained": []
+  },
+  "projects": {
+    "requests": {
+      "modules": 18,
+      "ca": {
+        "up": 6,
+        "down": 0,
+        "largest": [
+          "__init__",
+          0,
+          3
+        ]
+      },
+      "ce": {
+        "up": 4,
+        "down": 0,
+        "largest": [
+          "utils",
+          6,
+          8
+        ]
+      },
+      "either_changed": 8,
+      "dcc": {
+        "classes": 44,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "httpx": {
+      "modules": 23,
+      "ca": {
+        "up": 1,
+        "down": 0,
+        "largest": [
+          "__init__",
+          0,
+          1
+        ]
+      },
+      "ce": {
+        "up": 1,
+        "down": 0,
+        "largest": [
+          "_transports.default",
+          6,
+          7
+        ]
+      },
+      "either_changed": 2,
+      "dcc": {
+        "classes": 85,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "rich": {
+      "modules": 78,
+      "ca": {
+        "up": 6,
+        "down": 3,
+        "largest": [
+          "__init__",
+          0,
+          20
+        ]
+      },
+      "ce": {
+        "up": 20,
+        "down": 5,
+        "largest": [
+          "table",
+          14,
+          17
+        ]
+      },
+      "either_changed": 31,
+      "dcc": {
+        "classes": 170,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "pydantic": {
+      "modules": 77,
+      "ca": {
+        "up": 1,
+        "down": 5,
+        "largest": [
+          "typing",
+          55,
+          0
+        ]
+      },
+      "ce": {
+        "up": 0,
+        "down": 50,
+        "largest": [
+          "type_adapter",
+          16,
+          13
+        ]
+      },
+      "either_changed": 54,
+      "dcc": {
+        "classes": 179,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "fastapi": {
+      "modules": 44,
+      "ca": {
+        "up": 1,
+        "down": 0,
+        "largest": [
+          "__init__",
+          0,
+          7
+        ]
+      },
+      "ce": {
+        "up": 7,
+        "down": 0,
+        "largest": [
+          "utils",
+          3,
+          4
+        ]
+      },
+      "either_changed": 8,
+      "dcc": {
+        "classes": 89,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "attrs": {
+      "modules": 19,
+      "ca": {
+        "up": 10,
+        "down": 0,
+        "largest": [
+          "attrs.validators",
+          0,
+          1
+        ]
+      },
+      "ce": {
+        "up": 2,
+        "down": 0,
+        "largest": [
+          "attrs",
+          2,
+          7
+        ]
+      },
+      "either_changed": 12,
+      "dcc": {
+        "classes": 33,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "click": {
+      "modules": 16,
+      "ca": {
+        "up": 4,
+        "down": 1,
+        "largest": [
+          "types",
+          7,
+          3
+        ]
+      },
+      "ce": {
+        "up": 2,
+        "down": 3,
+        "largest": [
+          "testing",
+          3,
+          6
+        ]
+      },
+      "either_changed": 9,
+      "dcc": {
+        "classes": 66,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "flask": {
+      "modules": 24,
+      "ca": {
+        "up": 2,
+        "down": 2,
+        "largest": [
+          "typing",
+          21,
+          6
+        ]
+      },
+      "ce": {
+        "up": 7,
+        "down": 13,
+        "largest": [
+          "json.provider",
+          3,
+          1
+        ]
+      },
+      "either_changed": 22,
+      "dcc": {
+        "classes": 46,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "sqlalchemy": {
+      "modules": 38,
+      "ca": {
+        "up": 18,
+        "down": 2,
+        "largest": [
+          "__init__",
+          0,
+          32
+        ]
+      },
+      "ce": {
+        "up": 32,
+        "down": 1,
+        "largest": [
+          "strategies",
+          10,
+          17
+        ]
+      },
+      "either_changed": 35,
+      "dcc": {
+        "classes": 256,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "pandas": {
+      "modules": 179,
+      "ca": {
+        "up": 1,
+        "down": 0,
+        "largest": [
+          "__init__",
+          0,
+          31
+        ]
+      },
+      "ce": {
+        "up": 31,
+        "down": 0,
+        "largest": [
+          "window.ewm",
+          14,
+          15
+        ]
+      },
+      "either_changed": 32,
+      "dcc": {
+        "classes": 246,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "black": {
+      "modules": 25,
+      "ca": {
+        "up": 1,
+        "down": 0,
+        "largest": [
+          "__init__",
+          0,
+          2
+        ]
+      },
+      "ce": {
+        "up": 2,
+        "down": 0,
+        "largest": [
+          "concurrency",
+          4,
+          5
+        ]
+      },
+      "either_changed": 3,
+      "dcc": {
+        "classes": 44,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "mypy": {
+      "modules": 132,
+      "ca": {
+        "up": 1,
+        "down": 3,
+        "largest": [
+          "__init__",
+          0,
+          29
+        ]
+      },
+      "ce": {
+        "up": 27,
+        "down": 11,
+        "largest": [
+          "ipc",
+          2,
+          0
+        ]
+      },
+      "either_changed": 41,
+      "dcc": {
+        "classes": 420,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "httpie": {
+      "modules": 78,
+      "ca": {
+        "up": 4,
+        "down": 1,
+        "largest": [
+          "__init__",
+          0,
+          6
+        ]
+      },
+      "ce": {
+        "up": 7,
+        "down": 2,
+        "largest": [
+          "cli.nested_json",
+          0,
+          3
+        ]
+      },
+      "either_changed": 14,
+      "dcc": {
+        "classes": 105,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "yt-dlp": {
+      "modules": 1045,
+      "ca": {
+        "up": 28,
+        "down": 6,
+        "largest": [
+          "extractor.abc",
+          9,
+          1
+        ]
+      },
+      "ce": {
+        "up": 10,
+        "down": 21,
+        "largest": [
+          "extractor.youtube",
+          0,
+          8
+        ]
+      },
+      "either_changed": 63,
+      "dcc": {
+        "classes": 2323,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "awscli": {
+      "modules": 426,
+      "ca": {
+        "up": 4,
+        "down": 85,
+        "largest": [
+          "botocore.exceptions",
+          74,
+          2
+        ]
+      },
+      "ce": {
+        "up": 8,
+        "down": 155,
+        "largest": [
+          "botocore.client",
+          22,
+          0
+        ]
+      },
+      "either_changed": 183,
+      "dcc": {
+        "classes": 1394,
+        "aliases_changed": 6,
+        "dcc_changed": [
+          [
+            "botocore.args:ClientArgsCreator",
+            10,
+            9
+          ]
+        ]
+      },
+      "layers": null
+    },
+    "pipx": {
+      "modules": 49,
+      "ca": {
+        "up": 1,
+        "down": 1,
+        "largest": [
+          "__init__",
+          0,
+          18
+        ]
+      },
+      "ce": {
+        "up": 18,
+        "down": 1,
+        "largest": [
+          "util",
+          4,
+          5
+        ]
+      },
+      "either_changed": 21,
+      "dcc": {
+        "classes": 91,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "healthchecks": {
+      "modules": 225,
+      "ca": {
+        "up": 0,
+        "down": 3,
+        "largest": [
+          "integrations.email",
+          6,
+          2
+        ]
+      },
+      "ce": {
+        "up": 0,
+        "down": 8,
+        "largest": [
+          "integrations.email.transport",
+          7,
+          6
+        ]
+      },
+      "either_changed": 11,
+      "dcc": {
+        "classes": 214,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "netbox": {
+      "modules": 777,
+      "ca": {
+        "up": 190,
+        "down": 32,
+        "largest": [
+          "core.dataclasses",
+          22,
+          1
+        ]
+      },
+      "ce": {
+        "up": 43,
+        "down": 29,
+        "largest": [
+          "dcim.tables",
+          0,
+          9
+        ]
+      },
+      "either_changed": 286,
+      "dcc": {
+        "classes": 4116,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "saleor": {
+      "modules": 1164,
+      "ca": {
+        "up": 397,
+        "down": 16,
+        "largest": [
+          "graphql.product.types.collections",
+          125,
+          2
+        ]
+      },
+      "ce": {
+        "up": 75,
+        "down": 275,
+        "largest": [
+          "graphql.discount.mutations",
+          0,
+          20
+        ]
+      },
+      "either_changed": 660,
+      "dcc": {
+        "classes": 2535,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "redash": {
+      "modules": 167,
+      "ca": {
+        "up": 7,
+        "down": 3,
+        "largest": [
+          "__init__",
+          0,
+          68
+        ]
+      },
+      "ce": {
+        "up": 64,
+        "down": 4,
+        "largest": [
+          "app",
+          9,
+          14
+        ]
+      },
+      "either_changed": 72,
+      "dcc": {
+        "classes": 247,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "mealie": {
+      "modules": 395,
+      "ca": {
+        "up": 209,
+        "down": 3,
+        "largest": [
+          "db.models._model_utils.datetime",
+          61,
+          13
+        ]
+      },
+      "ce": {
+        "up": 53,
+        "down": 48,
+        "largest": [
+          "schema.recipe",
+          0,
+          17
+        ]
+      },
+      "either_changed": 272,
+      "dcc": {
+        "classes": 662,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "nanogpt": {
+      "modules": 15,
+      "ca": {
+        "up": 0,
+        "down": 0,
+        "largest": [
+          "train",
+          0,
+          0
+        ]
+      },
+      "ce": {
+        "up": 0,
+        "down": 0,
+        "largest": [
+          "train",
+          1,
+          1
+        ]
+      },
+      "either_changed": 0,
+      "dcc": {
+        "classes": 6,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "yolov5": {
+      "modules": 53,
+      "ca": {
+        "up": 0,
+        "down": 3,
+        "largest": [
+          "utils.loggers.wandb",
+          3,
+          0
+        ]
+      },
+      "ce": {
+        "up": 0,
+        "down": 6,
+        "largest": [
+          "utils.loggers",
+          8,
+          6
+        ]
+      },
+      "either_changed": 8,
+      "dcc": {
+        "classes": 99,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "detectron2": {
+      "modules": 141,
+      "ca": {
+        "up": 44,
+        "down": 2,
+        "largest": [
+          "__init__",
+          0,
+          7
+        ]
+      },
+      "ce": {
+        "up": 23,
+        "down": 1,
+        "largest": [
+          "modeling.roi_heads",
+          1,
+          7
+        ]
+      },
+      "either_changed": 63,
+      "dcc": {
+        "classes": 213,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "whisper": {
+      "modules": 14,
+      "ca": {
+        "up": 1,
+        "down": 0,
+        "largest": [
+          "__init__",
+          0,
+          1
+        ]
+      },
+      "ce": {
+        "up": 1,
+        "down": 0,
+        "largest": [
+          "transcribe",
+          6,
+          7
+        ]
+      },
+      "either_changed": 2,
+      "dcc": {
+        "classes": 36,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    },
+    "segment-anything": {
+      "modules": 15,
+      "ca": {
+        "up": 0,
+        "down": 0,
+        "largest": [
+          "utils.transforms",
+          1,
+          1
+        ]
+      },
+      "ce": {
+        "up": 0,
+        "down": 0,
+        "largest": [
+          "utils.transforms",
+          0,
+          0
+        ]
+      },
+      "either_changed": 0,
+      "dcc": {
+        "classes": 19,
+        "aliases_changed": 0,
+        "dcc_changed": []
+      },
+      "layers": null
+    }
+  }
+}

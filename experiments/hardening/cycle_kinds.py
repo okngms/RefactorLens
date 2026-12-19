@@ -26,8 +26,10 @@ döngü olarak bulunmuyorsa. Onu doğrudan kapatan import: `u → v`, kesin kena
 `v`'den `u`'ya yol var.
 
 **Ad çözümü: beş varyant.** `current` ürünün bugünkü grafiği, `k4` Karar 4,
-`k5` Karar 4 + Karar 5, `root` ayrıca kökün kendi `__init__`'ine kenar (Karar 6,
-seçilen tanım), `root_strict` ayrıca kök paketken önekinsiz mutlak adı bağlamaz.
+`k5` Karar 4 + Karar 5, `root` ayrıca kökün kendi `__init__`'ine kenar (Karar
+6), `root_strict` ayrıca kök paketken önekinsiz mutlak adı bağlamaz. **Ürün
+`root_strict`'tir**; betik bunu her projede denetler. `current` ürünün K21'den
+önceki grafiğidir ve `retired_imports.py`'den kurulur.
 Karar 4 ilk ölçümde çıktı: bugünkü çözücü mutlak `import typing`'i proje
 paketinin içindeki `typing.py`'ye bağlıyor. `FixedResolver` iki
 eşlemeyi reddeder (yalnızca mutlak import'ta):
@@ -55,7 +57,7 @@ klasörden taranmış gibi adlandırır ve değişen kenarları sayar.
 
     python experiments/hardening/cycle_kinds.py
 
-Önce `corpus.py fetch`. Çıktı: `results/cycle-kinds.json`. Ürün kodu değişmez.
+Önce `corpus.py fetch`. Çıktı: `results/cycle-kinds.json`.
 """
 
 from __future__ import annotations
@@ -71,15 +73,12 @@ from pathlib import Path
 
 from compare_radon import HERE
 from corpus import INVENTORY_FILE, CorpusProject, load_corpus, project_config
+from retired_imports import _absolute_name, _Resolver
 from stdlib_names import STDLIB_NAMES
 
+from rlens.analysis.architecture import detect_deferred_cycles
 from rlens.analysis.graph import cycles
-from rlens.analysis.imports import (
-    _absolute_name,
-    _Resolver,
-    build_import_graph,
-    root_package_name,
-)
+from rlens.analysis.imports import build_import_graph, root_package_name
 from rlens.analysis.parser import ParsedModule
 
 RESULT_FILE = HERE / "results" / "cycle-kinds.json"
@@ -207,8 +206,8 @@ def project_edges(
 ) -> list[Edge]:
     """Her import için ayrı kenar, türüyle.
 
-    `exact_relative` kapalıyken kenarlar `build_import_graph`'inkilerle aynıdır:
-    göreli import'u ürünün `_absolute_name`'i çevirir, `plain` çözer. Açıkken
+    `exact_relative` kapalıyken eski kural geçerlidir: göreli import'u eski
+    `_absolute_name``  çevirir, `plain` çözer. Açıkken
     `relative_name` çevirir ve ad yalnızca tam eşleşir (Karar 5). `root_package`
     verilirse kök paketin import'u `ROOT_MODULE`'e kenar kurar (`root` varyantı).
     """
@@ -326,11 +325,20 @@ def measure(project: CorpusProject) -> tuple[str, dict]:
         ),
     }
 
-    # Sağlama: kenarlar ve `weak` ayrımı ürünün grafiğiyle aynı.
+    # Sağlama: seçilen varyant (`root_strict`) ürünün grafiğiyle ve döngüleriyle aynı,
+    # ürünün grafiği tarama köküne bağlı değil.
     product = build_import_graph(parsed, root_package=root)
-    ours = {(s, t, kind != "top") for s, t, kind, *_ in edges}
+    ours = {(s, t, kind != "top") for s, t, kind, *_ in variants["root_strict"]}
     if ours != {(e.source, e.target, e.weak) for e in product.edges}:
         raise RuntimeError(f"{project.name}: edges disagree with build_import_graph")
+    expected = deferred(names, variants["root_strict"], CANDIDATES["D1"])
+    found = detect_deferred_cycles(product, {})
+    closing = Counter(item.kind for cycle in found for item in cycle.closing_imports)
+    if (len(found), dict(closing)) != (expected["cycles"], expected["closing_imports"]):
+        raise RuntimeError(f"{project.name}: deferred cycles disagree with the product")
+    differences = product_scan_root_differences(parsed, package)
+    if differences:
+        raise RuntimeError(f"{project.name}: {differences} edges depend on the scan root")
 
     pairs = {name: {(e[0], e[1]) for e in group} for name, group in variants.items()}
     return project.name, {
@@ -346,8 +354,34 @@ def measure(project: CorpusProject) -> tuple[str, dict]:
             name: scan_root_differences(parsed, variants[name], package)
             for name in ("root", "root_strict")
         },
+        "product_scan_root_differences": differences,
         **{name: classify(names, group) for name, group in variants.items()},
     }
+
+
+def _above(modules: list[ParsedModule], package: str) -> list[ParsedModule]:
+    """Aynı dosyalar, bir üst klasörden taranmış gibi adlandırılmış."""
+    return [
+        replace(m, module=package if m.module == ROOT_MODULE else f"{package}.{m.module}")
+        for m in modules
+    ]
+
+
+def product_scan_root_differences(modules: list[ParsedModule], package: str | None) -> int | None:
+    """Ürünün grafiğinde tarama köküne bağlı kenar sayısı; kök paket değilse `None`."""
+    if package is None:
+        return None
+
+    def shape(graph, prefix: str) -> set[tuple]:
+        def full(name: str) -> str:
+            return name if not prefix else package if name == ROOT_MODULE else f"{prefix}{name}"
+
+        return {(full(e.source), full(e.target), e.weak, e.lineno) for e in graph.edges} | {
+            (full(d.source), full(d.target), d.kind, d.lineno) for d in graph.deferred_imports
+        }
+
+    own = shape(build_import_graph(modules, root_package=package), f"{package}.")
+    return len(own ^ shape(build_import_graph(_above(modules, package)), ""))
 
 
 def scan_root_differences(
@@ -360,7 +394,7 @@ def scan_root_differences(
     def above(name: str) -> str:
         return package if name == ROOT_MODULE else f"{package}.{name}"
 
-    moved = [replace(module, module=above(module.module)) for module in modules]
+    moved = _above(modules, package)
     names = tuple(module.module for module in moved)
     plain, fixed = _Resolver(names, None), FixedResolver(names, None, False)
     from_above = {e[:4] for e in project_edges(moved, plain, fixed, exact_relative=True)}

@@ -273,9 +273,11 @@ class TestImports:
         """`return None, "empty import target"` → None."""
         assert _Resolver(("a",)).resolve("") == (None, "empty import target")
 
-    def test_dotted_root_strips_its_last_part(self):
-        """`last == root` → `!=`: `pkg.core` kökünde `core.a` → `a`."""
-        assert _Resolver(("a",), root_package="pkg.core").resolve("core.a") == ("a", "")
+    def test_only_the_full_root_name_is_stripped(self):
+        """`pkg.core` kökünde `pkg.core.a` → `a`; `core.a` import edilemez (K21)."""
+        resolver = _Resolver(("__init__", "a"), root_package="pkg.core")
+        assert resolver.resolve("pkg.core.a") == ("a", "")
+        assert resolver.resolve("core.a") == (None, "not a project module")
 
     def test_partly_resolved_import_is_not_unresolved(self, tmp_path):
         """`resolved_any = True` → False."""
@@ -307,8 +309,8 @@ class TestInterface:
 
 
 def test_arch_schema_version_is_pinned():
-    """`ARCH_SCHEMA_VERSION = 1` → 2. Bir artış bilinçli olmalı (`docs/04` §1)."""
-    assert ARCH_SCHEMA_VERSION == 1
+    """Bir artış bilinçli olmalı (`docs/04` §1); 2, K21 ile geldi."""
+    assert ARCH_SCHEMA_VERSION == 2
 
 
 # --------------------------------------------------------------------------- #

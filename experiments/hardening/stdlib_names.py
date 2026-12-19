@@ -1,4 +1,7 @@
-"""Standart kütüphanenin üst düzey modül adları, sabit liste (K21 Karar 4).
+"""Standart kütüphanenin üst düzey modül adları, sabit liste.
+
+Ürün bunu **kullanmaz**: K21'in ilk taslağındaki istisna içindi, istisna
+kaldırıldı. `cycle_kinds.py`'nin ara varyantları yeniden üretilebilsin diye durur.
 
 `sys.stdlib_module_names` çalışan Python'a göre değişir; doğrudan kullanılsaydı
 aynı proje farklı sürümlerde farklı import grafiği verirdi. Liste desteklenen

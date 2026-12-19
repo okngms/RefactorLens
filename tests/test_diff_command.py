@@ -117,6 +117,41 @@ class TestRatchet:
         assert result.new_findings == []
 
 
+class TestDeferredCycle:
+    """Import'u fonksiyona taşımak döngüyü çözmez (K21 Karar 3)."""
+
+    @pytest.fixture
+    def repo(self, tmp_path):
+        root = make_repo(tmp_path)
+        config = root / "rlens.yaml"
+        text = config.read_text(encoding="utf-8") if config.exists() else ""
+        if "arch:" not in text:
+            config.write_text(text + "\narch:\n  enabled: true\n", encoding="utf-8")
+        (root / "app" / "one.py").write_text("from app import two\n", encoding="utf-8")
+        (root / "app" / "two.py").write_text("from app import one\n", encoding="utf-8")
+        git(root, "add", "-A")
+        git(root, "commit", "-qm", "cycle")
+        git(root, "tag", "v1")
+        (root / "app" / "two.py").write_text(
+            "def f():\n    from app import one\n    return one\n", encoding="utf-8"
+        )
+        git(root, "commit", "-qam", "defer")
+        return root
+
+    def test_it_is_not_a_fixed_finding(self, repo):
+        result = diff(repo)
+        assert result.deferred_findings == ["violation LV-CYCLE app.one ↔ app.two"]
+        assert not [f for f in result.fixed_findings if "LV-CYCLE" in f]
+        assert result.to_dict()["deferred_findings"] == result.deferred_findings
+        comment = pr_comment(result)
+        assert "### Deferred, not resolved (1)" in comment
+        assert "Resolved findings" not in comment
+
+    def test_the_table_says_so(self, repo):
+        output = runner.invoke(app, ["diff", "v1..HEAD", "--path", str(repo)]).output
+        assert "~ violation LV-CYCLE app.one ↔ app.two (deferred, not resolved)" in output
+
+
 class TestPrComment:
     def test_lists_what_a_reviewer_needs(self, repo):
         text = pr_comment(diff(repo))
