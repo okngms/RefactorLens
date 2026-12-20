@@ -129,6 +129,11 @@ benchmark results are published.
 
 ### Fixed
 
+- On Windows, output piped to another command or redirected to a file crashed
+  with `UnicodeEncodeError` when a table contained `→` (for example
+  `rlens arch . | more`). Redirected output is now UTF-8; an encoding set with
+  `PYTHONIOENCODING` is respected, and characters it lacks become `?`. A reader that
+  stops early (`rlens arch . | head`) no longer causes a traceback.
 - A bare `import typing` inside a package was bound to that package's own
   `typing.py`, and a relative import in an `__init__.py` was resolved one level
   too high, so edges were lost or pointed at the wrong module. `from . import x`

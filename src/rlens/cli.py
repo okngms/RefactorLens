@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import sys
 from dataclasses import replace
 from datetime import UTC, datetime
@@ -1477,9 +1478,46 @@ def _render_dry_run_summary(
         )
 
 
+def _make_output_safe(stream, encoding_chosen: bool) -> None:
+    """Yönlendirilmiş akışın kodlaması `→`, `↔`, `—` gibi karakterlerde çökmesin.
+
+    Windows'ta boruya ya da dosyaya giden çıktı yerel kodlamayı (cp1254) alır ve
+    tablolar `UnicodeEncodeError` ile yarıda kesilirdi. UTF-8 seçilir: `_emit`
+    JSON'u zaten öyle yazıyor. Kullanıcı kodlamayı kendisi seçtiyse
+    (`PYTHONIOENCODING`) seçimi korunur, taşıyamadığı karakter `?` olur.
+    """
+    encoding = (getattr(stream, "encoding", None) or "").lower().replace("_", "-")
+    if encoding in ("", "utf-8", "utf8") or not hasattr(stream, "reconfigure"):
+        return
+    if encoding_chosen:
+        stream.reconfigure(errors="replace")
+    else:
+        stream.reconfigure(encoding="utf-8")
+
+
+def _reader_is_gone() -> bool:
+    """Borunun okuyan ucu kapandı mı? Başarısız yazma tamponda kalır, yine patlar."""
+    try:
+        sys.stdout.flush()
+    except OSError:
+        return True
+    return False
+
+
 def main() -> None:
     """`rlens` konsol betiği giriş noktası."""
-    app()
+    for stream in (sys.stdout, sys.stderr):
+        _make_output_safe(stream, bool(os.environ.get("PYTHONIOENCODING")))
+    try:
+        app()
+    except OSError:
+        # `rlens arch . | head`: Windows kapanan boruyu `BrokenPipeError` değil
+        # EINVAL olarak bildirir, click ve rich tanımaz. Onların POSIX'te
+        # yaptığı gibi: sessizce, 1 ile çık.
+        if not _reader_is_gone():
+            raise
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        raise SystemExit(1) from None
 
 
 if __name__ == "__main__":  # pragma: no cover
