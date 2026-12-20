@@ -39,6 +39,7 @@ o alanda yarışılmaz, fikir alınır.
 | 2026-11-16 | Jupyter defterleri (`.ipynb`) kapsam dışı. Araç paket tarzı Python kodunu ölçer. |
 | 2026-11-16 | Python'da isimle çözümleme kalır (kilitli "yalnızca `ast`" kararı). Tip çıkarımı eki bekler. |
 | 2026-11-16 | Benzer araçlardan ölçüm tarafında fikir alınır; yapay zekâ katmanı kendimiz geliştirilir. |
+| 2026-12-20 | **İlk kararlı ürün sürümü 3.0.0'dır; o zamana kadar PyPI'a yeni sürüm çıkmaz.** 3.0.0, Faz A ve 2.4 komutlarıyla birlikte Faz B'de yayımlanır ve README ile CHANGELOG'da ilk kararlı ürün sürümü olarak tanıtılır. Eski sürümler silinmez (PyPI bir dosya adını silinse de yeniden kabul etmez; 1.0.0 zaten kullanıldı). |
 | 2026-12-19 | Kullanıcı planlamayı bu belgeye göre devretti. Bu belgedeki "karar verildi" maddelerinin bir kısmı Claude'un önerisidir ve kullanıcı tarafından tek tek onaylanmadı; aşağıda **(öneri)** ile işaretli. Kullanıcı istediği maddeyi "onay bekliyor"a çevirebilir. |
 
 ## Çalışma kuralları
@@ -89,9 +90,10 @@ anlaşılır bir hatayla reddediyor.
 ### Faz B — Yayın ve ilk kullanım · karar verildi
 
 - Faz A ile 2.4 komutları (`apply`, `chartests`, `loop`, `diff`, `baseline`,
-  Action) tek sürümde yayımlanır. **Sürüm numarası kullanıcı kararıdır**
-  (öneri: şema değiştiği ve iki metrik çıktığı için 3.0.0). Etiketi ve yayını
-  kullanıcı yapar.
+  Action) tek sürümde yayımlanır: **3.0.0, ilk kararlı ürün sürümü**
+  (kullanıcı kararı, 2026-12-20). O zamana kadar PyPI'a yeni sürüm çıkmaz.
+  README ve CHANGELOG 3.0.0'ı ilk kararlı ürün sürümü olarak tanıtır.
+  Etiketi ve yayını kullanıcı yapar.
 - README kullanıcıya göre yeniden yazılır: ne işe yarar, kurulum, ilk tarama,
   çıktının nasıl okunacağı; araştırma ayrıntıları ayrı belgeye taşınır.
 - `rlens scan .` çıktısının sonunda "sıradaki adım" yönlendirmesi.

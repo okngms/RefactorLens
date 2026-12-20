@@ -1,0 +1,1164 @@
+{
+  "thresholds": {
+    "cc": {
+      "warn": 10,
+      "critical": 20
+    },
+    "max_nesting": 4,
+    "long_method_loc": 40,
+    "wmc": 50
+  },
+  "total": {
+    "units": 39485,
+    "with_nested": 1435,
+    "nested_functions": 2202,
+    "d_differs": 1048,
+    "s_differs": 1435,
+    "warn": {
+      "cc": 2643,
+      "d": 2813,
+      "s": 2891
+    },
+    "critical": {
+      "cc": 613,
+      "d": 676,
+      "s": 702
+    },
+    "hidden": 170,
+    "hidden_critical": 63,
+    "hidden_to_critical": 29,
+    "hidden_flagged_by_nesting": 4,
+    "hidden_long": 117,
+    "hidden_unflagged": 166,
+    "hidden_single_nested_warn": 57,
+    "hidden_by_nested_count": {
+      "1": 79,
+      "2": 49,
+      "3": 18,
+      "4": 11,
+      "5": 2,
+      "6": 11
+    },
+    "nested_warn": 104,
+    "units_with_duplicate_nested_names": 37
+  },
+  "hidden_projects": 21,
+  "s_only_crossings": 78,
+  "wmc": {
+    "classes_changed": 411,
+    "warn_today": 305,
+    "warn_with_d": 317
+  },
+  "largest": [
+    {
+      "name": "YoutubeDL:YoutubeDL.build_format_selector",
+      "path": "YoutubeDL.py",
+      "lineno": 2342,
+      "cc": 3,
+      "d": 126,
+      "s": 144,
+      "nested": 18,
+      "nested_max": 31,
+      "nested_warn": 5,
+      "duplicate_names": 5,
+      "loc": 291,
+      "nesting": 1,
+      "project": "yt-dlp"
+    },
+    {
+      "name": "pretty:traverse",
+      "path": "pretty.py",
+      "lineno": 580,
+      "cc": 1,
+      "d": 62,
+      "s": 66,
+      "nested": 4,
+      "nested_max": 48,
+      "nested_warn": 1,
+      "duplicate_names": 0,
+      "loc": 254,
+      "nesting": 1,
+      "project": "rich"
+    },
+    {
+      "name": "extractor.common:InfoExtractor._json_ld",
+      "path": "extractor/common.py",
+      "lineno": 1608,
+      "cc": 3,
+      "d": 49,
+      "s": 55,
+      "nested": 6,
+      "nested_max": 25,
+      "nested_warn": 2,
+      "duplicate_names": 0,
+      "loc": 154,
+      "nesting": 1,
+      "project": "yt-dlp"
+    },
+    {
+      "name": "options:create_parser",
+      "path": "options.py",
+      "lineno": 247,
+      "cc": 8,
+      "d": 40,
+      "s": 48,
+      "nested": 8,
+      "nested_max": 11,
+      "nested_warn": 2,
+      "duplicate_names": 0,
+      "loc": 1723,
+      "nesting": 1,
+      "project": "yt-dlp"
+    },
+    {
+      "name": "attr._make:attrs",
+      "path": "attr/_make.py",
+      "lineno": 1245,
+      "cc": 5,
+      "d": 39,
+      "s": 40,
+      "nested": 1,
+      "nested_max": 35,
+      "nested_warn": 1,
+      "duplicate_names": 0,
+      "loc": 130,
+      "nesting": 1,
+      "project": "attrs"
+    },
+    {
+      "name": "YoutubeDL:YoutubeDL._match_entry",
+      "path": "YoutubeDL.py",
+      "lineno": 1577,
+      "cc": 8,
+      "d": 34,
+      "s": 35,
+      "nested": 1,
+      "nested_max": 27,
+      "nested_warn": 1,
+      "duplicate_names": 0,
+      "loc": 81,
+      "nesting": 2,
+      "project": "yt-dlp"
+    },
+    {
+      "name": "attributes:backref_listeners",
+      "path": "attributes.py",
+      "lineno": 2096,
+      "cc": 2,
+      "d": 32,
+      "s": 36,
+      "nested": 4,
+      "nested_max": 14,
+      "nested_warn": 2,
+      "duplicate_names": 0,
+      "loc": 171,
+      "nesting": 1,
+      "project": "sqlalchemy"
+    },
+    {
+      "name": "unitofwork:track_cascade_events",
+      "path": "unitofwork.py",
+      "lineno": 43,
+      "cc": 1,
+      "d": 31,
+      "s": 34,
+      "nested": 3,
+      "nested_max": 14,
+      "nested_warn": 2,
+      "duplicate_names": 0,
+      "loc": 81,
+      "nesting": 1,
+      "project": "sqlalchemy"
+    },
+    {
+      "name": "extractor.cda:CDAIE._web_extract",
+      "path": "extractor/cda.py",
+      "lineno": 221,
+      "cc": 8,
+      "d": 30,
+      "s": 32,
+      "nested": 2,
+      "nested_max": 18,
+      "nested_warn": 1,
+      "duplicate_names": 0,
+      "loc": 130,
+      "nesting": 2,
+      "project": "yt-dlp"
+    },
+    {
+      "name": "extractor.ruutu:RuutuIE._real_extract",
+      "path": "extractor/ruutu.py",
+      "lineno": 163,
+      "cc": 7,
+      "d": 30,
+      "s": 32,
+      "nested": 2,
+      "nested_max": 22,
+      "nested_warn": 1,
+      "duplicate_names": 0,
+      "loc": 90,
+      "nesting": 2,
+      "project": "yt-dlp"
+    }
+  ],
+  "sample": [
+    {
+      "name": "messages:MessageBuilder.report",
+      "path": "messages.py",
+      "lineno": 218,
+      "cc": 8,
+      "d": 11,
+      "s": 12,
+      "nested": 1,
+      "nested_max": 4,
+      "nested_warn": 0,
+      "duplicate_names": 0,
+      "loc": 43,
+      "nesting": 1,
+      "project": "mypy"
+    },
+    {
+      "name": "dataclasses:dataclass",
+      "path": "dataclasses.py",
+      "lineno": 98,
+      "cc": 3,
+      "d": 21,
+      "s": 23,
+      "nested": 2,
+      "nested_max": 12,
+      "nested_warn": 1,
+      "duplicate_names": 0,
+      "loc": 93,
+      "nesting": 1,
+      "project": "pydantic"
+    },
+    {
+      "name": "customizations.ecs.expressgateway.display_strategy:InteractiveDisplayStrategy._execute_async",
+      "path": "customizations/ecs/expressgateway/display_strategy.py",
+      "lineno": 78,
+      "cc": 9,
+      "d": 16,
+      "s": 18,
+      "nested": 2,
+      "nested_max": 7,
+      "nested_warn": 0,
+      "duplicate_names": 0,
+      "loc": 78,
+      "nesting": 3,
+      "project": "awscli"
+    },
+    {
+      "name": "extractor.soundcloud:SoundcloudPagedPlaylistBaseIE._entries",
+      "path": "extractor/soundcloud.py",
+      "lineno": 1015,
+      "cc": 9,
+      "d": 13,
+      "s": 14,
+      "nested": 1,
+      "nested_max": 5,
+      "nested_warn": 0,
+      "duplicate_names": 0,
+      "loc": 35,
+      "nesting": 4,
+      "project": "yt-dlp"
+    },
+    {
+      "name": "loading:_decorate_polymorphic_switch",
+      "path": "loading.py",
+      "lineno": 1436,
+      "cc": 4,
+      "d": 12,
+      "s": 14,
+      "nested": 2,
+      "nested_max": 6,
+      "nested_warn": 0,
+      "duplicate_names": 0,
+      "loc": 78,
+      "nesting": 1,
+      "project": "sqlalchemy"
+    },
+    {
+      "name": "internals.construction:_prep_ndarraylike",
+      "path": "internals/construction.py",
+      "lineno": 547,
+      "cc": 8,
+      "d": 10,
+      "s": 11,
+      "nested": 1,
+      "nested_max": 3,
+      "nested_warn": 0,
+      "duplicate_names": 0,
+      "loc": 19,
+      "nesting": 1,
+      "project": "pandas"
+    },
+    {
+      "name": "checker:TypeChecker.check_enum_new",
+      "path": "checker.py",
+      "lineno": 2693,
+      "cc": 8,
+      "d": 10,
+      "s": 11,
+      "nested": 1,
+      "nested_max": 3,
+      "nested_warn": 0,
+      "duplicate_names": 0,
+      "loc": 23,
+      "nesting": 2,
+      "project": "mypy"
+    },
+    {
+      "name": "postprocessor.sponsorblock:SponsorBlockPP._get_sponsor_chapters",
+      "path": "postprocessor/sponsorblock.py",
+      "lineno": 49,
+      "cc": 6,
+      "d": 15,
+      "s": 17,
+      "nested": 2,
+      "nested_max": 9,
+      "nested_warn": 0,
+      "duplicate_names": 0,
+      "loc": 34,
+      "nesting": 1,
+      "project": "yt-dlp"
+    },
+    {
+      "name": "graphql.checkout.dataloaders.checkout_infos:CheckoutLinesInfoByCheckoutTokenLoader.batch_load",
+      "path": "graphql/checkout/dataloaders/checkout_infos.py",
+      "lineno": 195,
+      "cc": 1,
+      "d": 22,
+      "s": 24,
+      "nested": 2,
+      "nested_max": 13,
+      "nested_warn": 2,
+      "duplicate_names": 0,
+      "loc": 147,
+      "nesting": 1,
+      "project": "saleor"
+    },
+    {
+      "name": "routing:get_request_handler",
+      "path": "routing.py",
+      "lineno": 217,
+      "cc": 3,
+      "d": 23,
+      "s": 24,
+      "nested": 1,
+      "nested_max": 21,
+      "nested_warn": 1,
+      "duplicate_names": 0,
+      "loc": 136,
+      "nesting": 1,
+      "project": "fastapi"
+    },
+    {
+      "name": "_internal._core_utils:simplify_schema_references",
+      "path": "_internal/_core_utils.py",
+      "lineno": 442,
+      "cc": 5,
+      "d": 25,
+      "s": 29,
+      "nested": 4,
+      "nested_max": 7,
+      "nested_warn": 0,
+      "duplicate_names": 0,
+      "loc": 86,
+      "nesting": 1,
+      "project": "pydantic"
+    },
+    {
+      "name": "pretty:traverse",
+      "path": "pretty.py",
+      "lineno": 580,
+      "cc": 1,
+      "d": 62,
+      "s": 66,
+      "nested": 4,
+      "nested_max": 48,
+      "nested_warn": 1,
+      "duplicate_names": 0,
+      "loc": 254,
+      "nesting": 1,
+      "project": "rich"
+    }
+  ],
+  "projects": {
+    "requests": {
+      "units": 176,
+      "with_nested": 4,
+      "nested_functions": 7,
+      "d_differs": 4,
+      "s_differs": 4,
+      "warn": {
+        "cc": 15,
+        "d": 16,
+        "s": 16
+      },
+      "critical": {
+        "cc": 1,
+        "d": 2,
+        "s": 2
+      },
+      "hidden": 1,
+      "hidden_critical": 1,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 0,
+      "hidden_unflagged": 1,
+      "hidden_single_nested_warn": 0,
+      "hidden_by_nested_count": {
+        "1": 1
+      },
+      "nested_warn": 0,
+      "units_with_duplicate_nested_names": 0
+    },
+    "httpx": {
+      "units": 309,
+      "with_nested": 4,
+      "nested_functions": 5,
+      "d_differs": 1,
+      "s_differs": 4,
+      "warn": {
+        "cc": 6,
+        "d": 7,
+        "s": 8
+      },
+      "critical": {
+        "cc": 1,
+        "d": 1,
+        "s": 1
+      },
+      "hidden": 1,
+      "hidden_critical": 0,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 1,
+      "hidden_unflagged": 1,
+      "hidden_single_nested_warn": 0,
+      "hidden_by_nested_count": {
+        "2": 1
+      },
+      "nested_warn": 0,
+      "units_with_duplicate_nested_names": 0
+    },
+    "rich": {
+      "units": 582,
+      "with_nested": 26,
+      "nested_functions": 45,
+      "d_differs": 19,
+      "s_differs": 26,
+      "warn": {
+        "cc": 40,
+        "d": 43,
+        "s": 45
+      },
+      "critical": {
+        "cc": 8,
+        "d": 11,
+        "s": 12
+      },
+      "hidden": 3,
+      "hidden_critical": 3,
+      "hidden_to_critical": 1,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 3,
+      "hidden_unflagged": 3,
+      "hidden_single_nested_warn": 1,
+      "hidden_by_nested_count": {
+        "2": 1,
+        "3": 1,
+        "4": 1
+      },
+      "nested_warn": 3,
+      "units_with_duplicate_nested_names": 0
+    },
+    "pydantic": {
+      "units": 756,
+      "with_nested": 42,
+      "nested_functions": 77,
+      "d_differs": 31,
+      "s_differs": 42,
+      "warn": {
+        "cc": 71,
+        "d": 79,
+        "s": 82
+      },
+      "critical": {
+        "cc": 17,
+        "d": 20,
+        "s": 20
+      },
+      "hidden": 8,
+      "hidden_critical": 3,
+      "hidden_to_critical": 3,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 5,
+      "hidden_unflagged": 8,
+      "hidden_single_nested_warn": 5,
+      "hidden_by_nested_count": {
+        "1": 3,
+        "2": 2,
+        "4": 2,
+        "6": 1
+      },
+      "nested_warn": 5,
+      "units_with_duplicate_nested_names": 2
+    },
+    "fastapi": {
+      "units": 134,
+      "with_nested": 15,
+      "nested_functions": 18,
+      "d_differs": 4,
+      "s_differs": 15,
+      "warn": {
+        "cc": 14,
+        "d": 15,
+        "s": 15
+      },
+      "critical": {
+        "cc": 6,
+        "d": 7,
+        "s": 7
+      },
+      "hidden": 1,
+      "hidden_critical": 1,
+      "hidden_to_critical": 1,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 1,
+      "hidden_unflagged": 1,
+      "hidden_single_nested_warn": 1,
+      "hidden_by_nested_count": {
+        "1": 1
+      },
+      "nested_warn": 1,
+      "units_with_duplicate_nested_names": 0
+    },
+    "attrs": {
+      "units": 117,
+      "with_nested": 19,
+      "nested_functions": 29,
+      "d_differs": 17,
+      "s_differs": 19,
+      "warn": {
+        "cc": 9,
+        "d": 14,
+        "s": 18
+      },
+      "critical": {
+        "cc": 3,
+        "d": 4,
+        "s": 4
+      },
+      "hidden": 5,
+      "hidden_critical": 1,
+      "hidden_to_critical": 1,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 2,
+      "hidden_unflagged": 5,
+      "hidden_single_nested_warn": 1,
+      "hidden_by_nested_count": {
+        "1": 2,
+        "2": 2,
+        "5": 1
+      },
+      "nested_warn": 1,
+      "units_with_duplicate_nested_names": 3
+    },
+    "click": {
+      "units": 354,
+      "with_nested": 23,
+      "nested_functions": 32,
+      "d_differs": 16,
+      "s_differs": 23,
+      "warn": {
+        "cc": 24,
+        "d": 27,
+        "s": 28
+      },
+      "critical": {
+        "cc": 3,
+        "d": 4,
+        "s": 5
+      },
+      "hidden": 3,
+      "hidden_critical": 1,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 2,
+      "hidden_unflagged": 3,
+      "hidden_single_nested_warn": 0,
+      "hidden_by_nested_count": {
+        "1": 2,
+        "4": 1
+      },
+      "nested_warn": 0,
+      "units_with_duplicate_nested_names": 1
+    },
+    "flask": {
+      "units": 290,
+      "with_nested": 24,
+      "nested_functions": 27,
+      "d_differs": 9,
+      "s_differs": 24,
+      "warn": {
+        "cc": 11,
+        "d": 11,
+        "s": 11
+      },
+      "critical": {
+        "cc": 1,
+        "d": 1,
+        "s": 1
+      },
+      "hidden": 0,
+      "hidden_critical": 0,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 0,
+      "hidden_unflagged": 0,
+      "hidden_single_nested_warn": 0,
+      "hidden_by_nested_count": {},
+      "nested_warn": 0,
+      "units_with_duplicate_nested_names": 1
+    },
+    "sqlalchemy": {
+      "units": 1673,
+      "with_nested": 104,
+      "nested_functions": 230,
+      "d_differs": 81,
+      "s_differs": 104,
+      "warn": {
+        "cc": 149,
+        "d": 171,
+        "s": 173
+      },
+      "critical": {
+        "cc": 35,
+        "d": 42,
+        "s": 47
+      },
+      "hidden": 22,
+      "hidden_critical": 7,
+      "hidden_to_critical": 5,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 20,
+      "hidden_unflagged": 22,
+      "hidden_single_nested_warn": 9,
+      "hidden_by_nested_count": {
+        "1": 7,
+        "2": 6,
+        "3": 2,
+        "4": 1,
+        "5": 1,
+        "6": 5
+      },
+      "nested_warn": 13,
+      "units_with_duplicate_nested_names": 11
+    },
+    "pandas": {
+      "units": 3996,
+      "with_nested": 174,
+      "nested_functions": 219,
+      "d_differs": 130,
+      "s_differs": 174,
+      "warn": {
+        "cc": 381,
+        "d": 398,
+        "s": 406
+      },
+      "critical": {
+        "cc": 88,
+        "d": 93,
+        "s": 96
+      },
+      "hidden": 17,
+      "hidden_critical": 5,
+      "hidden_to_critical": 3,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 9,
+      "hidden_unflagged": 17,
+      "hidden_single_nested_warn": 9,
+      "hidden_by_nested_count": {
+        "1": 14,
+        "3": 2,
+        "4": 1
+      },
+      "nested_warn": 9,
+      "units_with_duplicate_nested_names": 7
+    },
+    "black": {
+      "units": 363,
+      "with_nested": 12,
+      "nested_functions": 17,
+      "d_differs": 10,
+      "s_differs": 12,
+      "warn": {
+        "cc": 67,
+        "d": 68,
+        "s": 68
+      },
+      "critical": {
+        "cc": 22,
+        "d": 23,
+        "s": 25
+      },
+      "hidden": 1,
+      "hidden_critical": 1,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 0,
+      "hidden_unflagged": 1,
+      "hidden_single_nested_warn": 0,
+      "hidden_by_nested_count": {
+        "2": 1
+      },
+      "nested_warn": 0,
+      "units_with_duplicate_nested_names": 0
+    },
+    "mypy": {
+      "units": 4636,
+      "with_nested": 58,
+      "nested_functions": 89,
+      "d_differs": 41,
+      "s_differs": 58,
+      "warn": {
+        "cc": 537,
+        "d": 546,
+        "s": 549
+      },
+      "critical": {
+        "cc": 166,
+        "d": 174,
+        "s": 175
+      },
+      "hidden": 9,
+      "hidden_critical": 8,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 4,
+      "hidden_unflagged": 9,
+      "hidden_single_nested_warn": 1,
+      "hidden_by_nested_count": {
+        "1": 6,
+        "2": 3
+      },
+      "nested_warn": 2,
+      "units_with_duplicate_nested_names": 1
+    },
+    "httpie": {
+      "units": 375,
+      "with_nested": 14,
+      "nested_functions": 19,
+      "d_differs": 12,
+      "s_differs": 14,
+      "warn": {
+        "cc": 17,
+        "d": 19,
+        "s": 19
+      },
+      "critical": {
+        "cc": 4,
+        "d": 4,
+        "s": 4
+      },
+      "hidden": 2,
+      "hidden_critical": 0,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 2,
+      "hidden_unflagged": 2,
+      "hidden_single_nested_warn": 0,
+      "hidden_by_nested_count": {
+        "2": 1,
+        "3": 1
+      },
+      "nested_warn": 0,
+      "units_with_duplicate_nested_names": 0
+    },
+    "yt-dlp": {
+      "units": 4787,
+      "with_nested": 290,
+      "nested_functions": 510,
+      "d_differs": 226,
+      "s_differs": 290,
+      "warn": {
+        "cc": 498,
+        "d": 543,
+        "s": 560
+      },
+      "critical": {
+        "cc": 137,
+        "d": 159,
+        "s": 164
+      },
+      "hidden": 45,
+      "hidden_critical": 22,
+      "hidden_to_critical": 8,
+      "hidden_flagged_by_nesting": 3,
+      "hidden_long": 26,
+      "hidden_unflagged": 42,
+      "hidden_single_nested_warn": 13,
+      "hidden_by_nested_count": {
+        "1": 25,
+        "2": 13,
+        "3": 3,
+        "4": 1,
+        "6": 3
+      },
+      "nested_warn": 47,
+      "units_with_duplicate_nested_names": 7
+    },
+    "awscli": {
+      "units": 5587,
+      "with_nested": 56,
+      "nested_functions": 112,
+      "d_differs": 30,
+      "s_differs": 56,
+      "warn": {
+        "cc": 90,
+        "d": 93,
+        "s": 97
+      },
+      "critical": {
+        "cc": 8,
+        "d": 8,
+        "s": 10
+      },
+      "hidden": 3,
+      "hidden_critical": 0,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 1,
+      "hidden_long": 3,
+      "hidden_unflagged": 2,
+      "hidden_single_nested_warn": 0,
+      "hidden_by_nested_count": {
+        "2": 2,
+        "6": 1
+      },
+      "nested_warn": 0,
+      "units_with_duplicate_nested_names": 3
+    },
+    "pipx": {
+      "units": 567,
+      "with_nested": 3,
+      "nested_functions": 3,
+      "d_differs": 1,
+      "s_differs": 3,
+      "warn": {
+        "cc": 49,
+        "d": 49,
+        "s": 49
+      },
+      "critical": {
+        "cc": 3,
+        "d": 3,
+        "s": 3
+      },
+      "hidden": 0,
+      "hidden_critical": 0,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 0,
+      "hidden_unflagged": 0,
+      "hidden_single_nested_warn": 0,
+      "hidden_by_nested_count": {},
+      "nested_warn": 0,
+      "units_with_duplicate_nested_names": 0
+    },
+    "healthchecks": {
+      "units": 710,
+      "with_nested": 12,
+      "nested_functions": 15,
+      "d_differs": 11,
+      "s_differs": 12,
+      "warn": {
+        "cc": 26,
+        "d": 27,
+        "s": 28
+      },
+      "critical": {
+        "cc": 4,
+        "d": 5,
+        "s": 6
+      },
+      "hidden": 1,
+      "hidden_critical": 1,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 1,
+      "hidden_unflagged": 1,
+      "hidden_single_nested_warn": 1,
+      "hidden_by_nested_count": {
+        "2": 1
+      },
+      "nested_warn": 1,
+      "units_with_duplicate_nested_names": 0
+    },
+    "netbox": {
+      "units": 3151,
+      "with_nested": 31,
+      "nested_functions": 46,
+      "d_differs": 23,
+      "s_differs": 31,
+      "warn": {
+        "cc": 186,
+        "d": 188,
+        "s": 191
+      },
+      "critical": {
+        "cc": 37,
+        "d": 38,
+        "s": 38
+      },
+      "hidden": 2,
+      "hidden_critical": 1,
+      "hidden_to_critical": 1,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 1,
+      "hidden_unflagged": 2,
+      "hidden_single_nested_warn": 1,
+      "hidden_by_nested_count": {
+        "2": 1,
+        "3": 1
+      },
+      "nested_warn": 1,
+      "units_with_duplicate_nested_names": 0
+    },
+    "saleor": {
+      "units": 6622,
+      "with_nested": 402,
+      "nested_functions": 524,
+      "d_differs": 297,
+      "s_differs": 402,
+      "warn": {
+        "cc": 218,
+        "d": 249,
+        "s": 269
+      },
+      "critical": {
+        "cc": 22,
+        "d": 28,
+        "s": 31
+      },
+      "hidden": 31,
+      "hidden_critical": 6,
+      "hidden_to_critical": 6,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 30,
+      "hidden_unflagged": 31,
+      "hidden_single_nested_warn": 10,
+      "hidden_by_nested_count": {
+        "1": 10,
+        "2": 13,
+        "3": 5,
+        "4": 2,
+        "6": 1
+      },
+      "nested_warn": 13,
+      "units_with_duplicate_nested_names": 0
+    },
+    "redash": {
+      "units": 1346,
+      "with_nested": 18,
+      "nested_functions": 34,
+      "d_differs": 13,
+      "s_differs": 18,
+      "warn": {
+        "cc": 48,
+        "d": 49,
+        "s": 51
+      },
+      "critical": {
+        "cc": 3,
+        "d": 4,
+        "s": 4
+      },
+      "hidden": 1,
+      "hidden_critical": 1,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 0,
+      "hidden_unflagged": 1,
+      "hidden_single_nested_warn": 0,
+      "hidden_by_nested_count": {
+        "3": 1
+      },
+      "nested_warn": 1,
+      "units_with_duplicate_nested_names": 0
+    },
+    "mealie": {
+      "units": 1371,
+      "with_nested": 29,
+      "nested_functions": 39,
+      "d_differs": 16,
+      "s_differs": 29,
+      "warn": {
+        "cc": 66,
+        "d": 71,
+        "s": 72
+      },
+      "critical": {
+        "cc": 9,
+        "d": 9,
+        "s": 10
+      },
+      "hidden": 5,
+      "hidden_critical": 0,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 2,
+      "hidden_unflagged": 5,
+      "hidden_single_nested_warn": 1,
+      "hidden_by_nested_count": {
+        "1": 3,
+        "2": 1,
+        "3": 1
+      },
+      "nested_warn": 1,
+      "units_with_duplicate_nested_names": 0
+    },
+    "nanogpt": {
+      "units": 17,
+      "with_nested": 0,
+      "nested_functions": 0,
+      "d_differs": 0,
+      "s_differs": 0,
+      "warn": {
+        "cc": 2,
+        "d": 2,
+        "s": 2
+      },
+      "critical": {
+        "cc": 0,
+        "d": 0,
+        "s": 0
+      },
+      "hidden": 0,
+      "hidden_critical": 0,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 0,
+      "hidden_unflagged": 0,
+      "hidden_single_nested_warn": 0,
+      "hidden_by_nested_count": {},
+      "nested_warn": 0,
+      "units_with_duplicate_nested_names": 0
+    },
+    "yolov5": {
+      "units": 472,
+      "with_nested": 12,
+      "nested_functions": 14,
+      "d_differs": 8,
+      "s_differs": 12,
+      "warn": {
+        "cc": 54,
+        "d": 55,
+        "s": 56
+      },
+      "critical": {
+        "cc": 20,
+        "d": 20,
+        "s": 21
+      },
+      "hidden": 1,
+      "hidden_critical": 0,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 1,
+      "hidden_unflagged": 1,
+      "hidden_single_nested_warn": 1,
+      "hidden_by_nested_count": {
+        "1": 1
+      },
+      "nested_warn": 1,
+      "units_with_duplicate_nested_names": 0
+    },
+    "detectron2": {
+      "units": 901,
+      "with_nested": 53,
+      "nested_functions": 74,
+      "d_differs": 40,
+      "s_differs": 53,
+      "warn": {
+        "cc": 54,
+        "d": 62,
+        "s": 67
+      },
+      "critical": {
+        "cc": 11,
+        "d": 11,
+        "s": 11
+      },
+      "hidden": 8,
+      "hidden_critical": 0,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 4,
+      "hidden_unflagged": 8,
+      "hidden_single_nested_warn": 3,
+      "hidden_by_nested_count": {
+        "1": 4,
+        "2": 1,
+        "3": 1,
+        "4": 2
+      },
+      "nested_warn": 3,
+      "units_with_duplicate_nested_names": 1
+    },
+    "whisper": {
+      "units": 112,
+      "with_nested": 9,
+      "nested_functions": 16,
+      "d_differs": 8,
+      "s_differs": 9,
+      "warn": {
+        "cc": 10,
+        "d": 10,
+        "s": 10
+      },
+      "critical": {
+        "cc": 4,
+        "d": 5,
+        "s": 5
+      },
+      "hidden": 0,
+      "hidden_critical": 1,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 0,
+      "hidden_unflagged": 0,
+      "hidden_single_nested_warn": 0,
+      "hidden_by_nested_count": {},
+      "nested_warn": 2,
+      "units_with_duplicate_nested_names": 0
+    },
+    "segment-anything": {
+      "units": 81,
+      "with_nested": 1,
+      "nested_functions": 1,
+      "d_differs": 0,
+      "s_differs": 1,
+      "warn": {
+        "cc": 1,
+        "d": 1,
+        "s": 1
+      },
+      "critical": {
+        "cc": 0,
+        "d": 0,
+        "s": 0
+      },
+      "hidden": 0,
+      "hidden_critical": 0,
+      "hidden_to_critical": 0,
+      "hidden_flagged_by_nesting": 0,
+      "hidden_long": 0,
+      "hidden_unflagged": 0,
+      "hidden_single_nested_warn": 0,
+      "hidden_by_nested_count": {},
+      "nested_warn": 0,
+      "units_with_duplicate_nested_names": 0
+    }
+  }
+}

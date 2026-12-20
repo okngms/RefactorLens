@@ -982,6 +982,95 @@ döngüyü gösterir. Scan şeması 4'te kalır, arch şeması 1 → 2 olur.
   yüklendiği için kenar kalır.
 - 2.x kullanıcısının CI'ında bazı `LV-CYCLE` ihlalleri kalkar.
 
+## K22 — CC: iç içe fonksiyonların karmaşıklığı ikinci bir değerle gösterilir
+
+> **Durum: taslak (2026-12-20), onay bekliyor, kodlanmadı.** Yol haritası A5.
+> Betik: `experiments/hardening/nested_complexity.py`, çıktı:
+> `results/nested-complexity.json`. Adaylar D ve S ile seçim gerekçesi ölçümden
+> önce yazıldı; Karar 3 ve 4 **ölçüm görüldükten sonra** yazıldı.
+
+**Soru.** CC iç içe tanımlara inmez: bir kapatma barındıran fonksiyon, kendi
+mantığı basitse basit görünmelidir. Bedeli, dalları iç fonksiyonlarda duran
+fonksiyonun hiç uyarı almaması: yt-dlp `build_format_selector` CC 3, içindeki 18
+fonksiyonla 126. Ayrıca dalları iç fonksiyona taşımak CC'yi düşürür ve `verify`
+bunu "improved" sayar; kod sadeleşmemiştir (Goodhart).
+
+**Karar 1: CC'nin anlamı değişmez, ikinci bir değer eklenir (aday D).**
+`cyclomatic_complexity_with_nested` = 1 + fonksiyonun ve gövdesindeki, her
+derinlikteki fonksiyonların (içteki sınıfların metotları dahil) bütün karar
+noktaları. Sayma kuralı CC'ninkidir: yalnızca gövde, dekoratör ve varsayılan
+değer sayılmaz. İç fonksiyonun kendi `+1`'i **eklenmez**. İki sonucu var:
+
+- Kodu iç fonksiyona taşımak D'yi değiştirmez; CC düşüp D aynı kalıyorsa dal
+  azalmamış, yer değiştirmiştir.
+- Dalı olmayan kapatma (sıradan dekoratör) D'yi artırmaz: D = CC.
+
+Alan her fonksiyon ve metotta vardır, iç fonksiyon yoksa CC'ye eşittir. `null`
+olmaz. Terminalde `CC+`.
+
+**Karar 2: değişmeyenler.** WMC, `long_method`, `god_class`, CC eşikleri,
+`advise` hedef seçimi, prompt'lar, izinli tahmin metrikleri ve ratchet CC'yi
+kullanmaya devam eder. Alan eklendiği için scan şeması 4'te kalır.
+
+**Karar 3: eşiksiz, ama görünür.** Yeni değer uyarı ya da koku üretmez ve CI'ı
+kırmaz: 10 / 20 eşikleri CC için kalibre edildi, D için değil. Ama yalnızca
+JSON'a yazmak sorunu çözmez, çünkü terminal tablosu yalnızca eşiği aşanları
+gösterir ve bu fonksiyonlar orada yoktur. `scan` bu yüzden ayrı bir bilgi bölümü
+basar: CC'si uyarı sınırının altında, `CC+`'sı üstünde olan fonksiyonlar, `CC+`'ya
+göre ilk beşi ve kalanın sayısı. "over threshold" sayısına girmez.
+
+**Karar 4: taşımak azaltmak değildir.** `verify` ve `diff`'te CC düşmüş ama
+`CC+` düşmemişse fark satırına "moved into nested functions, not reduced" notu
+eklenir. Verdict ve tahmin puanlaması değişmez: "CC down" tahmini yine
+tutmuştur, çünkü CC gerçekten düştü.
+
+**Ölçüm (26 proje, 39 485 fonksiyon ve metot).**
+
+| | CC | D (önerilen) | S |
+|---|---:|---:|---:|
+| ≥ 10 | 2 643 | 2 813 | 2 891 |
+| ≥ 20 | 613 | 676 | 702 |
+| CC'den farklı olduğu birim | | 1 048 | 1 435 |
+
+- 1 435 birim (%3,6) iç fonksiyon barındırıyor, toplam 2 202 iç fonksiyon.
+- **CC < 10 ama D ≥ 10 olan 170 birim var, 21 projede.** 29'unda D ≥ 20. Yol
+  haritasındaki 170 / 21 ve 3'e karşı 126 sayılarıyla aynı.
+- 170'in yalnızca 4'ü bugün `max_nesting` uyarısı alıyor; PARAMS uyarıları
+  sayılmadı. 117'si 40 satırdan uzun ama CC koşulunu tutmadığı için
+  `long_method` değil.
+- 170'in 57'sinde tek başına CC ≥ 10 olan bir iç fonksiyon var. Kalan 113'ünde
+  değer dış ve iç fonksiyonların birikmesinden geliyor; hiçbir parça tek başına
+  eşiği aşmıyor.
+- En çok: yt-dlp 45, saleor 31, sqlalchemy 22, pandas 17. flask, pipx,
+  nanoGPT, whisper ve segment-anything'de yok.
+- En büyükler: `build_format_selector` 3 → 126, rich `pretty.traverse` 1 → 62,
+  yt-dlp `_json_ld` 3 → 49.
+- 12'lik rastgele örneklem JSON'da duruyor, **elle okunmadı**: 170 fonksiyonun
+  ne kadarının gerçekten okunması zor olduğu bilinmiyor. Karar 3'ün eşiksiz
+  olmasının bir nedeni de bu.
+
+**Reddedilen adaylar.**
+- **S: CC'lerin toplamı.** Her iç fonksiyon dalı olmasa da 1 ekler. Boş bir
+  kapatma değeri artırır ve 78 birimi yalnızca bu yüzden eşiğin üstüne çıkarır;
+  taşıma altında değişmez değildir.
+- **İç fonksiyonları ayrı birim olarak raporlamak.** Rapora 2 202 birim (%5,6)
+  ve 104 uyarı ekler, ama 170'in yalnızca 57'sini yakalar; birikmeyi görmez.
+  Satırlar dış fonksiyonun LOC'unda zaten var, iki kez sayılırdı. Kimlik de
+  bozulur: 37 birimde aynı adlı birden çok iç fonksiyon var, `verify` hangisini
+  eşleyeceğini bilemez.
+- **CC'yi değiştirmek.** Yol haritası kararı: CC'nin anlamı sabit. Dekoratör ve
+  fabrika fonksiyonları karmaşık görünürdü, eski ölçümler ve eşikler geçersiz
+  kalırdı.
+- **WMC'yi D ile hesaplamak.** 411 sınıfın değeri değişir, WMC ≥ 50 olan sınıf
+  305'ten 317'ye çıkar. `god_class` kapısını da değiştireceği için bu kararın
+  dışında; istenirse A8'de ele alınır.
+
+**Maliyet.**
+- Birbirinden bağımsız küçük iç fonksiyonlar barındıran fabrika fonksiyonu
+  (`create_app` gibi) yüksek D alır. Korpusta bunların payı ayrıştırılmadı.
+- Tabloda ikinci bir karmaşıklık sayısı okuyucuya açıklanmalı (README).
+- `max_nesting` de iç tanımlara inmez; aynı körlük orada da var, ölçülmedi.
+
 ## Korpustaki etki
 
 26 projelik kalibrasyon korpusunda (13 738 sınıf, 39 485 fonksiyon+metot) şema

@@ -13,6 +13,18 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Faz A5: K22 taslağı yazıldı (2026-12-20), onay bekliyor.** Ürün kodu
+  değişmedi. CC aynı kalır; ikinci değer (`CC+`) iç fonksiyonların karar
+  noktalarını da sayar, eşiksiz. Korpusta 170 fonksiyon (21 proje) CC < 10 ama
+  `CC+` ≥ 10. Yeni: `experiments/hardening/nested_complexity.py`,
+  `results/nested-complexity.json`, `tests/test_hardening_nested_complexity.py`.
+  Dört kontrol yeşil: 2158 paket testi (10 atlandı), 91 fikstür testi.
+- **Windows'ta yönlendirilen çıktı çökmesi düzeltildi (2026-12-20).** Boruya ya
+  da dosyaya giden tablo, yerel kodlamada (cp1254) `→` yüzünden
+  `UnicodeEncodeError` veriyordu. `cli.main` yönlendirilmiş akışı UTF-8 yapar;
+  `PYTHONIOENCODING` seçimi korunur, taşınamayan karakter `?` olur.
+  Okuyan uç erken kapanınca (`| head`) çıkan `OSError` traceback'i de giderildi.
+  Testler: `tests/test_output_encoding.py`.
 - **Faz A4 bitti (2026-12-19): kesin ve ertelenmiş döngü, import çözümü
   (K21).** Arch şeması 2; scan şeması 4'te kaldı.
   - `LV-CYCLE` yalnızca modül başı import'larla (korpusta 42 döngü, 247 modül,
@@ -1118,8 +1130,8 @@ bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
 **Sıradaki iş: Faz A5** — iç içe fonksiyonların karmaşıklığı: CC'nin anlamı
-değişmez, dış fonksiyona "içtekilerle birlikte" ikinci bir değer eklenir; önce
-tanım kararı yazılır (K22). A0–A4 bitti (2026-12-19). Scan şeması 4
+değişmez, dış fonksiyona "içtekilerle birlikte" ikinci bir değer eklenir; **K22
+taslağı kullanıcı onayı bekliyor**, onaylanınca kodlanır. A0–A4 bitti (2026-12-19). Scan şeması 4
 yayımlanmadı: A5 ve sonrası aynı şemaya girer, sayı artmaz.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
@@ -1203,13 +1215,9 @@ Deney protokolü: docs/v2-duzeltme-asama5.md. Metrik sınıfları:
 docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 
 ## Açık kararlar / bilinen sorunlar
-- **Windows'ta borulanan tablo çıktısı çökebiliyor** (2026-12-19'da görüldü, A4
-  öncesinden). `rlens arch ... | tail`, çıktı kodlaması cp1254 iken ihlal
-  tablosundaki `→` yüzünden `UnicodeEncodeError` veriyor;
-  `PYTHONIOENCODING=utf-8` ile çalışıyor. Düzeltilmedi; Faz B'nin ilk kullanım
-  işlerine aday.
-- **Sürüm numarası (kullanıcı kararı, Faz B'den önce).** Öneri 3.0.0: rapor
-  şeması değişiyor ve iki metrik çıkıyor.
+- **Sürüm kararı verildi (kullanıcı, 2026-12-20):** ilk kararlı ürün sürümü
+  **3.0.0**; Faz B'de yayımlanır, o zamana kadar PyPI'a yeni sürüm çıkmaz.
+  Eski sürümler silinmez (`docs/urun-yol-haritasi.md` kapsam kararları).
 - **`bench/results/` altında takip edilmeyen 6 sonuç JSON'u** (gpt-oss-120b ve
   gpt-oss-20b, 2026-10-18 ve 2026-10-21). `.gitignore` yalnızca
   `journal.jsonl` ve log dosyalarını dışarıda tutuyor. Pilot kaydı olarak
