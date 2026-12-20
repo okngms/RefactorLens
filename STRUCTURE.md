@@ -268,6 +268,7 @@ tests/
 ├── test_output_encoding.py  Redirected output in a non-UTF-8 locale
 ├── test_import_cycles.py   Import resolution, firm and deferred cycles, scan-root independence (K21)
 ├── test_import_fix_effect.py  The K21 before/after script on a hand-checked package
+├── test_nested_complexity.py  Complexity with nested functions and the "moved, not reduced" note (K22)
 ├── test_hardening_nested_complexity.py  Hand-computed values for the K22 candidates
 ├── test_hardening_cycle_kinds.py  Import kinds, stricter name resolution, deferred cycles (K21)
 ├── test_hardening_signature_docs.py  The frozen schema 3 LOC and the before/after summary (K20)

@@ -52,6 +52,7 @@ Sınıf gövdesinde doğrudan tanımlı metotlar; dunder'lar hariç; `@property/
 | Metrik | Tanım |
 |---|---|
 | CC | 1 + `if/elif`, döngüler, `except`, ternary, ek `and/or` operandı, comprehension koşulu, `match` case. `else/with/try` eklemez. İç içe fonksiyon girilmez. |
+| CC+ (`cyclomatic_complexity_with_nested`) | CC, gövdedeki bütün iç fonksiyonların karar noktalarıyla birlikte; iç fonksiyonun `+1`'i eklenmez, iç fonksiyon yoksa CC'ye eşit. Betimsel, eşiksiz, yalnızca JSON'da (K22) |
 | LOC | `def` satırından son satıra kadar en az bir kod token'ı içeren satır sayısı; boş satır, yalnız yorum satırı ve docstring (iç içe tanımlarınkiler dahil) hariç, imzadaki `Annotated[T, Doc("...")]` belgesi hariç (şema 4, K20), dekoratör hariç (şema 3; şema 2 fiziksel satır sayıyordu) |
 | PARAMS | Parametre sayısı (`self/cls` hariç) |
 | NESTING | Maksimum blok derinliği; `elif` zinciri düz |
@@ -147,7 +148,7 @@ kullanır (modül fonksiyonunun koku hedefi şema 3'te `modül.fonk` idi).
 `table|json|markdown`. Yük, yazılan rapor dosyasıyla aynıdır; yeni alan yok.
 - **scan:** `{schema_version, project, generated_at, classes: [{qualname, module, layer?, layer_confidence?, metrics{…}, smells[]?, public_interface[]?, violations[]?}], functions: […], modules: [{path, layer?, layer_source?, layer_confidence?, ca, ce, instability}]?, summary{…}}`
 - **arch (v2+):** `{schema_version, scheme, modules[], classes[], graph{edges:[[from,to,weak]]}, violations:[{code, from, to, layers, confidence, tentative}], deferred_cycles:[{members[], closing_imports:[{source, target, path, lineno, kind}]}]}`. Şema 2 (K21): `LV-CYCLE` ve `in_cycle` yalnızca modül başı import'larla; `kind` = `function|type_checking|script|conditional`. `deferred_cycles` scan şeması 4'te de aynı biçimde vardır.
-- **verify:** `{schema_version, before_ref, after_ref, classes:[{qualname, deltas{metric:{before,after,dir}}, outcome}], predictions:[{metric, predicted, actual, correct|unverifiable}], accuracy{arithmetic, structural, overall}, calibration{brier, buckets[]}?, behavior_gate{level, passed}?, interface_delta?, violation_deltas?, smell_deltas?, deferred_not_resolved[]?, refactoring_type?}`
+- **verify:** `{schema_version, before_ref, after_ref, classes:[{qualname, deltas{metric:{before,after,dir}}, outcome}], predictions:[{metric, predicted, actual, correct|unverifiable}], accuracy{arithmetic, structural, overall}, calibration{brier, buckets[]}?, behavior_gate{level, passed}?, interface_delta?, violation_deltas?, smell_deltas?, deferred_not_resolved[]?, refactoring_type?}`. Öğe farkı `moved_to_nested[]` taşır: CC'si düşen ama CC+'sı düşmeyen fonksiyonlar (K22)
 - **history (v4):** `{schema_version, points:[{ref, date, summary{…}, classes{…}}], lineage:{…}}`
 - Dil eklentileri (v4) `scan` ve `arch` şemasını üretir; `capabilities{metrics[], arch, interface, adaptations{metric: note}}` ekler.
 

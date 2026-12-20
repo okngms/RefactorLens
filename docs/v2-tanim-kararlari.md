@@ -984,7 +984,7 @@ döngüyü gösterir. Scan şeması 4'te kalır, arch şeması 1 → 2 olur.
 
 ## K22 — CC: iç içe fonksiyonların karmaşıklığı ikinci bir değerle gösterilir
 
-> **Durum: taslak (2026-12-20), onay bekliyor, kodlanmadı.** Yol haritası A5.
+> **Durum: dört kararıyla onaylandı (2026-12-20).** Yol haritası A5.
 > Betik: `experiments/hardening/nested_complexity.py`, çıktı:
 > `results/nested-complexity.json`. Adaylar D ve S ile seçim gerekçesi ölçümden
 > önce yazıldı; Karar 3 ve 4 **ölçüm görüldükten sonra** yazıldı.
@@ -1006,22 +1006,57 @@ değer sayılmaz. İç fonksiyonun kendi `+1`'i **eklenmez**. İki sonucu var:
 - Dalı olmayan kapatma (sıradan dekoratör) D'yi artırmaz: D = CC.
 
 Alan her fonksiyon ve metotta vardır, iç fonksiyon yoksa CC'ye eşittir. `null`
-olmaz. Terminalde `CC+`.
+olmaz. Bu belgede kısaca D ya da `CC+`.
 
 **Karar 2: değişmeyenler.** WMC, `long_method`, `god_class`, CC eşikleri,
 `advise` hedef seçimi, prompt'lar, izinli tahmin metrikleri ve ratchet CC'yi
 kullanmaya devam eder. Alan eklendiği için scan şeması 4'te kalır.
 
-**Karar 3: eşiksiz, ama görünür.** Yeni değer uyarı ya da koku üretmez ve CI'ı
-kırmaz: 10 / 20 eşikleri CC için kalibre edildi, D için değil. Ama yalnızca
-JSON'a yazmak sorunu çözmez, çünkü terminal tablosu yalnızca eşiği aşanları
-gösterir ve bu fonksiyonlar orada yoktur. `scan` bu yüzden ayrı bir bilgi bölümü
-basar: CC'si uyarı sınırının altında, `CC+`'sı üstünde olan fonksiyonlar, `CC+`'ya
-göre ilk beşi ve kalanın sayısı. "over threshold" sayısına girmez.
+**Karar 3: eşiksiz, yalnızca JSON'da.** Yeni değer uyarı ya da koku üretmez ve
+CI'ı kırmaz: 10 / 20 eşikleri CC için kalibre edildi, yeni değer için değil.
+Onaylanan taslakta `scan`'in terminalinde ayrı bir bilgi bölümü de vardı (CC'si
+sınırın altında, yeni değeri üstünde olan ilk beş fonksiyon). Aşağıdaki ret
+kuralı tuttuğu için bölüm **yapılmadı**.
+
+**Karar 3'ün ret kuralı (kullanıcı, örneklem okunmadan önce yazıldı).** 12'lik
+örneklemde en az 6 fonksiyon gerçekten okunması zor değilse, Karar 3'teki
+terminal bölümü kaldırılır ve değer yalnızca JSON'da kalır.
+
+Okuma ölçütü (Claude, yine okumadan önce): fonksiyon **zor**dur, eğer ne
+yaptığını anlamak için iç fonksiyonların dallarını dış fonksiyonla ya da
+birbirleriyle birlikte izlemek gerekiyorsa, ya da iç fonksiyonlardan biri kendi
+başına zor izlenen bir algoritmaysa. **Zor değil**dir, eğer iç fonksiyonlar adı ve imzasıyla
+geçilebilen küçük yardımcılarsa, birbirinden bağımsızsa ya da dallar düz ve
+sıralıysa (eleme, varsayılan atama). Kararsız kalınan fonksiyon "zor değil"
+sayılır: kuralın bölümü kaldırma yönünde.
+
+**Örneklemin sonucu: 6 zor, 6 zor değil. Kural tuttu, bölüm kaldırıldı.**
+Okuyan Claude; sayılar görülerek, kör olmayan tek bir okuma.
+
+| Fonksiyon | CC → D | Karar | Neden |
+|---|---:|---|---|
+| mypy `MessageBuilder.report` | 8 → 11 | zor değil | tek küçük yardımcı, adı ve imzası yetiyor |
+| pydantic `dataclasses.dataclass` | 3 → 21 | zor değil (kararsız) | uzun ama iki iç fonksiyon ayrı, adımlar sıralı |
+| awscli `_execute_async` | 9 → 16 | zor | iki eşzamanlı görev `nonlocal` durumu paylaşıyor |
+| yt-dlp soundcloud `_entries` | 9 → 13 | zor değil | iç fonksiyon küçük bir aday seçici; zorluk zaten dışta |
+| sqlalchemy `_decorate_polymorphic_switch` | 4 → 12 | zor | birinin `None` / `False` / fonksiyon dönüşünü diğeri yorumluyor |
+| pandas `_prep_ndarraylike` | 8 → 10 | zor değil | kısa bir dönüştürücü |
+| mypy `check_enum_new` | 8 → 10 | zor değil | tek koşullu yüklem |
+| yt-dlp `_get_sponsor_chapters` | 6 → 15 | zor değil (kararsız) | düz ve yorumlu eleme; filtre girdisini de değiştiriyor |
+| saleor `CheckoutLinesInfo….batch_load` | 1 → 22 | zor | üç kat geri çağrı, veri katlar arasında sırayla eşleniyor |
+| fastapi `get_request_handler` | 3 → 23 | zor | bütün iş tek iç fonksiyonda, derin iç içe |
+| pydantic `simplify_schema_references` | 5 → 25 | zor | dört iç fonksiyon aynı sayaçları değiştiriyor |
+| rich `pretty.traverse` | 1 → 62 | zor | CC'si 48 olan özyinelemeli iç fonksiyon |
+
+Sonuç sınırda: kararsız iki fonksiyondan biri "zor" sayılsaydı bölüm kalırdı.
+Sonradan bakıldı, kararı etkilemedi: D ≥ 20 olan 5 fonksiyonun 4'ü, D < 20
+olan 7'nin 2'si zor. Daha yüksek bir sınırın bölümü kurtarıp kurtarmayacağı ayrı
+bir örneklem ister.
 
 **Karar 4: taşımak azaltmak değildir.** `verify` ve `diff`'te CC düşmüş ama
 `CC+` düşmemişse fark satırına "moved into nested functions, not reduced" notu
-eklenir. Verdict ve tahmin puanlaması değişmez: "CC down" tahmini yine
+eklenir (metotta sınıfın satırına, metot adıyla; aynı adlı metotlar
+eşlenemediği için atlanır). Verdict ve tahmin puanlaması değişmez: "CC down" tahmini yine
 tutmuştur, çünkü CC gerçekten düştü.
 
 **Ölçüm (26 proje, 39 485 fonksiyon ve metot).**
@@ -1045,9 +1080,8 @@ tutmuştur, çünkü CC gerçekten düştü.
   nanoGPT, whisper ve segment-anything'de yok.
 - En büyükler: `build_format_selector` 3 → 126, rich `pretty.traverse` 1 → 62,
   yt-dlp `_json_ld` 3 → 49.
-- 12'lik rastgele örneklem JSON'da duruyor, **elle okunmadı**: 170 fonksiyonun
-  ne kadarının gerçekten okunması zor olduğu bilinmiyor. Karar 3'ün eşiksiz
-  olmasının bir nedeni de bu.
+- 12'lik rastgele örneklem okundu (yukarıdaki tablo): yarısı zor. 170'in
+  tamamı için oran bu kadar küçük bir örneklemden kestirilemez.
 
 **Reddedilen adaylar.**
 - **S: CC'lerin toplamı.** Her iç fonksiyon dalı olmasa da 1 ekler. Boş bir
@@ -1068,7 +1102,13 @@ tutmuştur, çünkü CC gerçekten düştü.
 **Maliyet.**
 - Birbirinden bağımsız küçük iç fonksiyonlar barındıran fabrika fonksiyonu
   (`create_app` gibi) yüksek D alır. Korpusta bunların payı ayrıştırılmadı.
-- Tabloda ikinci bir karmaşıklık sayısı okuyucuya açıklanmalı (README).
+- Terminal kullanıcısı bu 170 fonksiyonu görmez; değer JSON okuyana açık.
+- `diff`, CC'si taşımayla eşiğin altına inen fonksiyonun bulgusunu "resolved"
+  listesinde ve sayımında tutar, ama aynı notla gösterir (`moved_findings`;
+  aynı anda kalkan `long_method` da). K21'deki ertelenmiş döngüden farkı budur:
+  o, çözülenlerden çıkar. Ratchet değişmez: taşıma CI'dan geçer.
+- Metotları taşımayla küçülen sınıfın WMC bulgusu kalkarsa o bulguda not yoktur;
+  sınıfın fark satırındaki not metotları söyler.
 - `max_nesting` de iç tanımlara inmez; aynı körlük orada da var, ölçülmedi.
 
 ## Korpustaki etki
@@ -1105,4 +1145,5 @@ projeyi yeni sürüme geçiren kullanıcı `before` raporunu yeni sürümle yeni
 | `modules[].smells[].target` | `modül.fonk` | `modül:fonk` | K18 |
 | `violations[]` içinde `LV-CYCLE` | bütün import'larla oluşan döngü | yalnızca modül başı import'larla oluşan | K21 |
 | `deferred_cycles[]` | yok | ertelenmiş import'la kapanan döngüler ve kapatan import'lar | K21 |
+| `functions[]`, `methods[]`: `cyclomatic_complexity_with_nested` | yok | CC, iç fonksiyonların karar noktalarıyla birlikte | K22 |
 | `modules[].ca`, `ce`, `instability` | paket içi modül önekinsiz ada bağlanır, `__init__.py`'de göreli import bir seviye fazla çıkar | Python'un import kuralı | K21 |

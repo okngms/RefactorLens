@@ -109,6 +109,10 @@ class FunctionReport:
     fonksiyonun argümanlarından beklediği arayüzün genişliği. Parametre yoksa
     `None`. Betimseldir, eşiği yok (`v2-tanim-kararlari.md` K14)."""
 
+    cyclomatic_complexity_with_nested: int | None = None
+    """CC, iç fonksiyonların karar noktalarıyla birlikte; iç fonksiyon yoksa
+    CC'ye eşit. Betimseldir: eşiği ve kokusu yok, terminalde gösterilmez (K22)."""
+
 
 @dataclass
 class ClassReport:

@@ -7,7 +7,8 @@ bilindiğinde anlamlıdır: "karmaşıklık 15" tek başına bir şey ifade etme
 **Ortak kural — iç içe tanımlara inilmez.** Bir fonksiyonun içinde tanımlanmış
 başka bir fonksiyon veya sınıf varsa, onun gövdesi dıştaki fonksiyonun
 metriklerine dahil edilmez. Aksi halde tek bir kapatma (closure) barındıran
-fonksiyon, kendi mantığı basit olmasına rağmen karmaşık görünürdü.
+fonksiyon, kendi mantığı basit olmasına rağmen karmaşık görünürdü. Tek istisna
+`complexity_with_nested`: gizlenen karmaşıklığı ayrı bir alanda gösterir (K22).
 """
 
 from __future__ import annotations
@@ -142,6 +143,22 @@ def cyclomatic_complexity(node: FunctionNode) -> int:
             complexity += 1
 
     return complexity
+
+
+def complexity_with_nested(node: FunctionNode) -> int:
+    """CC, gövdedeki bütün iç fonksiyonların karar noktalarıyla birlikte (K22).
+
+    Her derinlikteki fonksiyon ve içteki sınıfların metotları sayılır; iç
+    fonksiyonun kendi `+1`'i eklenmez. Bu yüzden kodu iç fonksiyona taşımak CC'yi
+    düşürür ama bu değeri değiştirmez; dalsız bir kapatma da değeri artırmaz.
+    """
+    nested = (
+        child
+        for statement in node.body
+        for child in ast.walk(statement)
+        if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef))
+    )
+    return cyclomatic_complexity(node) + sum(cyclomatic_complexity(f) - 1 for f in nested)
 
 
 # --------------------------------------------------------------------------- #
@@ -551,6 +568,7 @@ def measure_function(
         name=node.name,
         lineno=node.lineno,
         cyclomatic_complexity=cyclomatic_complexity(node),
+        cyclomatic_complexity_with_nested=complexity_with_nested(node),
         loc=function_loc(node, code_lines),
         param_count=param_count(node, is_method=is_method),
         max_nesting=max_nesting(node),

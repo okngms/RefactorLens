@@ -8,7 +8,7 @@ testler geçmeden bir şey ifade etmez (invariant).
 from __future__ import annotations
 
 from rlens.diff.compare import DiffResult
-from rlens.verify.diff import ADDED, IMPROVED, MIXED, REGRESSED, REMOVED
+from rlens.verify.diff import ADDED, IMPROVED, MIXED, NESTED_NOTE, REGRESSED, REMOVED
 
 #: Yorumda gösterilen en fazla satır; tamamı JSON raporunda.
 MAX_ROWS = 15
@@ -17,9 +17,10 @@ _ORDER = {REGRESSED: 0, MIXED: 1, IMPROVED: 2, ADDED: 3, REMOVED: 4}
 
 
 def _changes(entity) -> str:
-    return ", ".join(
+    changes = ", ".join(
         f"{name} {delta.before}→{delta.after}" for name, delta in entity.changed_metrics.items()
     )
+    return "; ".join(filter(None, [changes, entity.nested_note]))
 
 
 def _limited(lines: list[str]) -> list[str]:
@@ -68,7 +69,12 @@ def pr_comment(result: DiffResult) -> str:
         lines += [
             f"### Resolved findings ({len(result.fixed_findings)})",
             "",
-            *_limited([f"- `{item}`" for item in result.fixed_findings]),
+            *_limited(
+                [
+                    f"- `{item}`" + (f" — {NESTED_NOTE}" if item in result.moved_findings else "")
+                    for item in result.fixed_findings
+                ]
+            ),
             "",
         ]
     if result.deferred_findings:

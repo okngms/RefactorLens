@@ -49,11 +49,11 @@ BEHAVIOUR_REMINDER = (
 
 
 def _changed_summary(entity) -> str:
-    """`LCOM4 4→1, DCC 8→4` biçiminde tek satırlık özet."""
+    """`LCOM4 4→1, DCC 8→4` biçiminde tek satırlık özet, varsa taşıma notuyla."""
     parts = [
         f"{metric} {delta.before}→{delta.after}" for metric, delta in entity.changed_metrics.items()
     ]
-    return ", ".join(parts)
+    return "; ".join(filter(None, [", ".join(parts), entity.nested_note]))
 
 
 def build_delta_table(delta: ProjectDelta) -> Table | None:

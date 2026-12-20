@@ -13,12 +13,16 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
-- **Faz A5: K22 taslağı yazıldı (2026-12-20), onay bekliyor.** Ürün kodu
-  değişmedi. CC aynı kalır; ikinci değer (`CC+`) iç fonksiyonların karar
-  noktalarını da sayar, eşiksiz. Korpusta 170 fonksiyon (21 proje) CC < 10 ama
-  `CC+` ≥ 10. Yeni: `experiments/hardening/nested_complexity.py`,
-  `results/nested-complexity.json`, `tests/test_hardening_nested_complexity.py`.
-  Dört kontrol yeşil: 2158 paket testi (10 atlandı), 91 fikstür testi.
+- **Faz A5 bitti (2026-12-20): iç fonksiyonların karmaşıklığı (K22).** Scan
+  şeması 4'te kaldı, CC'nin anlamı değişmedi.
+  - Yeni alan `cyclomatic_complexity_with_nested`, eşiksiz, yalnızca JSON'da.
+  - Terminal bölümü **yapılmadı**: kullanıcının önceden yazdırdığı ret kuralı
+    tuttu (12'lik örneklemde 6 fonksiyon okunması zor değil; sonuç sınırda, K22).
+  - CC düşüp bu değer düşmezse `verify`, `diff` ve PR yorumu "complexity moved
+    into nested functions, not reduced" der; verdict değişmez. Böyle kalkan CC
+    bulgusu "resolved" listesinde aynı notla durur; sayım ve ratchet değişmez.
+  - Korpusta 170 fonksiyon (21 proje) CC < 10 ama içindekilerle ≥ 10.
+  - Dört kontrol yeşil: 2177 paket testi (10 atlandı), 91 fikstür testi.
 - **Windows'ta yönlendirilen çıktı çökmesi düzeltildi (2026-12-20).** Boruya ya
   da dosyaya giden tablo, yerel kodlamada (cp1254) `→` yüzünden
   `UnicodeEncodeError` veriyordu. `cli.main` yönlendirilmiş akışı UTF-8 yapar;
@@ -1129,10 +1133,10 @@ iki katmanlı sağlam bir ürün (ölçüm temel, yapay zekâ üstte); önce Pyt
 bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
-**Sıradaki iş: Faz A5** — iç içe fonksiyonların karmaşıklığı: CC'nin anlamı
-değişmez, dış fonksiyona "içtekilerle birlikte" ikinci bir değer eklenir; **K22
-taslağı kullanıcı onayı bekliyor**, onaylanınca kodlanır. A0–A4 bitti (2026-12-19). Scan şeması 4
-yayımlanmadı: A5 ve sonrası aynı şemaya girer, sayı artmaz.
+**Sıradaki iş: Faz A6** — modül boyutu: modüldeki fonksiyon sayısı, sınıf
+sayısı ve toplam karmaşıklık; ilk sürümde eşiksiz. Önce tanım kararı yazılır
+(K23). A0–A5 bitti (2026-12-20). Scan şeması 4
+yayımlanmadı: A6 ve sonrası aynı şemaya girer, sayı artmaz.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak

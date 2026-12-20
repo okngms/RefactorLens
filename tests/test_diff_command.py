@@ -23,7 +23,7 @@ from rlens.apply.worktree import ApplyError
 from rlens.cli import app
 from rlens.config import load_config
 from rlens.diff.baseline import BASELINE_FILE, findings, write_baseline
-from rlens.diff.compare import run_diff
+from rlens.diff.compare import moved_findings, run_diff
 from rlens.diff.git_refs import parse_range
 from rlens.diff.pr_comment import pr_comment
 
@@ -150,6 +150,71 @@ class TestDeferredCycle:
     def test_the_table_says_so(self, repo):
         output = runner.invoke(app, ["diff", "v1..HEAD", "--path", str(repo)]).output
         assert "~ violation LV-CYCLE app.one ↔ app.two (deferred, not resolved)" in output
+
+
+def branches(indent: str, count: int = 12) -> str:
+    return "".join(f"{indent}if x == {i}:\n{indent}    return {i}\n" for i in range(count))
+
+
+class TestComplexityMovedIntoNestedFunctions:
+    """Dalları iç fonksiyona taşımak bulguyu kaldırır ama karmaşıklığı azaltmaz (K22)."""
+
+    MOVED = ["threshold app.big:moved CC", "threshold app.big:Big.moved CC"]
+    REDUCED = "threshold app.big:reduced CC"
+    NOTE = "complexity moved into nested functions, not reduced"
+
+    @pytest.fixture
+    def repo(self, tmp_path):
+        root = make_repo(tmp_path)
+        big = root / "app" / "big.py"
+        big.write_text(
+            f"def moved(x):\n{branches('    ')}\n\ndef reduced(x):\n{branches('    ')}\n\n"
+            f"class Big:\n    def moved(self, x):\n{branches('        ')}",
+            encoding="utf-8",
+        )
+        git(root, "add", "-A")
+        git(root, "commit", "-qm", "big")
+        git(root, "tag", "v1")
+        big.write_text(
+            f"def moved(x):\n    def inner():\n{branches('        ')}\n    return inner()\n\n\n"
+            f"def reduced(x):\n{branches('    ', 2)}\n\n"
+            "class Big:\n    def moved(self, x):\n        def inner():\n"
+            f"{branches('            ')}\n        return inner()\n",
+            encoding="utf-8",
+        )
+        git(root, "commit", "-qam", "move")
+        return root
+
+    def test_it_stays_resolved_and_is_marked(self, repo):
+        result = diff(repo)
+        assert set(result.fixed_findings) == {*self.MOVED, self.REDUCED}
+        assert set(result.moved_findings) == set(self.MOVED)
+        assert result.to_dict()["moved_findings"] == result.moved_findings
+
+    def test_the_ratchet_is_unchanged(self, repo):
+        assert diff(repo).new_findings == []
+        arguments = ["diff", "v1..HEAD", "--path", str(repo), "--fail-on", "new-violation"]
+        assert runner.invoke(app, arguments).exit_code == 0
+
+    def test_the_comment_and_the_table_say_so(self, repo):
+        comment = pr_comment(diff(repo))
+        assert "### Resolved findings (3)" in comment
+        for item in self.MOVED:
+            assert f"- `{item}` — {self.NOTE}" in comment
+        assert f"- `{self.REDUCED}`\n" in comment
+
+        output = runner.invoke(app, ["diff", "v1..HEAD", "--path", str(repo)]).output
+        flat = " ".join(output.split())
+        for item in self.MOVED:
+            assert f"~ {item} ({self.NOTE})" in flat
+        assert f"- {self.REDUCED}" in flat
+
+    def test_long_method_follows_its_cc_finding(self, repo):
+        """CC bulgusu duruyorsa `long_method` kısalma yüzünden kalkmıştır: not yok."""
+        delta = diff(repo).delta
+        smell, cc = "smell long_method @ app.big:moved", self.MOVED[0]
+        assert moved_findings({smell, cc}, delta) == sorted([smell, cc])
+        assert moved_findings({smell}, delta) == []
 
 
 class TestPrComment:

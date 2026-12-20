@@ -57,6 +57,13 @@ benchmark results are published.
 - Optional providers `gemini` (`GEMINI_API_KEY`) and `nvidia` (NVIDIA NIM,
   `NVIDIA_API_KEY`). Groq and Ollama stay the core providers; `nvidia` shares
   Groq's OpenAI-compatible request code.
+- Report field `cyclomatic_complexity_with_nested` on functions and methods: the
+  cyclomatic complexity including every nested function. JSON only, no
+  threshold; `cyclomatic_complexity` is unchanged. `verify` and `diff` add
+  "complexity moved into nested functions, not reduced" to a row whose
+  complexity drops while this value does not; the verdict stays the same. A
+  complexity finding resolved that way keeps its place in `diff`'s resolved
+  list and carries the same note (`moved_findings` in the JSON report).
 - `rlens loop` takes the `advise` A/B conditions (architectural context,
   metric rules) and records each applied suggestion's status.
 - A GitHub Action in `action/` that runs `rlens diff` on pull requests,

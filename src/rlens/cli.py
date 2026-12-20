@@ -86,7 +86,7 @@ from rlens.report.terminal import render_report
 from rlens.report.verify import render_verify, verify_markdown
 from rlens.verify import goodhart as goodhart_module
 from rlens.verify.calibration import collect_points
-from rlens.verify.diff import REGRESSED, diff_reports
+from rlens.verify.diff import NESTED_NOTE, REGRESSED, diff_reports
 from rlens.verify.prediction import check_predictions, parse_applied
 
 app = typer.Typer(
@@ -1208,7 +1208,10 @@ def diff_command(
         for item in result.new_findings:
             console.print(f"  [yellow]+[/] {escape(item)}", highlight=False)
         for item in result.fixed_findings:
-            console.print(f"  [green]-[/] {escape(item)}", highlight=False)
+            if item in result.moved_findings:
+                console.print(f"  [yellow]~[/] {escape(item)} ({NESTED_NOTE})", highlight=False)
+            else:
+                console.print(f"  [green]-[/] {escape(item)}", highlight=False)
         for item in result.deferred_findings:
             console.print(
                 f"  [yellow]~[/] {escape(item)} (deferred, not resolved)", highlight=False

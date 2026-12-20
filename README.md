@@ -720,6 +720,15 @@ claim the tool can support. Types kept in separate `.pyi` stub files are not
 read, so a package typed that way (attrs) looks unannotated. Measurement:
 [annotation-coverage.md](https://github.com/okngms/RefactorLens/blob/main/experiments/hardening/annotation-coverage.md).
 
+`cyclomatic_complexity_with_nested` is the cyclomatic complexity of a function
+together with every function nested inside it. `cyclomatic_complexity` does not
+look inside nested functions, so a function that keeps its logic in closures
+looks simple: one in yt-dlp scores 3 on its own and 126 with its closures. The
+value is only in the JSON report; it has no threshold, because in a sample of 12
+such functions read by hand, half were not actually hard to follow. `verify` and
+`diff` use it for one thing: when a function's complexity drops but this value
+does not, the row says "complexity moved into nested functions, not reduced".
+
 `dynamic_sites` counts the places in a function where static analysis cannot
 see the target: `getattr`/`setattr`/`delattr`/`hasattr` with a non-constant
 name, `eval`/`exec`, dynamic imports, and forwarding the function's own

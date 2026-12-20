@@ -17,6 +17,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -48,6 +49,9 @@ FUNCTION_METRIC_FIELDS = {
     "param_count": "PARAMS",
     "max_nesting": "NESTING",
 }
+
+#: Dalları azalmayıp iç fonksiyona taşınan fonksiyonun notu (K22 Karar 4).
+NESTED_NOTE = "complexity moved into nested functions, not reduced"
 
 #: Sonuç etiketleri.
 IMPROVED = "improved"
@@ -128,6 +132,11 @@ class EntityDelta:
     status: str
     metrics: dict[str, MetricDelta] = field(default_factory=dict)
 
+    moved_to_nested: tuple[str, ...] = ()
+    """CC'si düşen ama iç fonksiyonlarıyla birlikte düşmeyen fonksiyonlar: dallar
+    azalmadı, iç fonksiyona taşındı (K22). Sınıfta metot adları. Verdict'i
+    değiştirmez."""
+
     @property
     def qualified_name(self) -> str:
         return f"{self.module}:{self.name}"
@@ -139,6 +148,21 @@ class EntityDelta:
             for metric, delta in self.metrics.items()
             if delta.direction not in (None, "same")
         }
+
+    @property
+    def nested_note(self) -> str:
+        """Fark satırına eklenen not; taşınan dal yoksa boş."""
+        if not self.moved_to_nested:
+            return ""
+        names = "" if self.kind == "function" else f" ({', '.join(self.moved_to_nested)})"
+        return f"{NESTED_NOTE}{names}"
+
+    @property
+    def moved_subjects(self) -> list[str]:
+        """`moved_to_nested`'in bulgu adlarıyla hali: `modül:fonk`, `modül:Sınıf.metot`."""
+        if self.kind == "function":
+            return [self.qualified_name for _ in self.moved_to_nested]
+        return [f"{self.qualified_name}.{name}" for name in self.moved_to_nested]
 
     def summarise(self) -> str:
         """`improved` / `regressed` / `mixed` / `unchanged`.
@@ -166,6 +190,7 @@ class EntityDelta:
             "status": self.status,
             "verdict": self.summarise(),
             "metrics": {name: delta.to_dict() for name, delta in self.metrics.items()},
+            "moved_to_nested": list(self.moved_to_nested),
         }
 
 
@@ -232,7 +257,7 @@ class ProjectDelta:
         return [
             entity
             for entity in self.entities
-            if entity.status != UNCHANGED or entity.changed_metrics
+            if entity.status != UNCHANGED or entity.changed_metrics or entity.moved_to_nested
         ]
 
     def to_dict(self) -> dict[str, Any]:
@@ -318,6 +343,29 @@ def _metric_deltas(kind: str, before: dict | None, after: dict | None) -> dict[s
     }
 
 
+def _functions_of(kind: str, unit: dict | None) -> dict[str, dict]:
+    """Birimin CC taşıyan fonksiyonları. Aynı adlı metotlar eşlenemez, atlanır."""
+    if unit is None:
+        return {}
+    if kind == "function":
+        return {unit.get("name", ""): unit}
+    names = Counter(method.get("name", "") for method in unit.get("methods", []))
+    return {m["name"]: m for m in unit.get("methods", []) if names[m.get("name", "")] == 1}
+
+
+def _moved_to_nested(kind: str, before: dict | None, after: dict | None) -> tuple[str, ...]:
+    old, new = _functions_of(kind, before), _functions_of(kind, after)
+
+    def moved(name: str) -> bool:
+        cc = [unit[name].get("cyclomatic_complexity") for unit in (old, new)]
+        whole = [unit[name].get("cyclomatic_complexity_with_nested") for unit in (old, new)]
+        if None in (*cc, *whole):
+            return False
+        return cc[1] < cc[0] and whole[1] >= whole[0]
+
+    return tuple(name for name in sorted(old.keys() & new.keys()) if moved(name))
+
+
 def check_compatibility(before: dict, after: dict) -> str | None:
     """Karşılaştırma geçerli mi? Değilse nedeni, geçerliyse `None`.
 
@@ -373,6 +421,7 @@ def diff_reports(before: dict, after: dict) -> ProjectDelta:
                 name=name,
                 status=status,
                 metrics=_metric_deltas(kind, old, new),
+                moved_to_nested=_moved_to_nested(kind, old, new),
             )
         )
 
