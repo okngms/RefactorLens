@@ -1,0 +1,641 @@
+{
+  "modules": 5237,
+  "large": {
+    "functions+R": {
+      "modules": 84,
+      "projects": 17,
+      "nothing_flagged": 5,
+      "no_function_flagged": 5
+    },
+    "functions+T": {
+      "modules": 85,
+      "projects": 17,
+      "nothing_flagged": 5,
+      "no_function_flagged": 6
+    },
+    "functions+M": {
+      "modules": 74,
+      "projects": 17,
+      "nothing_flagged": 1,
+      "no_function_flagged": 1
+    },
+    "every_function+R": {
+      "modules": 453,
+      "projects": 25,
+      "nothing_flagged": 11,
+      "no_function_flagged": 247
+    },
+    "every_function+T": {
+      "modules": 502,
+      "projects": 25,
+      "nothing_flagged": 20,
+      "no_function_flagged": 292
+    },
+    "every_function+M": {
+      "modules": 366,
+      "projects": 24,
+      "nothing_flagged": 4,
+      "no_function_flagged": 180
+    }
+  },
+  "distribution": {
+    "functions": {
+      "p50": 0,
+      "p90": 5,
+      "p99": 26
+    },
+    "classes": {
+      "p50": 1,
+      "p90": 6,
+      "p99": 24
+    },
+    "loc": {
+      "p50": 83,
+      "p90": 446,
+      "p99": 2303
+    },
+    "R": {
+      "p50": 7,
+      "p90": 60,
+      "p99": 301
+    },
+    "T": {
+      "p50": 8,
+      "p90": 71,
+      "p99": 331
+    },
+    "M": {
+      "p50": 6,
+      "p90": 49,
+      "p99": 268
+    }
+  },
+  "totals": {
+    "R": 140346,
+    "T": 159775,
+    "M": 119348
+  },
+  "without_decisions": 1407,
+  "R_is_zero_but_M_is_not": 139,
+  "spearman": {
+    "M~R": {
+      "median": 0.955,
+      "min": 0.662,
+      "projects": 26
+    },
+    "M~T": {
+      "median": 0.964,
+      "min": 0.764,
+      "projects": 26
+    },
+    "M~loc": {
+      "median": 0.865,
+      "min": 0.665,
+      "projects": 26
+    },
+    "M~functions": {
+      "median": 0.506,
+      "min": 0.199,
+      "projects": 26
+    },
+    "T~functions": {
+      "median": 0.515,
+      "min": 0.229,
+      "projects": 26
+    }
+  },
+  "longest_1_percent": {
+    "modules": 52,
+    "M_below_50": 9
+  },
+  "largest_M": [
+    {
+      "module": "checker",
+      "project": "mypy",
+      "loc": 6956,
+      "functions": 42,
+      "classes": 12,
+      "methods": 245,
+      "R": 2179,
+      "T": 2246,
+      "M": 1930,
+      "flagged": 117
+    },
+    {
+      "module": "semanal",
+      "project": "mypy",
+      "loc": 6379,
+      "functions": 15,
+      "classes": 3,
+      "methods": 297,
+      "R": 2073,
+      "T": 2083,
+      "M": 1770,
+      "flagged": 123
+    },
+    {
+      "module": "checkexpr",
+      "project": "mypy",
+      "loc": 5351,
+      "functions": 21,
+      "classes": 8,
+      "methods": 169,
+      "R": 1480,
+      "T": 1503,
+      "M": 1302,
+      "flagged": 90
+    },
+    {
+      "module": "YoutubeDL",
+      "project": "yt-dlp",
+      "loc": 3951,
+      "functions": 1,
+      "classes": 1,
+      "methods": 122,
+      "R": 925,
+      "T": 1355,
+      "M": 1173,
+      "flagged": 33
+    },
+    {
+      "module": "utils._utils",
+      "project": "yt-dlp",
+      "loc": 4632,
+      "functions": 185,
+      "classes": 49,
+      "methods": 65,
+      "R": 1010,
+      "T": 1335,
+      "M": 989,
+      "flagged": 36
+    },
+    {
+      "module": "generic",
+      "project": "pandas",
+      "loc": 12794,
+      "functions": 1,
+      "classes": 1,
+      "methods": 172,
+      "R": 956,
+      "T": 1102,
+      "M": 849,
+      "flagged": 65
+    },
+    {
+      "module": "extractor.common",
+      "project": "yt-dlp",
+      "loc": 3596,
+      "functions": 0,
+      "classes": 3,
+      "methods": 174,
+      "R": 868,
+      "T": 1027,
+      "M": 819,
+      "flagged": 58
+    },
+    {
+      "module": "indexes.base",
+      "project": "pandas",
+      "loc": 6593,
+      "functions": 12,
+      "classes": 1,
+      "methods": 199,
+      "R": 957,
+      "T": 1053,
+      "M": 810,
+      "flagged": 42
+    }
+  ],
+  "long_without_decisions": [
+    {
+      "module": "extras.data.un_locode",
+      "project": "netbox",
+      "loc": 111555,
+      "functions": 0,
+      "classes": 0,
+      "methods": 0,
+      "R": 0,
+      "T": 0,
+      "M": 1,
+      "flagged": 0
+    },
+    {
+      "module": "extras.data.iata",
+      "project": "netbox",
+      "loc": 9767,
+      "functions": 0,
+      "classes": 0,
+      "methods": 0,
+      "R": 0,
+      "T": 0,
+      "M": 1,
+      "flagged": 0
+    },
+    {
+      "module": "_emoji_codes",
+      "project": "rich",
+      "loc": 3610,
+      "functions": 0,
+      "classes": 0,
+      "methods": 0,
+      "R": 0,
+      "T": 0,
+      "M": 1,
+      "flagged": 0
+    },
+    {
+      "module": "_orm_constructors",
+      "project": "sqlalchemy",
+      "loc": 2514,
+      "functions": 19,
+      "classes": 0,
+      "methods": 0,
+      "R": 22,
+      "T": 28,
+      "M": 6,
+      "flagged": 11
+    },
+    {
+      "module": "extractor._extractors",
+      "project": "yt-dlp",
+      "loc": 2473,
+      "functions": 0,
+      "classes": 0,
+      "methods": 0,
+      "R": 0,
+      "T": 0,
+      "M": 1,
+      "flagged": 0
+    },
+    {
+      "module": "dcim.forms.filtersets",
+      "project": "netbox",
+      "loc": 2413,
+      "functions": 0,
+      "classes": 62,
+      "methods": 0,
+      "R": 0,
+      "T": 0,
+      "M": 1,
+      "flagged": 34
+    },
+    {
+      "module": "param_functions",
+      "project": "fastapi",
+      "loc": 2326,
+      "functions": 9,
+      "classes": 0,
+      "methods": 0,
+      "R": 9,
+      "T": 9,
+      "M": 1,
+      "flagged": 7
+    },
+    {
+      "module": "dcim.choices",
+      "project": "netbox",
+      "loc": 1962,
+      "functions": 0,
+      "classes": 47,
+      "methods": 0,
+      "R": 0,
+      "T": 0,
+      "M": 1,
+      "flagged": 0
+    }
+  ],
+  "largest_unflagged": [
+    {
+      "module": "netbox.settings",
+      "project": "netbox",
+      "loc": 773,
+      "functions": 0,
+      "classes": 0,
+      "methods": 0,
+      "R": 0,
+      "T": 2,
+      "M": 91,
+      "flagged": 0
+    },
+    {
+      "module": "_compat",
+      "project": "fastapi",
+      "loc": 552,
+      "functions": 13,
+      "classes": 0,
+      "methods": 0,
+      "R": 59,
+      "T": 144,
+      "M": 87,
+      "flagged": 0
+    },
+    {
+      "module": "botocore.vendored.six",
+      "project": "awscli",
+      "loc": 658,
+      "functions": 10,
+      "classes": 12,
+      "methods": 9,
+      "R": 28,
+      "T": 111,
+      "M": 81,
+      "flagged": 0
+    },
+    {
+      "module": "graphql.product.dataloaders.products",
+      "project": "saleor",
+      "loc": 580,
+      "functions": 0,
+      "classes": 37,
+      "methods": 38,
+      "R": 97,
+      "T": 127,
+      "M": 81,
+      "flagged": 0
+    },
+    {
+      "module": "_internal._validators",
+      "project": "pydantic",
+      "loc": 323,
+      "functions": 26,
+      "classes": 0,
+      "methods": 0,
+      "R": 89,
+      "T": 89,
+      "M": 64,
+      "flagged": 0
+    },
+    {
+      "module": "train",
+      "project": "nanogpt",
+      "loc": 249,
+      "functions": 3,
+      "classes": 0,
+      "methods": 0,
+      "R": 11,
+      "T": 11,
+      "M": 56,
+      "flagged": 0
+    },
+    {
+      "module": "settings",
+      "project": "saleor",
+      "loc": 917,
+      "functions": 4,
+      "classes": 0,
+      "methods": 0,
+      "R": 8,
+      "T": 8,
+      "M": 51,
+      "flagged": 0
+    },
+    {
+      "module": "utilities.data",
+      "project": "netbox",
+      "loc": 262,
+      "functions": 16,
+      "classes": 0,
+      "methods": 0,
+      "R": 64,
+      "T": 64,
+      "M": 49,
+      "flagged": 0
+    }
+  ],
+  "per_project": {
+    "requests": {
+      "modules": 18,
+      "large": 1,
+      "M": {
+        "p50": 9,
+        "p90": 148,
+        "p99": 151
+      }
+    },
+    "httpx": {
+      "modules": 23,
+      "large": 0,
+      "M": {
+        "p50": 23,
+        "p90": 101,
+        "p99": 201
+      }
+    },
+    "rich": {
+      "modules": 78,
+      "large": 0,
+      "M": {
+        "p50": 10,
+        "p90": 89,
+        "p99": 269
+      }
+    },
+    "pydantic": {
+      "modules": 77,
+      "large": 2,
+      "M": {
+        "p50": 11,
+        "p90": 104,
+        "p99": 387
+      }
+    },
+    "fastapi": {
+      "modules": 44,
+      "large": 1,
+      "M": {
+        "p50": 2,
+        "p90": 38,
+        "p99": 164
+      }
+    },
+    "attrs": {
+      "modules": 19,
+      "large": 1,
+      "M": {
+        "p50": 6,
+        "p90": 49,
+        "p99": 387
+      }
+    },
+    "click": {
+      "modules": 16,
+      "large": 1,
+      "M": {
+        "p50": 46,
+        "p90": 130,
+        "p99": 389
+      }
+    },
+    "flask": {
+      "modules": 24,
+      "large": 0,
+      "M": {
+        "p50": 20,
+        "p90": 51,
+        "p99": 129
+      }
+    },
+    "sqlalchemy": {
+      "modules": 38,
+      "large": 1,
+      "M": {
+        "p50": 91,
+        "p90": 390,
+        "p99": 488
+      }
+    },
+    "pandas": {
+      "modules": 179,
+      "large": 9,
+      "M": {
+        "p50": 28,
+        "p90": 200,
+        "p99": 810
+      }
+    },
+    "black": {
+      "modules": 25,
+      "large": 3,
+      "M": {
+        "p50": 30,
+        "p90": 290,
+        "p99": 388
+      }
+    },
+    "mypy": {
+      "modules": 132,
+      "large": 14,
+      "M": {
+        "p50": 42,
+        "p90": 267,
+        "p99": 1770
+      }
+    },
+    "httpie": {
+      "modules": 78,
+      "large": 0,
+      "M": {
+        "p50": 6,
+        "p90": 30,
+        "p99": 119
+      }
+    },
+    "yt-dlp": {
+      "modules": 1045,
+      "large": 2,
+      "M": {
+        "p50": 8,
+        "p90": 39,
+        "p99": 210
+      }
+    },
+    "awscli": {
+      "modules": 426,
+      "large": 5,
+      "M": {
+        "p50": 9,
+        "p90": 50,
+        "p99": 135
+      }
+    },
+    "pipx": {
+      "modules": 49,
+      "large": 5,
+      "M": {
+        "p50": 26,
+        "p90": 101,
+        "p99": 144
+      }
+    },
+    "healthchecks": {
+      "modules": 225,
+      "large": 3,
+      "M": {
+        "p50": 2,
+        "p90": 15,
+        "p99": 158
+      }
+    },
+    "netbox": {
+      "modules": 777,
+      "large": 1,
+      "M": {
+        "p50": 2,
+        "p90": 33,
+        "p99": 142
+      }
+    },
+    "saleor": {
+      "modules": 1164,
+      "large": 22,
+      "M": {
+        "p50": 4,
+        "p90": 32,
+        "p99": 126
+      }
+    },
+    "redash": {
+      "modules": 167,
+      "large": 0,
+      "M": {
+        "p50": 12,
+        "p90": 37,
+        "p99": 79
+      }
+    },
+    "mealie": {
+      "modules": 395,
+      "large": 0,
+      "M": {
+        "p50": 2,
+        "p90": 21,
+        "p99": 93
+      }
+    },
+    "nanogpt": {
+      "modules": 15,
+      "large": 0,
+      "M": {
+        "p50": 2,
+        "p90": 43,
+        "p99": 56
+      }
+    },
+    "yolov5": {
+      "modules": 53,
+      "large": 2,
+      "M": {
+        "p50": 20,
+        "p90": 114,
+        "p99": 234
+      }
+    },
+    "detectron2": {
+      "modules": 141,
+      "large": 1,
+      "M": {
+        "p50": 15,
+        "p90": 46,
+        "p99": 179
+      }
+    },
+    "whisper": {
+      "modules": 14,
+      "large": 0,
+      "M": {
+        "p50": 25,
+        "p90": 114,
+        "p99": 117
+      }
+    },
+    "segment-anything": {
+      "modules": 15,
+      "large": 0,
+      "M": {
+        "p50": 4,
+        "p90": 23,
+        "p99": 48
+      }
+    }
+  }
+}

@@ -13,6 +13,13 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Faz A6: K23 taslağı yazıldı (2026-12-20), onay bekliyor.** Ürün kodu
+  değişmedi. `function_count`, `class_count`, `total_complexity` (dosyanın bütün
+  karar noktaları + 1), eşiksiz. Bulgu: yol haritasının "hiç uyarı almıyor" dediği
+  büyük modüllerin neredeyse hepsinde zaten fonksiyon ya da sınıf bulgusu var
+  (74'ün 73'ü). Yeni: `experiments/hardening/module_size.py`,
+  `results/module-size.json`, `tests/test_hardening_module_size.py`.
+  Dört kontrol yeşil: 2181 paket testi (10 atlandı), 91 fikstür testi.
 - **Faz A5 bitti (2026-12-20): iç fonksiyonların karmaşıklığı (K22).** Scan
   şeması 4'te kaldı, CC'nin anlamı değişmedi.
   - Yeni alan `cyclomatic_complexity_with_nested`, eşiksiz, yalnızca JSON'da.
@@ -1134,8 +1141,8 @@ bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
 **Sıradaki iş: Faz A6** — modül boyutu: modüldeki fonksiyon sayısı, sınıf
-sayısı ve toplam karmaşıklık; ilk sürümde eşiksiz. Önce tanım kararı yazılır
-(K23). A0–A5 bitti (2026-12-20). Scan şeması 4
+sayısı ve toplam karmaşıklık; ilk sürümde eşiksiz. **K23 taslağı kullanıcı
+onayı bekliyor**, onaylanınca kodlanır. A0–A5 bitti (2026-12-20). Scan şeması 4
 yayımlanmadı: A6 ve sonrası aynı şemaya girer, sayı artmaz.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.

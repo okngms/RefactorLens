@@ -1111,6 +1111,97 @@ tutmuştur, çünkü CC gerçekten düştü.
   sınıfın fark satırındaki not metotları söyler.
 - `max_nesting` de iç tanımlara inmez; aynı körlük orada da var, ölçülmedi.
 
+## K23 — Modül boyutu: fonksiyon sayısı, sınıf sayısı, toplam karmaşıklık
+
+> **Durum: taslak (2026-12-20), onay bekliyor, kodlanmadı.** Yol haritası A6.
+> Betik: `experiments/hardening/module_size.py`, çıktı:
+> `results/module-size.json`. Adaylar R, T, M ve seçim gerekçesi ölçümden önce
+> yazıldı; Karar 3 ve 4 ölçüm görüldükten sonra.
+
+**Soru.** Rapor fonksiyonu ve sınıfı ölçer, modülün kendisini ölçmez. Çok sayıda
+küçük fonksiyon taşıyan dosyanın büyüklüğü hiçbir satırda görünmez. Satır sayısı
+tek başına yanıltır: korpusun en uzun modülü (netbox `un_locode`, 111 555 satır)
+yalnızca veridir.
+
+**Karar 1: üç alan.** `modules[]`'a eklenir, hiçbiri `null` olmaz:
+
+- `function_count`: raporun modül fonksiyonları (`functions[]` uzunluğu). Metotlar
+  sayılmaz, onları sınıfın NOM'u gösterir. `@overload` taslakları ve koşullu
+  tanımlar (K5) raporda olmadığı gibi burada da yoktur.
+- `class_count`: raporun sınıfları (`classes[]` uzunluğu).
+- `total_complexity`: Karar 2.
+
+**Karar 2: toplam karmaşıklık, dosyanın bütün karar noktaları + 1 (aday M).**
+K22'nin kuralının modüle uygulanmasıdır. Fonksiyon başına `+1` eklenmez.
+Metotlar (dunder dahil), iç fonksiyonlar, koşullu tanımlar ve **modül gövdesi**
+sayılır; varsayılan değer ve dekoratördeki dallar da, çünkü modül yüklenirken
+çalışırlar. Dalsız modülde 1'dir.
+
+- Yardımcı fonksiyon çıkarmak, yani iyi bir refactoring, değeri artırmaz. CC
+  toplamı (R, T) her çıkarılan fonksiyonda 1 artardı.
+- Fonksiyon sayısı zaten ayrı alanda; toplam onu ikinci kez saymaz.
+- Raporun başka yerde göstermediği kodu da görür: nanoGPT `train` betiğinin
+  fonksiyonlarının CC toplamı 11, dosyanınki 56.
+
+**Karar 3: eşiksiz, terminalde var olan tabloda.** Uyarı, koku, ratchet bulgusu
+ve prompt alanı üretmez. `scan`'in "Modules" tablosuna (Ca, Ce, I) üç sütun
+eklenir: `Funcs`, `Classes`, `CC total`. Sıralama değişmez. Tablo katman analizi
+kapalıyken basılmaz; alanlar JSON'da her durumda vardır.
+
+**Karar 4: `verify` ve `diff` karşılaştırmaz.** Kodu başka dosyaya taşımak bu
+modülde düşüş, orada artış gösterir; tek modüle bakıp "improved" demek yanlış
+olur.
+
+**Ölçüm (26 proje, 5 237 modül).**
+
+| | p50 | p90 | p99 |
+|---|---:|---:|---:|
+| `function_count` | 0 | 5 | 26 |
+| `class_count` | 1 | 6 | 24 |
+| `total_complexity` (M) | 6 | 49 | 268 |
+| Kod satırı | 83 | 446 | 2 303 |
+
+Yol haritasının sınırlarıyla (≥ 20 fonksiyon ve toplam ≥ 50):
+
+| Toplam | Modül | Proje | Hiç bulgusu olmayan |
+|---|---:|---:|---:|
+| R (raporda görünen birimlerin CC toplamı) | 84 | 17 | 5 |
+| T (dosyadaki her fonksiyonun CC toplamı) | 85 | 17 | 5 |
+| **M (önerilen)** | 74 | 17 | **1** |
+
+- **Yol haritasındaki gerekçe düzeltildi.** "83 modül hiç uyarı almıyor"
+  yalnızca *modülün kendisi* için bir uyarı olmadığı anlamında doğru. Bu
+  modüllerin neredeyse hepsinde fonksiyon ya da sınıf düzeyinde bulgu var (R ile
+  84'ün 79'unda, M ile 74'ün 73'ünde). Yani alan gizli kalmış modülleri değil,
+  zaten uyarı alan modüllerin büyüklüğünü gösterir. 83'e karşı 84 farkının nedeni
+  incelenmedi.
+- En çok büyük modül (M ile): saleor 22, mypy 14, pandas 9. 9 projede yok.
+- Uzunluktan farklı bir şey söylüyor, ama çoğu zaman değil: satır sayısıyla sıra
+  korelasyonu proje medyanında 0,87 (en düşük 0,67). En uzun %1'deki 52 modülün
+  9'unda M < 50. 1 407 modülde (%27) hiç dal yok.
+- Adaylar büyük ölçüde aynı sıralamayı verir (M ile R 0,96, M ile T 0,96; proje
+  medyanı). Seçim sıralamaya değil Karar 2'deki özelliğe dayanır. Ayrıştıkları
+  yer: 139 modülde R sıfırken M dal gösteriyor (modül gövdesi, dunder metot,
+  koşullu tanım ya da iç içe sınıf).
+- Bulgusu olmayan en karmaşık modüller: netbox `settings` 91, fastapi `_compat`
+  87, awscli'nin içindeki `six` 81, saleor `dataloaders.products` 81.
+- En büyükler: mypy `checker` 1 930 (42 fonksiyon, 12 sınıf), `semanal` 1 770,
+  yt-dlp `YoutubeDL` 1 173.
+
+**Reddedilen adaylar.**
+- **R.** Okuyan rapordan kendisi toplayabilir, ama dunder metotları, iç
+  fonksiyonları ve modül gövdesini görmez; yardımcı çıkarmayı cezalandırır.
+- **T.** Her fonksiyonu görür ama modül gövdesini görmez ve aynı cezayı taşır.
+- **Fonksiyon sayısına metotları katmak.** Tek büyük sınıflı modül "çok
+  fonksiyonlu" görünürdü; onu NOM ve `god_class` zaten gösteriyor. Sınırı aşan
+  modül 74'ten 366'ya çıkardı.
+
+**Maliyet.**
+- `total_complexity` fonksiyonların CC'lerinin toplamı **değildir**; okuyan
+  toplayınca farklı sayı bulur. README'de söylenmeli.
+- Eşik olmadığı için büyük modül kendiliğinden öne çıkmaz. Eşik ancak A7'nin
+  hata geçmişi ölçümü boyutun ayırt ediciliğini gösterirse tartılır.
+
 ## Korpustaki etki
 
 26 projelik kalibrasyon korpusunda (13 738 sınıf, 39 485 fonksiyon+metot) şema
