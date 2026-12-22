@@ -271,6 +271,7 @@ tests/
 ├── test_nested_complexity.py  Complexity with nested functions and the "moved, not reduced" note (K22)
 ├── test_module_size.py     Module size fields: hand values, JSON only, no delta (K23)
 ├── test_hardening_defect_history.py  Bug-fix rule, code-change test, labels on a hand-built git repository (A7)
+├── test_hardening_defect_measure.py  C, RF, the three checks and the decision rules, by hand (A7)
 ├── test_hardening_module_size.py  Hand-computed values for the K23 candidates
 ├── test_hardening_nested_complexity.py  Hand-computed values for the K22 candidates
 ├── test_hardening_cycle_kinds.py  Import kinds, stricter name resolution, deferred cycles (K21)
@@ -343,6 +344,7 @@ experiments/hardening/
 ├── module_cohesion.py      Module cohesion candidates and the importer-usage signal
 ├── defect-history.md       Pre-registration: do metrics flag later-fixed files beyond file size (A7)
 ├── defect_history.py       A7 steps 1-3: history, units at T0, bug-fix labels, eligibility, label sample
+├── defect_measure.py       A7 step 4: file metrics at T0, size-matched concordance, risk difference, checks
 ├── defect-label-sample.json  Commits drawn to check the bug-fix label (A7)
 ├── defect-label-verdicts.json  Per-commit verdicts with the reason
 ├── module-cohesion.md      Pre-registration and result; both variants rejected (K16)

@@ -298,6 +298,7 @@ python experiments/hardening/defect_history.py labels   # ~1 dk
 ```
 
 Çıktılar: `results/defect-history-labels.json` (proje başına sayımlar),
+`results/defect-history.json` (ana ölçüm),
 `defect-label-sample.json` (çekilen örneklem, ikinci tur yedeğiyle),
 `defect-label-verdicts.json` (okunan 132 commit, karar ve gerekçe).
 
@@ -358,6 +359,106 @@ birim sayılmayan dosya 0–68 arası (en çok saleor ve netbox'ta).
 çift PR numaralı geri taşımalar. §8'de öngörülen durum; ana ölçümde proje
 listesiyle birlikte yazılacak.
 
+### Adım 4: ana ölçüm (2026-12-22)
+
+```bash
+python experiments/hardening/defect_measure.py   # ~4 dk
+```
+
+Çıktı: `results/defect-history.json`. 11 proje, 4 102 dosya; bütün birimler
+`T0` taramasında bulundu (eksik 0).
+
+**Üç denetim (§5):**
+
+| Denetim | Ölçülen | Koşul | Sonuç |
+|---|---:|---|---|
+| 1. Sinyal var mı: boyutun eşlemesiz AUC'si (11 proje ortalaması) | 0,801 | ≥ 0,60 | tuttu |
+| 2. Boyut kontrol edildi mi: boyutun kendi `C`'si, sınır 1,25 | 0,543 | ≤ 0,53 | **tutmadı** |
+| 2. aynı, sınır 1,10 (§5'in kuralı) | 0,517 | ≤ 0,53 | tuttu |
+| 3. Yöntem yansız mı: rastgele metrikte `C` (8 proje) | 0,488 [0,451; 0,525] | aralık 0,5'i içerir | tuttu |
+
+Denetim 2 1,25'te tutmadığı için §5 gereği **bütün metrikler 1,10 sınırıyla**
+hesaplandı. Sonuç yorumlanabilir.
+
+**Doğrulayıcı sorular (§6, aynen):**
+
+| Soru | Sayılan proje | Ortalama | %95 aralık | > 0,5 olan proje | Regresyon (proje, ortalama katsayı) | Hüküm |
+|---|---:|---:|---|---:|---|---|
+| S1 LCOM4 (`C`) | **5** | 0,522 | [0,495; 0,549] | 4 / 5 | 5, +0,076 | **Belirsiz** |
+| S3 `total_complexity` (`C`) | 8 | 0,572 | [0,511; 0,634] | 6 / 8 | 8, +0,531 | **Var** |
+
+| Küme | Etiketli dosya | Eşlenen | Eşsiz | Proje | Ortalama `RF` | %95 aralık | Hüküm |
+|---|---:|---:|---:|---:|---:|---|---|
+| S2 G1 (`god_class`) | 73 | 51 | 22 | 7 | +0,008 | [−0,065; +0,182] | **Belirsiz** |
+| S2 G2 (yalnızca LCOM4 < 3 yüzünden etiketsiz) | 47 | 40 | 7 | 8 | −0,015 | [−0,161; +0,256] | **Belirsiz** |
+
+- **S1 LCOM4: Belirsiz.** Aralığın üst ucu 0,55'in altında (0,549), yani etki
+  koşulu "Yok"a yakın; ama metrik yalnızca 5 projede sayılabildi (§5: 8'den az
+  projede sonuç belirsizdir). 1,10 sınırında, LCOM4'ü olan dosyalar arasında
+  6 projede 100 çift ya da 10 düzeltme alan dosya çıkmadı. §6: LCOM4 değişmez;
+  "doğrulanamadı" README'ye yazılır (kullanıcıya bırakıldı, README'ye
+  dokunulmadı).
+- **S2: G1 Belirsiz, G2 Belirsiz.** §6 A8 tablosunda "diğer" satırı: **A7,
+  A8'i belirlemez; eldeki kanıt K17'dir.** İki kümenin de ortalaması sıfıra
+  yakın, aralıkları geniş.
+- **S3 `total_complexity`: Var.** Aynı boydaki iki dosyadan sonradan düzeltme
+  alanı yüz çiftin yaklaşık 57'sinde gösteriyor. §6: eşik tartışması açılır
+  (K8 yöntemiyle); öneri, uygulanmadı. Proje değerleri: pandas 0,679, netbox
+  0,670, detectron2 0,599, mealie 0,576, awscli 0,547, saleor 0,528, yt-dlp
+  0,500, mypy 0,480.
+
+**Keşif metrikleri — karar gerekçesi değil.** Aynı yöntem ve aynı eşikler;
+"§6 kuralı" sütunu kuralın mekanik uygulamasıdır, hüküm değildir. 18 metrik
+tek tek denendiği için birinin tesadüfen geçmesi beklenir.
+
+| Metrik | Proje | Ortalama `C` | %95 aralık | > 0,5 | Regresyon | Eşlemesiz AUC | §6 kuralı |
+|---|---:|---:|---|---:|---:|---:|---|
+| önceki 12 aydaki değişiklik × `total_complexity` | 8 | 0,612 | [0,576; 0,648] | 8 | +0,858 | 0,793 | Var |
+| önceki 12 aydaki değişiklik sayısı | 8 | 0,582 | [0,523; 0,640] | 6 | +0,652 | 0,759 | Var |
+| en yüksek CC | 8 | 0,568 | [0,514; 0,621] | 7 | +0,363 | 0,720 | Var |
+| en yüksek CC+ (iç içelerle) | 8 | 0,565 | [0,504; 0,626] | 7 | +0,359 | 0,722 | Var |
+| en yüksek WMC | 5 | 0,548 | [0,488; 0,608] | 5 | +0,267 | 0,703 | Belirsiz |
+| en yüksek NOM | 5 | 0,546 | [0,479; 0,614] | 4 | +0,171 | 0,680 | Belirsiz |
+| `long_method` sayısı | 8 | 0,546 | [0,490; 0,601] | 6 | +0,299 | 0,637 | Belirsiz |
+| en uzun fonksiyon (LOC) | 8 | 0,539 | [0,478; 0,600] | 4 | +0,200 | 0,708 | Belirsiz |
+| Ca | 8 | 0,538 | [0,481; 0,594] | 6 | +0,182 | 0,595 | Belirsiz |
+| Ce | 8 | 0,524 | [0,474; 0,575] | 5 | +0,129 | 0,666 | Belirsiz |
+| `function_count` | 8 | 0,523 | [0,500; 0,546] | 6 | +0,099 | 0,620 | Yok |
+| en yüksek PARAMS | 8 | 0,523 | [0,483; 0,563] | 6 | +0,112 | 0,680 | Belirsiz |
+| en yüksek NESTING | 8 | 0,521 | [0,468; 0,575] | 5 | +0,087 | 0,681 | Belirsiz |
+| bulgu sayısı | 8 | 0,510 | [0,486; 0,535] | 5 | +0,171 | 0,725 | Yok |
+| `too_many_params` sayısı | 8 | 0,509 | [0,459; 0,560] | 4 | +0,063 | 0,617 | Belirsiz |
+| en yüksek DCC | 5 | 0,505 | [0,401; 0,609] | 3 | +0,009 | 0,673 | Belirsiz |
+| `class_count` | 8 | 0,495 | [0,455; 0,535] | 3 | −0,007 | 0,688 | Yok |
+| `feature_envy_candidate` sayısı | 8 | 0,484 | [0,447; 0,521] | 3 | +0,020 | 0,627 | Belirsiz |
+
+Eşlemesiz AUC'ler boyut kontrolünün ne yaptığını gösteriyor: hepsi 0,59–0,79
+arasında. Boyut tek başına 0,801; boyut eşlenince metriklerin çoğu 0,5'e yakın
+kalıyor.
+
+**Duyarlılık (karar vermez).** "Yön" `C` için ortalamanın 0,5'e göre, `RF` için
+0'a göre işareti.
+
+| Denetim | LCOM4 | `total_complexity` | G1 | G2 |
+|---|---|---|---|---|
+| Ana ölçüm (sınır 1,10) | + Belirsiz (5) | + Var (8) | + Belirsiz (7) | − Belirsiz (8) |
+| 6 aylık pencere | + Belirsiz (5) | + Var (8) | + Belirsiz (7) | **+** Belirsiz (8) |
+| 20 dosya kuralı olmadan | + Belirsiz (5) | + Var (8) | + Belirsiz (7) | − Belirsiz (8) |
+| Sınır 1,50 | + Belirsiz (8) | + Var (11) | **−** Yok (8) | **+** Belirsiz (9) |
+| pandas ve saleor olmadan (sapma 3) | + Belirsiz (4) | + Belirsiz (6) | **−** Belirsiz (5) | − Belirsiz (6) |
+
+Parantez içi sayılan proje. Ana ölçüm 1,10 sınırıyla yapıldığı için ön kaydın
+"sınır 1,10" denetimi ana ölçümle aynıdır ve ayrı satır olarak yazılmadı.
+
+- **LCOM4 ve `total_complexity`'nin yönü hiçbir denetimde dönmüyor.**
+  `total_complexity`'nin hükmü pandas ve saleor çıkarılınca "Belirsiz"e
+  düşüyor, çünkü 6 proje kalıyor (8'den az); ortalama 0,562.
+- **G1 ve G2'nin yönü dönüyor** (G1 iki denetimde, G2 iki denetimde). İkisinin
+  ortalaması sıfıra çok yakın olduğu için işaret bilgi taşımıyor; ana ölçümdeki
+  "Belirsiz" hükmüyle tutarlı.
+- Düzeltme sayısıyla sıra korelasyonu (11 projenin medyanı, boyut kontrolsüz):
+  LCOM4 0,204, `total_complexity` 0,467.
+
 ## Sapmalar
 
 1. **Kesinlik ve kaçırma örneklemi, `T0` birimlerinden birinin kodunu
@@ -371,3 +472,12 @@ listesiyle birlikte yazılacak.
    metinle karşılaştırılır ve sayılır. Kaçırma örnekleminde yeniden adlandırma
    izlenmez, yalnızca `T0`'daki yollara bakılır. Bu adımda üç durumun ikisinin
    sayısı sıfır çıktı.
+3. **Ek duyarlılık denetimi (karar vermez):** pandas ve saleor çıkarılınca
+   doğrulayıcı sonuçların (S1, S2'nin G1 ve G2'si, S3) yönü değişiyor mu. İki
+   projenin penceresi geri taşıma ağırlıklı (adım 3). Kullanıcı isteğiyle,
+   ölçümden önce, 2026-12-22'de eklendi. Etiket kuralı değişmedi.
+4. **Ana ölçümün ilk koşusu sonuç üretmeden çöktü** (2026-12-22). Önceki 12
+   ayın değişim sayımı `git log --format=@@@` çağırıyordu; git yer tutucusuz
+   biçimi adlandırılmış biçim sanıp reddetti. `tformat:@@@` ile düzeltildi,
+   testi eklendi, ölçüm bir kez daha çalıştırıldı. İlk koşu hiçbir sonuç
+   yazmadı ve hiçbir sayı görülmedi.

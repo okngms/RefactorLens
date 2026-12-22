@@ -1,0 +1,775 @@
+{
+  "projects": [
+    "awscli",
+    "detectron2",
+    "healthchecks",
+    "mealie",
+    "mypy",
+    "netbox",
+    "pandas",
+    "pydantic",
+    "rich",
+    "saleor",
+    "yt-dlp"
+  ],
+  "files": 4102,
+  "checks": {
+    "size_signal": {
+      "raw_auc_mean": 0.8011,
+      "passed": true
+    },
+    "size_residual": {
+      "c_at_1.25": 0.5426,
+      "c_at_1.10": 0.5165,
+      "caliper": 1.1,
+      "passed": true
+    },
+    "random_control": {
+      "mean": 0.4882,
+      "lo": 0.4513,
+      "hi": 0.5252,
+      "projects": 8,
+      "passed": true
+    }
+  },
+  "caliper": 1.1,
+  "valid": true,
+  "confirmatory": {
+    "lcom4": {
+      "projects": 5,
+      "per_project": {
+        "yt-dlp": 0.5353,
+        "awscli": 0.5,
+        "netbox": 0.5162,
+        "saleor": 0.5532,
+        "mealie": 0.5068
+      },
+      "raw_auc_mean": 0.6214,
+      "raw_auc_projects": 11,
+      "mean": 0.5223,
+      "lo": 0.4953,
+      "hi": 0.5493,
+      "above_half": 4,
+      "regression_projects": 5,
+      "regression_mean": 0.0759,
+      "verdict": "Belirsiz"
+    },
+    "total_complexity": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.6794,
+        "mypy": 0.4797,
+        "yt-dlp": 0.4997,
+        "awscli": 0.5465,
+        "netbox": 0.6695,
+        "saleor": 0.5279,
+        "mealie": 0.5761,
+        "detectron2": 0.5994
+      },
+      "raw_auc_mean": 0.7914,
+      "raw_auc_projects": 11,
+      "mean": 0.5723,
+      "lo": 0.5106,
+      "hi": 0.634,
+      "above_half": 6,
+      "regression_projects": 8,
+      "regression_mean": 0.5307,
+      "verdict": "Var"
+    },
+    "G1": {
+      "flagged": 73,
+      "matched": 51,
+      "unmatched": 22,
+      "projects": 7,
+      "per_project": {
+        "rich": [
+          2,
+          0.0
+        ],
+        "pandas": [
+          20,
+          -0.0367
+        ],
+        "mypy": [
+          13,
+          -0.0513
+        ],
+        "yt-dlp": [
+          3,
+          0.4236
+        ],
+        "awscli": [
+          6,
+          -0.1685
+        ],
+        "netbox": [
+          1,
+          0.2308
+        ],
+        "saleor": [
+          6,
+          0.2222
+        ]
+      },
+      "mean": 0.0083,
+      "lo": -0.0651,
+      "hi": 0.1819,
+      "verdict": "Belirsiz"
+    },
+    "G2": {
+      "flagged": 47,
+      "matched": 40,
+      "unmatched": 7,
+      "projects": 8,
+      "per_project": {
+        "pydantic": [
+          2,
+          0.0
+        ],
+        "pandas": [
+          4,
+          -0.2083
+        ],
+        "mypy": [
+          16,
+          -0.2146
+        ],
+        "yt-dlp": [
+          1,
+          0.0
+        ],
+        "awscli": [
+          10,
+          0.1188
+        ],
+        "saleor": [
+          3,
+          0.4926
+        ],
+        "mealie": [
+          3,
+          0.0
+        ],
+        "detectron2": [
+          1,
+          1.0
+        ]
+      },
+      "mean": -0.015,
+      "lo": -0.1614,
+      "hi": 0.2556,
+      "verdict": "Belirsiz"
+    }
+  },
+  "a8": "A7, A8'i belirlemez; eldeki kanıt K17'dir.",
+  "exploratory": {
+    "cc": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.6887,
+        "mypy": 0.5533,
+        "yt-dlp": 0.4758,
+        "awscli": 0.587,
+        "netbox": 0.582,
+        "saleor": 0.5316,
+        "mealie": 0.6041,
+        "detectron2": 0.5194
+      },
+      "raw_auc_mean": 0.7204,
+      "raw_auc_projects": 11,
+      "mean": 0.5677,
+      "lo": 0.5141,
+      "hi": 0.6214,
+      "above_half": 7,
+      "regression_projects": 8,
+      "regression_mean": 0.363,
+      "verdict": "Var"
+    },
+    "cc_with_nested": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.7044,
+        "mypy": 0.5492,
+        "yt-dlp": 0.4669,
+        "awscli": 0.5942,
+        "netbox": 0.5868,
+        "saleor": 0.5088,
+        "mealie": 0.5942,
+        "detectron2": 0.5129
+      },
+      "raw_auc_mean": 0.7223,
+      "raw_auc_projects": 11,
+      "mean": 0.5647,
+      "lo": 0.5036,
+      "hi": 0.6258,
+      "above_half": 7,
+      "regression_projects": 8,
+      "regression_mean": 0.3594,
+      "verdict": "Var"
+    },
+    "nesting": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.5912,
+        "mypy": 0.5861,
+        "yt-dlp": 0.4712,
+        "awscli": 0.4251,
+        "netbox": 0.5402,
+        "saleor": 0.5698,
+        "mealie": 0.5339,
+        "detectron2": 0.4516
+      },
+      "raw_auc_mean": 0.681,
+      "raw_auc_projects": 11,
+      "mean": 0.5211,
+      "lo": 0.4677,
+      "hi": 0.5745,
+      "above_half": 5,
+      "regression_projects": 8,
+      "regression_mean": 0.0865,
+      "verdict": "Belirsiz"
+    },
+    "params": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.456,
+        "mypy": 0.6066,
+        "yt-dlp": 0.5042,
+        "awscli": 0.5145,
+        "netbox": 0.5727,
+        "saleor": 0.488,
+        "mealie": 0.5306,
+        "detectron2": 0.5097
+      },
+      "raw_auc_mean": 0.6802,
+      "raw_auc_projects": 11,
+      "mean": 0.5228,
+      "lo": 0.483,
+      "hi": 0.5625,
+      "above_half": 6,
+      "regression_projects": 8,
+      "regression_mean": 0.1123,
+      "verdict": "Belirsiz"
+    },
+    "function_loc": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.6792,
+        "mypy": 0.582,
+        "yt-dlp": 0.4893,
+        "awscli": 0.4638,
+        "netbox": 0.5543,
+        "saleor": 0.4951,
+        "mealie": 0.5736,
+        "detectron2": 0.4742
+      },
+      "raw_auc_mean": 0.7083,
+      "raw_auc_projects": 11,
+      "mean": 0.5389,
+      "lo": 0.478,
+      "hi": 0.5999,
+      "above_half": 4,
+      "regression_projects": 8,
+      "regression_mean": 0.2004,
+      "verdict": "Belirsiz"
+    },
+    "wmc": {
+      "projects": 5,
+      "per_project": {
+        "yt-dlp": 0.5007,
+        "awscli": 0.5383,
+        "netbox": 0.6283,
+        "saleor": 0.5259,
+        "mealie": 0.5463
+      },
+      "raw_auc_mean": 0.7031,
+      "raw_auc_projects": 11,
+      "mean": 0.5479,
+      "lo": 0.4881,
+      "hi": 0.6076,
+      "above_half": 5,
+      "regression_projects": 5,
+      "regression_mean": 0.2669,
+      "verdict": "Belirsiz"
+    },
+    "nom": {
+      "projects": 5,
+      "per_project": {
+        "yt-dlp": 0.5516,
+        "awscli": 0.5026,
+        "netbox": 0.6327,
+        "saleor": 0.5463,
+        "mealie": 0.4975
+      },
+      "raw_auc_mean": 0.6796,
+      "raw_auc_projects": 11,
+      "mean": 0.5461,
+      "lo": 0.4787,
+      "hi": 0.6135,
+      "above_half": 4,
+      "regression_projects": 5,
+      "regression_mean": 0.1711,
+      "verdict": "Belirsiz"
+    },
+    "dcc": {
+      "projects": 5,
+      "per_project": {
+        "yt-dlp": 0.5765,
+        "awscli": 0.5816,
+        "netbox": 0.3775,
+        "saleor": 0.514,
+        "mealie": 0.4756
+      },
+      "raw_auc_mean": 0.6726,
+      "raw_auc_projects": 11,
+      "mean": 0.505,
+      "lo": 0.4008,
+      "hi": 0.6093,
+      "above_half": 3,
+      "regression_projects": 5,
+      "regression_mean": 0.0092,
+      "verdict": "Belirsiz"
+    },
+    "ca": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.5,
+        "mypy": 0.5528,
+        "yt-dlp": 0.5404,
+        "awscli": 0.5395,
+        "netbox": 0.5709,
+        "saleor": 0.5036,
+        "mealie": 0.43,
+        "detectron2": 0.6657
+      },
+      "raw_auc_mean": 0.5945,
+      "raw_auc_projects": 11,
+      "mean": 0.5379,
+      "lo": 0.4814,
+      "hi": 0.5943,
+      "above_half": 6,
+      "regression_projects": 7,
+      "regression_mean": 0.1823,
+      "verdict": "Belirsiz"
+    },
+    "ce": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.5,
+        "mypy": 0.6301,
+        "yt-dlp": 0.5565,
+        "awscli": 0.5674,
+        "netbox": 0.4419,
+        "saleor": 0.5154,
+        "mealie": 0.5204,
+        "detectron2": 0.4608
+      },
+      "raw_auc_mean": 0.6658,
+      "raw_auc_projects": 11,
+      "mean": 0.5241,
+      "lo": 0.4735,
+      "hi": 0.5746,
+      "above_half": 5,
+      "regression_projects": 7,
+      "regression_mean": 0.1291,
+      "verdict": "Belirsiz"
+    },
+    "function_count": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.5441,
+        "mypy": 0.5163,
+        "yt-dlp": 0.5321,
+        "awscli": 0.4744,
+        "netbox": 0.5655,
+        "saleor": 0.5269,
+        "mealie": 0.5,
+        "detectron2": 0.5241
+      },
+      "raw_auc_mean": 0.6196,
+      "raw_auc_projects": 11,
+      "mean": 0.5229,
+      "lo": 0.4999,
+      "hi": 0.5459,
+      "above_half": 6,
+      "regression_projects": 8,
+      "regression_mean": 0.0993,
+      "verdict": "Yok"
+    },
+    "class_count": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.4853,
+        "mypy": 0.4024,
+        "yt-dlp": 0.4948,
+        "awscli": 0.5512,
+        "netbox": 0.4801,
+        "saleor": 0.4767,
+        "mealie": 0.5447,
+        "detectron2": 0.5241
+      },
+      "raw_auc_mean": 0.6879,
+      "raw_auc_projects": 11,
+      "mean": 0.4949,
+      "lo": 0.4553,
+      "hi": 0.5345,
+      "above_half": 3,
+      "regression_projects": 8,
+      "regression_mean": -0.0067,
+      "verdict": "Yok"
+    },
+    "long_method": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.6706,
+        "mypy": 0.622,
+        "yt-dlp": 0.4954,
+        "awscli": 0.5419,
+        "netbox": 0.5179,
+        "saleor": 0.5248,
+        "mealie": 0.5105,
+        "detectron2": 0.4819
+      },
+      "raw_auc_mean": 0.6374,
+      "raw_auc_projects": 11,
+      "mean": 0.5456,
+      "lo": 0.4904,
+      "hi": 0.6008,
+      "above_half": 6,
+      "regression_projects": 8,
+      "regression_mean": 0.2994,
+      "verdict": "Belirsiz"
+    },
+    "too_many_params": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.4235,
+        "mypy": 0.6341,
+        "yt-dlp": 0.5026,
+        "awscli": 0.4977,
+        "netbox": 0.5039,
+        "saleor": 0.4821,
+        "mealie": 0.489,
+        "detectron2": 0.5422
+      },
+      "raw_auc_mean": 0.6173,
+      "raw_auc_projects": 11,
+      "mean": 0.5094,
+      "lo": 0.459,
+      "hi": 0.5597,
+      "above_half": 4,
+      "regression_projects": 8,
+      "regression_mean": 0.0633,
+      "verdict": "Belirsiz"
+    },
+    "feature_envy_candidate": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.4471,
+        "mypy": 0.3984,
+        "yt-dlp": 0.4908,
+        "awscli": 0.5442,
+        "netbox": 0.5027,
+        "saleor": 0.5161,
+        "mealie": 0.4813,
+        "detectron2": 0.491
+      },
+      "raw_auc_mean": 0.6268,
+      "raw_auc_projects": 11,
+      "mean": 0.4839,
+      "lo": 0.4468,
+      "hi": 0.5211,
+      "above_half": 3,
+      "regression_projects": 8,
+      "regression_mean": 0.0196,
+      "verdict": "Belirsiz"
+    },
+    "findings": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.5441,
+        "mypy": 0.5203,
+        "yt-dlp": 0.4832,
+        "awscli": 0.5186,
+        "netbox": 0.4662,
+        "saleor": 0.5141,
+        "mealie": 0.4857,
+        "detectron2": 0.5482
+      },
+      "raw_auc_mean": 0.7253,
+      "raw_auc_projects": 11,
+      "mean": 0.51,
+      "lo": 0.4855,
+      "hi": 0.5346,
+      "above_half": 5,
+      "regression_projects": 8,
+      "regression_mean": 0.171,
+      "verdict": "Yok"
+    },
+    "prior_changes": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.6029,
+        "mypy": 0.6951,
+        "yt-dlp": 0.6044,
+        "awscli": 0.4977,
+        "netbox": 0.473,
+        "saleor": 0.6161,
+        "mealie": 0.5877,
+        "detectron2": 0.5753
+      },
+      "raw_auc_mean": 0.7589,
+      "raw_auc_projects": 11,
+      "mean": 0.5815,
+      "lo": 0.5233,
+      "hi": 0.6398,
+      "above_half": 6,
+      "regression_projects": 8,
+      "regression_mean": 0.6517,
+      "verdict": "Var"
+    },
+    "prior_changes_x_total_complexity": {
+      "projects": 8,
+      "per_project": {
+        "pandas": 0.6471,
+        "mypy": 0.6545,
+        "yt-dlp": 0.6134,
+        "awscli": 0.5186,
+        "netbox": 0.6432,
+        "saleor": 0.5976,
+        "mealie": 0.6036,
+        "detectron2": 0.6175
+      },
+      "raw_auc_mean": 0.793,
+      "raw_auc_projects": 11,
+      "mean": 0.6119,
+      "lo": 0.5758,
+      "hi": 0.648,
+      "above_half": 8,
+      "regression_projects": 8,
+      "regression_mean": 0.8579,
+      "verdict": "Var"
+    }
+  },
+  "size": {
+    "projects": 8,
+    "per_project": {
+      "pandas": 0.5176,
+      "mypy": 0.4553,
+      "yt-dlp": 0.5205,
+      "awscli": 0.5023,
+      "netbox": 0.495,
+      "saleor": 0.5191,
+      "mealie": 0.5436,
+      "detectron2": 0.5783
+    },
+    "raw_auc_mean": 0.8011,
+    "raw_auc_projects": 11,
+    "mean": 0.5165,
+    "lo": 0.4865,
+    "hi": 0.5464,
+    "above_half": 6,
+    "regression_projects": 0,
+    "regression_mean": null,
+    "verdict": "Yok"
+  },
+  "sensitivity": {
+    "window_6_months": {
+      "lcom4": {
+        "direction": "+",
+        "verdict": "Belirsiz",
+        "mean": 0.527,
+        "projects": 5
+      },
+      "total_complexity": {
+        "direction": "+",
+        "verdict": "Var",
+        "mean": 0.5923,
+        "projects": 8
+      },
+      "G1": {
+        "direction": "+",
+        "verdict": "Belirsiz",
+        "mean": 0.0577,
+        "projects": 7
+      },
+      "G2": {
+        "direction": "+",
+        "verdict": "Belirsiz",
+        "mean": 0.0711,
+        "projects": 8
+      }
+    },
+    "no_mass_edit_rule": {
+      "lcom4": {
+        "direction": "+",
+        "verdict": "Belirsiz",
+        "mean": 0.5149,
+        "projects": 5
+      },
+      "total_complexity": {
+        "direction": "+",
+        "verdict": "Var",
+        "mean": 0.5689,
+        "projects": 8
+      },
+      "G1": {
+        "direction": "+",
+        "verdict": "Belirsiz",
+        "mean": 0.0062,
+        "projects": 7
+      },
+      "G2": {
+        "direction": "-",
+        "verdict": "Belirsiz",
+        "mean": -0.015,
+        "projects": 8
+      }
+    },
+    "caliper_1.10": {
+      "lcom4": {
+        "direction": "+",
+        "verdict": "Belirsiz",
+        "mean": 0.5223,
+        "projects": 5
+      },
+      "total_complexity": {
+        "direction": "+",
+        "verdict": "Var",
+        "mean": 0.5723,
+        "projects": 8
+      },
+      "G1": {
+        "direction": "+",
+        "verdict": "Belirsiz",
+        "mean": 0.0083,
+        "projects": 7
+      },
+      "G2": {
+        "direction": "-",
+        "verdict": "Belirsiz",
+        "mean": -0.015,
+        "projects": 8
+      }
+    },
+    "caliper_1.50": {
+      "lcom4": {
+        "direction": "+",
+        "verdict": "Belirsiz",
+        "mean": 0.5215,
+        "projects": 8
+      },
+      "total_complexity": {
+        "direction": "+",
+        "verdict": "Var",
+        "mean": 0.579,
+        "projects": 11
+      },
+      "G1": {
+        "direction": "-",
+        "verdict": "Yok",
+        "mean": -0.0251,
+        "projects": 8
+      },
+      "G2": {
+        "direction": "+",
+        "verdict": "Belirsiz",
+        "mean": 0.0023,
+        "projects": 9
+      }
+    },
+    "without_pandas_saleor": {
+      "lcom4": {
+        "direction": "+",
+        "verdict": "Belirsiz",
+        "mean": 0.5146,
+        "projects": 4
+      },
+      "total_complexity": {
+        "direction": "+",
+        "verdict": "Belirsiz",
+        "mean": 0.5618,
+        "projects": 6
+      },
+      "G1": {
+        "direction": "-",
+        "verdict": "Belirsiz",
+        "mean": -0.0071,
+        "projects": 5
+      },
+      "G2": {
+        "direction": "-",
+        "verdict": "Belirsiz",
+        "mean": -0.0377,
+        "projects": 6
+      }
+    },
+    "spearman_with_fix_count": {
+      "lcom4": {
+        "median": 0.2044,
+        "projects": 11
+      },
+      "total_complexity": {
+        "median": 0.4672,
+        "projects": 11
+      }
+    }
+  },
+  "coverage": {
+    "rich": {
+      "units": 78,
+      "scanned": 78,
+      "unscanned": []
+    },
+    "pydantic": {
+      "units": 69,
+      "scanned": 69,
+      "unscanned": []
+    },
+    "pandas": {
+      "units": 164,
+      "scanned": 164,
+      "unscanned": []
+    },
+    "mypy": {
+      "units": 127,
+      "scanned": 127,
+      "unscanned": []
+    },
+    "yt-dlp": {
+      "units": 1106,
+      "scanned": 1106,
+      "unscanned": []
+    },
+    "awscli": {
+      "units": 370,
+      "scanned": 370,
+      "unscanned": []
+    },
+    "healthchecks": {
+      "units": 67,
+      "scanned": 67,
+      "unscanned": []
+    },
+    "netbox": {
+      "units": 634,
+      "scanned": 634,
+      "unscanned": []
+    },
+    "saleor": {
+      "units": 1023,
+      "scanned": 1023,
+      "unscanned": []
+    },
+    "mealie": {
+      "units": 335,
+      "scanned": 335,
+      "unscanned": []
+    },
+    "detectron2": {
+      "units": 129,
+      "scanned": 129,
+      "unscanned": []
+    }
+  }
+}

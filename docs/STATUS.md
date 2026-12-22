@@ -13,7 +13,18 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
-- **Faz A7 adım 1–3 bitti (2026-12-22): etiket sınandı, ana ölçüm başlamadı.**
+- **Faz A7 ana ölçümü yapıldı (2026-12-22).** `defect_measure.py`, 11 proje,
+  4 102 dosya. Denetim 2 1,25'te tutmadı (0,543), §5 gereği sınır 1,10 (0,517);
+  denetim 1 (AUC 0,801) ve 3 tuttu. **S1 LCOM4 Belirsiz** (yalnızca 5 projede
+  sayılabildi; ortalama 0,522, üst uç 0,549). **S2 G1 ve G2 Belirsiz → A7, A8'i
+  belirlemez.** **S3 `total_complexity` Var** (8 proje, 0,572 [0,511; 0,634]).
+  Keşif: en güçlüsü önceki 12 aydaki değişiklik × `total_complexity` (0,612).
+  pandas ve saleor çıkarılınca doğrulayıcıların yönü değişmiyor; G1/G2'nin işareti
+  sıfır civarında dönüyor. §6'nın önerileri (LCOM4 için README notu, S3 için eşik
+  tartışması) kullanıcıya bırakıldı; ürün koduna ve README'ye dokunulmadı.
+  Yeni: `defect_measure.py`, `tests/test_hardening_defect_measure.py`,
+  `results/defect-history.json`. İlk koşu sonuç üretmeden çöktü (sapma 4).
+- **Faz A7 adım 1–3 bitti (2026-12-22): etiket sınandı.**
   `experiments/hardening/defect_history.py` geçmişi indirir (~600 MB,
   `.cache/_history/`), `T0` birimlerini ve düzeltme etiketlerini çıkarır.
   26 projenin 11'i uygun (sınır 8). Etiket kesinliği 88'de 78 (%88,6), kapı
@@ -1159,8 +1170,9 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 
 **Sıradaki iş: Faz A7** — hata geçmişiyle doğrulama (`experiments/`, ürün kodu
 değil). Ön kayıt yazıldı (`experiments/hardening/defect-history.md`); ön kayıt
-onaylandı (2026-12-22); adım 1–3 bitti, etiket kapısı geçti. **Ana ölçüme
-(§9 adım 4) yalnızca kullanıcı onaylayınca başlanır**, sırası belgenin §9'unda. A0–A6 bitti (2026-12-20). Scan
+onaylandı (2026-12-22); ana ölçüm yapıldı (2026-12-22). **Sıradaki karar
+kullanıcının:** §6'nın önerileri (LCOM4 "doğrulanamadı" notu, `total_complexity`
+için eşik tartışması) ve A8'in sırası (A7 belirlemedi). A0–A6 bitti (2026-12-20). Scan
 şeması 4 yayımlanmadı: sonraki şema değişiklikleri de aynı şemaya girer.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.

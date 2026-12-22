@@ -221,6 +221,7 @@ class Commit:
     sha: str
     parents: list[str]
     subject: str
+    date: datetime | None = None
     changes: list[Change] = field(default_factory=list)
 
 
@@ -243,7 +244,7 @@ def window_commits(repo: Path, t0: str, end: str) -> list[Commit]:
         "--reverse",
         "-M",
         "--name-status",
-        "--format=@@@%H %P%n%s",
+        "--format=@@@%H %P%n%cI%n%s",
         f"{t0}..{end}",
     )
     commits: list[Commit] = []
@@ -251,7 +252,8 @@ def window_commits(repo: Path, t0: str, end: str) -> list[Commit]:
     for line in lines:
         if line.startswith("@@@"):
             sha, *parents = line[3:].split()
-            commits.append(Commit(sha, parents, next(lines, "")))
+            date = datetime.fromisoformat(next(lines, "").strip())
+            commits.append(Commit(sha, parents, next(lines, ""), date))
             continue
         match = _STATUS.match(line)
         if not match or not commits:
@@ -326,7 +328,20 @@ def population(repo: Path, t0: str, project: CorpusProject, blobs: Blobs) -> tup
     return units, counts
 
 
-def label(repo: Path, project: CorpusProject, end: str) -> Labels:
+def label(
+    repo: Path,
+    project: CorpusProject,
+    end: str,
+    *,
+    mass_edit: int | None = MASS_EDIT,
+    window: timedelta | None = None,
+) -> Labels:
+    """Birimler ve düzeltme etiketleri.
+
+    `mass_edit=None` toplu düzenleme kuralını kapatır; `window` pencereyi
+    `T0`'dan sonra o süreyle sınırlar (ön kayıt §5 duyarlılık denetimleri).
+    Yeniden adlandırmalar pencere dışında da izlenir.
+    """
     blobs = Blobs(repo)
     try:
         t0 = snapshot(repo, end)
@@ -342,6 +357,7 @@ def label(repo: Path, project: CorpusProject, end: str) -> Labels:
             ("window", "boundary", "fix_subject", "mass_edit", "fix", "fix_text_compare"), 0
         )
         tally["window"] = len(commits)
+        until = commit_time(repo, t0) + window if window else None
         for commit in commits:
             scoped = sum(
                 1
@@ -352,9 +368,10 @@ def label(repo: Path, project: CorpusProject, end: str) -> Labels:
             boundary = commit.sha in shallow or not commit.parents
             tally["boundary"] += boundary
             tally["fix_subject"] += subject_ok
-            mass = scoped > MASS_EDIT
+            mass = mass_edit is not None and scoped > mass_edit
             tally["mass_edit"] += subject_ok and mass
-            is_fix = subject_ok and not mass and not boundary
+            late = until is not None and commit.date is not None and commit.date > until
+            is_fix = subject_ok and not mass and not boundary and not late
             touched = fixed_here = False
             for change in commit.changes:
                 tracked = identity.get(change.old) if change.old else None
