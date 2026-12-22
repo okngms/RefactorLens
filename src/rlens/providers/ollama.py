@@ -25,6 +25,10 @@ DEFAULT_BASE_URL = "http://localhost:11434"
 class OllamaProvider:
     name = "ollama"
 
+    def check(self, config: ProviderConfig) -> None:
+        """Çağrıdan önce model adını denetler; Ollama anahtar istemez."""
+        require_model(config, "Ollama")
+
     def generate(
         self,
         system: str,

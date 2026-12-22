@@ -82,12 +82,14 @@ def render_advice(document: AdviceDocument, console: Console) -> None:
                 marker = ""
             console.print(f"  [bold]{index}. {_safe(suggestion.title)}[/bold]{marker}")
             if suggestion.rationale_metric_link:
-                console.print(f"     evidence: {', '.join(suggestion.rationale_metric_link)}")
+                console.print(
+                    f"     evidence: {_safe(', '.join(suggestion.rationale_metric_link))}"
+                )
             console.print(f"     predicts: {_effects_line(suggestion)}")
             if suggestion.target_layer_after:
-                console.print(f"     destination layer: {suggestion.target_layer_after}")
+                console.print(f"     destination layer: {_safe(suggestion.target_layer_after)}")
             if suggestion.addresses_smells:
-                console.print(f"     addresses: {', '.join(suggestion.addresses_smells)}")
+                console.print(f"     addresses: {_safe(', '.join(suggestion.addresses_smells))}")
             for note in suggestion.notes:
                 console.print(f"     [yellow]![/] {_safe(note)}")
             if suggestion.sketch:

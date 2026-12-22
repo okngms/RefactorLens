@@ -48,7 +48,7 @@ from rlens.bench.runner import (
 )
 from rlens.bench.suite import BenchError, ModelEntry, load_models, load_removed, load_suite
 from rlens.chartests.generator import SYSTEM_INSTRUCTION as CHARTESTS_SYSTEM_INSTRUCTION
-from rlens.config import ConfigError, load_config
+from rlens.config import Config, ConfigError, load_config
 from rlens.diff.baseline import BASELINE_FILE, findings, write_baseline
 from rlens.diff.compare import run_diff
 from rlens.diff.git_refs import parse_range
@@ -60,7 +60,13 @@ from rlens.explain.template import translate
 from rlens.llm.budget import Budget, BudgetExceeded
 from rlens.llm.cache import ResponseCache, prompt_hash
 from rlens.loop.runner import preview_loop_prompt, run_loop
-from rlens.providers import PROVIDERS, ProviderError, get_provider, load_env_file
+from rlens.providers import (
+    PROVIDERS,
+    ProviderError,
+    check_ready,
+    get_provider,
+    load_env_file,
+)
 from rlens.providers.base import ProviderRequestTooLarge, ProviderTruncated
 from rlens.report.advice import render_advice
 from rlens.report.apply import chartests_line, render_apply
@@ -82,7 +88,7 @@ from rlens.report.files import (
     write_verify,
 )
 from rlens.report.loop import render_loop
-from rlens.report.terminal import render_report
+from rlens.report.terminal import empty_scan_message, render_report
 from rlens.report.verify import render_verify, verify_markdown
 from rlens.verify import goodhart as goodhart_module
 from rlens.verify.calibration import collect_points
@@ -140,15 +146,15 @@ def _schema_mismatch(baseline_path: Path, version: int) -> str:
     return (
         f"The baseline report {baseline_path} uses scan schema {version}; this rlens "
         f"writes schema {SCHEMA_VERSION}. Metric rules changed between the two, so the "
-        "deltas would not mean anything. Make a new baseline with this rlens: run "
-        "`rlens scan` on the code from before your change (for example after "
-        "`git stash`), then run verify again, or pass --before with a schema "
-        f"{SCHEMA_VERSION} report."
+        "deltas would not mean anything. Make a new baseline with this rlens from the "
+        "code before your change, for example: `git stash`, then `rlens scan`, then "
+        "`git stash pop` to bring your change back; then run verify again. Or pass "
+        f"--before with a schema {SCHEMA_VERSION} report."
     )
 
 
 def _fail(message: str) -> typer.Exit:
-    err_console.print(f"[bold red]Error:[/] {message}")
+    err_console.print(f"[bold red]Error:[/] {escape(message)}")
     return typer.Exit(code=1)
 
 
@@ -187,6 +193,34 @@ def _emit(text: str) -> None:
         return
     buffer.write(data.encode("utf-8"))
     buffer.flush()
+
+
+def _config_note(cfg: Config, path: Path, output_format: str) -> None:
+    """Config bulunamadıysa bilgi satırı; hata değil, çünkü config zorunlu değil."""
+    if cfg.source_path is None:
+        _status(output_format).print(
+            f"[dim]No rlens.yaml found in {escape(str(path))} or above; "
+            "using the built-in defaults.[/dim]"
+        )
+
+
+def _shell_path(path: Path) -> str:
+    text = str(path)
+    return f'"{text}"' if " " in text else text
+
+
+def next_steps(path: Path, *, findings: int, wrote_report: bool) -> list[str]:
+    """`scan` sonundaki "sıradaki adım" önerisi: kısa ve duruma göre."""
+    where = _shell_path(path)
+    lines = []
+    if findings:
+        lines.append(
+            f"Next: `rlens explain {where} --no-llm` reads these findings in plain words "
+            f"(no model needed); `rlens advise {where}` asks a model how to fix them."
+        )
+    if wrote_report:
+        lines.append(f"After a change: `rlens verify {where}` measures it against this report.")
+    return lines
 
 
 def _quiet_count(render, *args) -> int:
@@ -252,20 +286,32 @@ def scan(
     except ConfigError as exc:
         raise _fail(str(exc)) from exc
 
+    _config_note(cfg, path, output_format)
     report = scan_project(path, cfg, no_arch=no_arch)
     if output_format == "table":
         violations = render_report(report, cfg, console)
     else:
         violations = _quiet_count(lambda c: render_report(report, cfg, c))
         _emit(json.dumps(report.to_dict(), indent=2, ensure_ascii=False))
+        if not report.modules:
+            err_console.print(f"[yellow]{escape(empty_scan_message(report.root, cfg))}[/]")
 
+    wrote = False
     if not no_report and report.modules:
         target = Path(output_dir) if output_dir else path / cfg.scan.output_dir
         try:
             written = write_report(report, target)
         except ReportError as exc:
             raise _fail(str(exc)) from exc
-        _status(output_format).print(f"[dim]Report: {written}[/dim]")
+        _status(output_format).print(f"[dim]Report: {escape(str(written))}[/dim]")
+        wrote = True
+
+    # Yalnızca etkileşimli terminalde: boruya ya da dosyaya giden tablo çıktısı
+    # ve `--format json` bu satırı hiç görmez.
+    if output_format == "table" and console.is_terminal and report.modules:
+        findings = violations + sum(1 for _ in report.iter_smells())
+        for line in next_steps(path, findings=findings, wrote_report=wrote):
+            console.print(f"[dim]{escape(line)}[/dim]")
 
     if fail_on_violation and violations:
         raise typer.Exit(code=1)
@@ -313,6 +359,7 @@ def arch(
     except ConfigError as exc:
         raise _fail(str(exc)) from exc
 
+    _config_note(cfg, path, output_format)
     result = analyse_project(path, cfg)
     if output_format == "table":
         blocking = render_architecture(result, console)
@@ -326,7 +373,7 @@ def arch(
             written = write_arch(result, target)
         except ReportError as exc:
             raise _fail(str(exc)) from exc
-        _status(output_format).print(f"[dim]Report: {written}[/dim]")
+        _status(output_format).print(f"[dim]Report: {escape(str(written))}[/dim]")
 
     if fail_on_violation and blocking:
         raise typer.Exit(code=1)
@@ -432,7 +479,7 @@ def advise(
                 build_context(target, result.modules, result.project_classes, context_budget(cfg))
             )
         except LookupError as exc:
-            err_console.print(f"[yellow]Skipping {target.qualified_name}:[/] {exc}")
+            err_console.print(f"[yellow]Skipping {target.qualified_name}:[/] {escape(str(exc))}")
 
     if not contexts:
         raise _fail("None of the selected targets could be located in the source.")
@@ -468,6 +515,7 @@ def advise(
 
     try:
         adapter = get_provider(cfg.provider)
+        check_ready(adapter, cfg.provider)
     except ProviderError as exc:
         raise _fail(str(exc)) from exc
 
@@ -496,20 +544,20 @@ def advise(
             advice, warnings = request_advice(adapter, context, cfg, cache=cache, budget=budget)
         except BudgetExceeded as exc:
             # Planlı duruş: kalan hedefler atlanır ve rapor kısmi olduğunu söyler.
-            err_console.print(f"[yellow]{exc}[/]")
+            err_console.print(f"[yellow]{escape(str(exc))}[/]")
             budget.skipped.extend(
                 c.target.qualified_name for c in contexts[contexts.index(context) :]
             )
             break
         except ProviderRequestTooLarge as exc:
             # Sağlayıcının istek başına sınırı: hedef atlanır, rapor kısmi olur.
-            err_console.print(f"[yellow]Skipping {name}:[/] {exc}")
+            err_console.print(f"[yellow]Skipping {name}:[/] {escape(str(exc))}")
             budget.skipped.append(name)
             continue
         except ProviderTruncated as exc:
             # Kesilme bizim çıktı sınırımızdır, modelin sözleşme ihlali değil:
             # yarım yanıt `unstructured` diye kaydedilmez, hedef atlanır.
-            err_console.print(f"[yellow]Skipping {name}:[/] {exc}")
+            err_console.print(f"[yellow]Skipping {name}:[/] {escape(str(exc))}")
             budget.skipped.append(name)
             continue
         except ProviderError as exc:
@@ -535,8 +583,8 @@ def advise(
             json_path, markdown_path = write_advice(document, target_dir)
         except ReportError as exc:
             raise _fail(str(exc)) from exc
-        console.print(f"[dim]Report: {markdown_path}[/dim]")
-        console.print(f"[dim]Machine-readable: {json_path}[/dim]")
+        console.print(f"[dim]Report: {escape(str(markdown_path))}[/dim]")
+        console.print(f"[dim]Machine-readable: {escape(str(json_path))}[/dim]")
 
 
 @app.command()
@@ -653,8 +701,8 @@ def explain(
                 )
             except ReportError as exc:
                 raise _fail(str(exc)) from exc
-            console.print(f"[dim]Report: {markdown_path}[/dim]")
-            console.print(f"[dim]Machine-readable: {json_path}[/dim]")
+            console.print(f"[dim]Report: {escape(str(markdown_path))}[/dim]")
+            console.print(f"[dim]Machine-readable: {escape(str(json_path))}[/dim]")
         return
 
     if not any(module.get("classes") for module in payload.get("modules", [])):
@@ -683,6 +731,7 @@ def explain(
 
     try:
         adapter = get_provider(cfg.provider)
+        check_ready(adapter, cfg.provider)
     except ProviderError as exc:
         raise _fail(str(exc)) from exc
 
@@ -701,7 +750,7 @@ def explain(
     console.print()
     render_explanation(explanation, console)
     for warning in warnings:
-        err_console.print(f"[yellow]{warning}[/]")
+        err_console.print(f"[yellow]{escape(str(warning))}[/]")
 
     if not no_report:
         target_dir = Path(output_dir) if output_dir else path / cfg.scan.output_dir
@@ -714,8 +763,8 @@ def explain(
             )
         except ReportError as exc:
             raise _fail(str(exc)) from exc
-        console.print(f"[dim]Report: {markdown_path}[/dim]")
-        console.print(f"[dim]Machine-readable: {json_path}[/dim]")
+        console.print(f"[dim]Report: {escape(str(markdown_path))}[/dim]")
+        console.print(f"[dim]Machine-readable: {escape(str(json_path))}[/dim]")
 
 
 @app.command()
@@ -798,7 +847,7 @@ def verify(
                 f"No baseline report found in {report_dir}. "
                 f"Run `rlens scan {path}` before making changes, or pass --before."
             )
-        _status(output_format).print(f"[dim]baseline: {baseline_path}[/dim]")
+        _status(output_format).print(f"[dim]baseline: {escape(str(baseline_path))}[/dim]")
 
     try:
         baseline = read_report(baseline_path)
@@ -843,8 +892,8 @@ def verify(
             )
         except ReportError as exc:
             raise _fail(str(exc)) from exc
-        _status(output_format).print(f"[dim]Report: {markdown_path}[/dim]")
-        _status(output_format).print(f"[dim]Machine-readable: {json_path}[/dim]")
+        _status(output_format).print(f"[dim]Report: {escape(str(markdown_path))}[/dim]")
+        _status(output_format).print(f"[dim]Machine-readable: {escape(str(json_path))}[/dim]")
 
     # Karşılaştırma geçersizse regresyon kontrolü yapılmaz: anlamsız sayılara
     # dayanarak derlemeyi kırmak, sessizce yanlış delta üretmek kadar zararlı.
@@ -945,6 +994,7 @@ def apply(
 
         load_env_file(path)
         adapter = get_provider(cfg.provider)
+        check_ready(adapter, cfg.provider)
         result = run_apply(
             path,
             document,
@@ -972,8 +1022,8 @@ def apply(
             )
         except ReportError as exc:
             raise _fail(str(exc)) from exc
-        console.print(f"[dim]Report: {markdown_path}[/dim]")
-        console.print(f"[dim]Machine-readable: {json_path}[/dim]")
+        console.print(f"[dim]Report: {escape(str(markdown_path))}[/dim]")
+        console.print(f"[dim]Machine-readable: {escape(str(json_path))}[/dim]")
 
 
 @app.command()
@@ -1035,6 +1085,7 @@ def chartests(
             return
         load_env_file(path)
         adapter = get_provider(cfg.provider)
+        check_ready(adapter, cfg.provider)
         result = run_chartests_only(
             path,
             target,
@@ -1055,8 +1106,10 @@ def chartests(
     except ReportError as exc:
         raise _fail(str(exc)) from exc
     if result.code:
-        console.print(f"Tests: {test_path} — review them, then move them into your test suite.")
-    console.print(f"[dim]Machine-readable: {json_path}[/dim]")
+        console.print(
+            f"Tests: {escape(str(test_path))} — review them, then move them into your test suite."
+        )
+    console.print(f"[dim]Machine-readable: {escape(str(json_path))}[/dim]")
 
 
 @app.command()
@@ -1124,6 +1177,7 @@ def loop(
             return
         load_env_file(path)
         adapter = get_provider(cfg.provider)
+        check_ready(adapter, cfg.provider)
         result = run_loop(
             path,
             target,
@@ -1150,8 +1204,8 @@ def loop(
             )
         except ReportError as exc:
             raise _fail(str(exc)) from exc
-        console.print(f"[dim]Report: {markdown_path}[/dim]")
-        console.print(f"[dim]Machine-readable: {json_path}[/dim]")
+        console.print(f"[dim]Report: {escape(str(markdown_path))}[/dim]")
+        console.print(f"[dim]Machine-readable: {escape(str(json_path))}[/dim]")
 
 
 FAIL_ON = ("none", "regression", "new-violation")
@@ -1271,7 +1325,9 @@ def baseline_update(
         raise _fail(str(exc)) from exc
     accepted = findings(scan_project(path, cfg).to_dict(), cfg)
     written = write_baseline(path, accepted)
-    console.print(f"{len(accepted)} finding(s) accepted in {written}. Commit it with your code.")
+    console.print(
+        f"{len(accepted)} finding(s) accepted in {escape(str(written))}. Commit it with your code."
+    )
 
 
 bench_app = typer.Typer(help="LensBench: measure prediction accuracy across models.")
@@ -1368,12 +1424,15 @@ def bench_run(
         path = run_bench(
             loaded, root, entry.provider, entry.model, adapter, target_dir, progress=progress
         )
-        console.print(f"Results: {path}")
+        console.print(f"Results: {escape(str(path))}")
         return path
 
     try:
         _, blocked = run_rotation(
-            entries, run_one, wait_minutes=wait_minutes, log=lambda line: console.print(line)
+            entries,
+            run_one,
+            wait_minutes=wait_minutes,
+            log=lambda line: console.print(line, markup=False, highlight=False),
         )
     except (BenchError, ApplyError, ProviderError) as exc:
         raise _fail(f"{exc} Finished runs are kept; rerun the same command to resume.") from exc
@@ -1430,7 +1489,7 @@ def bench_report(
         raise _fail(str(exc)) from exc
     if output:
         output.write_text(text, encoding="utf-8")
-        console.print(f"Report: {output}")
+        console.print(f"Report: {escape(str(output))}")
     else:
         _emit(text)
 

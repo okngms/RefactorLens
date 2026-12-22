@@ -32,6 +32,11 @@ class OpenAICompatibleProvider:
     #: Çıktı sınırının istek alanı; sağlayıcıya göre değişir.
     max_tokens_field: str = "max_tokens"
 
+    def check(self, config: ProviderConfig) -> None:
+        """Çağrıdan önce model ve anahtarı denetler; komut iş yapmadan durur."""
+        require_model(config, self.label)
+        require_api_key(self.api_key_variable, self.label)
+
     def generate(
         self,
         system: str,

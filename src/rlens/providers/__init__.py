@@ -33,6 +33,7 @@ __all__ = [
     "Provider",
     "ProviderConfigError",
     "ProviderError",
+    "check_ready",
     "get_provider",
     "load_env_file",
 ]
@@ -46,3 +47,14 @@ def get_provider(config: ProviderConfig) -> Provider:
             f"No adapter for provider '{config.name}'. Available: {', '.join(sorted(PROVIDERS))}."
         )
     return factory()
+
+
+def check_ready(adapter: Provider, config: ProviderConfig) -> None:
+    """Model ve anahtar eksikse ilk çağrıdan önce `ProviderConfigError`.
+
+    Eksik ayar eskiden ilk istekte, "asking about ..." satırından sonra
+    çıkıyordu. `check` taşımayan (test sahtesi) sağlayıcılar denetlenmez.
+    """
+    check = getattr(adapter, "check", None)
+    if check is not None:
+        check(config)

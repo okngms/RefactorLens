@@ -132,9 +132,12 @@ def require_api_key(variable: str, provider: str) -> str:
     """Ortamdan API anahtarını okur; yoksa ne yapılacağını söyleyerek hata verir."""
     key = os.environ.get(variable, "").strip()
     if not key:
+        # Anahtar config'e yazılmaz; `.env.example` kullanıcının projesinde yok.
         raise ProviderConfigError(
-            f"{provider} requires an API key. Set {variable} in your environment "
-            f"or in a .env file (see .env.example)."
+            f"{provider} requires an API key. Set {variable} in your environment, or put "
+            f"`{variable}=<your key>` in a .env file in your project directory (keys never "
+            "go in rlens.yaml). To run without a key, use a local model: "
+            "`provider.name: ollama`."
         )
     return key
 
@@ -143,8 +146,10 @@ def require_model(config: ProviderConfig, provider: str) -> str:
     """Model adını config'ten okur; koda gömülmez."""
     if not config.model:
         raise ProviderConfigError(
-            f"No model configured for {provider}. Set `provider.model` in rlens.yaml. "
-            f"Model names change often, so rlens does not hard-code one."
+            f"No model configured for {provider}. Set `provider.model` in rlens.yaml in "
+            "your project root (create the file if there is none):\n\n"
+            f"  provider:\n    name: {config.name}\n    model: <a model name from {provider}>\n\n"
+            "Model names change often, so rlens does not hard-code one."
         )
     return config.model
 

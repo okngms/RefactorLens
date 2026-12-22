@@ -14,6 +14,7 @@ görmeden geçmemelidir.
 from __future__ import annotations
 
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from rlens.analysis.architecture import (
@@ -197,7 +198,7 @@ def render_architecture(result: ArchitectureResult, console: Console) -> int:
     """
     total = len(result.report.assignments)
     console.print(
-        f"[bold]{result.root}[/bold] — {total} modules, "
+        f"[bold]{escape(str(result.root))}[/bold] — {total} modules, "
         f"{result.layered_modules} with a layer, "
         f"{len(result.graph.edges)} internal imports"
     )
@@ -226,12 +227,14 @@ def render_architecture(result: ArchitectureResult, console: Console) -> int:
     if result.report.notes:
         console.print()
         for note in result.report.notes:
-            console.print(f"[dim]· {note}[/dim]")
+            console.print(f"[dim]· {escape(str(note))}[/dim]")
 
     if result.skipped_files:
         console.print(f"\n[yellow]{len(result.skipped_files)} file(s) skipped:[/]")
         for item in result.skipped_files[:5]:
-            console.print(f"  [dim]{item['path']} — {item['reason']}[/dim]")
+            console.print(
+                f"  [dim]{escape(str(item['path']))} — {escape(str(item['reason']))}[/dim]"
+            )
 
     blocking = len(result.report.blocking)
     tentative = len(result.report.violations) - blocking

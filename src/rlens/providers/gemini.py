@@ -28,6 +28,11 @@ API_KEY_VARIABLE = "GEMINI_API_KEY"
 class GeminiProvider:
     name = "gemini"
 
+    def check(self, config: ProviderConfig) -> None:
+        """Çağrıdan önce model ve anahtarı denetler."""
+        require_model(config, "Gemini")
+        require_api_key(API_KEY_VARIABLE, "Gemini")
+
     def generate(
         self,
         system: str,

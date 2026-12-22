@@ -287,7 +287,8 @@ tests/
 ├── test_hardening_data_class_gate.py  Old data_class rule and candidates Y0-Y2 (K19)
 ├── test_module_cohesion.py  Module globals, components, exact expectation
 ├── test_entry_points.py    Entry point recognition; no too_many_params, no advice on params
-└── test_cli.py             Every command end to end, --format, one name per target
+├── test_cli.py             Every command end to end, --format, one name per target
+└── test_cli_guidance.py    Escaped paths, the three common errors, scan's next step
 ```
 
 ### `experiments/hardening/` — metric accuracy on real code

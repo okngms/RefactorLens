@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from rlens.verify.calibration import CalibrationReport
@@ -180,7 +181,7 @@ def _render_goodhart(goodhart: GoodhartReport | None, console: Console) -> None:
         f"metrics got better while the public interface shrank:"
     )
     for check in goodhart.suspicious:
-        console.print(f"  [yellow]{check.qualified_name}[/] — {check.reason}")
+        console.print(f"  [yellow]{escape(check.qualified_name)}[/] — {escape(str(check.reason))}")
     console.print(
         "[dim]This is a question, not a verdict: deleting dead code shrinks "
         "the interface too. The behaviour tests decide.[/dim]"
@@ -246,7 +247,7 @@ def render_verify(
 
     if not delta.comparable:
         console.print()
-        console.print(f"[bold red]Not comparable:[/] {delta.incompatibility}")
+        console.print(f"[bold red]Not comparable:[/] {escape(delta.incompatibility)}")
         console.print(
             "[yellow]The numbers below are shown for information only; "
             "do not draw conclusions from them.[/]"

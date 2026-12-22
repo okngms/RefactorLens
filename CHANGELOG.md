@@ -90,9 +90,26 @@ benchmark results are published.
 
 ### Changed
 
+- `scan` ends with a short next step on an interactive terminal: `explain
+  --no-llm` and `advise` when there are findings, `verify` once a report is
+  written. Piped output and `--format json` never show it.
+- `scan` and `arch` say when no `rlens.yaml` was found and the built-in
+  defaults are used (information, not an error; on stderr with `--format
+  json`).
+- A scan that finds no files says why: the directory has no `.py` files, or
+  `scan.include` / `scan.exclude` select none of them. In that case it names
+  the patterns and the config file they came from, and explains that the
+  patterns are relative to the scanned directory, so a root config matches
+  nothing in a subdirectory.
+- A missing model or API key stops `advise`, `explain`, `apply`, `chartests`
+  and `loop` before the first request, not after "asking about ...". The
+  messages show the `rlens.yaml` lines to add, say the key goes in the
+  environment or a `.env` file in the project (never in `rlens.yaml`), and
+  mention `ollama` for running without a key. They no longer point at
+  `.env.example`, which exists only in this repository.
 - `verify` now stops with exit code 1 when the baseline report has a
-  different scan schema, before scanning, and says how to regenerate it.
-  It used to print the deltas "for information only" and exit 0.
+  different scan schema, before scanning, and says how to regenerate it
+  (`git stash`, `rlens scan`, `git stash pop`). It used to print the deltas "for information only" and exit 0.
 - `god_class` is worded as "large and possibly unfocused, take a closer
   look" rather than as a verdict: `scan` prints that note when the label
   appears, and `explain --no-llm` adds it to the label's sentence. The gate
@@ -151,6 +168,10 @@ benchmark results are published.
 
 ### Fixed
 
+- Paths and other text containing square brackets were printed wrong: a
+  project in `pr[a]oj` showed as `proj`, because rich read `[a]` as markup.
+  Error messages, report paths, skipped-file reasons, notes and model-written
+  fields of `advise` are now escaped.
 - On Windows, output piped to another command or redirected to a file crashed
   with `UnicodeEncodeError` when a table contained `→` (for example
   `rlens arch . | more`). Redirected output is now UTF-8; an encoding set with

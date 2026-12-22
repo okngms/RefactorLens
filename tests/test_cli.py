@@ -262,6 +262,7 @@ class TestVerifyCommand:
         assert f"uses scan schema {SCHEMA_VERSION - 1}" in text
         assert f"writes schema {SCHEMA_VERSION}" in text
         assert "rlens scan" in text
+        assert "git stash pop" in text
         assert not list((project / "reports").glob("verify-*.json"))
 
     def test_older_schema_is_refused_when_picked_automatically(self, project):

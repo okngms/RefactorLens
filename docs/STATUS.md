@@ -13,6 +13,32 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Faz B1 bitti (2026-12-22): hata mesajları ve yönlendirme.** README ve
+  sürüm commit'i kullanıcı kararıyla bu parçada yok.
+  - rich biçimlendirmesi: `pr[a]oj` klasörü `proj` görünüyordu. `_fail` mesajı
+    kaçırıyor; `cli.py`'deki rapor yolları, `Skipping ...` ve uyarı satırları,
+    terminal ve `arch` başlığı, atlanan dosya nedenleri, notlar, `verify`
+    uyumsuzluk satırı ve `advise`'ın modelden gelen üç alanı da
+    (`evidence`, `destination layer`, `addresses`). `bench` günlüğü
+    `markup=False`.
+  - `verify` şema hatası `git stash` → `rlens scan` → `git stash pop` diyor.
+  - Config yok: `scan` ve `arch` bilgi satırı basıyor (`--format json`'da
+    stderr). Açıkça verilen ve olmayan `--config` zaten typer kullanım hatası
+    (çıkış 2); değişmedi.
+  - 0 dosya: `report/terminal.py::empty_scan_message` dizinde `.py` yok mu,
+    desenler mi seçmedi ayırıyor; ikincisinde desenleri, config dosyasını ve
+    alt dizin tuzağını söylüyor. Çıkış kodu 0 kaldı.
+  - Sağlayıcı: `providers.check_ready` model ve anahtarı ilk istekten önce
+    denetliyor (`advise`, `explain`, `apply`, `chartests`, `loop`; `bench`
+    değil). Mesajlar YAML satırlarını, projedeki `.env`'i ve `ollama`'yı
+    söylüyor; `.env.example`'a (yalnızca bu depoda var) işaret etmiyor.
+    Davranış farkı: önbellekte yanıt olsa da anahtar yoksa artık duruyor
+    (incelenmedi: önbellekten anahtarsız çalışan kullanıcı var mı).
+  - `scan` sonunda "sıradaki adım" (`cli.next_steps`): bulgu varsa `explain
+    --no-llm` ve `advise`, rapor yazıldıysa `verify`. Yalnızca
+    `console.is_terminal` iken.
+  - Yeni test dosyası `tests/test_cli_guidance.py` (22 test).
+  - Dört kontrol yeşil: 2271 paket testi (10 atlandı), 91 fikstür testi.
 - **Faz A bitti (2026-12-22): A7 kararları ve bitiş denetimi.** Kullanıcı A7
   sonucunu kabul etti; beş kararı yol haritasında (Kapsam kararları tablosu).
   - `total_complexity` için eşik yok; Faz D'de kullanılır (A6 satırı).
@@ -1189,11 +1215,13 @@ iki katmanlı sağlam bir ürün (ölçüm temel, yapay zekâ üstte); önce Pyt
 bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
-**Faz A bitti (2026-12-22).** **Sıradaki iş: Faz B** — yayın ve ilk kullanım
-(yol haritası Faz B): 3.0.0 ilk kararlı sürüm (etiketi ve yayını kullanıcı
-yapar), README'nin kullanıcıya göre yeniden yazılması, "sıradaki adım"
-yönlendirmesi, en sık üç kullanıcı hatası, genel OpenAI uyumlu sağlayıcı.
-Faz B'ye kullanıcı söyleyince geçilir. Scan şeması 4 yayımlanmadı.
+**Faz A bitti (2026-12-22). Faz B1 bitti (2026-12-22).** **Sıradaki iş: Faz
+B2**, kullanıcı onaylayınca: genel OpenAI uyumlu sağlayıcı (adres, model ve
+anahtar değişkeninin adı config'ten; anahtar config'e yazılmaz;
+`openai_compat.py` yeniden kullanılır) ve yapay zekâ katmanının dayanıklılığı
+(boş, anlamsız ya da kesik yanıt, kota, zaman aşımı; pilot N4, N8, N9).
+README ve sürüm commit'i Faz B'nin sonunda, kullanıcı kararıyla. Scan şeması 4
+yayımlanmadı.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak

@@ -113,8 +113,15 @@ anlaşılır bir hatayla reddediyor.
 - README kullanıcıya göre yeniden yazılır: ne işe yarar, kurulum, ilk tarama,
   çıktının nasıl okunacağı; araştırma ayrıntıları ayrı belgeye taşınır.
 - `rlens scan .` çıktısının sonunda "sıradaki adım" yönlendirmesi.
+  **Bitti (B1, 2026-12-22):** yalnızca etkileşimli terminalde; boru ve
+  `--format json` görmez.
 - En sık üç kullanıcı hatası (config bulunamadı, 0 dosya, sağlayıcı ya da
-  anahtar yok) için anlaşılır hata mesajı ve testi.
+  anahtar yok) için anlaşılır hata mesajı ve testi. **Bitti (B1,
+  2026-12-22):** config yoksa bilgi satırı (hata değil); 0 dosyada neden ve
+  desenlerin geldiği config; model ya da anahtar ilk istekten önce
+  denetleniyor. Ek (kullanıcı, B1): köşeli parantezli yollar rich
+  biçimlendirmesinde kaybolmuyor; `verify` şema hatası `git stash pop`
+  adımını söylüyor.
 - **Genel OpenAI uyumlu sağlayıcı**: adres ve anahtarla her uyumlu servis.
   Kullanıcı kendi modelini bağlar.
 - Yapay zekâ katmanının dayanıklılığı: boş, anlamsız ya da kesik yanıt,
