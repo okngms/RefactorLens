@@ -90,6 +90,17 @@ benchmark results are published.
 
 ### Changed
 
+- `verify` now stops with exit code 1 when the baseline report has a
+  different scan schema, before scanning, and says how to regenerate it.
+  It used to print the deltas "for information only" and exit 0.
+- `god_class` is worded as "large and possibly unfocused, take a closer
+  look" rather than as a verdict: `scan` prints that note when the label
+  appears, and `explain --no-llm` adds it to the label's sentence. The gate
+  itself (NOM ≥ 20, WMC ≥ 50, LCOM4 ≥ 3) is unchanged. Checked against later
+  bug-fix history on 11 corpus projects, neither LCOM4 nor `god_class` showed
+  a relation that held beyond file size; the result is undecided, see the
+  README.
+
 - `data_class` no longer looks at attribute naming (it required DAM ≥ 0.5).
   An accessor must now return an attribute the class itself defines, and a
   `@staticmethod` returning `root.x` is not an accessor. On the 26-project

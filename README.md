@@ -113,7 +113,7 @@ label carries its evidence in the JSON report:
 
 | Label | When |
 |---|---|
-| `god_class` | NOM ≥ 20, WMC ≥ 50 and LCOM4 ≥ 3 together; not for interfaces (at least half the methods are stubs) |
+| `god_class` | NOM ≥ 20, WMC ≥ 50 and LCOM4 ≥ 3 together; not for interfaces (at least half the methods are stubs). Read it as "large and possibly unfocused, take a closer look", not as "should be split" |
 | `data_class` | NOM ≤ 5, WMC ≤ NOM + 2, and at least 70% of public methods are accessors: a single `return` of an attribute the class itself defines |
 | `feature_envy_candidate` | a method touches one other object at least twice as often as its own class (and at least 3 times) |
 | `long_method` | CC and lines of code both over their limits |
@@ -275,9 +275,10 @@ does the model's "80% sure" come true about 80% of the time? A prediction
 without a confidence is left out of both and counted separately; it is never
 treated as low confidence.
 
-`verify` refuses to compare reports with different scan schema versions: the same
-code produces different numbers under different metric rules. After upgrading
-RefactorLens, regenerate the `before` report with the new version. Schema 3
+`verify` refuses a baseline report written under a different scan schema: the
+same code produces different numbers under different metric rules. It stops
+with exit code 1 before scanning and says which schema each side uses. After
+upgrading RefactorLens, regenerate the `before` report with the new version. Schema 3
 changed the meaning of `loc`, of `lcom4` for classes without methods (`null`,
 previously `0`) and of `dcc`. Schema 4 (unreleased) drops DAM and CAM and
 redefines `data_class`; see
@@ -647,9 +648,26 @@ classes are one responsibility with many methods (a visitor, a DataFrame-like
 API, a framework base class), and only about one in ten classes flagged
 `god_class` clearly holds several unrelated responsibilities. No alternative
 gate did measurably better, so the gate is unchanged; treat a `god_class`
-finding as "large, look closer" rather than "should be split". Measurement:
+finding as "large and possibly unfocused, take a closer look" rather than
+"should be split". Measurement:
 [density-gate.md](https://github.com/okngms/RefactorLens/blob/main/experiments/hardening/density-gate.md),
 [stateless-gate.md](https://github.com/okngms/RefactorLens/blob/main/experiments/hardening/stateless-gate.md).
+
+### Known limitation: no validated link to later bugs
+
+Whether LCOM4 and `god_class` point at files that go on to need bug fixes
+**could not be validated**. On 11 corpus projects with enough history, files
+were measured at a commit one year back and their bug-fix commits in the
+following year counted, comparing files of matched size. The method was fixed
+in advance. For LCOM4 the result is undecided (5 projects with enough data,
+concordance 0.522, 95% interval 0.495 to 0.549, where 0.5 is chance); for
+`god_class` it is undecided as well (7 projects; flagged files had a bug-fix
+rate 0.8 points above their size-matched pairs, interval −6.5 to +18.2).
+Undecided is not the same as "no relation": both intervals include chance, so
+neither a relation nor its absence was shown. A module's `total_complexity`
+did separate them beyond size (8 projects, 0.572, interval 0.511 to 0.634),
+but the effect is small, so it gets no threshold. Measurement:
+[defect-history.md](https://github.com/okngms/RefactorLens/blob/main/experiments/hardening/defect-history.md).
 
 ### Known limitation: LCOM4 and data classes
 

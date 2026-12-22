@@ -248,6 +248,32 @@ class TestVerifyCommand:
         assert result.exit_code == 1
         assert "rlens scan" in flat(result.output)
 
+    def test_older_schema_baseline_is_refused(self, project, tmp_path):
+        """Faz A ölçütü: şema 3 tabanı anlaşılır bir hatayla reddedilir (K19 Karar 3)."""
+        runner.invoke(app, ["scan", str(project)])
+        report = next((project / "reports").glob("scan-*.json"))
+        old = json.loads(report.read_text(encoding="utf-8"))
+        old["schema_version"] = SCHEMA_VERSION - 1
+        baseline = tmp_path / "old.json"
+        baseline.write_text(json.dumps(old), encoding="utf-8")
+        result = runner.invoke(app, ["verify", str(project), "--before", str(baseline)])
+        assert result.exit_code == 1
+        text = flat(result.output)
+        assert f"uses scan schema {SCHEMA_VERSION - 1}" in text
+        assert f"writes schema {SCHEMA_VERSION}" in text
+        assert "rlens scan" in text
+        assert not list((project / "reports").glob("verify-*.json"))
+
+    def test_older_schema_is_refused_when_picked_automatically(self, project):
+        runner.invoke(app, ["scan", str(project)])
+        report = next((project / "reports").glob("scan-*.json"))
+        old = json.loads(report.read_text(encoding="utf-8"))
+        old["schema_version"] = 3
+        report.write_text(json.dumps(old), encoding="utf-8")
+        result = runner.invoke(app, ["verify", str(project), "--no-report"])
+        assert result.exit_code == 1
+        assert "uses scan schema 3" in flat(result.output)
+
     def test_baseline_is_picked_automatically(self, project):
         runner.invoke(app, ["scan", str(project)])
         result = runner.invoke(app, ["verify", str(project), "--no-report"])

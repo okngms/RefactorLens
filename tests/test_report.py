@@ -355,6 +355,20 @@ class TestDataClassFootnote:
         assert "high LCOM4 there is expected" in text
 
 
+class TestGodClassFootnote:
+    """`god_class` kesin hüküm değil (yol haritası A8, A7 sonucu)."""
+
+    def test_footnote_softens_the_label(self, layered):
+        text = render_wide(*layered)
+        assert "god_class marks a class that is large and possibly unfocused" in text
+        assert "take a closer look" in text
+
+    def test_no_footnote_without_the_smell(self, tmp_path):
+        (tmp_path / "small.py").write_text("class A:\n    def f(self):\n        return 1\n")
+        cfg = load_config(search_from=tmp_path)
+        assert "god_class marks" not in render_wide(scan_project(tmp_path, cfg), cfg)
+
+
 class TestLayerAwareThresholds:
     """Aynı DCC değeri farklı katmanda farklı işaretlenir."""
 

@@ -45,6 +45,15 @@ SMELL_SHORT = {
 }
 
 
+#: `god_class` okuma notu. Etiket "bölünmeli" demez: korpusta işaretli
+#: sınıfların ~1/10'u açıkça birden çok sorumluluk taşıyor (K17) ve hata
+#: geçmişiyle ilişkisi doğrulanamadı (A7).
+GOD_CLASS_NOTE = (
+    "god_class marks a class that is large and possibly unfocused: "
+    "take a closer look before deciding whether to split it"
+)
+
+
 def _plural(count: int, singular: str, plural: str | None = None) -> str:
     """ "1 class" / "2 classes" — yayınlanan bir araçta çoğul eki göze batar."""
     return f"{count} {singular if count == 1 else (plural or singular + 'es')}"
@@ -169,6 +178,10 @@ def _smell_notes(report: ProjectReport) -> list[str]:
         ", ".join(f"{count} {label}" for label, count in sorted(counts.items()))
         + "  (smell labels; see the JSON report for the evidence behind each)"
     ]
+    if "god_class" in counts:
+        # A7: kapının hata geçmişiyle ilişkisi doğrulanamadı; etiket kesin
+        # hüküm değil, bakılacak yeri gösterir (yol haritası A8, 2026-12-22).
+        notes.append(GOD_CLASS_NOTE)
     if "data_class" in counts:
         notes.append(
             "data_class marks a data holder: a high LCOM4 there is expected, "

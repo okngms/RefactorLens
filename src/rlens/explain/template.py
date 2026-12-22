@@ -109,7 +109,8 @@ def _god_class(target: str, e: dict) -> str:
     return (
         f"{target} is flagged god_class: NOM {_num(e['nom'])} (threshold {_num(t['nom'])}), "
         f"WMC {_num(e['wmc'])} (threshold {_num(t['wmc'])}) and LCOM4 {_num(e['lcom4'])} "
-        f"(threshold {_num(t['lcom4'])}) all meet their limits."
+        f"(threshold {_num(t['lcom4'])}) all meet their limits. The class is large and "
+        "possibly unfocused; take a closer look before deciding whether to split it."
     )
 
 

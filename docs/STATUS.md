@@ -13,6 +13,27 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Faz A bitti (2026-12-22): A7 kararları ve bitiş denetimi.** Kullanıcı A7
+  sonucunu kabul etti; beş kararı yol haritasında (Kapsam kararları tablosu).
+  - `total_complexity` için eşik yok; Faz D'de kullanılır (A6 satırı).
+  - **A8 bitti:** `god_class` kapısı değişmez. Kullanıcıya görünen metinler
+    tarandı; kesin hüküm veren iki yer vardı ve yumuşatıldı: `scan` terminali
+    etiket görününce "large and possibly unfocused: take a closer look" notu
+    basıyor (`report/terminal.py::GOD_CLASS_NOTE`), `explain --no-llm`
+    cümlesine aynı anlam eklendi. README tablo satırı ve sınırlılık bölümü de.
+    Prompt'ta kokunun sözlü tanımı yok (yalnızca etiket adı), değişmedi.
+    K4 ve K17'ye ek. Tanım Faz C'den sonra yeniden ele alınır.
+  - README'ye "Known limitation: no validated link to later bugs" (LCOM4 ve
+    `god_class` belirsiz, `total_complexity` 0,572, eşiksiz).
+  - A9 "Bekleyenler"e taşındı ("bekler"). Faz D'nin ilk işi `hotspots`
+    (gerekçe A7 keşif sonucu, keşif olduğu yazılı).
+  - **Bitiş denetimi:** dört ölçüt tek tek denetlendi (yol haritası Faz A,
+    "Denetim"). Eksik olan `verify`'dı: şema 3 tabanını yalnızca uyarıyla
+    karşılaştırıp 0 ile çıkıyordu. Artık `cli.py::_schema_mismatch` ile
+    taramadan önce çıkış 1 (K19 Karar 3; `CHANGELOG` "Changed"). Korpus
+    envanteri yeniden üretildi, birebir aynı (zaman dosyası geri alındı);
+    etki özeti `v2-tanim-kararlari.md` sonunda.
+  - Dört kontrol yeşil: 2249 paket testi (10 atlandı), 91 fikstür testi.
 - **Faz A7 ana ölçümü yapıldı (2026-12-22).** `defect_measure.py`, 11 proje,
   4 102 dosya. Denetim 2 1,25'te tutmadı (0,543), §5 gereği sınır 1,10 (0,517);
   denetim 1 (AUC 0,801) ve 3 tuttu. **S1 LCOM4 Belirsiz** (yalnızca 5 projede
@@ -1168,12 +1189,11 @@ iki katmanlı sağlam bir ürün (ölçüm temel, yapay zekâ üstte); önce Pyt
 bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
-**Sıradaki iş: Faz A7** — hata geçmişiyle doğrulama (`experiments/`, ürün kodu
-değil). Ön kayıt yazıldı (`experiments/hardening/defect-history.md`); ön kayıt
-onaylandı (2026-12-22); ana ölçüm yapıldı (2026-12-22). **Sıradaki karar
-kullanıcının:** §6'nın önerileri (LCOM4 "doğrulanamadı" notu, `total_complexity`
-için eşik tartışması) ve A8'in sırası (A7 belirlemedi). A0–A6 bitti (2026-12-20). Scan
-şeması 4 yayımlanmadı: sonraki şema değişiklikleri de aynı şemaya girer.
+**Faz A bitti (2026-12-22).** **Sıradaki iş: Faz B** — yayın ve ilk kullanım
+(yol haritası Faz B): 3.0.0 ilk kararlı sürüm (etiketi ve yayını kullanıcı
+yapar), README'nin kullanıcıya göre yeniden yazılması, "sıradaki adım"
+yönlendirmesi, en sık üç kullanıcı hatası, genel OpenAI uyumlu sağlayıcı.
+Faz B'ye kullanıcı söyleyince geçilir. Scan şeması 4 yayımlanmadı.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak
@@ -1271,7 +1291,8 @@ docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 - **`god_class` durumsuz sınıflarda yanlış pozitif veriyor** (K9). Taslak
   arayüzler K10 ile çıkarıldı (3 sınıf); `@staticmethod` resolver'lı graphene
   tipleri (5) ve yalnızca ortak yardımcıya devreden katalog sınıfları hâlâ
-  koku alıyor. README'de yazılı. Karar kör etiketlere bağlı.
+  koku alıyor. README'de yazılı. A7 de kapıyı desteklemedi (belirsiz); kapı
+  değişmedi, metinler yumuşatıldı (A8). Yeniden tanım Faz C'den sonra.
 - **K10'un 0.5 sınırı bir tanım seçimi**, kalibre edilmiş eşik değil. Kısmen
   soyut bir sınıfın gerçek metotları god class oluşturuyorsa kaçırılır;
   korpusta böyle bir durum incelenmedi.

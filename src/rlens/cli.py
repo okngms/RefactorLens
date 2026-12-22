@@ -135,6 +135,18 @@ def main_callback(
     """RefactorLens: metric-grounded AI code review."""
 
 
+def _schema_mismatch(baseline_path: Path, version: int) -> str:
+    """`verify` için eski şemalı taban raporunun hata metni: ne oldu, ne yapılmalı."""
+    return (
+        f"The baseline report {baseline_path} uses scan schema {version}; this rlens "
+        f"writes schema {SCHEMA_VERSION}. Metric rules changed between the two, so the "
+        "deltas would not mean anything. Make a new baseline with this rlens: run "
+        "`rlens scan` on the code from before your change (for example after "
+        "`git stash`), then run verify again, or pass --before with a schema "
+        f"{SCHEMA_VERSION} report."
+    )
+
+
 def _fail(message: str) -> typer.Exit:
     err_console.print(f"[bold red]Error:[/] {message}")
     return typer.Exit(code=1)
@@ -792,6 +804,10 @@ def verify(
         baseline = read_report(baseline_path)
     except ReportError as exc:
         raise _fail(str(exc)) from exc
+    # Eski şemalı taban reddedilir (K19 Karar 3): metrik kuralları değişti,
+    # delta sayı olarak hesaplanır ama anlamı yoktur. Taramadan önce durulur.
+    if baseline["schema_version"] != SCHEMA_VERSION:
+        raise _fail(_schema_mismatch(baseline_path, baseline["schema_version"]))
 
     current = scan_project(path, cfg).to_dict()
     delta = diff_reports(baseline, current)

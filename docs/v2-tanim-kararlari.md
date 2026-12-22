@@ -130,6 +130,18 @@ dağılım tablosu "boyut koşulunu geçen ama LCOM4'te elenen" sınıf sayısı
 satır olarak raporlar. v2.2'deki "modül düzeyi kohezyon" çalışmasına sınıf içi
 yoğunluk ölçüsü de aday olarak eklenir.
 
+**Ek (2026-12-22, A7 ve A8).** Hata geçmişiyle doğrulama
+(`experiments/hardening/defect-history.md`, ön kayıtlı, 11 proje) kapı için
+**belirsiz** çıktı: boyut eşleştirmesinden sonra `god_class`'lı dosyaların
+sonraki hata düzeltme oranı eşleşiğinden farklı değil (G1: 51 çift, 7 proje,
+RF +0,008 [−0,065; 0,182]; G2, durumsuz metotsuz kapı: 40 çift, 8 proje,
+−0,015 [−0,161; 0,256]). LCOM4 de belirsiz (5 proje, C 0,522 [0,495; 0,549]).
+Kullanıcı kararı (yol haritası A8): kapı değişmez; kullanıcıya görünen
+metinler kesin hüküm vermez, "büyük ve belki odaksız, yakından bakın" der
+(terminal notu, `explain --no-llm`, README). Tanım **Faz C'den sonra**, gerçek
+projelerdeki kullanım kaydıyla yeniden ele alınır. Metrik, alan, şema
+değişmez.
+
 ## K5 — `if`/`try` altındaki tanımlar bu şemada raporlanmaz
 
 **Karar.** Modülün en üst düzeyinde değil de `if`/`try` bloğu altında
@@ -584,6 +596,13 @@ sınıfların küçük bir kısmında taşıyor olabilir; bu, LLM tek etiketleyi
 ölçüldü ve insan etiketiyle doğrulanmadan kapı değiştirilmez.
 
 **Sonraki adım.** Aynı 32 sınıf için kör insan etiketi ve LLM ile uyum (κ).
+
+**Ek (2026-12-22).** Etiketlerden bağımsız ikinci kanıt da kapıyı
+desteklemedi: A7'de `god_class` sonraki hata düzeltmeleriyle ilişkili
+çıkmadı (belirsiz; sayılar K4 ekinde). Bu bölümdeki "küçük bir kısımda
+bölünebilir sınıf" bulgusu metinlere yansıdı: etiket artık "bölünmeli" değil
+"yakından bakın" diye okunur (yol haritası A8). Kör insan etiketi adımı Faz
+C'den sonraki yeniden tanıma bırakıldı.
 
 ## K18 — Hedef adı yoldan türer, `src/` kırpılmaz; koku hedefi biçimi şema 4'e
 
@@ -1248,3 +1267,22 @@ projeyi yeni sürüme geçiren kullanıcı `before` raporunu yeni sürümle yeni
 | `functions[]`, `methods[]`: `cyclomatic_complexity_with_nested` | yok | CC, iç fonksiyonların karar noktalarıyla birlikte | K22 |
 | `modules[]`: `function_count`, `class_count`, `total_complexity` | yok | modül boyutu; toplam karmaşıklık dosyanın bütün karar noktaları + 1 | K23 |
 | `modules[].ca`, `ce`, `instability` | paket içi modül önekinsiz ada bağlanır, `__init__.py`'de göreli import bir seviye fazla çıkar | Python'un import kuralı | K21 |
+
+**Korpus etkisi (Faz A bitiş denetimi, 2026-12-22).** Her değişikliğin korpus
+ölçümü kendi kararında: K19 `results/data-class-gate.json`; K20 fastapi'de
+fonksiyonların toplam LOC'u 11 315 → 5 464, diğer 25 projede değişiklik yok;
+K21 kesin döngü 33 / 425 modül → 42 / 247, ertelenmiş 39, 5 237 modülün
+1 912'sinde Ca ya da Ce değişti; K22 170 fonksiyon CC < 10, içindekilerle
+≥ 10; K23 yeni alanlar, var olan değer değişmez; K18 yalnızca hedef biçimi.
+Korpus envanteri (`corpus.py inventory`, 26 proje) 2026-12-22'de bugünkü
+kodla yeniden üretildi: `results/corpus-inventory.json` 2026-12-19'daki
+(K19) dosyayla birebir aynı. Envanterin saydığı modül, sınıf, fonksiyon,
+metot, mantık satırı ve koku sayılarını K20–K23 değiştirmedi.
+
+**`verify` şema 3 tabanını reddeder** (K19 Karar 3). 2026-12-22'ye kadar
+yalnızca "Not comparable" uyarısı basıp sayıları "bilgi için" gösteriyor ve
+0 ile çıkıyordu. Artık taramadan önce durur, çıkış kodu 1: hangi raporun
+hangi şemada olduğunu ve tabanın bu sürümle nasıl yeniden üretileceğini
+söyler (`tests/test_cli.py::TestVerifyCommand::test_older_schema_*`).
+`diff_reports` kütüphane düzeyinde uyumsuzluğu işaretlemeye devam eder;
+`diff`, `apply` ve `loop` iki tarafı da kendisi tarar.

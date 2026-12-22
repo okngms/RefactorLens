@@ -124,7 +124,8 @@ class TestSmellTemplates:
         "god_class": (
             {"nom": 26, "wmc": 56, "lcom4": 5, "thresholds": {"nom": 20, "wmc": 50, "lcom4": 3}},
             "m:C is flagged god_class: NOM 26 (threshold 20), WMC 56 (threshold 50) and "
-            "LCOM4 5 (threshold 3) all meet their limits.",
+            "LCOM4 5 (threshold 3) all meet their limits. The class is large and possibly "
+            "unfocused; take a closer look before deciding whether to split it.",
         ),
         "data_class": (
             {

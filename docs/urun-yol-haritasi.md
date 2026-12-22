@@ -40,6 +40,11 @@ o alanda yarışılmaz, fikir alınır.
 | 2026-11-16 | Python'da isimle çözümleme kalır (kilitli "yalnızca `ast`" kararı). Tip çıkarımı eki bekler. |
 | 2026-11-16 | Benzer araçlardan ölçüm tarafında fikir alınır; yapay zekâ katmanı kendimiz geliştirilir. |
 | 2026-12-20 | **İlk kararlı ürün sürümü 3.0.0'dır; o zamana kadar PyPI'a yeni sürüm çıkmaz.** 3.0.0, Faz A ve 2.4 komutlarıyla birlikte Faz B'de yayımlanır ve README ile CHANGELOG'da ilk kararlı ürün sürümü olarak tanıtılır. Eski sürümler silinmez (PyPI bir dosya adını silinse de yeniden kabul etmez; 1.0.0 zaten kullanıldı). |
+| 2026-12-22 | A7 sonucu kabul edildi. `total_complexity` için eşik konmaz: etki sıralama için yararlı, uyarı için küçük; büyük modüllerin 73/74'ünde zaten bulgu var (K23). Faz D'de kullanılır. |
+| 2026-12-22 | A8: `god_class` kapısı değişmez (A7 belirsiz). Kullanıcıya görünen metinler "büyük ve belki odaksız, yakından bakın" anlamına çekilir. Tanım Faz C'den sonra yeniden ele alınır. |
+| 2026-12-22 | README'ye yazılır: LCOM4 ve `god_class`'ın hata geçmişiyle ilişkisi doğrulanamadı. |
+| 2026-12-22 | A9 "bekler"e taşınır. |
+| 2026-12-22 | Faz D'de ilk iş hotspots. Gerekçe A7'nin **keşif** sonucu (karar gerekçesi olarak ön kayıtlı değildi): boyut kontrollü sıralamada en güçlü ayrım "önceki değişim sayısı × `total_complexity`", 0,612 [0,576; 0,648]. |
 | 2026-12-19 | Kullanıcı planlamayı bu belgeye göre devretti. Bu belgedeki "karar verildi" maddelerinin bir kısmı Claude'un önerisidir ve kullanıcı tarafından tek tek onaylanmadı; aşağıda **(öneri)** ile işaretli. Kullanıcı istediği maddeyi "onay bekliyor"a çevirebilir. |
 
 ## Çalışma kuralları
@@ -78,14 +83,25 @@ o alanda yarışılmaz, fikir alınır.
 | A3 | Şema 4 paketinin bekleyen iki maddesi: LOC imzaya gömülü belgeyi (PEP 727 `Doc(...)`) saymasın; modül fonksiyonlarının koku hedefi `modül.fonk` → `modül:fonk` (K18). | **bitti** (2026-12-19, K20 ve K18 eki) | fastapi'de fonksiyonların toplam LOC'u 11 315 → 5 464; diğer 25 projede değişiklik yok |
 | A4 | Döngülerde ayrım: modül başı import'larla oluşan kesin döngü / yalnızca fonksiyon içi, koşullu ya da `TYPE_CHECKING` altındaki import'la kapanan döngü. İkincisinde ilgili import'un dosyası ve satırı gösterilir; kesin ihlal değil, bilgi düzeyinde başlar. | **bitti** (2026-12-19, K21) | Korpusta kesin döngü 33 / 425 modül → 42 / 247, ertelenmiş 39 (kapatan import'un dosya ve satırıyla). Import çözümü de düzeltildi: 5 237 modülün 1 912'sinde Ca ya da Ce değişti. Eski not (571'de 220) yeniden üretilemedi (K21) |
 | A5 | İç içe fonksiyonların karmaşıklığı. Mevcut CC'nin anlamı değişmez; dış fonksiyona "içtekilerle birlikte" ikinci bir değer eklenir (tanım kararıyla; ayrı birim olarak raporlamak tanım kararında gerekçesiyle reddedilir ya da seçilir). | **bitti** (2026-12-20, K22; yalnızca JSON'da, `verify`/`diff` notuyla) | 170 fonksiyon bugün CC < 10, içindekilerle ≥ 10 (21 proje); yt-dlp `build_format_selector` 3'e karşı 126 |
-| A6 | Modül boyutu: modüldeki fonksiyon sayısı, sınıf sayısı ve toplam karmaşıklık. İlk sürümde eşiksiz. | **bitti** (2026-12-20, K23; yalnızca JSON'da) | 83 modül (17 proje) ≥ 20 fonksiyon ve toplam CC ≥ 50; modül düzeyinde uyarı yok, ama neredeyse hepsinde fonksiyon ya da sınıf bulgusu var (düzeltme, K23). Satır sayısı tek başına yanıltıcı (veri tabloları) |
+| A6 | Modül boyutu: modüldeki fonksiyon sayısı, sınıf sayısı ve toplam karmaşıklık. İlk sürümde eşiksiz. | **bitti** (2026-12-20, K23; yalnızca JSON'da). Eşik konmaz (kullanıcı kararı, 2026-12-22): A7'de etki var (S3: 8 proje, C 0,572 [0,511; 0,634]) ama uyarı için küçük; Faz D'de kullanılır | 83 modül (17 proje) ≥ 20 fonksiyon ve toplam CC ≥ 50; modül düzeyinde uyarı yok, ama neredeyse hepsinde fonksiyon ya da sınıf bulgusu var (düzeltme, K23). Satır sayısı tek başına yanıltıcı (veri tabloları) |
 | A7 | **Hata geçmişiyle doğrulama** (`experiments/`, ürün kodu değil): korpus projelerinde dosyalar geçmiş bir commit'te ölçülür, sonraki pencerede aldıkları hata düzeltme commit'leri sayılır. Her metriğin sonradan hata alan dosyaları ayırt edip etmediği, **dosya boyutu kontrol edilerek** ölçülür. Soru, yöntem ve eşik ölçümden önce yazılır. Sonuç A8'i ve LCOM4'ün yerini belirler. | **ölçüldü** (2026-12-22, `experiments/hardening/defect-history.md`): S1 LCOM4 belirsiz (5 proje), S2 belirsiz, A7 A8'i belirlemez; S3 `total_complexity` var | Yöntem repowise'ın yayımladığı ölçümden (21 proje; AUC 0,737; yalnızca dosya boyutu 0,742). Literatür: El Emam ve ark. 2001 (boyut kontrolü), Rahman ve Devanbu 2013 |
-| A8 | `god_class`'ın yeniden ele alınması (K4 süreciyle; durumsuz metot oranı kanıt alanı adayı). | onay bekliyor | A7'nin sonucuna bağlı. LLM etiketlemesinde isabet ~1/10 (K17); ≥ 20 metotlu sınıfların %8,5'inde metotların yarısı `self` kullanmıyor |
-| A9 | Kök paket adının `pyproject.toml`'dan okunması (`root_package`, K18). | onay bekliyor | `FUTURE.md`'de "istenirse" |
+| A8 | `god_class`'ın yeniden ele alınması (K4 süreciyle; durumsuz metot oranı kanıt alanı adayı). | **bitti** (2026-12-22, kullanıcı kararı): kapı değişmez, çünkü A7 belirsiz (G1: 7 proje, RF +0,008 [−0,065; 0,182]; G2: 8 proje, −0,015 [−0,161; 0,256]). Kullanıcıya görünen metinler yumuşatıldı: terminal notu, `explain --no-llm` cümlesi, README. Tanım **Faz C'den sonra** yeniden ele alınır (K4 ve K17 notları) | A7 belirlemedi. LLM etiketlemesinde isabet ~1/10 (K17); ≥ 20 metotlu sınıfların %8,5'inde metotların yarısı `self` kullanmıyor |
 
 **Bitti ⇔** her iş için tanım kararı yazılı; altın değerler ve testler yeşil;
 korpus yeniden tarandı ve etkisi belgelendi; `verify` şema 3 raporlarını
 anlaşılır bir hatayla reddediyor.
+
+**Denetim (2026-12-22): dört ölçüt tutuyor, Faz A bitti.**
+- Tanım kararı: A1 K19, A3 K20 ve K18 eki, A4 K21, A5 K22, A6 K23, A7 ön kayıt
+  (`defect-history.md`), A8 K4 ve K17 ekleri. A0 ve A2 metrik anlamını
+  değiştirmedi (sürüm durumu ve prompt etiketi); tanım kararı gerekmiyor.
+- Testler: dört kontrol yeşil (2249 paket testi, 10 atlandı; 91 fikstür testi).
+- Korpus: envanter bugünkü kodla yeniden üretildi, 2026-12-19 dosyasıyla birebir
+  aynı; her işin korpus etkisi kendi kararında, özeti
+  `docs/v2-tanim-kararlari.md` "Şema 3 → 4 özeti".
+- `verify`: **eksikti, tamamlandı.** Şema 3 tabanıyla yalnızca "Not comparable"
+  uyarısı basıp 0 ile çıkıyordu; artık taramadan önce hatayla duruyor (çıkış 1)
+  ve tabanın nasıl yeniden üretileceğini söylüyor (iki test).
 
 ### Faz B — Yayın ve ilk kullanım · karar verildi
 
@@ -117,8 +133,12 @@ anlaşılır bir hatayla reddediyor.
 
 ### Faz D — Zaman ekseni · karar verildi
 
-- `history` ve `hotspots` (`docs/03` Aşama 1-2): değişim sıklığı ×
-  karmaşıklık. Literatürde en güçlü kanıtı olan aday (aşağıda).
+- **İlk iş: `hotspots`** (kullanıcı kararı, 2026-12-22), sonra `history`
+  (`docs/03` Aşama 1-2): değişim sıklığı × karmaşıklık. Literatürde en güçlü
+  kanıtı olan aday (aşağıda). Gerekçe A7'nin **keşif** sonucu, ön kayıtlı
+  doğrulayıcı soru değil: uygun 11 projenin 8'inde boyut kontrollü sıralamada "önceki
+  değişim sayısı × `total_complexity`" 0,612 [0,576; 0,648], tek başına
+  önceki değişim 0,582 (`experiments/hardening/defect-history.md`).
   **Karmaşıklık ekseni `modules[].total_complexity`'dir** (K23, kullanıcı
   kararı, 2026-12-20): değişim sıklığı gibi dosya düzeyindedir ve sınıfsız
   dosyada da tanımlıdır. `docs/03` §2.2'deki formülün WMC'si bunun yerine geçmez.
@@ -156,6 +176,7 @@ anlaşılır bir hatayla reddediyor.
 | Kalıtım (proje içi derinlik alt sınırı, alt sınıf sayısı, çoklu kalıtım), yalnızca bilgi amaçlı | onay bekliyor | Taban referanslarının %80'i tek sınıfa çözülüyor; değerler çerçeveye çok bağlı |
 | Bilişsel karmaşıklık | onay bekliyor | CC ile sıra korelasyonu 0,97; CC ≥ 10 ya da iç içelik ≥ 4 en kötülerin %87'sini zaten yakalıyor |
 | Ajan entegrasyonu (`verify`/`apply`'ı MCP ya da skill olarak sunmak) | onay bekliyor | Benzer araçların hepsi bunu yapıyor; 2026-11-16 kararı yapay zekâ katmanını kendimizin geliştirmesi |
+| Kök paket adının `pyproject.toml`'dan okunması (`root_package`, K18; eski A9) | bekler | Kullanıcı kararı 2026-12-22; `FUTURE.md`'de "istenirse" |
 | Modül gövdesi ölçümü | bekler | 5.237 modülün 47'sinde (%0,9) gövde karmaşıklığı ≥ 5; önce betik ağırlıklı ayrı bir korpus |
 | Test kapsamı okuma | bekler | Değerlendirilmedi |
 | Tip çıkarımı eki (`[typed]`) | bekler | Kilitli "yalnızca `ast`" kararı |
