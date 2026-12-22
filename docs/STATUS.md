@@ -1,4 +1,4 @@
-# STATUS — 2026-12-19
+# STATUS — 2026-12-20
 
 ## Sürüm
 **PyPI'daki son sürüm 2.3.0.** 2.4 komutları tek başına yayımlanmayacak
@@ -13,13 +13,16 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
-- **Faz A6: K23 taslağı yazıldı (2026-12-20), onay bekliyor.** Ürün kodu
-  değişmedi. `function_count`, `class_count`, `total_complexity` (dosyanın bütün
-  karar noktaları + 1), eşiksiz. Bulgu: yol haritasının "hiç uyarı almıyor" dediği
-  büyük modüllerin neredeyse hepsinde zaten fonksiyon ya da sınıf bulgusu var
-  (74'ün 73'ü). Yeni: `experiments/hardening/module_size.py`,
-  `results/module-size.json`, `tests/test_hardening_module_size.py`.
-  Dört kontrol yeşil: 2181 paket testi (10 atlandı), 91 fikstür testi.
+- **Faz A6 bitti (2026-12-20): modül boyutu (K23).** Scan şeması 4'te kaldı.
+  - `modules[]`'a `function_count`, `class_count`, `total_complexity` (dosyanın
+    bütün karar noktaları + 1) eklendi. Eşiksiz, yalnızca JSON'da; terminal
+    sütunu yok (kullanıcı kararı), `verify`/`diff` karşılaştırmaz.
+  - Değer tek başına gizli modül bulmuyor (74'ün 73'ünde zaten bulgu var). Asıl
+    kullanımı Faz D hotspot analizinin karmaşıklık ekseni; `docs/03` §2.2'deki
+    formül WMC'den buna çevrildi.
+  - Testler: `tests/test_module_size.py` (elle değerler, ölçülen aday M ile
+    eşitlik), `tests/test_hardening_module_size.py`.
+  - Dört kontrol yeşil: 2193 paket testi (10 atlandı), 91 fikstür testi.
 - **Faz A5 bitti (2026-12-20): iç fonksiyonların karmaşıklığı (K22).** Scan
   şeması 4'te kaldı, CC'nin anlamı değişmedi.
   - Yeni alan `cyclomatic_complexity_with_nested`, eşiksiz, yalnızca JSON'da.
@@ -1140,10 +1143,9 @@ iki katmanlı sağlam bir ürün (ölçüm temel, yapay zekâ üstte); önce Pyt
 bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
-**Sıradaki iş: Faz A6** — modül boyutu: modüldeki fonksiyon sayısı, sınıf
-sayısı ve toplam karmaşıklık; ilk sürümde eşiksiz. **K23 taslağı kullanıcı
-onayı bekliyor**, onaylanınca kodlanır. A0–A5 bitti (2026-12-20). Scan şeması 4
-yayımlanmadı: A6 ve sonrası aynı şemaya girer, sayı artmaz.
+**Sıradaki iş: Faz A7** — hata geçmişiyle doğrulama (`experiments/`, ürün kodu
+değil). Önce ön kayıt yazılır, sonra ölçülür. A0–A6 bitti (2026-12-20). Scan
+şeması 4 yayımlanmadı: sonraki şema değişiklikleri de aynı şemaya girer.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak

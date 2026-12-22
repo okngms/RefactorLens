@@ -49,7 +49,7 @@ Barındırılan (hosted) servis, kullanıcı hesabı, gerçek zamanlı IDE enteg
 
 ### 2.2 `hotspots`
 - Churn: seçilen pencerede dosya/sınıf değişiklik sayısı ve değiştiren geliştirici sayısı (git log).
-- Skor (varsayılan): `hotspot = norm(churn) × norm(WMC) × (1 + 0.5·smell_count)`; config ile ağırlıklar değişir.
+- Skor (varsayılan): `hotspot = norm(churn) × norm(total_complexity) × (1 + 0.5·smell_count)`; config ile ağırlıklar değişir. Karmaşıklık ekseni 2026-12-20'de WMC'den modülün `total_complexity`'sine çevrildi (K23, yol haritası Faz D): dosya düzeyinde, sınıfsız dosyada da tanımlı.
 - Çıktı: sıralı liste + gerekçe; "yüksek karmaşıklık, düşük churn" olanlar ayrı "dormant debt" listesinde (öncelik düşük).
 - Literatür bağı: churn × complexity (Tornhill); README'de atıf.
 

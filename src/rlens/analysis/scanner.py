@@ -23,7 +23,12 @@ from rlens.analysis.class_metrics import (
     iter_module_classes,
     measure_class,
 )
-from rlens.analysis.func_metrics import code_lines, iter_module_functions, measure_function
+from rlens.analysis.func_metrics import (
+    code_lines,
+    iter_module_functions,
+    measure_function,
+    total_complexity,
+)
 from rlens.analysis.imports import (
     build_import_graph,
     project_module_predicate,
@@ -148,6 +153,9 @@ def scan_project_with_sources(root: Path, config: Config, *, no_arch: bool = Fal
                 ce=metrics.ce if metrics else None,
                 instability=metrics.instability if metrics else None,
                 smells=module_smells,
+                function_count=len(functions),
+                class_count=len(classes),
+                total_complexity=total_complexity(module.tree),
             )
         )
 

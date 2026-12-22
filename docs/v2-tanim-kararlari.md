@@ -1113,15 +1113,24 @@ tutmuştur, çünkü CC gerçekten düştü.
 
 ## K23 — Modül boyutu: fonksiyon sayısı, sınıf sayısı, toplam karmaşıklık
 
-> **Durum: taslak (2026-12-20), onay bekliyor, kodlanmadı.** Yol haritası A6.
-> Betik: `experiments/hardening/module_size.py`, çıktı:
-> `results/module-size.json`. Adaylar R, T, M ve seçim gerekçesi ölçümden önce
-> yazıldı; Karar 3 ve 4 ölçüm görüldükten sonra.
+> **Durum: onaylandı ve uygulandı (2026-12-20), şema 4.** Yol haritası A6.
+> Kullanıcı taslağı Karar 3 değişikliğiyle onayladı: taslaktaki üç terminal
+> sütunu yok, değerler yalnızca JSON'da. Betik:
+> `experiments/hardening/module_size.py`, çıktı: `results/module-size.json`.
+> Adaylar R, T, M ve seçim gerekçesi ölçümden önce yazıldı; Karar 3 ve 4 ölçüm
+> görüldükten sonra.
 
 **Soru.** Rapor fonksiyonu ve sınıfı ölçer, modülün kendisini ölçmez. Çok sayıda
 küçük fonksiyon taşıyan dosyanın büyüklüğü hiçbir satırda görünmez. Satır sayısı
 tek başına yanıltır: korpusun en uzun modülü (netbox `un_locode`, 111 555 satır)
 yalnızca veridir.
+
+**Ne işe yarar, ne işe yaramaz.** Değer tek başına gizli modül bulmuyor: sınırı
+aşan 74 modülün 73'ünde zaten fonksiyon ya da sınıf bulgusu var. Asıl kullanımı
+Faz D'deki hotspot analizinin **karmaşıklık ekseni** olmak. Değişim sıklığı
+dosya başına sayılır; karşısına her dosyada tanımlı, dosya düzeyinde tek bir
+karmaşıklık değeri gerekir. WMC bunu karşılamaz: yalnızca sınıfı ölçer, sınıfsız
+dosyada değeri yoktur.
 
 **Karar 1: üç alan.** `modules[]`'a eklenir, hiçbiri `null` olmaz:
 
@@ -1143,10 +1152,10 @@ sayılır; varsayılan değer ve dekoratördeki dallar da, çünkü modül yükl
 - Raporun başka yerde göstermediği kodu da görür: nanoGPT `train` betiğinin
   fonksiyonlarının CC toplamı 11, dosyanınki 56.
 
-**Karar 3: eşiksiz, terminalde var olan tabloda.** Uyarı, koku, ratchet bulgusu
-ve prompt alanı üretmez. `scan`'in "Modules" tablosuna (Ca, Ce, I) üç sütun
-eklenir: `Funcs`, `Classes`, `CC total`. Sıralama değişmez. Tablo katman analizi
-kapalıyken basılmaz; alanlar JSON'da her durumda vardır.
+**Karar 3: eşiksiz, yalnızca JSON'da.** Uyarı, koku, ratchet bulgusu, prompt
+alanı ve terminal sütunu üretmez. Taslak `scan`'in "Modules" tablosuna üç sütun
+öneriyordu; kullanıcı kararıyla çıkarıldı. Değer tek başına yeni bir şey
+göstermediği için tabloyu genişletmesi gerekçesiz kalıyordu.
 
 **Karar 4: `verify` ve `diff` karşılaştırmaz.** Kodu başka dosyaya taşımak bu
 modülde düşüş, orada artış gösterir; tek modüle bakıp "improved" demek yanlış
@@ -1198,7 +1207,7 @@ Yol haritasının sınırlarıyla (≥ 20 fonksiyon ve toplam ≥ 50):
 
 **Maliyet.**
 - `total_complexity` fonksiyonların CC'lerinin toplamı **değildir**; okuyan
-  toplayınca farklı sayı bulur. README'de söylenmeli.
+  toplayınca farklı sayı bulur. README'de yazılı.
 - Eşik olmadığı için büyük modül kendiliğinden öne çıkmaz. Eşik ancak A7'nin
   hata geçmişi ölçümü boyutun ayırt ediciliğini gösterirse tartılır.
 
@@ -1237,4 +1246,5 @@ projeyi yeni sürüme geçiren kullanıcı `before` raporunu yeni sürümle yeni
 | `violations[]` içinde `LV-CYCLE` | bütün import'larla oluşan döngü | yalnızca modül başı import'larla oluşan | K21 |
 | `deferred_cycles[]` | yok | ertelenmiş import'la kapanan döngüler ve kapatan import'lar | K21 |
 | `functions[]`, `methods[]`: `cyclomatic_complexity_with_nested` | yok | CC, iç fonksiyonların karar noktalarıyla birlikte | K22 |
+| `modules[]`: `function_count`, `class_count`, `total_complexity` | yok | modül boyutu; toplam karmaşıklık dosyanın bütün karar noktaları + 1 | K23 |
 | `modules[].ca`, `ce`, `instability` | paket içi modül önekinsiz ada bağlanır, `__init__.py`'de göreli import bir seviye fazla çıkar | Python'un import kuralı | K21 |

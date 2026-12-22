@@ -729,6 +729,17 @@ such functions read by hand, half were not actually hard to follow. `verify` and
 `diff` use it for one thing: when a function's complexity drops but this value
 does not, the row says "complexity moved into nested functions, not reduced".
 
+Every module in the JSON report carries its size: `function_count`,
+`class_count` and `total_complexity`. The first two count what the report lists
+for that module, so methods are not in `function_count`. `total_complexity` is
+one plus every decision point in the file, including module-level code, special
+methods and nested functions. It is **not** the sum of the functions'
+complexities: that sum grows by one whenever a helper is extracted, this value
+does not. There is no threshold and no terminal column, because large modules
+almost always already carry a function or class warning (73 of 74 on the
+calibration corpus). `verify` and `diff` do not compare these values: moving
+code to another file would look like an improvement here and a regression there.
+
 `dynamic_sites` counts the places in a function where static analysis cannot
 see the target: `getattr`/`setattr`/`delattr`/`hasattr` with a non-constant
 name, `eval`/`exec`, dynamic imports, and forwarding the function's own

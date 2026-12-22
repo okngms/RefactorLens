@@ -67,6 +67,8 @@ Sınıf gövdesinde doğrudan tanımlı metotlar; dunder'lar hariç; `@property/
 | Ca | Bu modülü import eden proje-içi modül sayısı |
 | Ce | Bu modülün import ettiği proje-içi modül sayısı |
 | I | instability = Ce / (Ca + Ce); Ca+Ce=0 → null |
+| `function_count`, `class_count` | Raporun o modül için listelediği fonksiyon ve sınıf sayısı; metot sayılmaz (K23) |
+| `total_complexity` | 1 + dosyadaki bütün karar noktaları (CC ile aynı düğümler; modül gövdesi, dunder, iç içe ve koşullu tanımlar, varsayılan değer ve dekoratör dahil). CC'lerin toplamı değildir. Betimsel, eşiksiz, yalnızca JSON'da; `verify` ve `diff` karşılaştırmaz (K23) |
 
 ### 2.5 Metrik sınıfları (deney analizinde kullanılır)
 - **Aritmetik:** CC, WMC, PARAMS, LOC, NOM — ölçülen varlık üzerinde sayma/toplama.
@@ -146,7 +148,7 @@ kullanır (modül fonksiyonunun koku hedefi şema 3'te `modül.fonk` idi).
 
 **`--format`.** `scan` ve `arch` için `table|json`, `verify` için
 `table|json|markdown`. Yük, yazılan rapor dosyasıyla aynıdır; yeni alan yok.
-- **scan:** `{schema_version, project, generated_at, classes: [{qualname, module, layer?, layer_confidence?, metrics{…}, smells[]?, public_interface[]?, violations[]?}], functions: […], modules: [{path, layer?, layer_source?, layer_confidence?, ca, ce, instability}]?, summary{…}}`
+- **scan:** `{schema_version, project, generated_at, classes: [{qualname, module, layer?, layer_confidence?, metrics{…}, smells[]?, public_interface[]?, violations[]?}], functions: […], modules: [{path, layer?, layer_source?, layer_confidence?, ca, ce, instability, function_count, class_count, total_complexity}]?, summary{…}}`
 - **arch (v2+):** `{schema_version, scheme, modules[], classes[], graph{edges:[[from,to,weak]]}, violations:[{code, from, to, layers, confidence, tentative}], deferred_cycles:[{members[], closing_imports:[{source, target, path, lineno, kind}]}]}`. Şema 2 (K21): `LV-CYCLE` ve `in_cycle` yalnızca modül başı import'larla; `kind` = `function|type_checking|script|conditional`. `deferred_cycles` scan şeması 4'te de aynı biçimde vardır.
 - **verify:** `{schema_version, before_ref, after_ref, classes:[{qualname, deltas{metric:{before,after,dir}}, outcome}], predictions:[{metric, predicted, actual, correct|unverifiable}], accuracy{arithmetic, structural, overall}, calibration{brier, buckets[]}?, behavior_gate{level, passed}?, interface_delta?, violation_deltas?, smell_deltas?, deferred_not_resolved[]?, refactoring_type?}`. Öğe farkı `moved_to_nested[]` taşır: CC'si düşen ama CC+'sı düşmeyen fonksiyonlar (K22)
 - **history (v4):** `{schema_version, points:[{ref, date, summary{…}, classes{…}}], lineage:{…}}`

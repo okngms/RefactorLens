@@ -269,6 +269,7 @@ tests/
 ├── test_import_cycles.py   Import resolution, firm and deferred cycles, scan-root independence (K21)
 ├── test_import_fix_effect.py  The K21 before/after script on a hand-checked package
 ├── test_nested_complexity.py  Complexity with nested functions and the "moved, not reduced" note (K22)
+├── test_module_size.py     Module size fields: hand values, JSON only, no delta (K23)
 ├── test_hardening_module_size.py  Hand-computed values for the K23 candidates
 ├── test_hardening_nested_complexity.py  Hand-computed values for the K22 candidates
 ├── test_hardening_cycle_kinds.py  Import kinds, stricter name resolution, deferred cycles (K21)

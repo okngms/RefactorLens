@@ -171,6 +171,18 @@ class ModuleReport:
     smells: list[dict] = field(default_factory=list)
     """Modül düzeyi fonksiyonların kokuları."""
 
+    function_count: int = 0
+    """`functions` uzunluğu. Metotlar sayılmaz (K23)."""
+
+    class_count: int = 0
+    """`classes` uzunluğu (K23)."""
+
+    total_complexity: int = 1
+    """Dosyadaki bütün karar noktaları + 1; CC'lerin toplamı değildir (K23).
+
+    Eşiksiz ve yalnızca JSON'da. `verify` karşılaştırmaz: kodu başka dosyaya
+    taşımak burada düşüş, orada artış gösterir."""
+
 
 @dataclass
 class ProjectReport:

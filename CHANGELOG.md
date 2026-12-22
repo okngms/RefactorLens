@@ -64,6 +64,10 @@ benchmark results are published.
   complexity drops while this value does not; the verdict stays the same. A
   complexity finding resolved that way keeps its place in `diff`'s resolved
   list and carries the same note (`moved_findings` in the JSON report).
+- Report fields `function_count`, `class_count` and `total_complexity` on modules.
+  `total_complexity` is one plus every decision point in the file, module-level
+  code included; it is not the sum of the functions' complexities. JSON only,
+  no threshold, and `verify` and `diff` do not compare them.
 - `rlens loop` takes the `advise` A/B conditions (architectural context,
   metric rules) and records each applied suggestion's status.
 - A GitHub Action in `action/` that runs `rlens diff` on pull requests,

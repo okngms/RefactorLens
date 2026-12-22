@@ -99,6 +99,29 @@ def _walk_body(node: FunctionNode):
         yield from _walk_own_scope(statement)
 
 
+#: Her biri tek bir ek yürütme yolu açan düğümler.
+_SINGLE_BRANCH = (
+    ast.If,
+    ast.For,
+    ast.AsyncFor,
+    ast.While,
+    ast.IfExp,
+    ast.ExceptHandler,
+    ast.match_case,
+)
+
+
+def _decisions(node: ast.AST) -> int:
+    """Düğümün kendisinin açtığı ek yol sayısı; altına inmez."""
+    if isinstance(node, _SINGLE_BRANCH):
+        return 1
+    if isinstance(node, ast.BoolOp):
+        return len(node.values) - 1
+    if isinstance(node, ast.comprehension):
+        return 1 + len(node.ifs)
+    return 0
+
+
 def cyclomatic_complexity(node: FunctionNode) -> int:
     """Karar noktası sayısı + 1.
 
@@ -120,29 +143,7 @@ def cyclomatic_complexity(node: FunctionNode) -> int:
     çağrıldığında açılan bir yol değildir. `@register(a or b)` fonksiyonun
     karmaşıklığını artırmaz. radon da aynı sınırı çizer.
     """
-    complexity = 1
-
-    # Her biri tek bir ek yürütme yolu açan düğümler.
-    single_branch = (
-        ast.If,
-        ast.For,
-        ast.AsyncFor,
-        ast.While,
-        ast.IfExp,
-        ast.ExceptHandler,
-    )
-
-    for child in _walk_body(node):
-        if isinstance(child, single_branch):
-            complexity += 1
-        elif isinstance(child, ast.BoolOp):
-            complexity += len(child.values) - 1
-        elif isinstance(child, ast.comprehension):
-            complexity += 1 + len(child.ifs)
-        elif isinstance(child, ast.match_case):
-            complexity += 1
-
-    return complexity
+    return 1 + sum(_decisions(child) for child in _walk_body(node))
 
 
 def complexity_with_nested(node: FunctionNode) -> int:
@@ -159,6 +160,17 @@ def complexity_with_nested(node: FunctionNode) -> int:
         if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef))
     )
     return cyclomatic_complexity(node) + sum(cyclomatic_complexity(f) - 1 for f in nested)
+
+
+def total_complexity(tree: ast.Module) -> int:
+    """Dosyadaki bütün karar noktaları + 1 (K23).
+
+    Modül gövdesi, her derinlikteki fonksiyon, koşullu tanımlar, varsayılan
+    değerler ve dekoratörler dahil: hepsi bu dosyada okunur. Fonksiyon başına
+    `+1` eklenmez; bu yüzden raporlanan CC'lerin toplamı **değildir** ve aynı
+    dosyada yardımcı fonksiyon çıkarmak değeri değiştirmez.
+    """
+    return 1 + sum(_decisions(node) for node in ast.walk(tree))
 
 
 # --------------------------------------------------------------------------- #
