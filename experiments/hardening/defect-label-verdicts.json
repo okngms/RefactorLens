@@ -1,0 +1,1190 @@
+[
+  {
+    "project": "rich",
+    "commit": "7a38204cb51dee761792a6b086784602899f06df",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix for panel title",
+    "verdict": "evet",
+    "reason": "panel title used the combined style"
+  },
+  {
+    "project": "rich",
+    "commit": "50d2a457c8ea273c14a0053b00493473b86dbe21",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix typing for FloatPrompt (#3151)",
+    "verdict": "belirsiz",
+    "reason": "type parameter only; no runtime change"
+  },
+  {
+    "project": "rich",
+    "commit": "e08d717a51cf03bea1d4e936005c3e034c7070b5",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix(syntax): include padding with background color override",
+    "verdict": "evet",
+    "reason": "padding used the wrong background style"
+  },
+  {
+    "project": "rich",
+    "commit": "f591471cf005062c9068f5ac348c01aec4ca13ef",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix [BUG] @ breaks highlighting in hyperlink #3327",
+    "verdict": "evet",
+    "reason": "URL regex did not accept @"
+  },
+  {
+    "project": "rich",
+    "commit": "0c77fb744ea15db06e1e80b0c2ca25dbc0360641",
+    "kind": "fix",
+    "round": 1,
+    "subject": "typing fix",
+    "verdict": "hayır",
+    "reason": "removes typing casts; no behaviour change"
+  },
+  {
+    "project": "rich",
+    "commit": "59b1aca63bf9ec69ada93af960d8b2a7bd920477",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix double-width characters disappearing when wrapping (#3180)",
+    "verdict": "evet",
+    "reason": "double-width characters disappeared on wrap"
+  },
+  {
+    "project": "rich",
+    "commit": "45b7cef96bea4f0b6aa0d38c6376cd2eb265bef8",
+    "kind": "fix",
+    "round": 1,
+    "subject": "test fixes",
+    "verdict": "evet",
+    "reason": "NullFile.__enter__ returned None; the rest are type: ignore comments"
+  },
+  {
+    "project": "rich",
+    "commit": "680d9d876e561f1e1ad511fcfe5f5f793a40bc2f",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix empty line print on jupyter",
+    "verdict": "evet",
+    "reason": "extra empty line on Jupyter"
+  },
+  {
+    "project": "rich",
+    "commit": "ff52f68b78f48553d2a8bf8eb2fbff92a3145ac7",
+    "kind": "miss",
+    "round": 1,
+    "subject": "typing tweak",
+    "verdict": "hayır",
+    "reason": "typing change"
+  },
+  {
+    "project": "rich",
+    "commit": "f00cadc5814ef6cf445945ce03230bcfaf3f5626",
+    "kind": "miss",
+    "round": 1,
+    "subject": "added max_frames",
+    "verdict": "hayır",
+    "reason": "new option"
+  },
+  {
+    "project": "rich",
+    "commit": "508c0086f849947819cdb093d4982be0cce9a657",
+    "kind": "miss",
+    "round": 1,
+    "subject": "respect text.style in panels",
+    "verdict": "evet",
+    "reason": "text.style was not respected in panels"
+  },
+  {
+    "project": "rich",
+    "commit": "63b27f7afe3c013b1489bd900f9b4e35faf1a56f",
+    "kind": "miss",
+    "round": 1,
+    "subject": "style before",
+    "verdict": "hayır",
+    "reason": "parameter rename"
+  },
+  {
+    "project": "pydantic",
+    "commit": "c9190eedd8c536cd1445876c4a078c29b04d3aa1",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix representation for builtin function types. (#10479)",
+    "verdict": "evet",
+    "reason": "repr of builtin functions"
+  },
+  {
+    "project": "pydantic",
+    "commit": "cb57c131aef2b1988be8d93a6e7874ec9e12784c",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `mro` of generic subclass  (#10100)",
+    "verdict": "evet",
+    "reason": "wrong MRO of generic subclasses"
+  },
+  {
+    "project": "pydantic",
+    "commit": "7cfaebaba63f377e7c3673c5b679470d955b1b34",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `ComputedFieldInfo.wrapped_property` pointer when a property setter is assigned (#9892)",
+    "verdict": "evet",
+    "reason": "wrapped_property pointed to the old property"
+  },
+  {
+    "project": "pydantic",
+    "commit": "87deca9ec93c59f26a1af5b0ce25482256f6dbd3",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `frozen` enforcement for dataclasses (#10066)",
+    "verdict": "evet",
+    "reason": "frozen not enforced for dataclasses"
+  },
+  {
+    "project": "pydantic",
+    "commit": "2e38ec444b4db0a3da5498fe6c39c4e58d7af142",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix variance issue in `_IncEx` type alias, only allow `True` (#10414)",
+    "verdict": "belirsiz",
+    "reason": "type alias variance only; static typing"
+  },
+  {
+    "project": "pydantic",
+    "commit": "9ad349a78dfe13dcec77a26657eb3b522716ab5a",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix a crash when cleaning the namespace in `ModelMetaclass` (#10242)",
+    "verdict": "evet",
+    "reason": "crash when cleaning namespace"
+  },
+  {
+    "project": "pydantic",
+    "commit": "4af968dec92a0ec93e596bf6288b85a19f0b60db",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `ClassVar` forward ref inherited from parent class (#9097)",
+    "verdict": "evet",
+    "reason": "ClassVar forward ref not recognised"
+  },
+  {
+    "project": "pydantic",
+    "commit": "9d553652ea5a11e69901b1f0e507795033448319",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `ImportString` special cases (#10137)",
+    "verdict": "evet",
+    "reason": "ImportString special cases"
+  },
+  {
+    "project": "pydantic",
+    "commit": "b0dfc54c22372910638cd3854b6ed3872d8e457f",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Enum validator improvements (#9045)",
+    "verdict": "hayır",
+    "reason": "validator rework"
+  },
+  {
+    "project": "pydantic",
+    "commit": "e99bf8a1854d98ba7728d0a07761880a98883a4e",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Correct docs, logic for `model_construct` behavior with `extra` (#8807)",
+    "verdict": "evet",
+    "reason": "model_construct logic corrected"
+  },
+  {
+    "project": "pydantic",
+    "commit": "6b92e9dab9eb3e649af148d5d8a9a8d2d2cd31d2",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Reverting changes to timedelta settings, will make improvements for v2.11 (#10720)",
+    "verdict": "hayır",
+    "reason": "revert of a feature"
+  },
+  {
+    "project": "pydantic",
+    "commit": "a9cf39c32a786c4819584b83475aefb8dfa414cd",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Fix type hint of `Field.default` to be compatible with Python 3.8 and 3.9 (#10972)",
+    "verdict": "hayır",
+    "reason": "type hint only"
+  },
+  {
+    "project": "pandas",
+    "commit": "639bd6695940be8737db5c47b71b7ec6c4c88fb7",
+    "kind": "fix",
+    "round": 1,
+    "subject": "BUG: setitem casting object Index to arrow strings (#55639)",
+    "verdict": "evet",
+    "reason": "setitem casting"
+  },
+  {
+    "project": "pandas",
+    "commit": "fbd4fcddcdc0bd5e83d6d135111003fa6d2681a0",
+    "kind": "fix",
+    "round": 1,
+    "subject": "BUG: merge_asof raising incorrect error for strings (#56444)",
+    "verdict": "evet",
+    "reason": "wrong error in merge_asof"
+  },
+  {
+    "project": "pandas",
+    "commit": "17a4cac3a086f0643fd5fe3f9d64549fd6e0725c",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Address violation fix (#56328)",
+    "verdict": "evet",
+    "reason": "out-of-bounds access"
+  },
+  {
+    "project": "pandas",
+    "commit": "386a1eb1d2e9d6109fcaf305752d2e4bb29cc3ee",
+    "kind": "fix",
+    "round": 1,
+    "subject": "BUG: OutOfBoundsDatetime with non-nano dt64tz dtype (#55768)",
+    "verdict": "evet",
+    "reason": "OutOfBoundsDatetime"
+  },
+  {
+    "project": "pandas",
+    "commit": "e44f91d70ef02081bebec8137b59db1c8cc2161d",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Backport PR #57665 on branch 2.2.x (BUG: interchange protocol with nullable datatypes a non-null validity) (#57769)",
+    "verdict": "evet",
+    "reason": "interchange protocol null handling"
+  },
+  {
+    "project": "pandas",
+    "commit": "5550bdb9bebe02ec57c54ca75835bbf12e05ceab",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Backport PR #57402 on branch 2.2.x (BUG: wrong future Warning on string assignment in certain condition) (#57460)",
+    "verdict": "evet",
+    "reason": "wrong FutureWarning"
+  },
+  {
+    "project": "pandas",
+    "commit": "441f65df5c6dea850e6334ab770528184dfb0d33",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Backport PR #57034 on branch 2.2.x (REGR: perf regression in Series.combine_first) (#57072)",
+    "verdict": "evet",
+    "reason": "performance regression"
+  },
+  {
+    "project": "pandas",
+    "commit": "726e8e8a61cb3f103bc89e773089645a748ce4a4",
+    "kind": "fix",
+    "round": 1,
+    "subject": "BUG: reindex not matching categoricals and new string dtypes (#56106)",
+    "verdict": "evet",
+    "reason": "reindex mismatch"
+  },
+  {
+    "project": "pandas",
+    "commit": "341939a3d5432dced806a72151bf8c2f1f336f5a",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Backport PR #56699 on branch 2.2.x (DOC: Corrected typo in warning on coerce) (#56719)",
+    "verdict": "hayır",
+    "reason": "message wording"
+  },
+  {
+    "project": "pandas",
+    "commit": "3ccdc5b662b72ff9c573b1de4b450d262f2278bb",
+    "kind": "miss",
+    "round": 1,
+    "subject": "DEPR: create_block_manager_from_blocks (#55355)",
+    "verdict": "hayır",
+    "reason": "deprecation"
+  },
+  {
+    "project": "pandas",
+    "commit": "3cf05db9f8ecd640b5c666a7ceb05f4c5483e06b",
+    "kind": "miss",
+    "round": 1,
+    "subject": "CoW: Avoid warning for ArrowDtypes when setting inplace (#56215)",
+    "verdict": "evet",
+    "reason": "spurious warning for Arrow dtypes"
+  },
+  {
+    "project": "pandas",
+    "commit": "6669aee381c03baf0e845714c339ca85b2e4e762",
+    "kind": "miss",
+    "round": 1,
+    "subject": "CoW: Remove false positive warnings for inplace operators (#56242)",
+    "verdict": "evet",
+    "reason": "false-positive warnings"
+  },
+  {
+    "project": "mypy",
+    "commit": "0570f71f000489c94021d956662ab3373f7296bc",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: incorrect returned type of access descriptors on unions of types (#16604)",
+    "verdict": "evet",
+    "reason": "wrong descriptor type on unions"
+  },
+  {
+    "project": "mypy",
+    "commit": "e5b3b563ea3f6d1f83d0fe3552965c8b05ea4c3d",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix daemon crash on invalid type in TypedDict (#17495)",
+    "verdict": "evet",
+    "reason": "daemon crash"
+  },
+  {
+    "project": "mypy",
+    "commit": "6c24ea66e20166964aa5d42e28fda5b4b69f44b1",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix #16935 fix type of tuple[X,Y] expression (#17235)",
+    "verdict": "evet",
+    "reason": "wrong type of tuple[X, Y]"
+  },
+  {
+    "project": "mypy",
+    "commit": "f9d8f3ae9e4454777e0dd44380ba57bff7ef8ca2",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix self-referential upper bound in new-style type variables (#17407)",
+    "verdict": "evet",
+    "reason": "self-referential upper bound"
+  },
+  {
+    "project": "mypy",
+    "commit": "317533c5589c5778bad4dbf3b0205974491debac",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix crash on TypedDict unpacking for ParamSpec (#17358)",
+    "verdict": "evet",
+    "reason": "crash on TypedDict unpacking"
+  },
+  {
+    "project": "mypy",
+    "commit": "fe4df128e9cb76cc694494e9b0cd129d4aaa6ebd",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `stubgen --no-analysis/--parse-only` docs (#17632)",
+    "verdict": "hayır",
+    "reason": "help text wording"
+  },
+  {
+    "project": "mypy",
+    "commit": "b202f3069a7c8c2f64b6bcc6a1f63794878d6c9d",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `typing.TypeAliasType` being undefined on python < 3.12 (#17558)",
+    "verdict": "evet",
+    "reason": "TypeAliasType undefined before 3.12"
+  },
+  {
+    "project": "mypy",
+    "commit": "66b48cbe97bf9c7660525766afe6d7089a984769",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix stubgen for Python 3.13 (#17290)",
+    "verdict": "evet",
+    "reason": "stubgen on Python 3.13"
+  },
+  {
+    "project": "mypy",
+    "commit": "72c413d2352da5ce1433ef241faca8f40fa1fe27",
+    "kind": "miss",
+    "round": 1,
+    "subject": "stubgen: Use `Generator` type var defaults (#17670)",
+    "verdict": "hayır",
+    "reason": "stub output simplification"
+  },
+  {
+    "project": "mypy",
+    "commit": "3f8c6cbf2d1d174065971d478e61144ed9c7a225",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Resolve TypeVar upper bounds in functools.partial (#17660)",
+    "verdict": "evet",
+    "reason": "TypeVar bounds in partial (fixes an issue)"
+  },
+  {
+    "project": "mypy",
+    "commit": "43a605f742bd554acbdff9bea74c764621e3aa44",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Mypybot/sync typeshed (#17280)",
+    "verdict": "hayır",
+    "reason": "typeshed sync"
+  },
+  {
+    "project": "mypy",
+    "commit": "6877d6fb668c24d984268b937c3eeed8c4cad296",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Make syntax of generic overload variants in messages close to PEP 695 (#17401)",
+    "verdict": "hayır",
+    "reason": "message syntax"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "947e7883406e5ea43687d6e4ff721cc0162c9664",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie/jtbc] Fix extractor (#15047)",
+    "verdict": "evet",
+    "reason": "broken extractor"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "24aecad5df6090ef9c2a9deff27a7182c5164f07",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie/telewebion] Fix extractor (#16986)",
+    "verdict": "evet",
+    "reason": "broken extractor (domain moved)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "c84b2c6736ac5fac6c3eb9a0cbbeee4d6ed84fdd",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie/svt] Fix extractor (#16288)",
+    "verdict": "evet",
+    "reason": "broken extractor"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "9daba4f442139ee2537746398afc5ac30b51c28c",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie/thisoldhouse] Fix login support (#15097)",
+    "verdict": "evet",
+    "reason": "broken login"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "a1c98226a4e869a34cc764a9dcf7a4558516308e",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie/xhamster] Fix extractor (#14286)",
+    "verdict": "evet",
+    "reason": "broken extractor"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "565dcfec4e5c035b5544de4a369f654b8a60e9e6",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[rh:curl_cffi] Fix supported impersonate targets (#16440)",
+    "verdict": "evet",
+    "reason": "wrong impersonate targets"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "c13e2f8a20fc1fafb31cba4e6287c874bc0c0cc0",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie] Fix request logging (#17072)",
+    "verdict": "evet",
+    "reason": "request logging"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "e9d4b22b9b09a30f31b557df740b01b09a8aefe8",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie/bandcamp:weekly] Fix extractor (#15208)",
+    "verdict": "evet",
+    "reason": "broken extractor"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "0d1e029d14058ddfb986fdafb07c00869c89105a",
+    "kind": "miss",
+    "round": 1,
+    "subject": "[utils] Deprecate `random_uuidv4` (#17301)",
+    "verdict": "hayır",
+    "reason": "deprecation"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "e578e265f7c6ca94a74b30e0d8d6196a4d19fb6a",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Remove `url`, `desktop` and `webloc` from safe extensions",
+    "verdict": "evet",
+    "reason": "security fix: unsafe link extensions"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "7af6d81f35aea8832023daa30ada10e6673a0529",
+    "kind": "miss",
+    "round": 1,
+    "subject": "[fd/ffmpeg] Limit read rate for DASH livestreams (#14918)",
+    "verdict": "belirsiz",
+    "reason": "livestream download behaviour; fix or feature unclear"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "335653be82d5ef999cfc2879d005397402eebec1",
+    "kind": "miss",
+    "round": 1,
+    "subject": "[cleanup] Misc (#14965)",
+    "verdict": "hayır",
+    "reason": "cleanup"
+  },
+  {
+    "project": "awscli",
+    "commit": "a71abca5de919f1480f7e06119b634785b7e7172",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[v2] Fix flaky download test (#10234)",
+    "verdict": "evet",
+    "reason": "finalize callback skipped on exception"
+  },
+  {
+    "project": "awscli",
+    "commit": "8dbda8b9729b8a1af632ce66856e7fc7856f080a",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Port from PR #10044 argparse percent escaping fix to CLI v2 (#10067)",
+    "verdict": "evet",
+    "reason": "percent signs broke argparse help"
+  },
+  {
+    "project": "awscli",
+    "commit": "fbf75ddb4b93abd99ca5a4d214b077e62c819738",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix CancelledError retry loops to enable immediate S3 upload cancellation (#9711)",
+    "verdict": "evet",
+    "reason": "cancellation retried"
+  },
+  {
+    "project": "awscli",
+    "commit": "4d6a50b485fd0e34b8c7e1c8dae7eb9139c69e68",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix handling of SSE-C keys when copying unencrypted to encrypted objects or objects with different keys (#9559)",
+    "verdict": "evet",
+    "reason": "SSE-C keys on copy"
+  },
+  {
+    "project": "awscli",
+    "commit": "4f2a3d47c83ebbb14b0d281ecc56cf27a5a543f5",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[v2] Bugfix within shorthand example generation for map-type parameters in documentation (#9982)",
+    "verdict": "evet",
+    "reason": "wrong shorthand doc generation"
+  },
+  {
+    "project": "awscli",
+    "commit": "159c43e29654d7141c7868e6339d0ce3c7c5624a",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix fall back to IPv6 for ec2-instance-connect ssh --connection-type eice (#10358)",
+    "verdict": "evet",
+    "reason": "IPv6-only instances failed"
+  },
+  {
+    "project": "awscli",
+    "commit": "e678480a2a8588979d7aef3bf02f1100a42c6d5c",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix start-live-tail tests",
+    "verdict": "hayır",
+    "reason": "test harness parameter; no user-facing behaviour"
+  },
+  {
+    "project": "awscli",
+    "commit": "4f879de3c77375b3bdbf38111ee067fe1c691bc0",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[v2] Fix bug with auth_scheme_preference when endpoint resolves from EP2.0 or operation-level trait (#10169)",
+    "verdict": "evet",
+    "reason": "auth_scheme_preference ignored"
+  },
+  {
+    "project": "awscli",
+    "commit": "9e298abd76670e367c0c26d58d731c80ef559997",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Add agent-toolkit feature for installing AWS skills and configuring AI coding agents (#10383)",
+    "verdict": "hayır",
+    "reason": "feature"
+  },
+  {
+    "project": "awscli",
+    "commit": "247c6dab4420665d0c8e0d55a58f24591dd0b75a",
+    "kind": "miss",
+    "round": 1,
+    "subject": "[v2] Document minimum and maximum constraints for `--page-size` (#10413)",
+    "verdict": "hayır",
+    "reason": "documentation constraints"
+  },
+  {
+    "project": "awscli",
+    "commit": "876f14e95ee5c14bb56369bcb23230a41d17be9c",
+    "kind": "miss",
+    "round": 1,
+    "subject": "[v2] Auto-detect account regional namespace buckets in s3 mb (#10212)",
+    "verdict": "hayır",
+    "reason": "feature"
+  },
+  {
+    "project": "awscli",
+    "commit": "6a4435812246e9c82d4b8f24e0ae157edac7ce28",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Bump version to 2.31.31",
+    "verdict": "hayır",
+    "reason": "version bump"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "7b1971c1855b89cfcff5c1a69e169d9f32ffa92c",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix type warnings a little better",
+    "verdict": "hayır",
+    "reason": "type annotations"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "f2cade293252d953aa2c6657acc5027ad9d97816",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `hc.front.views.filtering_rules` to update only specific fields",
+    "verdict": "evet",
+    "reason": "save overwrote unrelated fields"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "556b81df8ebad69d8cfae9d747d126bf7263b9d0",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix hc.lib.email.alert to block while sending email",
+    "verdict": "evet",
+    "reason": "email errors swallowed on a thread"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "5bc3570c30f4dd6b3e3a5a596f4a41bb06e01282",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix unpacked but unused variables",
+    "verdict": "hayır",
+    "reason": "unused variables"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "2f7b3e4fb78884dd764896ce2e2a978d6365ca06",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix mail parsing in hc.front.views.ping_details",
+    "verdict": "evet",
+    "reason": "mail parsing"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "a6bd60c3fa37fa87658a213ace927683ee4222ce",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `hc.front.views.update_timeout` to update only specific Check fields",
+    "verdict": "evet",
+    "reason": "save overwrote unrelated fields"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "8476835755e1151ce4a00ffb2a3c708c3bc318f9",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix mail parsing in hc.integrations.email.transport",
+    "verdict": "evet",
+    "reason": "mail parsing"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "a2f0af2d669288fc5fe3a288a5e04cdbffad0717",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix mypy warning",
+    "verdict": "hayır",
+    "reason": "mypy warning; tuple to list"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "cb921c344fe9b93bbe44c03ea1e627b1ba0aa388",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Move victorops transport to hc.integrations",
+    "verdict": "hayır",
+    "reason": "move"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "4b972129c23d3b084e98db3d0071a00c05732770",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Update the settings.ADMINS format",
+    "verdict": "hayır",
+    "reason": "settings format update"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "6e3e314109a870ccf3cd34a74881dfd863460477",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Update template tags to use simple_block_tag where appropriate",
+    "verdict": "hayır",
+    "reason": "refactor"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "d6f930ae332f471e57ba472c01842046108daa7f",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Upgrade to latest mypy and django-stubs",
+    "verdict": "hayır",
+    "reason": "tooling upgrade"
+  },
+  {
+    "project": "netbox",
+    "commit": "40eec679d99493bcbc0268571af12eabab246473",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fixes: #21696 - Upgrade to django-rq==4.0.1 (#21805)",
+    "verdict": "belirsiz",
+    "reason": "dependency upgrade referenced as a fix"
+  },
+  {
+    "project": "netbox",
+    "commit": "8aed00afdfa7985759d0c925cc7c3f5bce78f037",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix handling of string-typed object IDs",
+    "verdict": "evet",
+    "reason": "string IDs discarded in bulk update"
+  },
+  {
+    "project": "netbox",
+    "commit": "cf12bb5bf5464abbe2ed20532c6b3e6815ee53e4",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fixes #20902: Avoid conflict when Git URL contains embedded username (#21252)",
+    "verdict": "evet",
+    "reason": "credential conflict"
+  },
+  {
+    "project": "netbox",
+    "commit": "639bc4462b8f6eb4fabc0ae283840aaac2cf6af8",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fixes #20541: Enhance filter methods with dynamic prefixing (#20579)",
+    "verdict": "evet",
+    "reason": "filters ignored the prefix"
+  },
+  {
+    "project": "netbox",
+    "commit": "f427e61063ad5a7c8269fb76ab87a403261cad54",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix elapsed_time_expression() for jobs completed without an execution time",
+    "verdict": "evet",
+    "reason": "wrong elapsed time"
+  },
+  {
+    "project": "netbox",
+    "commit": "0f22d676176c40ef37c39c9772b12b32303529c7",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix(models): Normalize update_fields to prevent generator consumption",
+    "verdict": "evet",
+    "reason": "generator consumed"
+  },
+  {
+    "project": "netbox",
+    "commit": "269112a5654713779c05b70aff691164c528abc8",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fixes #19918: Resolve {module} placeholders in nested module bay labels",
+    "verdict": "evet",
+    "reason": "placeholders not resolved"
+  },
+  {
+    "project": "netbox",
+    "commit": "b685df7c9cd545cc074feca77317c8345740776d",
+    "kind": "fix",
+    "round": 1,
+    "subject": "20775 fix bulk rename if no name",
+    "verdict": "evet",
+    "reason": "bulk rename with empty name"
+  },
+  {
+    "project": "netbox",
+    "commit": "53345f194a90d9f4902daf94d8b44f3eea29d655",
+    "kind": "miss",
+    "round": 1,
+    "subject": "refactor(graphql): Replace FilterLookup[str] with StrFilterLookup",
+    "verdict": "belirsiz",
+    "reason": "refactor that also avoids an error"
+  },
+  {
+    "project": "netbox",
+    "commit": "99f441b0903dd9fb1016cce1bf6951687f999be1",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Closes #15165: Pre-release QA (#22888)",
+    "verdict": "belirsiz",
+    "reason": "QA batch with some fixes"
+  },
+  {
+    "project": "netbox",
+    "commit": "5bbab7eb47410cbac4629b6525ddaa290711a38d",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Closes #16681: Introduce render_config permission for configuration rendering (#20555)",
+    "verdict": "hayır",
+    "reason": "feature"
+  },
+  {
+    "project": "netbox",
+    "commit": "9cb2c78e3483508202907738b38a2a05a6b7c2ec",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Init storage at class level of BaseScript instead of in findsource function (#20575)",
+    "verdict": "hayır",
+    "reason": "refactor"
+  },
+  {
+    "project": "saleor",
+    "commit": "533a1a82f6e1cf16e5a60bdabd5050efd391f58a",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix high amount of db queries while fetching variant listing (#18404)",
+    "verdict": "evet",
+    "reason": "N+1 queries"
+  },
+  {
+    "project": "saleor",
+    "commit": "0e7f4ed21eadb9e24ca91dd9c51490e182be2ced",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: prevent transaction mutations failing when checkout is concurrently deleted (#19332) (#19337)",
+    "verdict": "evet",
+    "reason": "concurrent deletion error"
+  },
+  {
+    "project": "saleor",
+    "commit": "cc78889bdf2a2fc334d4fa905701cd1fa4651dc0",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix error handling and parse errors when dealing with unexpected and/or incorrect JSON payloads (#19016) (#19020)",
+    "verdict": "evet",
+    "reason": "error handling for bad JSON"
+  },
+  {
+    "project": "saleor",
+    "commit": "7d403733bfbff4c6abc0b49da6ea3294f4e8ca8b",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix failed request handler in AvataxPlugin (#19122)",
+    "verdict": "evet",
+    "reason": "failed request handler"
+  },
+  {
+    "project": "saleor",
+    "commit": "77f87e72f35ed35bdc0166d3169ea2511ea21369",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix(accounts): disallow running confirmAccount on disabled accounts (#19463)",
+    "verdict": "evet",
+    "reason": "disabled accounts could confirm"
+  },
+  {
+    "project": "saleor",
+    "commit": "ecfca18f7e1cb82b16c5ea330a57a9cdee5f0c00",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix automatic checkout completion for empty lines (#18593)",
+    "verdict": "evet",
+    "reason": "empty checkouts completed"
+  },
+  {
+    "project": "saleor",
+    "commit": "6e5d955cdffa88411bc326ba48bde98bbe26cfdc",
+    "kind": "fix",
+    "round": 1,
+    "subject": "feat: deprecate product rating API and fix attribute sorting bug (#19769)",
+    "verdict": "evet",
+    "reason": "mixed: deprecation and a sorting bug fix"
+  },
+  {
+    "project": "saleor",
+    "commit": "0c0dbacc6985575e812a04453dede268aedd2eaa",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix TypeError when resolving default channel slug on product types (#19251) (#19276)",
+    "verdict": "evet",
+    "reason": "TypeError resolving channel"
+  },
+  {
+    "project": "saleor",
+    "commit": "6fdbe197742e789d639f04cb07999bb51a282254",
+    "kind": "miss",
+    "round": 1,
+    "subject": "release: 3.23.0a3 (#19046)",
+    "verdict": "hayır",
+    "reason": "release"
+  },
+  {
+    "project": "saleor",
+    "commit": "b5dde986b2f407e4ffb3df487e213bca1ce881c7",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Move order related events to deferred approach (#18809)",
+    "verdict": "hayır",
+    "reason": "refactor to deferred events"
+  },
+  {
+    "project": "saleor",
+    "commit": "a767eea219a9ab4cff4b75ad74fd3d2dcbfe417f",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Extend checkout external shipping id max length (#18422)",
+    "verdict": "hayır",
+    "reason": "field length change"
+  },
+  {
+    "project": "saleor",
+    "commit": "a057b4b5adf0e7815fabfc78b8ddd9db37618614",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Deprecate hasVariants field on ProductType (#18717)",
+    "verdict": "hayır",
+    "reason": "deprecation"
+  },
+  {
+    "project": "mealie",
+    "commit": "6a4635be481c99de7659aa6a06969d532521b1f4",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: recipe image lost after using \"Get\" (fetch by URL) then saving (#8021)",
+    "verdict": "evet",
+    "reason": "image lost"
+  },
+  {
+    "project": "mealie",
+    "commit": "f287322707d2de1708881255dba52118177c06f1",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: scope bulk update/delete repository methods to caller's group/household (#7899)",
+    "verdict": "evet",
+    "reason": "bulk ops not scoped to group (security)"
+  },
+  {
+    "project": "mealie",
+    "commit": "8f1ce1a1c3e49ccc8949476cdd9089e686debde5",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: recipe recursion false positive (#6591)",
+    "verdict": "evet",
+    "reason": "recursion false positive"
+  },
+  {
+    "project": "mealie",
+    "commit": "396fcd5ee434ae9ae2564a4771b985a5779a3fb7",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: Ensure secret key is not empty (#7701)",
+    "verdict": "evet",
+    "reason": "empty secret key"
+  },
+  {
+    "project": "mealie",
+    "commit": "f6cb9bec6fef701e83d9b13358e7ab22ebdcdb90",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: parse day- and week-only ISO 8601 durations in recipe time cleaner (#7895)",
+    "verdict": "evet",
+    "reason": "durations not parsed"
+  },
+  {
+    "project": "mealie",
+    "commit": "56d039c7e3a73c28fc56f6daaa8f07e9d2e7383a",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: harden public filtering (#8286)",
+    "verdict": "evet",
+    "reason": "public filter could be bypassed"
+  },
+  {
+    "project": "mealie",
+    "commit": "8d6027770ce366e9a283254c43be896d9f507935",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: Account for on hand items when adding a recipe to a shopping list (#7912)",
+    "verdict": "evet",
+    "reason": "on-hand items added"
+  },
+  {
+    "project": "mealie",
+    "commit": "aa0bf11e7c0039cb24f2d6c89d95ceade055d250",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: remove unsupported partitioned cookie (#8278)",
+    "verdict": "evet",
+    "reason": "unsupported cookie attribute"
+  },
+  {
+    "project": "mealie",
+    "commit": "17398941ef12f0443333d9e5cad06dfe4a542ee8",
+    "kind": "miss",
+    "round": 1,
+    "subject": "feat: Improve scraper resiliency and add both proxy and FlareSolverr support (#7953)",
+    "verdict": "hayır",
+    "reason": "feature"
+  },
+  {
+    "project": "mealie",
+    "commit": "570d6f1433ce0ecf82d099107d21c22f2e9a1d97",
+    "kind": "miss",
+    "round": 1,
+    "subject": "feat: Migrate OpenAI implementation to use structured outputs (#6964)",
+    "verdict": "hayır",
+    "reason": "feature"
+  },
+  {
+    "project": "mealie",
+    "commit": "c7ae67e7cdcce6db316a585d0d95e7a91b512609",
+    "kind": "miss",
+    "round": 1,
+    "subject": "feat: Customizable OpenAI prompts (#5146) (#6588)",
+    "verdict": "hayır",
+    "reason": "feature"
+  },
+  {
+    "project": "mealie",
+    "commit": "3a8c676e54ba1a5ede532398ed92fa5f1eb43769",
+    "kind": "miss",
+    "round": 1,
+    "subject": "dev: add docker-in-docker to dev container (#8303)",
+    "verdict": "hayır",
+    "reason": "dev tooling"
+  },
+  {
+    "project": "detectron2",
+    "commit": "5cb34b174d5a6d64de88a836e4638492a16a4a2d",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix tracing issue of find_top_rpn_proposals",
+    "verdict": "evet",
+    "reason": "tracing did not generalise"
+  },
+  {
+    "project": "detectron2",
+    "commit": "fb2f17bcff424a9cd01e5cb32c3866fff35e3893",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix distributed inference sampler, do not create empty loaders if possible",
+    "verdict": "evet",
+    "reason": "empty loaders in distributed inference"
+  },
+  {
+    "project": "detectron2",
+    "commit": "b033555067e8d8ad705682f984d0969e3bf3d513",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix: _get_args_from_config",
+    "verdict": "evet",
+    "reason": "wrong error message"
+  },
+  {
+    "project": "detectron2",
+    "commit": "ea3a8f8ed3a84cd8a43a6cb4d00f4c277bd69377",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix BitMasks indexing",
+    "verdict": "evet",
+    "reason": "BitMasks indexing"
+  },
+  {
+    "project": "detectron2",
+    "commit": "76483d29225c78be69414d916dea656344fe89e7",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix bug in PanopticDeepLab",
+    "verdict": "evet",
+    "reason": "PanopticDeepLab bug"
+  },
+  {
+    "project": "detectron2",
+    "commit": "a4cb2466004df2f972dbc7063da4e3a8c3e96efa",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix argument name",
+    "verdict": "evet",
+    "reason": "wrong argument name"
+  },
+  {
+    "project": "detectron2",
+    "commit": "59425b93ee6385d3f5e5c5e8203475ac42ef68af",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix tracing for pooler with single-box levels",
+    "verdict": "evet",
+    "reason": "tracing with single-box levels"
+  },
+  {
+    "project": "detectron2",
+    "commit": "0e6702d8c5589f434efb054400869826b5218956",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Added diou and ciou losses for bbox regression",
+    "verdict": "hayır",
+    "reason": "new loss functions; 'regression' means bbox regression"
+  },
+  {
+    "project": "detectron2",
+    "commit": "cb2f36dcb7318ccc676736f30bdefa39cc0ceb56",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Declare type for Runner properties",
+    "verdict": "hayır",
+    "reason": "type declarations"
+  },
+  {
+    "project": "detectron2",
+    "commit": "76ec0a2042f742bd8a16dfc81d76d42e24e96792",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Added pytorch 1.8 profiler as hook with tensorboard visualization.",
+    "verdict": "hayır",
+    "reason": "new hook"
+  },
+  {
+    "project": "detectron2",
+    "commit": "42515674a2737dad4172b3f51d4ae377aaf52321",
+    "kind": "miss",
+    "round": 1,
+    "subject": "print iopath version",
+    "verdict": "hayır",
+    "reason": "environment info"
+  },
+  {
+    "project": "detectron2",
+    "commit": "05bc8439ca10e11300d9d34e4fe0dd1d3f42773a",
+    "kind": "miss",
+    "round": 1,
+    "subject": "support IterableDataset in build_detection_train_loader",
+    "verdict": "hayır",
+    "reason": "feature"
+  }
+]

@@ -1,0 +1,1521 @@
+[
+  {
+    "project": "rich",
+    "commit": "7a38204cb51dee761792a6b086784602899f06df",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix for panel title"
+  },
+  {
+    "project": "rich",
+    "commit": "50d2a457c8ea273c14a0053b00493473b86dbe21",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix typing for FloatPrompt (#3151)"
+  },
+  {
+    "project": "rich",
+    "commit": "e08d717a51cf03bea1d4e936005c3e034c7070b5",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix(syntax): include padding with background color override"
+  },
+  {
+    "project": "rich",
+    "commit": "f591471cf005062c9068f5ac348c01aec4ca13ef",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix [BUG] @ breaks highlighting in hyperlink #3327"
+  },
+  {
+    "project": "rich",
+    "commit": "0c77fb744ea15db06e1e80b0c2ca25dbc0360641",
+    "kind": "fix",
+    "round": 1,
+    "subject": "typing fix"
+  },
+  {
+    "project": "rich",
+    "commit": "59b1aca63bf9ec69ada93af960d8b2a7bd920477",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix double-width characters disappearing when wrapping (#3180)"
+  },
+  {
+    "project": "rich",
+    "commit": "45b7cef96bea4f0b6aa0d38c6376cd2eb265bef8",
+    "kind": "fix",
+    "round": 1,
+    "subject": "test fixes"
+  },
+  {
+    "project": "rich",
+    "commit": "680d9d876e561f1e1ad511fcfe5f5f793a40bc2f",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix empty line print on jupyter"
+  },
+  {
+    "project": "rich",
+    "commit": "3d01bd46c37f851a6a4b3d3f9db18866fb760f28",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix Py version"
+  },
+  {
+    "project": "rich",
+    "commit": "ae4a70cd78b145c042ecd4f456df6a82a409f910",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix the return type of `Progress.__enter__`"
+  },
+  {
+    "project": "rich",
+    "commit": "75c646288a51eee5ced2a6cd5b0e078e99ce4b1b",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix table rendering order of box elements"
+  },
+  {
+    "project": "rich",
+    "commit": "b41cb4813b5c8fadbcf7835d975d56e9c4c827ae",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix auto detection of terminal size on Windows"
+  },
+  {
+    "project": "rich",
+    "commit": "ee43879005609fa782703b42bd3889f7522a80df",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix(console): fix selective enabling of highlighting"
+  },
+  {
+    "project": "rich",
+    "commit": "a8c3b8700bc05222b8e6ca855c618f30a8c8eac8",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix split cells"
+  },
+  {
+    "project": "rich",
+    "commit": "f2ee29531bd01354a5acf26f7c98dfadf70e6ab1",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix infinite loop in append"
+  },
+  {
+    "project": "rich",
+    "commit": "062488ff7e167c4ea27c8e96284ba4e2d3982d5f",
+    "kind": "fix",
+    "round": 2,
+    "subject": "typing fixes"
+  },
+  {
+    "project": "rich",
+    "commit": "ff52f68b78f48553d2a8bf8eb2fbff92a3145ac7",
+    "kind": "miss",
+    "round": 1,
+    "subject": "typing tweak"
+  },
+  {
+    "project": "rich",
+    "commit": "f00cadc5814ef6cf445945ce03230bcfaf3f5626",
+    "kind": "miss",
+    "round": 1,
+    "subject": "added max_frames"
+  },
+  {
+    "project": "rich",
+    "commit": "508c0086f849947819cdb093d4982be0cce9a657",
+    "kind": "miss",
+    "round": 1,
+    "subject": "respect text.style in panels"
+  },
+  {
+    "project": "rich",
+    "commit": "63b27f7afe3c013b1489bd900f9b4e35faf1a56f",
+    "kind": "miss",
+    "round": 1,
+    "subject": "style before"
+  },
+  {
+    "project": "pydantic",
+    "commit": "c9190eedd8c536cd1445876c4a078c29b04d3aa1",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix representation for builtin function types. (#10479)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "cb57c131aef2b1988be8d93a6e7874ec9e12784c",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `mro` of generic subclass  (#10100)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "7cfaebaba63f377e7c3673c5b679470d955b1b34",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `ComputedFieldInfo.wrapped_property` pointer when a property setter is assigned (#9892)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "87deca9ec93c59f26a1af5b0ce25482256f6dbd3",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `frozen` enforcement for dataclasses (#10066)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "2e38ec444b4db0a3da5498fe6c39c4e58d7af142",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix variance issue in `_IncEx` type alias, only allow `True` (#10414)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "9ad349a78dfe13dcec77a26657eb3b522716ab5a",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix a crash when cleaning the namespace in `ModelMetaclass` (#10242)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "4af968dec92a0ec93e596bf6288b85a19f0b60db",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `ClassVar` forward ref inherited from parent class (#9097)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "9d553652ea5a11e69901b1f0e507795033448319",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `ImportString` special cases (#10137)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "96876ef7c81999b0cdb8a1edf7599e754e14a78c",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix circular import with `validate_call` (#10807)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "b1bb24e8b7687e5891bce33f551625ac01b74b66",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix `__pydantic_config__` ignored for `TypedDict` (#8734)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "fcd20108b3a3efaeb7038566bd40f570e556fb96",
+    "kind": "fix",
+    "round": 2,
+    "subject": "`validate_call` type params fix (#9760)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "ae71183f5853336f7b3a17899db20ede3a5de5f8",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix `Secret` serialization schema, applicable for unions (#9240)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "8333bd59dd3424811f4e73cdd6e9414fd15bb6d7",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix bug with mypy plugin's handling of covariant typevar fields (#9606)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "fe081817235a6102c171732fbc73efd6f2964e2d",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix typing for `IPvAnyAddress` and `IPvAnyInterface` (#9990)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "9faa8d9cbd3258b9b0f01bd39da3552b03ed8c81",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix for comaparison of AnyUrl objects (#11082)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "c71313015e97afc944ec17169d0288c5dce9136a",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix parent namespace issue with model rebuilds (#10257)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "b0dfc54c22372910638cd3854b6ed3872d8e457f",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Enum validator improvements (#9045)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "e99bf8a1854d98ba7728d0a07761880a98883a4e",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Correct docs, logic for `model_construct` behavior with `extra` (#8807)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "6b92e9dab9eb3e649af148d5d8a9a8d2d2cd31d2",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Reverting changes to timedelta settings, will make improvements for v2.11 (#10720)"
+  },
+  {
+    "project": "pydantic",
+    "commit": "a9cf39c32a786c4819584b83475aefb8dfa414cd",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Fix type hint of `Field.default` to be compatible with Python 3.8 and 3.9 (#10972)"
+  },
+  {
+    "project": "pandas",
+    "commit": "639bd6695940be8737db5c47b71b7ec6c4c88fb7",
+    "kind": "fix",
+    "round": 1,
+    "subject": "BUG: setitem casting object Index to arrow strings (#55639)"
+  },
+  {
+    "project": "pandas",
+    "commit": "fbd4fcddcdc0bd5e83d6d135111003fa6d2681a0",
+    "kind": "fix",
+    "round": 1,
+    "subject": "BUG: merge_asof raising incorrect error for strings (#56444)"
+  },
+  {
+    "project": "pandas",
+    "commit": "17a4cac3a086f0643fd5fe3f9d64549fd6e0725c",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Address violation fix (#56328)"
+  },
+  {
+    "project": "pandas",
+    "commit": "386a1eb1d2e9d6109fcaf305752d2e4bb29cc3ee",
+    "kind": "fix",
+    "round": 1,
+    "subject": "BUG: OutOfBoundsDatetime with non-nano dt64tz dtype (#55768)"
+  },
+  {
+    "project": "pandas",
+    "commit": "e44f91d70ef02081bebec8137b59db1c8cc2161d",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Backport PR #57665 on branch 2.2.x (BUG: interchange protocol with nullable datatypes a non-null validity) (#57769)"
+  },
+  {
+    "project": "pandas",
+    "commit": "5550bdb9bebe02ec57c54ca75835bbf12e05ceab",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Backport PR #57402 on branch 2.2.x (BUG: wrong future Warning on string assignment in certain condition) (#57460)"
+  },
+  {
+    "project": "pandas",
+    "commit": "441f65df5c6dea850e6334ab770528184dfb0d33",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Backport PR #57034 on branch 2.2.x (REGR: perf regression in Series.combine_first) (#57072)"
+  },
+  {
+    "project": "pandas",
+    "commit": "726e8e8a61cb3f103bc89e773089645a748ce4a4",
+    "kind": "fix",
+    "round": 1,
+    "subject": "BUG: reindex not matching categoricals and new string dtypes (#56106)"
+  },
+  {
+    "project": "pandas",
+    "commit": "38e29ab7d049015b428a880ed0a160b10418fae6",
+    "kind": "fix",
+    "round": 2,
+    "subject": "BUG: DatetimeIndex.shift with non-nano (#56117)"
+  },
+  {
+    "project": "pandas",
+    "commit": "8614088df2338c1db170bcd0961348220669e082",
+    "kind": "fix",
+    "round": 2,
+    "subject": "BUG: fillna with mixed-resolution dt64/td64 (#56413)"
+  },
+  {
+    "project": "pandas",
+    "commit": "dbf8aaf4a3f3b41e5c1a402473df5da43813948f",
+    "kind": "fix",
+    "round": 2,
+    "subject": "BUG: GroupBy.value_counts sorting order (#56016)"
+  },
+  {
+    "project": "pandas",
+    "commit": "e28b4016f7594df9f1a57af55a3f17ab30c0fc89",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Backport PR #56788 on branch 2.2.x (Bug: Interchange protocol implementation does not allow for empty string columns) (#56816)"
+  },
+  {
+    "project": "pandas",
+    "commit": "f99f4d62c9dcc7633ae328535a5bf9ff9365a6b7",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Backport PR #56647 on branch 2.2.x (floordiv fix for large values) (#56655)"
+  },
+  {
+    "project": "pandas",
+    "commit": "c2cdeaf3615ee21a2995ee37e14b35175beaae8f",
+    "kind": "fix",
+    "round": 2,
+    "subject": "BUG: DatetimeIndex with dayfirst/yearfirst and tz (#55813)"
+  },
+  {
+    "project": "pandas",
+    "commit": "73e085ec1478f90e3251697d6d9e681713d0e60b",
+    "kind": "fix",
+    "round": 2,
+    "subject": "This fix allows a DataFrame to retain key order from a dictionary  (#55696)"
+  },
+  {
+    "project": "pandas",
+    "commit": "3dca4f0f8d583c67d2df56bf9ba51839cdaa6d26",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Backport PR #57388 on branch 2.2.x (BUG: map(na_action=ignore) not respected for Arrow & masked types) (#57413)"
+  },
+  {
+    "project": "pandas",
+    "commit": "341939a3d5432dced806a72151bf8c2f1f336f5a",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Backport PR #56699 on branch 2.2.x (DOC: Corrected typo in warning on coerce) (#56719)"
+  },
+  {
+    "project": "pandas",
+    "commit": "3ccdc5b662b72ff9c573b1de4b450d262f2278bb",
+    "kind": "miss",
+    "round": 1,
+    "subject": "DEPR: create_block_manager_from_blocks (#55355)"
+  },
+  {
+    "project": "pandas",
+    "commit": "3cf05db9f8ecd640b5c666a7ceb05f4c5483e06b",
+    "kind": "miss",
+    "round": 1,
+    "subject": "CoW: Avoid warning for ArrowDtypes when setting inplace (#56215)"
+  },
+  {
+    "project": "pandas",
+    "commit": "6669aee381c03baf0e845714c339ca85b2e4e762",
+    "kind": "miss",
+    "round": 1,
+    "subject": "CoW: Remove false positive warnings for inplace operators (#56242)"
+  },
+  {
+    "project": "mypy",
+    "commit": "0570f71f000489c94021d956662ab3373f7296bc",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: incorrect returned type of access descriptors on unions of types (#16604)"
+  },
+  {
+    "project": "mypy",
+    "commit": "e5b3b563ea3f6d1f83d0fe3552965c8b05ea4c3d",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix daemon crash on invalid type in TypedDict (#17495)"
+  },
+  {
+    "project": "mypy",
+    "commit": "6c24ea66e20166964aa5d42e28fda5b4b69f44b1",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix #16935 fix type of tuple[X,Y] expression (#17235)"
+  },
+  {
+    "project": "mypy",
+    "commit": "f9d8f3ae9e4454777e0dd44380ba57bff7ef8ca2",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix self-referential upper bound in new-style type variables (#17407)"
+  },
+  {
+    "project": "mypy",
+    "commit": "317533c5589c5778bad4dbf3b0205974491debac",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix crash on TypedDict unpacking for ParamSpec (#17358)"
+  },
+  {
+    "project": "mypy",
+    "commit": "fe4df128e9cb76cc694494e9b0cd129d4aaa6ebd",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `stubgen --no-analysis/--parse-only` docs (#17632)"
+  },
+  {
+    "project": "mypy",
+    "commit": "b202f3069a7c8c2f64b6bcc6a1f63794878d6c9d",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `typing.TypeAliasType` being undefined on python < 3.12 (#17558)"
+  },
+  {
+    "project": "mypy",
+    "commit": "66b48cbe97bf9c7660525766afe6d7089a984769",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix stubgen for Python 3.13 (#17290)"
+  },
+  {
+    "project": "mypy",
+    "commit": "880eb87b11ba72fca79fc3c5c234e516d7a96972",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix checking of match sequence pattern against bounded type variables (#18091)"
+  },
+  {
+    "project": "mypy",
+    "commit": "9c0a6f9ba355b307cd87c861619040e4b4691af4",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix crash on self-type in callable protocol (#17499)"
+  },
+  {
+    "project": "mypy",
+    "commit": "93dac05cc8461f13c2031dff48711eecbe2595af",
+    "kind": "fix",
+    "round": 2,
+    "subject": "[PEP 695] Fix a few issues and add tests (#17318)"
+  },
+  {
+    "project": "mypy",
+    "commit": "4310586460e0af07fa8994a0b4f03cb323e352f0",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix TypedDict init from Type with optional keys (#17068)"
+  },
+  {
+    "project": "mypy",
+    "commit": "5ae9e69480985d5eba423b718c675ea8714ac66c",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix crash involving recursive union of tuples (#17353)"
+  },
+  {
+    "project": "mypy",
+    "commit": "1072c78ad375b7f0511549287f54432050396717",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix Literal strings containing pipe characters (#17148)"
+  },
+  {
+    "project": "mypy",
+    "commit": "5b46f1c4baeb6271cbf3fc4ab57f8d78b0232e3f",
+    "kind": "fix",
+    "round": 2,
+    "subject": "[stubgen] Fix crash on literal class-level keywords (#17663)"
+  },
+  {
+    "project": "mypy",
+    "commit": "f989414d9db8c94268e593200ab94b4aec2cc3d3",
+    "kind": "fix",
+    "round": 2,
+    "subject": "[PEP 695] Don't crash when redefining something as a type alias (#17335)"
+  },
+  {
+    "project": "mypy",
+    "commit": "72c413d2352da5ce1433ef241faca8f40fa1fe27",
+    "kind": "miss",
+    "round": 1,
+    "subject": "stubgen: Use `Generator` type var defaults (#17670)"
+  },
+  {
+    "project": "mypy",
+    "commit": "3f8c6cbf2d1d174065971d478e61144ed9c7a225",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Resolve TypeVar upper bounds in functools.partial (#17660)"
+  },
+  {
+    "project": "mypy",
+    "commit": "43a605f742bd554acbdff9bea74c764621e3aa44",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Mypybot/sync typeshed (#17280)"
+  },
+  {
+    "project": "mypy",
+    "commit": "6877d6fb668c24d984268b937c3eeed8c4cad296",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Make syntax of generic overload variants in messages close to PEP 695 (#17401)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "947e7883406e5ea43687d6e4ff721cc0162c9664",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie/jtbc] Fix extractor (#15047)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "24aecad5df6090ef9c2a9deff27a7182c5164f07",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie/telewebion] Fix extractor (#16986)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "c84b2c6736ac5fac6c3eb9a0cbbeee4d6ed84fdd",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie/svt] Fix extractor (#16288)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "9daba4f442139ee2537746398afc5ac30b51c28c",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie/thisoldhouse] Fix login support (#15097)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "a1c98226a4e869a34cc764a9dcf7a4558516308e",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie/xhamster] Fix extractor (#14286)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "565dcfec4e5c035b5544de4a369f654b8a60e9e6",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[rh:curl_cffi] Fix supported impersonate targets (#16440)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "c13e2f8a20fc1fafb31cba4e6287c874bc0c0cc0",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie] Fix request logging (#17072)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "e9d4b22b9b09a30f31b557df740b01b09a8aefe8",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[ie/bandcamp:weekly] Fix extractor (#15208)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "23f1ab346927ab73ad510fd7ba105a69e5291c66",
+    "kind": "fix",
+    "round": 2,
+    "subject": "[fd] Fix playback wait time for ffmpeg downloads (#15066)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "97fb78a5b95a98a698f77281ea0c101bf090ed4c",
+    "kind": "fix",
+    "round": 2,
+    "subject": "[ie/yahoo] Fix extractor (#15314)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "5f37f67d37b54bf9bd6fe7fa3083492d42f7a20a",
+    "kind": "fix",
+    "round": 2,
+    "subject": "[ie/archive.org] Fix metadata extraction (#15286)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "1fe0bf23aa2249858c08408b7cc6287aaf528690",
+    "kind": "fix",
+    "round": 2,
+    "subject": "[ie/spankbang] Fix playlist title extraction (#14132)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "1c2ad94353d1c9e03615d20b6bbfc293286c7a32",
+    "kind": "fix",
+    "round": 2,
+    "subject": "[update] Fix PyInstaller onedir variant detection (#14800)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "808b1fed76fbd07840cc23a346c11334e3d34f43",
+    "kind": "fix",
+    "round": 2,
+    "subject": "[ie/URPlay] Fix extractor (#14785)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "067062bb87ac057e453ce9efdac7ca117a6a7da0",
+    "kind": "fix",
+    "round": 2,
+    "subject": "[ie/10play] Fix extractor (#14242)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "0d8898c3f4e76742afb2b877f817fdee89fa1258",
+    "kind": "fix",
+    "round": 2,
+    "subject": "[ie/twitter] Fix error handling (#15993)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "0d1e029d14058ddfb986fdafb07c00869c89105a",
+    "kind": "miss",
+    "round": 1,
+    "subject": "[utils] Deprecate `random_uuidv4` (#17301)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "e578e265f7c6ca94a74b30e0d8d6196a4d19fb6a",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Remove `url`, `desktop` and `webloc` from safe extensions"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "7af6d81f35aea8832023daa30ada10e6673a0529",
+    "kind": "miss",
+    "round": 1,
+    "subject": "[fd/ffmpeg] Limit read rate for DASH livestreams (#14918)"
+  },
+  {
+    "project": "yt-dlp",
+    "commit": "335653be82d5ef999cfc2879d005397402eebec1",
+    "kind": "miss",
+    "round": 1,
+    "subject": "[cleanup] Misc (#14965)"
+  },
+  {
+    "project": "awscli",
+    "commit": "a71abca5de919f1480f7e06119b634785b7e7172",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[v2] Fix flaky download test (#10234)"
+  },
+  {
+    "project": "awscli",
+    "commit": "8dbda8b9729b8a1af632ce66856e7fc7856f080a",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Port from PR #10044 argparse percent escaping fix to CLI v2 (#10067)"
+  },
+  {
+    "project": "awscli",
+    "commit": "fbf75ddb4b93abd99ca5a4d214b077e62c819738",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix CancelledError retry loops to enable immediate S3 upload cancellation (#9711)"
+  },
+  {
+    "project": "awscli",
+    "commit": "4d6a50b485fd0e34b8c7e1c8dae7eb9139c69e68",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix handling of SSE-C keys when copying unencrypted to encrypted objects or objects with different keys (#9559)"
+  },
+  {
+    "project": "awscli",
+    "commit": "4f2a3d47c83ebbb14b0d281ecc56cf27a5a543f5",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[v2] Bugfix within shorthand example generation for map-type parameters in documentation (#9982)"
+  },
+  {
+    "project": "awscli",
+    "commit": "159c43e29654d7141c7868e6339d0ce3c7c5624a",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix fall back to IPv6 for ec2-instance-connect ssh --connection-type eice (#10358)"
+  },
+  {
+    "project": "awscli",
+    "commit": "e678480a2a8588979d7aef3bf02f1100a42c6d5c",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix start-live-tail tests"
+  },
+  {
+    "project": "awscli",
+    "commit": "4f879de3c77375b3bdbf38111ee067fe1c691bc0",
+    "kind": "fix",
+    "round": 1,
+    "subject": "[v2] Fix bug with auth_scheme_preference when endpoint resolves from EP2.0 or operation-level trait (#10169)"
+  },
+  {
+    "project": "awscli",
+    "commit": "b54284f9da634adf5a3680359b23c2825ab0d24f",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Handle None values in list parsing to fix TypeError (#10110)"
+  },
+  {
+    "project": "awscli",
+    "commit": "6d144efc8f07030596ae9b2e1054908ed8e7e688",
+    "kind": "fix",
+    "round": 2,
+    "subject": "[v2] Fix parent reference warning (#10361)"
+  },
+  {
+    "project": "awscli",
+    "commit": "81a81603e4bb98e292df3acff2599923bf8fc44b",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix: use_ssl parameter ignored when custom HTTPS endpoint_url provided (#9704)"
+  },
+  {
+    "project": "awscli",
+    "commit": "d4d9ec01fc02840eb44988e782cbcf64b2c84b72",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix/history file permissions (#10013)"
+  },
+  {
+    "project": "awscli",
+    "commit": "fc07495860df528945b69547dd3e6dba2b60772f",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix HTTP 100 Continue parsing to accept optional reason phrase (#9702)"
+  },
+  {
+    "project": "awscli",
+    "commit": "9e298abd76670e367c0c26d58d731c80ef559997",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Add agent-toolkit feature for installing AWS skills and configuring AI coding agents (#10383)"
+  },
+  {
+    "project": "awscli",
+    "commit": "247c6dab4420665d0c8e0d55a58f24591dd0b75a",
+    "kind": "miss",
+    "round": 1,
+    "subject": "[v2] Document minimum and maximum constraints for `--page-size` (#10413)"
+  },
+  {
+    "project": "awscli",
+    "commit": "876f14e95ee5c14bb56369bcb23230a41d17be9c",
+    "kind": "miss",
+    "round": 1,
+    "subject": "[v2] Auto-detect account regional namespace buckets in s3 mb (#10212)"
+  },
+  {
+    "project": "awscli",
+    "commit": "6a4435812246e9c82d4b8f24e0ae157edac7ce28",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Bump version to 2.31.31"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "7b1971c1855b89cfcff5c1a69e169d9f32ffa92c",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix type warnings a little better"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "f2cade293252d953aa2c6657acc5027ad9d97816",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `hc.front.views.filtering_rules` to update only specific fields"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "556b81df8ebad69d8cfae9d747d126bf7263b9d0",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix hc.lib.email.alert to block while sending email"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "5bc3570c30f4dd6b3e3a5a596f4a41bb06e01282",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix unpacked but unused variables"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "2f7b3e4fb78884dd764896ce2e2a978d6365ca06",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix mail parsing in hc.front.views.ping_details"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "a6bd60c3fa37fa87658a213ace927683ee4222ce",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix `hc.front.views.update_timeout` to update only specific Check fields"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "8476835755e1151ce4a00ffb2a3c708c3bc318f9",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix mail parsing in hc.integrations.email.transport"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "a2f0af2d669288fc5fe3a288a5e04cdbffad0717",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix mypy warning"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "6b634df13367bea9502a451514f57a1038f7db6b",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix the email verification link to depend on the email address"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "e4e13034f1c535693ffcafd40a9f22691efac77f",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix the update_timeout view to also kick off nags"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "68fe963353be731b1c9c89a51c6d1d343df76963",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix to use tuple instead of list"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "da071a3639a028d785ce7a15f882b6419e367d28",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix docstring"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "10fdc078c6ab0a74dfbe208b1a34c4eb67140857",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix the \"Edit Ntfy\" form to preserve priorities when the form reloads"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "a3f509808f8cbf7bc4dff6ea56d573157c3653e3",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix type warnings"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "a7214c1e625a94be9f4455b016f2e610320b099b",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix mail parsing in the smtpd listener"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "3ea39aec54fe2f493d5103960075e0f973572b2f",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix bytes/str mismatch"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "cb921c344fe9b93bbe44c03ea1e627b1ba0aa388",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Move victorops transport to hc.integrations"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "4b972129c23d3b084e98db3d0071a00c05732770",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Update the settings.ADMINS format"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "6e3e314109a870ccf3cd34a74881dfd863460477",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Update template tags to use simple_block_tag where appropriate"
+  },
+  {
+    "project": "healthchecks",
+    "commit": "d6f930ae332f471e57ba472c01842046108daa7f",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Upgrade to latest mypy and django-stubs"
+  },
+  {
+    "project": "netbox",
+    "commit": "40eec679d99493bcbc0268571af12eabab246473",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fixes: #21696 - Upgrade to django-rq==4.0.1 (#21805)"
+  },
+  {
+    "project": "netbox",
+    "commit": "8aed00afdfa7985759d0c925cc7c3f5bce78f037",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix handling of string-typed object IDs"
+  },
+  {
+    "project": "netbox",
+    "commit": "cf12bb5bf5464abbe2ed20532c6b3e6815ee53e4",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fixes #20902: Avoid conflict when Git URL contains embedded username (#21252)"
+  },
+  {
+    "project": "netbox",
+    "commit": "639bc4462b8f6eb4fabc0ae283840aaac2cf6af8",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fixes #20541: Enhance filter methods with dynamic prefixing (#20579)"
+  },
+  {
+    "project": "netbox",
+    "commit": "f427e61063ad5a7c8269fb76ab87a403261cad54",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix elapsed_time_expression() for jobs completed without an execution time"
+  },
+  {
+    "project": "netbox",
+    "commit": "0f22d676176c40ef37c39c9772b12b32303529c7",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix(models): Normalize update_fields to prevent generator consumption"
+  },
+  {
+    "project": "netbox",
+    "commit": "269112a5654713779c05b70aff691164c528abc8",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fixes #19918: Resolve {module} placeholders in nested module bay labels"
+  },
+  {
+    "project": "netbox",
+    "commit": "b685df7c9cd545cc074feca77317c8345740776d",
+    "kind": "fix",
+    "round": 1,
+    "subject": "20775 fix bulk rename if no name"
+  },
+  {
+    "project": "netbox",
+    "commit": "3dcca73ecccef75212e2473437181837d9150281",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fixes #21249: Avoid unneeded user query when no event rules are present (#21250)"
+  },
+  {
+    "project": "netbox",
+    "commit": "93e01d5b078d08ee85aaff1fc9b12d7bb7385a00",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix(dcim): Correct object type for child Site Group actions"
+  },
+  {
+    "project": "netbox",
+    "commit": "7719b986977be2792cdde3e01cfbc4a4f9c8065a",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fixes #19825: Prevent inaccurate config revision activation when not intended (#20219)"
+  },
+  {
+    "project": "netbox",
+    "commit": "fff99fd3ff5b293992584d2771701a730751fc47",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fixes #21124: Fix rear port selection when creating front ports on a module type"
+  },
+  {
+    "project": "netbox",
+    "commit": "1af320e0a9dc2c44134f9e6bfa942f62f77bfae9",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fixes #21538: Fix annotated count for contacts assigned to multiple contact groups (#21919)"
+  },
+  {
+    "project": "netbox",
+    "commit": "d124c5fe86e12aad61285133c0caf16adcda8f2e",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fixes #22079: Restrict environment_params to an allowlist of permitted keys"
+  },
+  {
+    "project": "netbox",
+    "commit": "f535a47db21176758842825e64dbe43ca1712507",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fixes #23090: Fix filtering of jobs by user in UI (#23092)"
+  },
+  {
+    "project": "netbox",
+    "commit": "52a8e6a48d450285697bb6b5c29c0c3ad83e449c",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fixes #22566: Avoid name collisions when custom script name matches core module (#22625)"
+  },
+  {
+    "project": "netbox",
+    "commit": "53345f194a90d9f4902daf94d8b44f3eea29d655",
+    "kind": "miss",
+    "round": 1,
+    "subject": "refactor(graphql): Replace FilterLookup[str] with StrFilterLookup"
+  },
+  {
+    "project": "netbox",
+    "commit": "99f441b0903dd9fb1016cce1bf6951687f999be1",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Closes #15165: Pre-release QA (#22888)"
+  },
+  {
+    "project": "netbox",
+    "commit": "5bbab7eb47410cbac4629b6525ddaa290711a38d",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Closes #16681: Introduce render_config permission for configuration rendering (#20555)"
+  },
+  {
+    "project": "netbox",
+    "commit": "9cb2c78e3483508202907738b38a2a05a6b7c2ec",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Init storage at class level of BaseScript instead of in findsource function (#20575)"
+  },
+  {
+    "project": "saleor",
+    "commit": "533a1a82f6e1cf16e5a60bdabd5050efd391f58a",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix high amount of db queries while fetching variant listing (#18404)"
+  },
+  {
+    "project": "saleor",
+    "commit": "0e7f4ed21eadb9e24ca91dd9c51490e182be2ced",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: prevent transaction mutations failing when checkout is concurrently deleted (#19332) (#19337)"
+  },
+  {
+    "project": "saleor",
+    "commit": "cc78889bdf2a2fc334d4fa905701cd1fa4651dc0",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix error handling and parse errors when dealing with unexpected and/or incorrect JSON payloads (#19016) (#19020)"
+  },
+  {
+    "project": "saleor",
+    "commit": "7d403733bfbff4c6abc0b49da6ea3294f4e8ca8b",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix failed request handler in AvataxPlugin (#19122)"
+  },
+  {
+    "project": "saleor",
+    "commit": "77f87e72f35ed35bdc0166d3169ea2511ea21369",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix(accounts): disallow running confirmAccount on disabled accounts (#19463)"
+  },
+  {
+    "project": "saleor",
+    "commit": "ecfca18f7e1cb82b16c5ea330a57a9cdee5f0c00",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix automatic checkout completion for empty lines (#18593)"
+  },
+  {
+    "project": "saleor",
+    "commit": "6e5d955cdffa88411bc326ba48bde98bbe26cfdc",
+    "kind": "fix",
+    "round": 1,
+    "subject": "feat: deprecate product rating API and fix attribute sorting bug (#19769)"
+  },
+  {
+    "project": "saleor",
+    "commit": "0c0dbacc6985575e812a04453dede268aedd2eaa",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix TypeError when resolving default channel slug on product types (#19251) (#19276)"
+  },
+  {
+    "project": "saleor",
+    "commit": "9aa434eeefe75b8a03469cc7419fa856170f8407",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix automatic checkout completion (#18539)"
+  },
+  {
+    "project": "saleor",
+    "commit": "90a3d34a7db5cde02dffb99f8152003588cc76e8",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix missing external shipping metadata on the order  (#18475)"
+  },
+  {
+    "project": "saleor",
+    "commit": "115f3d2afb50660651ed00a249f4b6f38a15ae8f",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix Circuit Breaker for promise webhook approach (#18955)"
+  },
+  {
+    "project": "saleor",
+    "commit": "6c886deda1a6a2875a964a2dfb65bc9d770f11b9",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix media creation mutations when `alt` field is `null` (#18864)"
+  },
+  {
+    "project": "saleor",
+    "commit": "66592d53ee98aee223f3b409c41fb63b3779bace",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix send order confirmation email to staff (#18343)"
+  },
+  {
+    "project": "saleor",
+    "commit": "aba3c734e326318a3aa069298144582dcf670bb9",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix appExtensions filter (#18508)"
+  },
+  {
+    "project": "saleor",
+    "commit": "a7b99840fab07bb0fa7d630ba0784e0b07036988",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix permission checks for attribute value and bulk mutations to respect attribute type (#19595) (#19596)"
+  },
+  {
+    "project": "saleor",
+    "commit": "7a4e9b6bfc0e8f1d16ed559d24de8f2016229e25",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fix: AvataxPlugin: Correct tax calculation for duplicate variant lines (#18465)"
+  },
+  {
+    "project": "saleor",
+    "commit": "6fdbe197742e789d639f04cb07999bb51a282254",
+    "kind": "miss",
+    "round": 1,
+    "subject": "release: 3.23.0a3 (#19046)"
+  },
+  {
+    "project": "saleor",
+    "commit": "b5dde986b2f407e4ffb3df487e213bca1ce881c7",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Move order related events to deferred approach (#18809)"
+  },
+  {
+    "project": "saleor",
+    "commit": "a767eea219a9ab4cff4b75ad74fd3d2dcbfe417f",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Extend checkout external shipping id max length (#18422)"
+  },
+  {
+    "project": "saleor",
+    "commit": "a057b4b5adf0e7815fabfc78b8ddd9db37618614",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Deprecate hasVariants field on ProductType (#18717)"
+  },
+  {
+    "project": "mealie",
+    "commit": "6a4635be481c99de7659aa6a06969d532521b1f4",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: recipe image lost after using \"Get\" (fetch by URL) then saving (#8021)"
+  },
+  {
+    "project": "mealie",
+    "commit": "f287322707d2de1708881255dba52118177c06f1",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: scope bulk update/delete repository methods to caller's group/household (#7899)"
+  },
+  {
+    "project": "mealie",
+    "commit": "8f1ce1a1c3e49ccc8949476cdd9089e686debde5",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: recipe recursion false positive (#6591)"
+  },
+  {
+    "project": "mealie",
+    "commit": "396fcd5ee434ae9ae2564a4771b985a5779a3fb7",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: Ensure secret key is not empty (#7701)"
+  },
+  {
+    "project": "mealie",
+    "commit": "f6cb9bec6fef701e83d9b13358e7ab22ebdcdb90",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: parse day- and week-only ISO 8601 durations in recipe time cleaner (#7895)"
+  },
+  {
+    "project": "mealie",
+    "commit": "56d039c7e3a73c28fc56f6daaa8f07e9d2e7383a",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: harden public filtering (#8286)"
+  },
+  {
+    "project": "mealie",
+    "commit": "8d6027770ce366e9a283254c43be896d9f507935",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: Account for on hand items when adding a recipe to a shopping list (#7912)"
+  },
+  {
+    "project": "mealie",
+    "commit": "aa0bf11e7c0039cb24f2d6c89d95ceade055d250",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix: remove unsupported partitioned cookie (#8278)"
+  },
+  {
+    "project": "mealie",
+    "commit": "e52a887e30ba3b474bc4521d560d4df543998f4b",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix: publish all mealplan create, update, and delete events (#7015)"
+  },
+  {
+    "project": "mealie",
+    "commit": "bad9a0cc053b0c0ce8fc25d113f2022f3db7e014",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix: rescue markdown-fenced responses when a provider ignores strict schema output (#8133)"
+  },
+  {
+    "project": "mealie",
+    "commit": "107dfc34de676975cb268a30ce3d03f13d34d6fe",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix: dash slug names (#5709)"
+  },
+  {
+    "project": "mealie",
+    "commit": "fae43c2fdf637458f5cd0ca9807b9cac821b8882",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix: aggregate to-many orderings instead of joining (#8332)"
+  },
+  {
+    "project": "mealie",
+    "commit": "216ae8571ce5a51602078235262f0c967c5f30fe",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix: Include unmade recipes when filtering by last made (#7130)"
+  },
+  {
+    "project": "mealie",
+    "commit": "706d4ee0b500555812ca7e0ec95d322eaddec705",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix: Coerce null servings into 0 servings (#6839)"
+  },
+  {
+    "project": "mealie",
+    "commit": "cec6d2c5ecb89d9c9c7bca80c0eca14b3565e514",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix: Actually Fix Token Time (#6215)"
+  },
+  {
+    "project": "mealie",
+    "commit": "41d9334e5202d48be8368ce2d295eac290e80005",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix: return a 422 instead of a 500 when a recipe PUT omits the name (#8298)"
+  },
+  {
+    "project": "mealie",
+    "commit": "17398941ef12f0443333d9e5cad06dfe4a542ee8",
+    "kind": "miss",
+    "round": 1,
+    "subject": "feat: Improve scraper resiliency and add both proxy and FlareSolverr support (#7953)"
+  },
+  {
+    "project": "mealie",
+    "commit": "570d6f1433ce0ecf82d099107d21c22f2e9a1d97",
+    "kind": "miss",
+    "round": 1,
+    "subject": "feat: Migrate OpenAI implementation to use structured outputs (#6964)"
+  },
+  {
+    "project": "mealie",
+    "commit": "c7ae67e7cdcce6db316a585d0d95e7a91b512609",
+    "kind": "miss",
+    "round": 1,
+    "subject": "feat: Customizable OpenAI prompts (#5146) (#6588)"
+  },
+  {
+    "project": "mealie",
+    "commit": "3a8c676e54ba1a5ede532398ed92fa5f1eb43769",
+    "kind": "miss",
+    "round": 1,
+    "subject": "dev: add docker-in-docker to dev container (#8303)"
+  },
+  {
+    "project": "detectron2",
+    "commit": "5cb34b174d5a6d64de88a836e4638492a16a4a2d",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix tracing issue of find_top_rpn_proposals"
+  },
+  {
+    "project": "detectron2",
+    "commit": "fb2f17bcff424a9cd01e5cb32c3866fff35e3893",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix distributed inference sampler, do not create empty loaders if possible"
+  },
+  {
+    "project": "detectron2",
+    "commit": "b033555067e8d8ad705682f984d0969e3bf3d513",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix: _get_args_from_config"
+  },
+  {
+    "project": "detectron2",
+    "commit": "ea3a8f8ed3a84cd8a43a6cb4d00f4c277bd69377",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix BitMasks indexing"
+  },
+  {
+    "project": "detectron2",
+    "commit": "76483d29225c78be69414d916dea656344fe89e7",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Fix bug in PanopticDeepLab"
+  },
+  {
+    "project": "detectron2",
+    "commit": "a4cb2466004df2f972dbc7063da4e3a8c3e96efa",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix argument name"
+  },
+  {
+    "project": "detectron2",
+    "commit": "59425b93ee6385d3f5e5c5e8203475ac42ef68af",
+    "kind": "fix",
+    "round": 1,
+    "subject": "fix tracing for pooler with single-box levels"
+  },
+  {
+    "project": "detectron2",
+    "commit": "0e6702d8c5589f434efb054400869826b5218956",
+    "kind": "fix",
+    "round": 1,
+    "subject": "Added diou and ciou losses for bbox regression"
+  },
+  {
+    "project": "detectron2",
+    "commit": "0b1864e701442039ab52fdd048a23770d8663303",
+    "kind": "fix",
+    "round": 2,
+    "subject": "ensure that visualizer can work without metadata (fix #2692)"
+  },
+  {
+    "project": "detectron2",
+    "commit": "3c01481c80a9294218dcb6b3d9386f7f0613a9c3",
+    "kind": "fix",
+    "round": 2,
+    "subject": "Fixed area calculation for rotated boxes for coco"
+  },
+  {
+    "project": "detectron2",
+    "commit": "c2f0e16f8842d2ea49fb42501cc9bdc219c8b8d0",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix caffe2 export of panopticfpn"
+  },
+  {
+    "project": "detectron2",
+    "commit": "1731b99173e1e2e68582cf46cf191c79ec1dea20",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix caffe2 export test"
+  },
+  {
+    "project": "detectron2",
+    "commit": "66d658de02a2579d9516a72d94e98a394e2f0ccf",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix pointsup docs"
+  },
+  {
+    "project": "detectron2",
+    "commit": "f6388d0fad94254926a544c16d1f2c1e8b72ba2f",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix tests; rename script"
+  },
+  {
+    "project": "detectron2",
+    "commit": "01120e438cb49ec2c15da81fa2784ec253ace59b",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix MapDataset creation in python 3.9"
+  },
+  {
+    "project": "detectron2",
+    "commit": "137745de04797fa488a2bc86955795e91318b8ee",
+    "kind": "fix",
+    "round": 2,
+    "subject": "fix interp_method for F.interpolate in ResizeTransform"
+  },
+  {
+    "project": "detectron2",
+    "commit": "cb2f36dcb7318ccc676736f30bdefa39cc0ceb56",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Declare type for Runner properties"
+  },
+  {
+    "project": "detectron2",
+    "commit": "76ec0a2042f742bd8a16dfc81d76d42e24e96792",
+    "kind": "miss",
+    "round": 1,
+    "subject": "Added pytorch 1.8 profiler as hook with tensorboard visualization."
+  },
+  {
+    "project": "detectron2",
+    "commit": "42515674a2737dad4172b3f51d4ae377aaf52321",
+    "kind": "miss",
+    "round": 1,
+    "subject": "print iopath version"
+  },
+  {
+    "project": "detectron2",
+    "commit": "05bc8439ca10e11300d9d34e4fe0dd1d3f42773a",
+    "kind": "miss",
+    "round": 1,
+    "subject": "support IterableDataset in build_detection_train_loader"
+  }
+]

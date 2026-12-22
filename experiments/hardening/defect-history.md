@@ -290,8 +290,84 @@ Makalelerin bu belge için yalnızca özetlerine bakıldı, tam metinleri okunma
 
 ## Ölçüm
 
-*Henüz yapılmadı.*
+*Bu bölüm ölçümden sonra eklendi; yukarısı değiştirilmedi.*
+
+```bash
+python experiments/hardening/defect_history.py fetch    # ~2,5 dk, ~600 MB
+python experiments/hardening/defect_history.py labels   # ~1 dk
+```
+
+Çıktılar: `results/defect-history-labels.json` (proje başına sayımlar),
+`defect-label-sample.json` (çekilen örneklem, ikinci tur yedeğiyle),
+`defect-label-verdicts.json` (okunan 132 commit, karar ve gerekçe).
+
+### Adım 3: uygunluk ve etiketin sınanması (2026-12-22)
+
+Bu adımda metrik hesaplanmadı, sonuçla birleştirilmedi.
+
+**Uygunluk (§3): 26 projenin 11'i uygun** (sınır 8): rich, pydantic, pandas,
+mypy, yt-dlp, awscli, healthchecks, netbox, saleor, mealie, detectron2.
+
+| Proje | Birim | Düzeltme alan | Neden girmedi |
+|---|---:|---:|---|
+| requests | 0 | 0 | kapsam dizini `T0`'da yok (kod o zaman `requests/` altındaydı) |
+| httpx, attrs, click, flask, black, nanogpt, yolov5, whisper, segment-anything | 14–29 | 0–23 | 30'dan az birim |
+| fastapi, sqlalchemy, httpie, redash | 40–164 | 3–7 | 10'dan az düzeltme alan birim |
+| pipx | 31 | 26 | 10'dan az düzeltme almayan birim |
+
+Uygun projelerde birim ve düzeltme alan birim: rich 78 / 19, pydantic 69 / 33,
+pandas 164 / 65, mypy 127 / 52, yt-dlp 1 106 / 92, awscli 370 / 21,
+healthchecks 67 / 32, netbox 634 / 242, saleor 1 023 / 123, mealie 335 / 90,
+detectron2 129 / 33.
+
+**Kesinlik: 88'de 78 evet, %88,6.** Kapı (≥ %80) geçildi; ikinci tura gerek
+kalmadı. 7 hayır, 3 belirsiz:
+
+| Proje | Commit | İlk satır | Karar | Neden |
+|---|---|---|---|---|
+| rich | `50d2a457c8` | Fix typing for FloatPrompt | belirsiz | yalnızca tip parametresi, çalışma davranışı aynı |
+| rich | `0c77fb744e` | typing fix | hayır | `cast` çağrılarını kaldırıyor |
+| pydantic | `2e38ec444b` | Fix variance issue in `_IncEx` type alias | belirsiz | yalnızca statik tip |
+| mypy | `fe4df128e9` | Fix `stubgen --no-analysis/--parse-only` docs | hayır | yardım metni |
+| awscli | `e678480a2a` | Fix start-live-tail tests | hayır | test için parametre; kullanıcı davranışı aynı |
+| healthchecks | `7b1971c185` | Fix type warnings a little better | hayır | tip anotasyonu |
+| healthchecks | `5bc3570c30` | Fix unpacked but unused variables | hayır | kullanılmayan değişken |
+| healthchecks | `a2f0af2d66` | Fix mypy warning | hayır | tip denetçisi uyarısı |
+| netbox | `40eec679d9` | Fixes: #21696 - Upgrade to django-rq==4.0.1 | belirsiz | bağımlılık yükseltmesi |
+| detectron2 | `0e6702d8c5` | Added diou and ciou losses for bbox regression | hayır | yeni özellik; `regression` burada "kutu regresyonu" |
+
+Hataların çoğu tek bir türde: **tip denetçisi ve lint uyarısını "fix" diye
+yazan commit'ler** (10'un 6'sı). Kod değişikliği şartı bunları elemiyor, çünkü
+anotasyon ve `cast` `ast`'ta koddur. Proje başına en düşük oranlar healthchecks'te
+(8'de 5) ve rich'te (8'de 6); diğer 9 projede 8'de en az 7.
+
+**Kaçırma (kapı değil): 44'te 6 evet, 3 belirsiz.** Kuralın kaçırdığı
+düzeltmeler büyük ölçüde "fix" demeden yazılanlar: "respect text.style in
+panels", "Correct docs, logic for `model_construct`", "Avoid warning for
+ArrowDtypes", "Remove false positive warnings", "Resolve TypeVar upper bounds",
+bir güvenlik düzeltmesi ("Remove `url`, `desktop` and `webloc` from safe
+extensions").
+
+**Diğer sayımlar.** Uygun projelerde sığ geçmiş sınırına takılan commit 0;
+metinle karşılaştırılan (ayrıştırılamayan) dosya 0; toplu düzenleme diye
+dışlanan düzeltme commit'i 3 (yt-dlp 2, mealie 1); kod satırı olmadığı için
+birim sayılmayan dosya 0–68 arası (en çok saleor ve netbox'ta).
+
+**Bakım dalı.** pandas'ın penceresi büyük ölçüde "Backport PR ... on branch
+2.2.x" commit'lerinden oluşuyor; saleor'un örneklemindeki commit'lerin çoğu da
+çift PR numaralı geri taşımalar. §8'de öngörülen durum; ana ölçümde proje
+listesiyle birlikte yazılacak.
 
 ## Sapmalar
 
-*Yok.*
+1. **Kesinlik ve kaçırma örneklemi, `T0` birimlerinden birinin kodunu
+   değiştiren commit'lerden çekildi** (2026-12-22). §2 "kapsamda kod
+   değiştiren" diyordu; bu, pencerede yeni doğan dosyaları da kapsardı. Sınanan
+   etiket birimlere verilen etiket olduğu için örneklem onu doğuran commit'lerle
+   sınırlandı. Sonuç görülmeden, örneklem çekilirken yapıldı.
+2. **Ön kayıtta açık kalan uygulama ayrıntıları.** `Revert` ilk satırın
+   başındaki harflerle eşleşir (`Reverting` de sayılmaz). Ebeveyni indirilmemiş
+   (sığ sınırdaki) commit atlanır ve sayılır. Ayrıştırılamayan dosyada değişiklik
+   metinle karşılaştırılır ve sayılır. Kaçırma örnekleminde yeniden adlandırma
+   izlenmez, yalnızca `T0`'daki yollara bakılır. Bu adımda üç durumun ikisinin
+   sayısı sıfır çıktı.

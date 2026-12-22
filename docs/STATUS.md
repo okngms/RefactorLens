@@ -13,8 +13,15 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
-- **Faz A7 ön kaydı yazıldı (2026-12-20), kullanıcı onayladı (2026-12-22),
-  ölçüm başlamadı.** Onayla gelen üç düzeltme §2'de: `Revert` commit'i sayılmaz;
+- **Faz A7 adım 1–3 bitti (2026-12-22): etiket sınandı, ana ölçüm başlamadı.**
+  `experiments/hardening/defect_history.py` geçmişi indirir (~600 MB,
+  `.cache/_history/`), `T0` birimlerini ve düzeltme etiketlerini çıkarır.
+  26 projenin 11'i uygun (sınır 8). Etiket kesinliği 88'de 78 (%88,6), kapı
+  (%80) geçti; yanlışların çoğu "fix" diye yazılmış tip/lint commit'leri.
+  Kaçırma örnekleminde 44'te 6 düzeltme. Bir sapma yazıldı (örneklem `T0`
+  birimlerine dokunan commit'lerden). Metrik hesaplanmadı. Ayrıntı:
+  `defect-history.md` "Ölçüm".
+- **Faz A7 ön kaydı yazıldı (2026-12-20), kullanıcı onayladı (2026-12-22).** Onayla gelen üç düzeltme §2'de: `Revert` commit'i sayılmaz;
   sözcükler tam sözcük eşleşir (conventional commit önekleri dahil); dışlama
   listesinden test/doc/changelog/ci sözcükleri çıktı.
   `experiments/hardening/defect-history.md`: soru, veri, hata düzeltme
@@ -1152,7 +1159,8 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 
 **Sıradaki iş: Faz A7** — hata geçmişiyle doğrulama (`experiments/`, ürün kodu
 değil). Ön kayıt yazıldı (`experiments/hardening/defect-history.md`); ön kayıt
-onaylandı (2026-12-22); **ölçüme yalnızca kullanıcı söyleyince başlanır**, sırası belgenin §9'unda. A0–A6 bitti (2026-12-20). Scan
+onaylandı (2026-12-22); adım 1–3 bitti, etiket kapısı geçti. **Ana ölçüme
+(§9 adım 4) yalnızca kullanıcı onaylayınca başlanır**, sırası belgenin §9'unda. A0–A6 bitti (2026-12-20). Scan
 şeması 4 yayımlanmadı: sonraki şema değişiklikleri de aynı şemaya girer.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
