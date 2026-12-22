@@ -340,6 +340,7 @@ experiments/hardening/
 ├── data-class-sample.json  Classes candidate Y1 newly labels, read by hand
 ├── data-class-verdicts.json Per-class verdicts with the reason
 ├── module_cohesion.py      Module cohesion candidates and the importer-usage signal
+├── defect-history.md       Pre-registration: do metrics flag later-fixed files beyond file size (A7)
 ├── module-cohesion.md      Pre-registration and result; both variants rejected (K16)
 ├── friction.md             Rough edges found using the tool on itself, each with a decision
 ├── robustness.py           scan, arch and advise --dry-run on the corpus via the CLI; exits, skips, prompt sizes, time

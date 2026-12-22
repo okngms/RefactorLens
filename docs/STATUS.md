@@ -1,4 +1,4 @@
-# STATUS — 2026-12-20
+# STATUS — 2026-12-22
 
 ## Sürüm
 **PyPI'daki son sürüm 2.3.0.** 2.4 komutları tek başına yayımlanmayacak
@@ -13,6 +13,13 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Faz A7 ön kaydı yazıldı (2026-12-20), kullanıcı onayladı (2026-12-22),
+  ölçüm başlamadı.** Onayla gelen üç düzeltme §2'de: `Revert` commit'i sayılmaz;
+  sözcükler tam sözcük eşleşir (conventional commit önekleri dahil); dışlama
+  listesinden test/doc/changelog/ci sözcükleri çıktı.
+  `experiments/hardening/defect-history.md`: soru, veri, hata düzeltme
+  commit'inin tanımı ve sınanması, boyut eşlemesi, karar kuralı. Hiçbir commit
+  geçmişi indirilmedi.
 - **Faz A6 bitti (2026-12-20): modül boyutu (K23).** Scan şeması 4'te kaldı.
   - `modules[]`'a `function_count`, `class_count`, `total_complexity` (dosyanın
     bütün karar noktaları + 1) eklendi. Eşiksiz, yalnızca JSON'da; terminal
@@ -1144,7 +1151,8 @@ bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
 **Sıradaki iş: Faz A7** — hata geçmişiyle doğrulama (`experiments/`, ürün kodu
-değil). Önce ön kayıt yazılır, sonra ölçülür. A0–A6 bitti (2026-12-20). Scan
+değil). Ön kayıt yazıldı (`experiments/hardening/defect-history.md`); ön kayıt
+onaylandı (2026-12-22); **ölçüme yalnızca kullanıcı söyleyince başlanır**, sırası belgenin §9'unda. A0–A6 bitti (2026-12-20). Scan
 şeması 4 yayımlanmadı: sonraki şema değişiklikleri de aynı şemaya girer.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
