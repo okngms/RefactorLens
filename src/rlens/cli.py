@@ -737,7 +737,7 @@ def explain(
         ),
     ] = False,
 ) -> None:
-    """Read the measurements back: what the metrics describe, with no advice."""
+    """Read the measurements back, with no advice. Experimental without --no-llm."""
     if no_llm and dry_run:
         raise _fail("--no-llm sends no prompt, so --dry-run has nothing to show. Use one.")
 

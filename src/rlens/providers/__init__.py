@@ -21,7 +21,7 @@ from rlens.providers.ollama import OllamaProvider
 
 #: Çekirdek sağlayıcılar Groq ve Ollama; Gemini (LensBench v1, N4) ve NVIDIA
 #: (N8) opsiyoneldir. `openai_compatible` adresi ve anahtar değişkenini config'ten alır.
-#: Anthropic henüz eklenmedi.
+#: Yeni bir adaptör `config.KNOWN_PROVIDERS`'a da eklenir.
 PROVIDERS = {
     GroqProvider.name: GroqProvider,
     OllamaProvider.name: OllamaProvider,

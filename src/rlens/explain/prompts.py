@@ -141,13 +141,15 @@ def build_user_prompt(report: dict, *, max_classes: int = 25) -> str:
     sığmaz ve sığsa bile model her sınıf için tek cümle üreterek tabloyu
     tekrarlar. Kesme yapıldığında bu **prompt'ta söylenir**, yoksa model
     görmediği sınıflar hakkında da konuşmadığını bilmez.
+
+    Raporun `root` alanı buraya girmez: mutlak yol kullanıcı ya da müşteri adı
+    taşıyabilir ve modelin ona ihtiyacı yoktur.
     """
     lines: list[str] = []
     modules = report.get("modules", [])
     classes = [(m, c) for m in modules for c in m.get("classes", [])]
 
     lines.append("## Project")
-    lines.append(f"root: {report.get('root', 'unknown')}")
     lines.append(f"{len(modules)} modules, {len(classes)} classes")
 
     shown = rank_classes(classes)[:max_classes]

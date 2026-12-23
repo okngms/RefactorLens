@@ -95,6 +95,10 @@ class TestSurface:
     def test_help_lists_explain(self):
         assert "explain" in runner.invoke(app, ["--help"]).output
 
+    def test_help_says_experimental_without_no_llm(self):
+        result = runner.invoke(app, ["explain", "--help"])
+        assert "Experimental without --no-llm." in flat(result.output)
+
     def test_it_says_it_gives_no_advice(self):
         # `--help` çıktısı dar terminalde açıklamaları kırpar; söz verilen şey
         # komutun kendi docstring'idir, listede kaç karakterinin göründüğü değil.

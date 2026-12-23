@@ -29,8 +29,9 @@ CONFIG_FILENAME = "rlens.yaml"
 #: Bir metriğin config'te tanımlı olabilecek eşik anahtarları.
 _THRESHOLD_KEYS = ("warn", "critical")
 
-#: M1 çekirdek sağlayıcıları + opsiyonel olanlar (bkz. Bölüm 3).
-KNOWN_PROVIDERS = ("groq", "ollama", "gemini", "nvidia", "openai_compatible", "anthropic")
+#: M1 çekirdek sağlayıcıları + opsiyonel olanlar (bkz. Bölüm 3). Adaptör listesiyle
+#: (`providers.PROVIDERS`) aynı olmalı: adaptörü olmayan bir ad config'ten geçmez.
+KNOWN_PROVIDERS = ("groq", "ollama", "gemini", "nvidia", "openai_compatible")
 
 #: `provider.api_key_env` bir ortam değişkeninin **adıdır**. Büyük harf şartı
 #: bilinçli: `gsk_...` gibi anahtarlar küçük harf taşır ve yanlışlıkla yazılmış

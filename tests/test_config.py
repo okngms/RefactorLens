@@ -4,11 +4,13 @@ import pytest
 
 from rlens.config import (
     DEFAULTS,
+    KNOWN_PROVIDERS,
     ConfigError,
     Threshold,
     find_config_file,
     load_config,
 )
+from rlens.providers import PROVIDERS
 
 
 def write_config(tmp_path, text):
@@ -82,6 +84,16 @@ class TestValidation:
         write_config(tmp_path, "provider:\n  name: openai\n")
         with pytest.raises(ConfigError, match="Unknown provider"):
             load_config(search_from=tmp_path)
+
+    def test_a_provider_without_an_adapter_is_rejected_with_the_valid_names(self, tmp_path):
+        write_config(tmp_path, "provider:\n  name: anthropic\n")
+        with pytest.raises(ConfigError, match="Unknown provider: anthropic") as caught:
+            load_config(search_from=tmp_path)
+        for name in PROVIDERS:
+            assert name in str(caught.value)
+
+    def test_known_providers_are_exactly_the_adapters(self):
+        assert sorted(KNOWN_PROVIDERS) == sorted(PROVIDERS)
 
     def test_critical_must_exceed_warn(self, tmp_path):
         write_config(tmp_path, "thresholds:\n  lcom4: {warn: 5, critical: 2}\n")
