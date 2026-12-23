@@ -6,7 +6,7 @@ how a command flows through them.
 For *why* the code is shaped this way — the locked decisions, the invariants that
 must not break, and the traps already hit — see [AGENTS.md](AGENTS.md).
 
-~8,900 lines of source, ~8,500 lines of tests (1052 of them), plus the
+~17,000 lines of source, ~22,000 lines of tests (~2,500 of them), plus the
 fixture's own 91 behaviour tests.
 
 ---
@@ -51,7 +51,7 @@ Two things are easy to confuse:
 ```
 src/rlens/
 ├── __init__.py             __version__ — the single source of the version number
-├── cli.py                  The four commands: scan, arch, advise, verify
+├── cli.py                  All commands and their options
 ├── config.py               rlens.yaml loading, merging and validation
 │
 ├── analysis/               Measurement. No network, no LLM.

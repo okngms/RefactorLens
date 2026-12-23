@@ -1,18 +1,30 @@
-# STATUS — 2026-12-22
+# STATUS — 2026-12-23
 
 ## Sürüm
-**PyPI'daki son sürüm 2.3.0.** 2.4 komutları tek başına yayımlanmayacak
-(kullanıcı kararı, 2026-11-16): Faz A'nın şema 4 metrik düzeltmeleriyle aynı
-sürümde çıkacak (`docs/urun-yol-haritasi.md` Faz B). Depo buna göre duruyor
-(Faz A0, 2026-12-19): `__version__` 2.3.0, 2.4 işleri `CHANGELOG.md`
-"Unreleased" altında. **`v2.4.0` tag'i atılmaz**; sürüm numarası Faz B'de
-kullanıcı kararı.
+**3.0.0 hazır, etiket bekliyor (2026-12-23).** İlk kararlı ürün sürümü:
+`__version__` 3.0.0, `CHANGELOG.md` "3.0.0 — 2026-12-23" (başında "Upgrading
+from 2.3.0"), 2.4 komutları ve şema 4 aynı sürümde. Yayını kullanıcı yapar:
+commit'leri push'la, CI yeşil olunca `git tag v3.0.0` ve
+`git push origin v3.0.0`, sonra PyPI'da sürümü doğrula. **PyPI'daki son sürüm o
+ana kadar 2.3.0.** `v2.4.0` tag'i atılmaz. Etiket başka bir güne kalırsa
+CHANGELOG'daki tarih güncellenir.
 **v2.3.0 PyPI'da** (doğrulandı 2026-10-02). `v2.3.0` tag'i ile GitHub Actions
 üzerinden, Trusted Publishing (OIDC) ile; yayın işi tag ile `__version__`'ı
 derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: v2.2.0
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **3.0.0 sürüm commit'i hazırlandı (2026-12-23), etiket atılmadı.**
+  - Sürüm numarası, "Production/Stable" sınıflandırması, CHANGELOG ("Upgrading
+    from 2.3.0" ile), README'de iki cümle, `action/` belgeleri, `docs/06` notu.
+  - `bench/results/` sdist'ten çıkarıldı (pilotun ham kayıtları; depoda duruyor).
+  - `tests/test_packaging.py`: Action örneklerindeki etiket ve CHANGELOG'un en
+    üst başlığı `__version__` ile aynı; ham kayıtlar sdist dışında.
+  - Paket denemesi: wheel ve sdist temiz klondan derlendi, `twine check`
+    geçti, wheel temiz venv'de `rlens 3.0.0` diyor ve `scan`, `explain
+    --no-llm`, `advise --dry-run` 0 ile bitiyor.
+  - Dört kontrol yeşil: 2516 paket testi (10 atlandı; COLUMNS=100 ile de), 91
+    fikstür testi.
 - **README işinden çıkan üç küçük düzeltme (2026-12-23), ayrı commit.**
   - Modelli `explain` projenin yolunu göndermiyor: `root:` satırı istemden
     kalktı, rapordaki `root` alanı duruyor. Eski `explain` önbelleği bir kez
@@ -32,8 +44,7 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
     korpus, dogfooding). Çıkanlar: yol haritası tablosu, sürüm anlatımı,
     "(unreleased)" etiketleri. Geliştirme kurulumu STRUCTURE.md'de.
   - Metin 3.0.0 yayımlanmış gibi yazıldı; Action örneği `@v3.0.0` diyor.
-    `__version__` 2.3.0 kaldı. `action/README.md` hâlâ "Not released yet" ve
-    `<release-tag>` diyor: sürüm commit'inde düzelmeli.
+    `action/README.md` ve `__version__` sürüm commit'inde düzeldi.
   - Eskimiş ifadeler koda göre düzeltildi: `selector` bulgusu kapandığı için
     öz tarama 10 `LV-SKIP` + 2 `LV-DIR` (toplam 12).
   - `tests/test_docs.py`: komut tablosu ve seçenekler CLI ile birebir, YAML
@@ -1325,9 +1336,11 @@ iki katmanlı sağlam bir ürün (ölçüm temel, yapay zekâ üstte); önce Pyt
 bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
-**Faz A bitti (2026-12-22). Faz B1 ve B2 bitti (2026-12-22).** **Sıradaki iş:
-Faz B'nin kalanı, kullanıcı kararıyla:** 3.0.0 sürüm commit'i, `action/README.md`
-ile birlikte (etiketi ve yayını kullanıcı yapar). README bitti (2026-12-23). Scan şeması 4 yayımlanmadı.
+**Faz A bitti (2026-12-22). Faz B'nin bütün işleri bitti (2026-12-23); 3.0.0
+hazır, `v3.0.0` etiketini kullanıcı atar.** Sürüm PyPI'da doğrulanınca Faz B
+kapanır ve **sıradaki iş Faz C'dir** (Action ve ratchet önce bu depoda, sonra
+3–5 dış projede). Scan şeması 4 etiketle birlikte yayımlanmış olur; sonraki
+alan anlamı değişikliği şemayı artırır.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak

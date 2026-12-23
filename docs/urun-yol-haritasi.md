@@ -103,7 +103,11 @@ anlaşılır bir hatayla reddediyor.
   uyarısı basıp 0 ile çıkıyordu; artık taramadan önce hatayla duruyor (çıkış 1)
   ve tabanın nasıl yeniden üretileceğini söylüyor (iki test).
 
-### Faz B — Yayın ve ilk kullanım · karar verildi
+### Faz B — Yayın ve ilk kullanım · karar verildi · hazır, etiket bekliyor
+
+**Durum (2026-12-23):** bütün işler bitti, 3.0.0 sürüm commit'i hazır. "Sürüm
+PyPI'da" koşulu **henüz sağlanmadı**: kullanıcının `v3.0.0` etiketini bekliyor.
+Faz B, sürüm PyPI'da doğrulanınca kapanır.
 
 - Faz A ile 2.4 komutları (`apply`, `chartests`, `loop`, `diff`, `baseline`,
   Action) tek sürümde yayımlanır: **3.0.0, ilk kararlı ürün sürümü**

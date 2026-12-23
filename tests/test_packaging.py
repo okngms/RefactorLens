@@ -78,6 +78,14 @@ class TestChangelog:
         assert first is not None
         assert first.group(1) == __version__
 
+    def test_no_section_sits_above_the_current_version(self):
+        # Yayın commit'inde "Unreleased" kalırsa o maddeler sürümsüz yayımlanır.
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        top = re.search(r"^## (.+)$", changelog, re.MULTILINE).group(1)
+        assert top == "Unreleased" or re.fullmatch(
+            rf"{re.escape(__version__)} — \d{{4}}-\d{{2}}-\d{{2}}", top
+        )
+
     def test_every_link_is_absolute(self):
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         relative = [
@@ -88,6 +96,13 @@ class TestChangelog:
         assert relative == []
 
 
+class TestActionTag:
+    @pytest.mark.parametrize("page", ["README.md", "action/README.md"])
+    def test_the_example_uses_the_current_version(self, page):
+        text = (ROOT / page).read_text(encoding="utf-8")
+        assert re.findall(r"RefactorLens/action@(\S+)", text) == [f"v{__version__}"]
+
+
 class TestPackagedMetadata:
     def test_the_cli_entry_point_exists(self, pyproject):
         assert pyproject["project"]["scripts"]["rlens"] == "rlens.cli:main"
@@ -96,6 +111,10 @@ class TestPackagedMetadata:
         # `readme` alanı düşerse PyPI sayfası boş çıkar ve bu, yayınlanana
         # kadar hiçbir yerde görünmez.
         assert pyproject["project"]["readme"] == "README.md"
+
+    @pytest.mark.parametrize("raw", ["bench/results", "experiments/runs", "experiments/*/runs"])
+    def test_raw_experiment_records_stay_out_of_the_sdist(self, pyproject, raw):
+        assert raw in pyproject["tool"]["hatch"]["build"]["targets"]["sdist"]["exclude"]
 
 
 @pytest.fixture(scope="module")

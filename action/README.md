@@ -6,10 +6,6 @@ delegating wrappers left behind), and suspicious improvements. It can fail
 the build on new findings only, so an existing codebase is not blocked by
 the findings it already has. It calls no model and needs no API key.
 
-**Not released yet.** The action needs `rlens diff`, which is not in the
-latest PyPI release (2.3.0), so it does not work until the next release.
-Replace `<release-tag>` below with that release's tag.
-
 ```yaml
 name: refactorlens
 on: pull_request
@@ -25,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0       # the base commit must be available
-      - uses: okngms/RefactorLens/action@<release-tag>
+      - uses: okngms/RefactorLens/action@v3.0.0
         with:
           fail-on: new-violation
 ```

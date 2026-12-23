@@ -22,7 +22,7 @@ inputs:
     description: Post the result as a pull request comment ("true" or "false").
     default: "true"
   version:
-    description: refactorlens version to install (must include `rlens diff`, so later than 2.3.0). Empty installs the latest.
+    description: refactorlens version to install (3.0.0 or later). Empty installs the latest.
     default: ""
   python-version:
     description: Python used to run RefactorLens.

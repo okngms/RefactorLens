@@ -4,16 +4,46 @@ Scan, advice and explain reports carry their own `schema_version`; `verify`
 refuses to compare scan reports whose schema versions differ. After upgrading,
 regenerate any `before` report with the new version.
 
-## Unreleased
+## 3.0.0 — 2026-12-23
+
+The first stable product release.
 
 The loop closes: `apply` writes a suggestion as a patch on an isolated git
 branch behind your tests, `loop` feeds the measured result back to the model,
 and `diff` compares two revisions with a ratchet for CI. DAM and CAM are no
-longer measured. **Scan schema is now 4**: `verify` refuses 2.3.0 scan reports,
-so regenerate the `before` report. Advice schema stays 2; the new
+longer measured. **Scan schema is now 4**; advice schema stays 2; the new
 reports (`apply`, `loop`, `diff`, baseline, bench) start at version 1. The
 LensBench harness ships, but its first run was closed as a pilot and no
 benchmark results are published.
+
+### Upgrading from 2.3.0
+
+Only what needs an action from you or can change a CI result; the details are
+in the sections below.
+
+- **Regenerate `before` reports.** The scan schema is 4. `verify` exits 1 on a
+  report with another schema, before scanning; 2.3.0 printed the deltas and
+  exited 0. Check out the old code, run `rlens scan`, and compare with that
+  report.
+- **Delete two settings** from `rlens.yaml` if you have them:
+  `metrics.cam_min_annotation_coverage` and `smells.data_class.min_dam`. DAM
+  and CAM are no longer measured, and a config that still has them is rejected.
+- **`provider.name: anthropic` is rejected.** It never had an adapter, but a
+  config with it could still run `scan`. Use one of the names the message lists.
+- **`--fail-on-violation` may now pass** on an import cycle that closes only
+  through a deferred import (inside a function, under `TYPE_CHECKING`, ...).
+  Such a cycle is reported apart and is no longer an `LV-CYCLE` violation.
+- **Look at `rlens arch .` once after upgrading.** Imports are resolved
+  differently, so layer violations, Ca, Ce and instability can differ on
+  unchanged code, and so can the result of `--fail-on-violation`.
+- **A missing API key or model stops the command with exit 1** even when every
+  reply is already in the response cache. A CI job that relied on cached
+  replies needs the model set, and the key if the provider uses one.
+- **`advise` exits 1** when the run stopped early (rate limit, quota, server
+  error) or when no target gave a readable reply. A run whose replies were all
+  `unstructured` used to exit 0.
+- **`verify --fail-on-regression` exits 1** when nothing could be measured now
+  but the `before` report has modules; it used to pass.
 
 ### Added
 
@@ -55,7 +85,7 @@ benchmark results are published.
   accuracy and the pre-registered verdicts. Suite `bench/lensbench-v1`.
   `--dry-run` states the call count. The first run (LensBench v1) was
   closed as a pilot before its third primary model finished, so no results
-  are published; a new pre-registered run is planned after 2.5.0.
+  are published; a new pre-registered run is planned.
 - A models file for `rlens bench run --models` / `rlens bench report
   --models`: verdicts use only its pre-registered (`primary`) models; models
   added later appear in the tables only. Models under `removed` are not run;
@@ -173,15 +203,13 @@ benchmark results are published.
   appears, and `explain --no-llm` adds it to the label's sentence. The gate
   itself (NOM ≥ 20, WMC ≥ 50, LCOM4 ≥ 3) is unchanged. Checked against later
   bug-fix history on 11 corpus projects, neither LCOM4 nor `god_class` showed
-  a relation that held beyond file size; the result is undecided, see the
-  README.
-
+  a relation that held beyond file size; the result is undecided, see
+  [docs/metrics.md](https://github.com/okngms/RefactorLens/blob/main/docs/metrics.md#no-validated-link-to-later-bugs).
 - `data_class` no longer looks at attribute naming (it required DAM ≥ 0.5).
   An accessor must now return an attribute the class itself defines, and a
   `@staticmethod` returning `root.x` is not an accessor. On the 26-project
   corpus the label goes from 12 to 22 classes; all 12 keep it. The report's
   `public_interface.accessors` follows the same rule.
-
 - The `advise` prompt describes LOC as lines of code without blank lines,
   comments and docstrings; it still said "physical lines", the rule before
   schema 3. The allowed metrics and the example reply now follow the target:
@@ -189,14 +217,12 @@ benchmark results are published.
   function. A prediction for a metric the target does not have could never be
   checked; it is now dropped with a warning in the report. Cached replies to
   the old prompt are not reused.
-
 - LOC no longer counts documentation embedded in a signature as
   `Annotated[T, Doc("...")]` (PEP 727), for the same reason it skips
   docstrings. On the 26-project corpus only FastAPI changes: its functions go
   from 11,315 to 5,464 lines in total; no `long_method` finding changes.
 - The smell target of a module-level function is `module:function`, the name
   used everywhere else; it was `module.function`.
-
 - `LV-CYCLE` covers only cycles made of imports at module top level. A cycle
   that closes through an import inside a function, under `TYPE_CHECKING`, in a
   `__main__` block or behind another condition is reported apart in

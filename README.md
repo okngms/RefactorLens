@@ -24,6 +24,10 @@ pip install refactorlens      # or into the current environment
 
 Requires Python 3.11 or newer.
 
+3.0.0 is the first stable release. If you come from 2.x, read
+[Upgrading from 2.3.0](https://github.com/okngms/RefactorLens/blob/main/CHANGELOG.md#upgrading-from-230)
+first.
+
 ## First scan
 
 Run these in your project directory. Neither needs an API key.

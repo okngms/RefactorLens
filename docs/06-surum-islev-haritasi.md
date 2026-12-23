@@ -61,11 +61,13 @@ Katman **çıkarımı** (v2.1), tip çıkarımı, `apply`, Action, history.
 > bağlam bütçesi, `--format`, config hataları, mutation/property testleri,
 > K18). Katman çıkarımı yine girmedi. Sonraki faz v2.4 (planlanan v3).
 >
-> **2.4 (kod hazır, yayımlanmadı; Faz A'nın şema 4 düzeltmeleriyle aynı
-> sürümde çıkacak, `docs/urun-yol-haritasi.md`):** `apply`, `chartests`, `loop`, `diff` + ratchet,
+> **3.0.0 (2026-12-23, ilk kararlı ürün sürümü):** v2.4'ün işleri ile yol
+> haritasının Faz A ve Faz B'si tek sürümde (`docs/urun-yol-haritasi.md`);
+> 2.4.0 ayrıca yayımlanmadı. Bu 3.0.0, eski planın "v3.0.0"ı değildir. Şema 4
+> (DAM/CAM çıktı, K19), `openai_compatible` sağlayıcısı, yeni README; `apply`, `chartests`, `loop`, `diff` + ratchet,
 > GitHub Action, LensBench altyapısı; opsiyonel `gemini` ve `nvidia`
 > sağlayıcıları. LensBench v1 pilot olarak kapandı (ön kayıt N9);
-> FINDINGS-3 LensBench v2'ye (2.5.0 sonrası) kaldı. Tip çıkarımı ve
+> FINDINGS-3 LensBench v2'ye kaldı. Tip çıkarımı ve
 > Marketplace listelemesi kullanıcı kararıyla atlandı (`FUTURE.md`).
 
 Konvansiyon + framework tanıma + bağımlılık yönü → katman + güven; `unknown`; `tentative` ihlaller. Kabul: 3 gerçek projede elle doğrulanmış doğruluk ≥%80; altında "weak signal".

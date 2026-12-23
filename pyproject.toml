@@ -12,7 +12,7 @@ authors = [{ name = "Okan GUMUS", email = "okanngumus4@gmail.com" }]
 dynamic = ["version"]
 keywords = ["static-analysis", "code-quality", "refactoring", "llm", "metrics"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
@@ -66,6 +66,8 @@ exclude = [
     "experiments/hardening/.cache",
     # Dogfooding raporları: ham veri, paketin kullanıcısına bir şey söylemez.
     "experiments/hardening/self",
+    # LensBench pilotunun ham sonuç kayıtları.
+    "bench/results",
 ]
 
 [tool.ruff]
