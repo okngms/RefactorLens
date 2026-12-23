@@ -15,11 +15,16 @@ import time
 
 from rlens.config import ProviderConfig
 from rlens.providers.base import (
-    ProviderError,
+    ProviderBadResponse,
+    ProviderEmptyReply,
     ProviderTruncated,
+    endpoint,
+    header_secrets,
     post_with_retry,
     require_api_key,
     require_model,
+    scrub,
+    url_secrets,
 )
 
 
@@ -33,9 +38,17 @@ class OpenAICompatibleProvider:
     max_tokens_field: str = "max_tokens"
 
     def check(self, config: ProviderConfig) -> None:
-        """Çağrıdan önce model ve anahtarı denetler; komut iş yapmadan durur."""
+        """Çağrıdan önce model, adres ve anahtarı denetler; komut iş yapmadan durur."""
         require_model(config, self.label)
-        require_api_key(self.api_key_variable, self.label)
+        self.base_url(config)
+        self.api_key(config)
+
+    def base_url(self, config: ProviderConfig) -> str:
+        return config.base_url or self.default_base_url
+
+    def api_key(self, config: ProviderConfig) -> str | None:
+        """Anahtar; `None` dönerse istek `Authorization` başlığı olmadan gider."""
+        return require_api_key(self.api_key_variable, self.label)
 
     def generate(
         self,
@@ -47,8 +60,11 @@ class OpenAICompatibleProvider:
         sleep=time.sleep,
     ) -> str:
         model = require_model(config, self.label)
-        key = require_api_key(self.api_key_variable, self.label)
-        base_url = (config.base_url or self.default_base_url).rstrip("/")
+        base_url = self.base_url(config)
+        key = self.api_key(config)
+        headers = {"Content-Type": "application/json"}
+        if key:
+            headers["Authorization"] = f"Bearer {key}"
 
         payload = {
             "model": model,
@@ -61,9 +77,9 @@ class OpenAICompatibleProvider:
         if config.max_output_tokens:
             payload[self.max_tokens_field] = config.max_output_tokens
         data = post_with_retry(
-            f"{base_url}/chat/completions",
+            endpoint(base_url, "/chat/completions"),
             payload,
-            {"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+            headers,
             config,
             sleep=sleep,
         )
@@ -72,8 +88,10 @@ class OpenAICompatibleProvider:
             choice = data["choices"][0]
             content = choice["message"]["content"]
         except (KeyError, IndexError, TypeError) as exc:
-            raise ProviderError(
-                f"Unexpected response shape from {self.label}; no message content found."
+            raise ProviderBadResponse(
+                f"{self.label} answered, but not in the chat-completions format (no "
+                "`choices[0].message.content`). Check that `provider.base_url` points at an "
+                "OpenAI-compatible API."
             ) from exc
         if choice.get("finish_reason") == "length":
             raise ProviderTruncated(
@@ -81,14 +99,19 @@ class OpenAICompatibleProvider:
                 "(finish_reason: length). Raise `provider.max_output_tokens` in rlens.yaml.",
                 partial=content or "",
             )
-        if not isinstance(content, str):
+        if not isinstance(content, str) or not content.strip():
             # NVIDIA bir yanıtta `content: null` döndürdü (2026-11-11); boş değer
-            # `advise`'da TypeError ile çöküyordu. Yanıtın şekli hataya yazılır.
+            # `advise`'da TypeError ile çöküyordu. "" ve yalnızca boşluk da aynı
+            # durumdur: okunacak metin yok. Yanıtın şekli hataya yazılır.
             message = choice.get("message") or {}
-            raise ProviderError(
-                f"{self.label} returned no message content "
-                f"(finish_reason: {choice.get('finish_reason')}; "
+            shape = (
+                f"finish_reason: {choice.get('finish_reason')}; "
                 f"message fields: {', '.join(sorted(message)) or 'none'}; "
-                f"usage: {data.get('usage')})."
+                f"usage: {data.get('usage')}"
+            )
+            secrets = [*header_secrets(headers), *url_secrets(base_url)]
+            raise ProviderEmptyReply(
+                f"{self.label} returned an empty reply ({scrub(shape, secrets)}). There "
+                "is nothing to read and nothing was cached: run again, or try another model."
             )
         return content

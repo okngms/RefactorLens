@@ -7,11 +7,13 @@ kılar, **Ollama** kodun makineden hiç çıkmamasını sağlar.
 
 from __future__ import annotations
 
+import base64
 import os
 import re
 import time
 from pathlib import Path
 from typing import Protocol, runtime_checkable
+from urllib.parse import unquote, unquote_plus
 
 import httpx
 
@@ -75,6 +77,20 @@ class ProviderTruncated(ProviderError):
         self.partial = partial
 
 
+class ProviderEmptyReply(ProviderError):
+    """Yanıt geldi ama metni boş: `null`, `""` ya da yalnızca boşluk.
+
+    Okunacak bir şey yoktur; önbelleğe yazılmaz. NVIDIA bir yanıtta
+    `content: null` döndürmüştü (2026-11-11, ön kayıt N8).
+    """
+
+
+class ProviderBadResponse(ProviderError):
+    """Sunucu yanıt verdi ama sohbet API'sinin biçiminde değil: JSON değil ya da
+    beklenen alanlar yok. Çoğunlukla yanlış `provider.base_url` (bir web sayfası
+    ya da `/v1` eksik)."""
+
+
 #: Sağlayıcı tarafında kalan, modelin yanıtı hakkında bir şey söylemeyen
 #: hatalar. Onarım çağrılarında yutulmaz: yutulsaydı `rejected` ya da
 #: `unstructured` diye modelin hanesine yazılırdı (ön kayıt N5).
@@ -126,6 +142,113 @@ def load_env_file(start: Path | None = None) -> None:
             if key and key not in os.environ:
                 os.environ[key] = value
         return
+
+
+def scrub(text: str, secrets) -> str:
+    """Metindeki gizli değerleri `***` yapar: hata mesajı ve rapor anahtar taşımaz.
+
+    Bazı sunucular hata gövdesinde isteğin başlıklarını geri yansıtır; o gövde
+    mesaja kırpılarak girer.
+    """
+    # Uzun olan önce: biri diğerinin parçasıysa geriye kuyruk kalmasın.
+    for secret in sorted(set(secrets), key=len, reverse=True):
+        if len(secret) >= 4:
+            text = text.replace(secret, "***")
+    return text
+
+
+def safe_url(url: str) -> str:
+    """URL'nin gösterilebilir hali: kullanıcı bilgisi ve sorgu `***` olur.
+
+    `urlsplit` kullanılmaz: kodlanmamış `/`, `?` ya da `#` taşıyan bir parolada
+    parolanın bir kısmını yol sanar. `@` ana makine bölümünün dışındaysa neyin
+    parola olduğu bilinemez ve adresin tamamı gizlenir.
+    """
+    scheme, separator, rest = url.partition("://")
+    if not separator:
+        scheme, rest = "", url
+    netloc = re.split(r"[/?#]", rest, maxsplit=1)[0]
+    tail = rest[len(netloc) :]
+    if "@" in tail:
+        return f"{scheme}{separator}***"
+    userinfo, at, host = netloc.rpartition("@")
+    path = re.split(r"[?#]", tail, maxsplit=1)[0]
+    hidden = "?***" if len(path) < len(tail) else ""
+    return f"{scheme}{separator}{'***@' if at else ''}{host}{path}{hidden}"
+
+
+def endpoint(base_url: str, path: str) -> str:
+    """`base_url`'e API yolunu ekler; sorgu varsa yol sorgudan önce gelir.
+
+    `http://host/v1?a=b` + `/chat/completions` → `http://host/v1/chat/completions?a=b`.
+    `#` sonrası atılmaz: httpx onu zaten göndermez, ama kodlanmamış bir parolanın
+    parçası olabilir ve `safe_url` adresi gizlemek için onu görmelidir.
+    """
+    head = re.split(r"[?#]", base_url, maxsplit=1)[0]
+    return head.rstrip("/") + path + base_url[len(head) :]
+
+
+def _rejected(status: int, url: str, headers: dict[str, str], config: ProviderConfig) -> str:
+    """401/403 metni: ne gönderildiyse ona göre. Gönderilmemiş anahtar suçlanmaz."""
+    if httpx.URL(url).userinfo and "x-goog-api-key" not in headers:
+        # httpx adresteki kullanıcı bilgisini `Authorization` olarak gönderir ve
+        # varsa Bearer anahtarını ezer; sunucunun gördüğü yalnızca budur.
+        return (
+            f"The server rejected the user name or password in `provider.base_url` (HTTP "
+            f"{status}). Check them; they are sent instead of an API key."
+        )
+    if config.name == "openai_compatible" and not header_secrets(headers):
+        return (
+            f"The server refused the request (HTTP {status}) and no API key header was "
+            "sent; it probably needs a key. Put the key in an environment variable or a "
+            ".env file, and the variable's name (not the key itself) in "
+            "`provider.api_key_env` in rlens.yaml."
+        )
+    if config.name == "ollama":
+        # `api_key_env` burada geçersiz bir ayardır; önerilmez.
+        return (
+            f"The server refused the request (HTTP {status}); `ollama` sends no API key. "
+            "Check that `provider.base_url` is the address of your own server and that "
+            "nothing in front of it, such as a proxy, asks for a login."
+        )
+    return (
+        f"The provider rejected the API key (HTTP {status}). Check "
+        "that the key in your environment or .env file is current and has access "
+        "to this model."
+    )
+
+
+def url_secrets(url: str) -> list[str]:
+    """URL'deki gizli olabilecek değerler: kullanıcı bilgisi ve sorgu değerleri.
+
+    Sunucu bunları hata gövdesinde geri yansıtabilir. httpx kullanıcı bilgisini
+    `Authorization: Basic` başlığına çevirdiği için o biçim de eklenir.
+    """
+    found = []
+    rest = url.partition("://")[2] or url
+    userinfo, at, _ = rest.rpartition("@")
+    if at:
+        user, _, password = userinfo.partition(":")
+        found += [userinfo, user, password]
+        pair = f"{unquote(user)}:{unquote(password)}"
+        found.append(base64.b64encode(pair.encode("utf-8")).decode("ascii"))
+    query = rest.partition("?")[2]
+    for part in re.split(r"[&;#]", query):
+        name, equals, value = part.partition("=")
+        found.append(value if equals else name)
+    return [*found, *(unquote(item) for item in found), *(unquote_plus(item) for item in found)]
+
+
+def header_secrets(headers: dict[str, str]) -> list[str]:
+    """İstek başlıklarındaki anahtar değerleri (Bearer token, `x-goog-api-key`)."""
+    found = []
+    for name, value in headers.items():
+        lowered = name.lower()
+        if lowered == "authorization":
+            found.append(value.split(" ", 1)[-1])
+        elif "key" in lowered or "token" in lowered:
+            found.append(value)
+    return found
 
 
 def require_api_key(variable: str, provider: str) -> str:
@@ -249,6 +372,21 @@ def post_with_retry(
     """
     last_error: Exception | None = None
     unavailable = 0
+    # `base_url` ayrıca taranır: kodlanmamış `?` ya da `#` içeren bir parola, araya
+    # yol girince farklı parçalanır ve sunucunun yansıttığı değerle eşleşmez.
+    secrets = [*header_secrets(headers), *url_secrets(url), *url_secrets(config.base_url or "")]
+    shown = safe_url(url)
+
+    def said(response) -> str:
+        """Sunucunun söylediğinin kısa, anahtarsız hali.
+
+        Önce silinir, sonra kırpılır: tersi sırada 300. karakterde bölünen
+        anahtarın başı eşleşmez ve mesaja sızar.
+        """
+        return scrub(response.text or "", secrets)[:300]
+
+    def why(exc) -> str:
+        return scrub(str(exc).replace(url, shown), secrets)
 
     for attempt in range(config.max_retries + 1):
         try:
@@ -264,8 +402,10 @@ def post_with_retry(
                 sleep(backoff_delay(attempt))
                 continue
             raise ProviderTimeout(
-                f"Request timed out after {config.timeout_seconds}s "
-                f"({config.max_retries + 1} attempts)."
+                f"The request timed out after {config.timeout_seconds}s "
+                f"({config.max_retries + 1} attempts). The model may be slow or the server "
+                "busy: raise `provider.timeout_seconds` in rlens.yaml, try again later, or "
+                "use a smaller model."
             ) from exc
         except (httpx.NetworkError, httpx.RemoteProtocolError) as exc:
             # Bağlantı koptu ya da sıfırlandı (2026-10-24, WinError 10054): 503 gibi
@@ -273,52 +413,86 @@ def post_with_retry(
             last_error = exc
             unavailable += 1
             if unavailable > MAX_UNAVAILABLE_RETRIES:
-                raise ProviderUnavailable(f"Network error after retries: {exc}") from exc
+                raise ProviderUnavailable(
+                    f"Could not reach {shown} (the connection failed twice: "
+                    f"{why(exc)}). Check `provider.base_url` and that the "
+                    "server is running, then try again."
+                ) from exc
             sleep(backoff_delay(attempt))
             continue
+        except httpx.InvalidURL as exc:
+            # `HTTPError` alt türü değildir. Metni eklenmez: "Invalid port: ..."
+            # kodlanmamış bir parolanın parçasını taşıyabilir.
+            raise ProviderConfigError(
+                f"`provider.base_url` is not a valid address ({shown}). Check the host and "
+                "port; special characters in a user name or password must be "
+                "percent-encoded."
+            ) from exc
         except httpx.HTTPError as exc:
-            raise ProviderError(f"Network error: {exc}") from exc
+            raise ProviderError(
+                f"Could not send the request to {shown}: {why(exc)}. Check `provider.base_url`."
+            ) from exc
 
         if response.status_code == 413 or (
             response.status_code == 429 and _TOO_LARGE_HINT.search(response.text or "")
         ):
             raise ProviderRequestTooLarge(
-                f"Provider returned HTTP {response.status_code} (request too large): "
-                f"{response.text[:300]}"
+                f"The provider refused the request as too large (HTTP "
+                f"{response.status_code}). Lower `advise.max_context_tokens` or use a model "
+                f"with a larger limit. Provider said: {said(response)}"
             )
         if response.status_code == 503:
             unavailable += 1
             if unavailable > MAX_UNAVAILABLE_RETRIES:
-                raise ProviderUnavailable(
-                    f"Provider returned HTTP 503 (unavailable) after retries: {response.text[:300]}"
-                )
+                raise ProviderUnavailable(_unavailable(said(response)))
         if response.status_code in RETRYABLE_STATUS and attempt < config.max_retries:
             sleep(backoff_delay(attempt, response))
             continue
 
-        if response.status_code == 401:
-            raise ProviderError("Authentication failed. Check your API key.")
+        if response.status_code in (401, 403):
+            raise ProviderError(_rejected(response.status_code, url, headers, config))
         if response.status_code == 404:
             raise ProviderError(
-                f"Endpoint or model not found ({url}). Check `provider.model` "
+                f"Endpoint or model not found ({shown}). Check `provider.model` "
                 f"and `provider.base_url`."
             )
         if response.status_code == 503:
-            raise ProviderUnavailable(
-                f"Provider returned HTTP 503 (unavailable) after retries: {response.text[:300]}"
-            )
+            raise ProviderUnavailable(_unavailable(said(response)))
         if response.status_code == 429:
             raise ProviderRateLimited(
-                f"Provider returned HTTP 429 (rate limit) after retries: {response.text[:300]}"
+                f"The provider's rate limit or quota was reached (HTTP 429) and "
+                f"{config.max_retries} retries did not help. Wait and run again (targets "
+                "that finished are cached), or use another model. Provider said: "
+                f"{said(response)}"
             )
         if response.status_code >= 400:
             raise ProviderError(
-                f"Provider returned HTTP {response.status_code}: {response.text[:300]}"
+                f"The provider returned HTTP {response.status_code}. Provider said: "
+                f"{said(response)}"
             )
 
         try:
             return response.json()
         except ValueError as exc:
-            raise ProviderError("Provider returned a non-JSON response.") from exc
+            headers = getattr(response, "headers", None) or {}
+            kind = scrub(headers.get("content-type") or "no content type", secrets)
+            raise ProviderBadResponse(
+                f"The server at {shown} answered HTTP {response.status_code} with something "
+                f"that is not JSON ({kind}). Check `provider.base_url`: it should be the "
+                "API root (for OpenAI-compatible servers it usually ends in /v1), not a "
+                "web page."
+            ) from exc
 
-    raise ProviderError(f"Request failed after retries: {last_error}")
+    # Buraya yalnızca bağlantı hatasıyla düşülür (`max_retries` bağlantı
+    # sınırından küçükse döngü önce biter).
+    raise ProviderUnavailable(
+        f"Could not reach {shown} ({why(last_error)}). Check "
+        "`provider.base_url` and that the server is running, then try again."
+    )
+
+
+def _unavailable(said: str) -> str:
+    return (
+        "The provider is temporarily unavailable (HTTP 503) and a retry did not help. "
+        f"Try again in a few minutes, or use another model. Provider said: {said}"
+    )

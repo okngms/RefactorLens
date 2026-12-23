@@ -24,7 +24,7 @@ from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 
-from rlens.advise.advisor import _generate
+from rlens.advise.advisor import _generate, remember
 from rlens.analysis.refactoring_types import detect as detect_refactorings
 from rlens.analysis.scanner import scan_project
 from rlens.apply.gate import GateResult, run_gate
@@ -205,8 +205,15 @@ def generate_chartests(
     """Testleri ister ve değişmemiş kodda doğrular (seviye 2'nin ön koşulu)."""
     prompt = chartests_request(target, target_file, work.path, config)
     try:
-        reply, _, _ = _generate(
-            provider, CHARTESTS_INSTRUCTION, prompt, _patch_config(config), cache, budget, target
+        reply, key, cached = _generate(
+            provider,
+            CHARTESTS_INSTRUCTION,
+            prompt,
+            _patch_config(config),
+            cache,
+            budget,
+            target,
+            store=False,
         )
     except ProviderTruncated as exc:
         return ChartestsResult(
@@ -217,7 +224,10 @@ def generate_chartests(
     try:
         code = parse_tests(reply)
     except ChartestsFormatError as exc:
+        # Okunamayan yanıt önbelleğe yazılmaz.
         return ChartestsResult(reason=str(exc), reply=reply)
+    if not cached:
+        remember(cache, key, reply, target, config)
     result = validate(code, scan_root, python=config.chartests.python, timeout=_timeout(config))
     result.reply = reply
     return result

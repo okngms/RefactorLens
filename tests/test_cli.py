@@ -474,11 +474,11 @@ class TestAdviseBudgetAndCache:
 
         monkeypatch.setattr("rlens.cli.get_provider", lambda config: Provider())
         result = runner.invoke(app, ["advise", messy, "--top-n", "2", "--no-cache", "--no-report"])
-        assert result.exit_code == 0, result.output
+        assert result.exit_code == 1, "the other reply was not readable either"
         output = flat(result.output)
         assert "Skipping god:OrderManager" in output
         assert "output limit" in output
-        assert "Partial report: 1 target(s) were not asked about" in output
+        assert "1 target(s) have no suggestions; 0 finished, 1 unreadable" in output
         # İkinci hedef: ilk yanıt + `advise`'ın tek onarım denemesi.
         assert Provider.calls == 3
 

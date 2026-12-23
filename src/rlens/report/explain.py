@@ -41,7 +41,7 @@ def render_explanation(explanation: Explanation, console: Console) -> None:
     if not explanation.is_structured:
         console.print(
             "[yellow]The model's reply could not be parsed as JSON.[/] "
-            "It is kept verbatim below and in the report."
+            "Run again, or try another model. The reply is kept verbatim below and in the report."
         )
         console.print(_safe(explanation.raw_reply or ""))
         return

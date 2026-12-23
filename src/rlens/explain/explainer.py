@@ -283,10 +283,10 @@ def request_explanation(
 
     if budget is not None:
         budget.record_call(len(user) // 4, len(reply) // 4)
-    if cache is not None:
-        cache.set(key, reply, meta={"target": "explain", "model": config.provider.model})
-
     explanation, warnings = parse_explanation(reply)
+    # Okunamayan yanıt önbelleğe yazılmaz; sonraki koşu modeli yeniden sorar.
+    if cache is not None and explanation.is_structured:
+        cache.set(key, reply, meta={"target": "explain", "model": config.provider.model})
     explanation.prompt_hash = key
     explanation.model = config.provider.model
     return explanation, warnings

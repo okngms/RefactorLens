@@ -14,18 +14,20 @@ from rlens.providers.base import (
     load_env_file,
 )
 from rlens.providers.gemini import GeminiProvider
+from rlens.providers.generic import GenericOpenAIProvider
 from rlens.providers.groq import GroqProvider
 from rlens.providers.nvidia import NvidiaProvider
 from rlens.providers.ollama import OllamaProvider
 
 #: Çekirdek sağlayıcılar Groq ve Ollama; Gemini (LensBench v1, N4) ve NVIDIA
-#: (N8) opsiyoneldir.
+#: (N8) opsiyoneldir. `openai_compatible` adresi ve anahtar değişkenini config'ten alır.
 #: Anthropic henüz eklenmedi.
 PROVIDERS = {
     GroqProvider.name: GroqProvider,
     OllamaProvider.name: OllamaProvider,
     GeminiProvider.name: GeminiProvider,
     NvidiaProvider.name: NvidiaProvider,
+    GenericOpenAIProvider.name: GenericOpenAIProvider,
 }
 
 __all__ = [

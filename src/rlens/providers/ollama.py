@@ -13,8 +13,10 @@ import time
 
 from rlens.config import ProviderConfig
 from rlens.providers.base import (
-    ProviderError,
+    ProviderBadResponse,
+    ProviderEmptyReply,
     ProviderTruncated,
+    endpoint,
     post_with_retry,
     require_model,
 )
@@ -39,7 +41,7 @@ class OllamaProvider:
         sleep=time.sleep,
     ) -> str:
         model = require_model(config, "Ollama")
-        base_url = (config.base_url or DEFAULT_BASE_URL).rstrip("/")
+        base_url = config.base_url or DEFAULT_BASE_URL
 
         payload = {
             "model": model,
@@ -53,7 +55,7 @@ class OllamaProvider:
         if config.max_output_tokens:
             payload["options"]["num_predict"] = config.max_output_tokens
         data = post_with_retry(
-            f"{base_url}/api/chat",
+            endpoint(base_url, "/api/chat"),
             payload,
             {"Content-Type": "application/json"},
             config,
@@ -63,14 +65,19 @@ class OllamaProvider:
         try:
             content = data["message"]["content"]
         except (KeyError, TypeError) as exc:
-            raise ProviderError(
-                "Unexpected response shape from Ollama; no message content found. "
-                "Is the model pulled and the server running?"
+            raise ProviderBadResponse(
+                "Ollama answered, but with no message content. Is the model pulled "
+                "(`ollama pull <model>`) and the server running?"
             ) from exc
         if data.get("done_reason") == "length":
             raise ProviderTruncated(
                 "Ollama stopped the reply at the model's output limit (done_reason: length). "
                 "Raise `provider.max_output_tokens` in rlens.yaml.",
                 partial=content or "",
+            )
+        if not isinstance(content, str) or not content.strip():
+            raise ProviderEmptyReply(
+                "Ollama returned an empty reply. There is nothing to read and nothing was "
+                "cached: run again, or try another model."
             )
         return content

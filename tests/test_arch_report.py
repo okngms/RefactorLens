@@ -22,7 +22,7 @@ def result():
 
 def render(result) -> str:
     console = Console(width=140, no_color=True, record=True)
-    render_architecture(result, console)
+    render_architecture(result, load_config(search_from=Path(result.root)), console)
     return console.export_text()
 
 
@@ -48,7 +48,8 @@ class TestCommonPrefix:
 
 class TestTerminalOutput:
     def test_header_counts(self, result):
-        text = render(result)
+        # Başlık proje yoluyla başlar; uzun yolda satır sayıların ortasından kırılır.
+        text = " ".join(render(result).split())
         assert "10 modules" in text
         assert "8 with a layer" in text
         assert "11 internal imports" in text
@@ -103,7 +104,7 @@ class TestTerminalOutput:
 
     def test_blocking_count_is_returned(self, result):
         console = Console(width=140, no_color=True, record=True)
-        assert render_architecture(result, console) == 6
+        assert render_architecture(result, load_config(search_from=LAYERED), console) == 6
 
     def test_clean_project_says_so(self, tmp_path):
         (tmp_path / "rlens.yaml").write_text("scan:\n  include: ['.']\n", encoding="utf-8")

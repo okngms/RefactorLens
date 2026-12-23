@@ -11,6 +11,7 @@ etkisini ve modelin tahmininin isabetini denetler.
 
 from __future__ import annotations
 
+import functools
 import io
 import json
 import os
@@ -67,10 +68,18 @@ from rlens.providers import (
     get_provider,
     load_env_file,
 )
-from rlens.providers.base import ProviderRequestTooLarge, ProviderTruncated
+from rlens.providers.base import (
+    ProviderBadResponse,
+    ProviderConfigError,
+    ProviderEmptyReply,
+    ProviderRequestTooLarge,
+    ProviderTimeout,
+    ProviderTruncated,
+)
 from rlens.report.advice import render_advice
 from rlens.report.apply import chartests_line, render_apply
 from rlens.report.architecture import render_architecture
+from rlens.report.empty import render_empty_scan
 from rlens.report.explain import render_explanation, render_template
 from rlens.report.files import (
     ReportError,
@@ -88,7 +97,7 @@ from rlens.report.files import (
     write_verify,
 )
 from rlens.report.loop import render_loop
-from rlens.report.terminal import empty_scan_message, render_report
+from rlens.report.terminal import render_report
 from rlens.report.verify import render_verify, verify_markdown
 from rlens.verify import goodhart as goodhart_module
 from rlens.verify.calibration import collect_points
@@ -139,6 +148,16 @@ def main_callback(
     ] = False,
 ) -> None:
     """RefactorLens: metric-grounded AI code review."""
+
+
+#: `advise`'da yalnızca o hedefi düşüren hatalar; sıradaki hedef yine sorulur.
+TARGET_ERRORS = (
+    ProviderRequestTooLarge,
+    ProviderTruncated,
+    ProviderEmptyReply,
+    ProviderBadResponse,
+    ProviderTimeout,
+)
 
 
 def _schema_mismatch(baseline_path: Path, version: int) -> str:
@@ -193,6 +212,31 @@ def _emit(text: str) -> None:
         return
     buffer.write(data.encode("utf-8"))
     buffer.flush()
+
+
+#: Çalışan komutun önbellekleri; `_warn_uncached` okur.
+_open_caches: list[ResponseCache] = []
+
+
+def _warn_uncached(command):
+    """Önbelleğe yazılamayan yanıt varsa komutun en sonunda bir kez uyarır.
+
+    Dekoratör, çünkü uyarı hatayla biten koşuda da çıkmalıdır (yarıda kalan koşu
+    önbelleğe en çok ihtiyaç duyandır). stderr'e gider, çıkış kodunu değiştirmez.
+    """
+
+    @functools.wraps(command)
+    def wrapper(*args, **kwargs):
+        _open_caches.clear()
+        try:
+            return command(*args, **kwargs)
+        finally:
+            for cache in _open_caches:
+                if warning := cache.warning():
+                    err_console.print(f"[yellow]Warning:[/] {escape(warning)}")
+            _open_caches.clear()
+
+    return wrapper
 
 
 def _config_note(cfg: Config, path: Path, output_format: str) -> None:
@@ -294,7 +338,7 @@ def scan(
         violations = _quiet_count(lambda c: render_report(report, cfg, c))
         _emit(json.dumps(report.to_dict(), indent=2, ensure_ascii=False))
         if not report.modules:
-            err_console.print(f"[yellow]{escape(empty_scan_message(report.root, cfg))}[/]")
+            render_empty_scan(report.root, report.skipped_files, cfg, err_console)
 
     wrote = False
     if not no_report and report.modules:
@@ -362,10 +406,12 @@ def arch(
     _config_note(cfg, path, output_format)
     result = analyse_project(path, cfg)
     if output_format == "table":
-        blocking = render_architecture(result, console)
+        blocking = render_architecture(result, cfg, console)
     else:
-        blocking = _quiet_count(lambda c: render_architecture(result, c))
+        blocking = _quiet_count(lambda c: render_architecture(result, cfg, c))
         _emit(json.dumps(result.to_dict(), indent=2, ensure_ascii=False))
+        if not result.report.assignments:
+            render_empty_scan(result.root, result.skipped_files, cfg, err_console)
 
     if not no_report and result.report.assignments:
         target = Path(output_dir) if output_dir else path / cfg.scan.output_dir
@@ -380,6 +426,7 @@ def arch(
 
 
 @app.command()
+@_warn_uncached
 def advise(
     path: Annotated[
         Path,
@@ -463,6 +510,10 @@ def advise(
         cfg = replace(cfg, provider=replace(cfg.provider, model=model))
 
     result = scan_project_with_sources(path, cfg)
+    if not result.report.modules:
+        # "Nothing over threshold" temiz sonuç demektir; burada ölçüm yok.
+        render_empty_scan(result.report.root, result.report.skipped_files, cfg, console)
+        return
     targets = select_targets(result.report, cfg, top_n)
 
     if not targets:
@@ -528,6 +579,7 @@ def advise(
         temperature=cfg.advise.temperature,
     )
 
+    stopped = False
     for context in contexts:
         name = context.target.qualified_name
         if not budget.fits(context.estimated_tokens):
@@ -540,41 +592,50 @@ def advise(
             continue
 
         console.print(f"[dim]asking about {name}…[/dim]")
+        rest = [c.target.qualified_name for c in contexts[contexts.index(context) + 1 :]]
         try:
             advice, warnings = request_advice(adapter, context, cfg, cache=cache, budget=budget)
         except BudgetExceeded as exc:
             # Planlı duruş: kalan hedefler atlanır ve rapor kısmi olduğunu söyler.
             err_console.print(f"[yellow]{escape(str(exc))}[/]")
-            budget.skipped.extend(
-                c.target.qualified_name for c in contexts[contexts.index(context) :]
-            )
+            budget.skipped.extend([name, *rest])
             break
-        except ProviderRequestTooLarge as exc:
-            # Sağlayıcının istek başına sınırı: hedef atlanır, rapor kısmi olur.
+        except TARGET_ERRORS as exc:
+            # Bu hedefe özgü: istek fazla büyük, yanıt kesik, boş, okunamaz ya da
+            # zaman aşımı. Hedef atlanır, diğerleri sorulur; rapor kısmi olur.
             err_console.print(f"[yellow]Skipping {name}:[/] {escape(str(exc))}")
-            budget.skipped.append(name)
+            document.failed.append({"target": name, "reason": str(exc)})
             continue
-        except ProviderTruncated as exc:
-            # Kesilme bizim çıktı sınırımızdır, modelin sözleşme ihlali değil:
-            # yarım yanıt `unstructured` diye kaydedilmez, hedef atlanır.
-            err_console.print(f"[yellow]Skipping {name}:[/] {escape(str(exc))}")
-            budget.skipped.append(name)
-            continue
-        except ProviderError as exc:
+        except ProviderConfigError as exc:
             raise _fail(str(exc)) from exc
+        except ProviderError as exc:
+            # Kota, sunucu ya da yetki: sıradakiler de aynı hatayı alır. Biten
+            # hedefler kaybolmaz; rapor yazılır ve çıkış kodu 1 olur.
+            err_console.print(f"[red]Stopped at {name}:[/] {escape(str(exc))}")
+            document.failed.append({"target": name, "reason": str(exc)})
+            document.failed.extend(
+                {"target": other, "reason": "not asked: the run stopped at an earlier error"}
+                for other in rest
+            )
+            stopped = True
+            break
         advice.warnings = warnings
         document.advices.append(advice)
 
     document.budget = budget.summary()
     document.cache = cache.summary()
-    document.partial = bool(budget.skipped)
+    document.partial = bool(budget.skipped or document.failed)
 
     console.print()
     render_advice(document, console)
     console.print(f"[dim]{budget.describe()} · {cache.describe()}[/dim]")
+    readable = sum(1 for advice in document.advices if advice.is_structured)
     if document.partial:
+        missing = len(budget.skipped) + len(document.failed)
+        unreadable = len(document.advices) - readable
         console.print(
-            f"[yellow]Partial report:[/] {len(budget.skipped)} target(s) were not asked about."
+            f"[yellow]Partial report:[/] {missing} target(s) have no suggestions; "
+            f"{readable} finished" + (f", {unreadable} unreadable." if unreadable else ".")
         )
 
     if not no_report:
@@ -585,9 +646,15 @@ def advise(
             raise _fail(str(exc)) from exc
         console.print(f"[dim]Report: {escape(str(markdown_path))}[/dim]")
         console.print(f"[dim]Machine-readable: {escape(str(json_path))}[/dim]")
+    # Sorulan hiçbir hedef okunabilir yanıt vermediyse de başarı sayılmaz (hata
+    # ya da `unstructured`); rapor yine yazılmıştır. Yalnızca bütçe yüzünden hiç
+    # sorulmamış bir koşu planlı duruştur ve buraya girmez.
+    if stopped or ((document.failed or document.advices) and not readable):
+        raise typer.Exit(code=1)
 
 
 @app.command()
+@_warn_uncached
 def explain(
     path: Annotated[
         Path,
@@ -682,7 +749,11 @@ def explain(
         except ReportError as exc:
             raise _fail(str(exc)) from exc
     else:
-        payload = scan_project_with_sources(path, cfg).report.to_dict()
+        scanned = scan_project_with_sources(path, cfg).report
+        if not scanned.modules:
+            render_empty_scan(scanned.root, scanned.skipped_files, cfg, console)
+            return
+        payload = scanned.to_dict()
 
     if no_llm:
         # Şablon katmanı: sağlayıcı, anahtar, önbellek ve bütçe yok. Çıktısı
@@ -858,7 +929,12 @@ def verify(
     if baseline["schema_version"] != SCHEMA_VERSION:
         raise _fail(_schema_mismatch(baseline_path, baseline["schema_version"]))
 
-    current = scan_project(path, cfg).to_dict()
+    measured = scan_project(path, cfg)
+    if not measured.modules:
+        # Aşağıdaki "removed" satırları silinen kodu değil ölçülemeyen projeyi
+        # gösterir; nedeni karşılaştırmadan önce söylenir.
+        render_empty_scan(measured.root, measured.skipped_files, cfg, _status(output_format))
+    current = measured.to_dict()
     delta = diff_reports(baseline, current)
 
     suspicions = goodhart_module.detect(baseline, current, delta.entities)
@@ -909,6 +985,7 @@ def verify(
 
 
 @app.command()
+@_warn_uncached
 def apply(
     path: Annotated[
         Path,
@@ -1027,6 +1104,7 @@ def apply(
 
 
 @app.command()
+@_warn_uncached
 def chartests(
     path: Annotated[
         Path,
@@ -1113,6 +1191,7 @@ def chartests(
 
 
 @app.command()
+@_warn_uncached
 def loop(
     path: Annotated[
         Path,
@@ -1509,7 +1588,9 @@ def _build_cache(cfg, path: Path, *, disabled: bool) -> ResponseCache:
     directory = Path(cache_config.directory)
     if not directory.is_absolute():
         cache_config = _replace(cache_config, directory=str(path / directory))
-    return ResponseCache(cache_config)
+    cache = ResponseCache(cache_config)
+    _open_caches.append(cache)
+    return cache
 
 
 def _render_dry_run_summary(

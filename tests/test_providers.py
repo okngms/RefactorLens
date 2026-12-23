@@ -163,7 +163,7 @@ class TestRetry:
     def test_auth_error_is_not_retried(self, provider_config, monkeypatch):
         recorder = Recorder(FakeResponse(401))
         monkeypatch.setattr(httpx, "post", recorder)
-        with pytest.raises(ProviderError, match="Authentication failed"):
+        with pytest.raises(ProviderError, match="rejected the API key"):
             post_with_retry("http://x", {}, {}, provider_config, sleep=lambda _: None)
         assert len(recorder.calls) == 1
 
@@ -182,7 +182,7 @@ class TestRetry:
         response = FakeResponse(200)
         response._payload = None
         monkeypatch.setattr(httpx, "post", Recorder(response))
-        with pytest.raises(ProviderError, match="non-JSON"):
+        with pytest.raises(ProviderError, match="not JSON"):
             post_with_retry("http://x", {}, {}, provider_config, sleep=lambda _: None)
 
 
@@ -213,7 +213,7 @@ class TestGroq:
     def test_unexpected_shape_is_reported(self, provider_config, monkeypatch):
         monkeypatch.setattr(httpx, "post", Recorder(FakeResponse(200, {"weird": True})))
         monkeypatch.setenv("GROQ_API_KEY", "key")
-        with pytest.raises(ProviderError, match="Unexpected response shape"):
+        with pytest.raises(ProviderError, match="not in the chat-completions format"):
             GroqProvider().generate("s", "u", provider_config, 0.2, sleep=lambda _: None)
 
 
@@ -609,7 +609,7 @@ class TestDroppedConnections:
 
         recorder = Recorder(*[httpx.ConnectError("refused")] * 5)
         monkeypatch.setattr(httpx, "post", recorder)
-        with pytest.raises(ProviderUnavailable, match="Network error"):
+        with pytest.raises(ProviderUnavailable, match="Could not reach"):
             post_with_retry("u", {}, {}, provider_config, sleep=lambda _: None)
         assert len(recorder.calls) == MAX_UNAVAILABLE_RETRIES + 1
 
@@ -617,7 +617,7 @@ class TestDroppedConnections:
         from rlens.providers.base import ProviderUnavailable
 
         monkeypatch.setattr(httpx, "post", Recorder(httpx.UnsupportedProtocol("ftp")))
-        with pytest.raises(ProviderError, match="Network error") as caught:
+        with pytest.raises(ProviderError, match="Could not send the request") as caught:
             post_with_retry("u", {}, {}, provider_config, sleep=lambda _: None)
         assert not isinstance(caught.value, ProviderUnavailable)
 
@@ -686,7 +686,7 @@ class TestNvidia:
         assert caught.value.partial == "half"
 
     def test_unexpected_shape_names_nvidia(self, config, monkeypatch):
-        with pytest.raises(ProviderError, match="from NVIDIA"):
+        with pytest.raises(ProviderError, match="NVIDIA answered"):
             self.generate(config, monkeypatch, FakeResponse(200, {"weird": True}))
 
     def test_null_content_is_an_error_with_the_reply_shape(self, config, monkeypatch):
@@ -697,16 +697,20 @@ class TestNvidia:
             ],
             "usage": {"completion_tokens": 12},
         }
-        with pytest.raises(ProviderError, match="no message content") as caught:
+        with pytest.raises(ProviderError, match="empty reply") as caught:
             self.generate(config, monkeypatch, FakeResponse(200, body))
         text = str(caught.value)
         assert "finish_reason: stop" in text
         assert "reasoning_content" in text
         assert "completion_tokens" in text
 
-    def test_empty_string_content_is_returned(self, config, monkeypatch):
-        reply, _ = self.generate(config, monkeypatch, FakeResponse(200, chat_body("")))
-        assert reply == ""
+    @pytest.mark.parametrize("content", ["", "   ", "\n\t "])
+    def test_empty_or_blank_content_is_an_empty_reply(self, config, monkeypatch, content):
+        """Faz B2: yalnızca `null` değil, "" ve boşluk da boş yanıttır (N8)."""
+        from rlens.providers.base import ProviderEmptyReply
+
+        with pytest.raises(ProviderEmptyReply, match="run again, or try another model"):
+            self.generate(config, monkeypatch, FakeResponse(200, chat_body(content)))
 
     def test_429_after_retries_is_a_rate_limit(self, config, monkeypatch):
         from rlens.providers.base import ProviderRateLimited

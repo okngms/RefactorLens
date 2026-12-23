@@ -123,10 +123,15 @@ anlaşılır bir hatayla reddediyor.
   biçimlendirmesinde kaybolmuyor; `verify` şema hatası `git stash pop`
   adımını söylüyor.
 - **Genel OpenAI uyumlu sağlayıcı**: adres ve anahtarla her uyumlu servis.
-  Kullanıcı kendi modelini bağlar.
+  Kullanıcı kendi modelini bağlar. **Bitti (B2, 2026-12-22):**
+  `provider.name: openai_compatible`; `base_url` zorunlu, `api_key_env`
+  değişkenin adı (yoksa anahtarsız istek); anahtar config'e yazılamaz.
 - Yapay zekâ katmanının dayanıklılığı: boş, anlamsız ya da kesik yanıt,
   kota ve zaman aşımı kullanıcıya anlaşılır biçimde bildirilir (pilotta
-  görülen hatalar: N4, N8, N9).
+  görülen hatalar: N4, N8, N9). **Bitti (B2, 2026-12-22):** her mesaj ne
+  olduğunu ve ne yapılacağını söylüyor; `advise`'da biten hedefler kalıyor,
+  rapor kısmi olduğunu ve nedenleri yazıyor; okunamayan yanıt önbelleğe
+  yazılmıyor; sunucunun geri yansıttığı anahtar `***`.
 - **Bitti ⇔** temiz bir ortamda `pip install` ve README'deki ilk üç komut
   hatasız çalışır; README'de yayımlanan sürümün bütün komutları var; sürüm
   PyPI'da.

@@ -52,7 +52,7 @@ def _effects_line(advice_suggestion) -> str:
 def render_advice(document: AdviceDocument, console: Console) -> None:
     """Öneri belgesini terminale basar."""
     console.print(
-        f"[bold]{document.root}[/bold] — "
+        f"[bold]{_safe(document.root)}[/bold] — "
         f"{document.provider}"
         + (f" / {document.model}" if document.model else "")
         + f", temperature {document.temperature}"
@@ -65,7 +65,7 @@ def render_advice(document: AdviceDocument, console: Console) -> None:
         if UNSTRUCTURED in advice.tags:
             console.print(
                 "  [red]The reply could not be parsed as JSON.[/] "
-                "The raw text is kept in the report."
+                "Run again, or try another model. The raw text is kept in the report."
             )
             continue
 
@@ -124,6 +124,10 @@ def render_advice(document: AdviceDocument, console: Console) -> None:
             f"[yellow]{document.constraint_disagreements} suggestion(s) claim to "
             f"respect the layer rules but do not.[/]"
         )
+    for failure in document.failed:
+        console.print(
+            f"[yellow]no suggestions for {_safe(failure['target'])}:[/] {_safe(failure['reason'])}"
+        )
 
 
 def _advice_markdown(advice: Advice) -> list[str]:
@@ -132,7 +136,7 @@ def _advice_markdown(advice: Advice) -> list[str]:
     if UNSTRUCTURED in advice.tags:
         lines += [
             "> The model's reply could not be parsed as JSON, even after one repair "
-            "attempt. The raw text is preserved below.",
+            "attempt. Run again, or try another model. The raw text is preserved below.",
             "",
             "```",
             advice.raw_reply.strip() or "(empty reply)",
@@ -217,6 +221,16 @@ def advice_markdown(document: AdviceDocument) -> str:
             "adherence to the rule can be measured.",
             "",
         ]
+
+    if document.partial:
+        lines += [
+            "> **Partial report.** Some targets have no suggestions; the ones below "
+            "finished and are kept.",
+            "",
+        ]
+        lines += [f"- `{item['target']}`: {item['reason']}" for item in document.failed]
+        if document.failed:
+            lines.append("")
 
     for advice in document.advices:
         lines += _advice_markdown(advice)

@@ -18,11 +18,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 from rlens.config import CacheConfig
+
+
+def on_windows() -> bool:
+    return os.name == "nt"
 
 
 def prompt_hash(provider: str, model: str | None, prompt: str, salt: str = "") -> str:
@@ -52,6 +57,10 @@ class ResponseCache:
     hits: int = 0
     misses: int = 0
     writes: int = 0
+    failed_writes: int = 0
+    path_too_long: bool = False
+    write_error: str = ""
+    """İlk yazma hatasının nedeni; koşu sonunda bir kez gösterilir."""
 
     @property
     def directory(self) -> Path:
@@ -101,8 +110,28 @@ class ResponseCache:
                 encoding="utf-8",
             )
             self.writes += 1
-        except OSError:
-            pass
+        except OSError as exc:
+            self.failed_writes += 1
+            self.write_error = self.write_error or exc.strerror or type(exc).__name__
+            # 260: Windows'un uzun yol desteği kapalıyken yol sınırı (MAX_PATH).
+            self.path_too_long |= on_windows() and len(str(path.absolute())) >= 260
+
+    def warning(self) -> str | None:
+        """Yazılamayan yanıt varsa ne olduğu ve ne yapılacağı; yoksa `None`."""
+        if not self.failed_writes:
+            return None
+        replies = "1 reply" if self.failed_writes == 1 else f"{self.failed_writes} replies"
+        fix = (
+            "The path is over Windows' 260-character limit: set `cache.dir` in rlens.yaml "
+            "to a shorter path."
+            if self.path_too_long
+            else "Check `cache.dir` in rlens.yaml and that the folder is writable."
+        )
+        return (
+            f"{replies} could not be written to the cache in {self.directory} "
+            f"({self.write_error}). This run is not affected, but the next one will ask the "
+            f"model again. {fix}"
+        )
 
     def summary(self) -> dict[str, int | bool]:
         return {

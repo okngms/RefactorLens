@@ -328,7 +328,9 @@ class TestCycles:
         files = {"a.py": "def f():\n    import b\n", "b.py": "def f():\n    import a\n"}
         result = arch(write(tmp_path, files))
         assert result.report.deferred_cycles[0].closing_imports == ()
-        assert "no single import closes it" in text_of(render_architecture, result)
+        assert "no single import closes it" in text_of(
+            render_architecture, result, load_config(search_from=tmp_path)
+        )
 
     def test_scan_carries_it_outside_violations(self, tmp_path):
         config = load_config(search_from=write(tmp_path, DEFERRED))
@@ -343,7 +345,7 @@ class TestCycles:
     def test_terminal_shows_five_and_counts_the_rest(self, tmp_path):
         body = "".join(f"def f{i}():\n    import a\n" for i in range(7))
         result = arch(write(tmp_path, {"a.py": "import b\n", "b.py": body}))
-        text = text_of(render_architecture, result)
+        text = text_of(render_architecture, result, load_config(search_from=tmp_path))
         assert "Deferred import cycles: 1 (not violations)" in text
         assert "b.py:2 imports a (inside a function)" in text
         assert text.count("imports a (") == 5

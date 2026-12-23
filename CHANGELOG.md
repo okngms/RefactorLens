@@ -17,6 +17,13 @@ benchmark results are published.
 
 ### Added
 
+- Provider `openai_compatible`: any server that speaks the OpenAI
+  `/chat/completions` API (LM Studio, vLLM, llama.cpp, a gateway).
+  `provider.base_url` is required. `provider.api_key_env` names the
+  environment variable that holds the key; without it the request is sent
+  with no `Authorization` header, for local servers. rlens.yaml never holds
+  the key itself: a value that does not look like a variable name, or a
+  `provider.api_key` field, is refused without being printed.
 - `rlens apply`: asks the model for a patch implementing one suggestion,
   applies it in a separate git worktree, runs your `tests.command` there and
   measures the result like `verify`. The result is a branch you review and
@@ -101,12 +108,49 @@ benchmark results are published.
   the patterns and the config file they came from, and explains that the
   patterns are relative to the scanned directory, so a root config matches
   nothing in a subdirectory.
+- `advise` keeps what finished when a target fails. An empty, unreadable,
+  cut-off or timed-out reply skips only that target; a rate limit, quota or
+  server error stops the run. Either way the report is written, says it is
+  partial, and lists each target without suggestions and why
+  (`failed` in the JSON report). Exit code 1 when the run stopped early or no
+  target gave a readable reply, including when every reply was
+  `unstructured` (that used to exit 0).
+- Provider errors say what happened and what to do: empty replies (also `""`
+  and whitespace, not only `null`), non-JSON answers (usually a wrong
+  `provider.base_url`), quota and rate limits, unavailable servers, timeouts
+  and rejected keys. A key echoed back by a server is replaced with `***`.
+- User info and query parameters in `provider.base_url`
+  (`http://user:pass@host/v1?key=...`) are hidden in every message and
+  report, also when the server echoes them. An address that cannot be parsed
+  is an error message instead of a traceback, and a YAML error in
+  `rlens.yaml` gives the line and reason without quoting the line.
+- A query in `provider.base_url` stays at the end of the request address:
+  `http://host/v1?a=b` now calls `/v1/chat/completions?a=b`. Before, the API
+  path was added after the query and the request went to the wrong address.
+- HTTP 401 and 403 are explained by what was sent: without a key,
+  `openai_compatible` points to `provider.api_key_env`; user info in
+  `provider.base_url` is named as the thing to check; `ollama` sends no key and
+  says so.
+- `advise`, `explain`, `arch` and `verify` say why nothing was measured (no
+  Python files, no pattern matched, or no file could be parsed), like `scan`.
+  `advise` used to say "Nothing over threshold". Exit codes are unchanged.
+- When a reply cannot be parsed as JSON, `advise` and `explain` say to run
+  again or try another model.
+- One warning at the end of a run (on stderr) when replies could not be
+  written to the response cache, with the reason; on Windows it names the
+  260-character path limit. The run and its exit code are not affected.
+- Replies that could not be read are no longer cached: an `unstructured`
+  advice reply and its repair, an unreadable `explain` reply, and
+  characterization tests in the wrong format. The next run asks the model
+  again. Empty, cut-off and failed replies were never cached.
 - A missing model or API key stops `advise`, `explain`, `apply`, `chartests`
   and `loop` before the first request, not after "asking about ...". The
   messages show the `rlens.yaml` lines to add, say the key goes in the
   environment or a `.env` file in the project (never in `rlens.yaml`), and
   mention `ollama` for running without a key. They no longer point at
-  `.env.example`, which exists only in this repository.
+  `.env.example`, which exists only in this repository. This check runs
+  before the response cache is read, so a missing key stops the command even
+  when every reply is already cached.
 - `verify` now stops with exit code 1 when the baseline report has a
   different scan schema, before scanning, and says how to regenerate it
   (`git stash`, `rlens scan`, `git stash pop`). It used to print the deltas "for information only" and exit 0.

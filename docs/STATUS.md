@@ -13,6 +13,72 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Faz B2 bitti (2026-12-22): yapay zekâ katmanı.** Önce ayrı bir test
+  düzeltmesi, sonra B2.
+  - **Test düzeltmesi:** `tests/test_cli_guidance.py` satır sarmasına bağlıydı
+    (typer'ın hata kutusunda kırılan satır arasına `│` giriyor). Karşılaştırma
+    boşluk ve kutu karakterleri silinerek yapılıyor (`contains`). COLUMNS 80,
+    100, 120, 200'de ve uzun `--basetemp` ile 22/22.
+  - **`openai_compatible`** (`providers/generic.py`, `openai_compat.py`'nin
+    alt sınıfı): `base_url` yoksa örnekli mesaj; `provider.api_key_env`
+    büyük harfli değişken adı olmalı (`[A-Z_][A-Z0-9_]{0,63}`; `gsk_...` gibi
+    küçük harfli anahtar ad sayılmaz), değilse değer basılmadan red;
+    `provider.api_key`/`token`/`key` alanı da basılmadan red; ad yoksa
+    `Authorization` gönderilmiyor. `is_local` localhost'u tanıyor.
+  - **Hata türleri:** `ProviderEmptyReply` (`null`, `""`, boşluk; üç
+    sağlayıcıda), `ProviderBadResponse` (JSON değil ya da biçim yanlış).
+    Mesajlar: zaman aşımı, 429/kota, 503, bağlantı, 401/403, 413, JSON
+    olmayan gövde — her biri ne yapılacağını söylüyor. `scrub` istek
+    başlığındaki anahtarı sunucu metninden siliyor.
+  - Bulgu ve düzeltme: `max_retries: 0` iken reddedilen bağlantı "Request
+    failed after retries" diye bitiyordu; artık `ProviderUnavailable` ve
+    adresi söylüyor.
+  - **`advise` kısmi rapor:** hedefe özgü hatalar (fazla büyük, kesik, boş,
+    okunamaz, zaman aşımı) yalnızca o hedefi atlıyor; kota, sunucu ve yetki
+    hatası koşuyu durduruyor. Rapor her durumda yazılıyor; `failed` alanı
+    (hedef ve neden; alan eklemek advice şemasını artırmaz) ve Markdown'da
+    "Partial report" bloğu. Çıkış 1: koşu durduysa ya da hiçbir hedef
+    bitmediyse. Kesik/fazla büyük yanıt artık `budget.skipped`'e değil
+    `failed`'e yazılıyor ("skipped (budget)" yanlış adlandırmaydı).
+  - **Önbellek:** `advise` yanıtı ayrıştırıldıktan sonra yazıyor
+    (`advisor.remember`); `unstructured` sonuçta ne ilk yanıt ne onarım
+    yazılıyor; onarımla düzelende ikisi. `explain` okunamayan yanıtı,
+    `chartests` biçimsiz yanıtı yazmıyor. `apply`'ın patch yanıtları
+    değişmedi: uygulanamayan patch modelin ölçülen denemesidir.
+  - **İnceleme düzeltmeleri (2026-12-23):**
+    - `said()` önce siliyor, sonra kırpıyor (300. karakterde bölünen anahtarın
+      başı sızıyordu). Aynı sıra hatası başka yerde yok; `bench`'teki kırpma
+      temizlenmiş metinde.
+    - `safe_url` ve `url_secrets` (`providers/base.py`): `base_url`'deki
+      kullanıcı bilgisi ve sorgu hiçbir mesajda yok. `httpx.InvalidURL` artık
+      yakalanıyor; YAML hatası satırı alıntılamıyor.
+    - `advise`: okunabilir tek yanıt yoksa çıkış 1 (`unstructured` dahil).
+      Yalnızca bütçe yüzünden hiç sorulmayan koşu ve `explain` 0 kaldı.
+    - Önbellek yazılamazsa koşu sonunda stderr'e bir uyarı
+      (`cli._warn_uncached`, `ResponseCache.warning`).
+  - **İkinci inceleme düzeltmeleri (2026-12-23):**
+    - `base_url` sorgusu: yol artık sorgudan önce (`…/v1/chat/completions?a=b`);
+      üç sağlayıcı ortak `providers/base.py::endpoint`'i kullanıyor.
+    - 401/403 metni gönderilene göre (`base.py::_rejected`): anahtarsız
+      `openai_compatible` → `provider.api_key_env`; `ollama` → anahtar
+      göndermediğini söylüyor; adreste kullanıcı bilgisi → onu denetle (httpx
+      onu `Authorization` olarak yolluyor ve Bearer anahtarını eziyor); anahtar
+      gönderildiyse metin aynı.
+    - Hiç modül ölçülmeyen koşu: ortak `report/empty.py`. `advise` "Nothing
+      over threshold" demiyor; `explain` (`--no-llm` dahil), `arch` ve `verify`
+      de nedeni söylüyor. Çıkış kodları değişmedi. `apply`, `chartests`,
+      `loop` zaten hedef bulunamadı diye 1 ile bitiyor; dokunulmadı.
+    - `tests/test_report.py` satır sarmasından bağımsız: 7 çıktı testi dosyası,
+      4 `--basetemp` uzunluğu ve COLUMNS 80/100/200 ile yeşil.
+    - Açık: ölçülen modül yokken `verify --fail-on-regression` 0 ile bitiyor
+      (silinen sınıf gerileme sayılmıyor), CI'da yanlış geçiş olabilir;
+      `diff` de iki boş taramada "No metric changed" deyip nedeni söylemiyor.
+      İkisi de karar bekliyor.
+    - Dört kontrol yeşil: 2423 paket testi (10 atlandı; COLUMNS=100 ile de),
+      91 fikstür testi.
+  - B1 kararı CHANGELOG'da: anahtar yoksa önbellek dolu olsa da komut duruyor.
+  - Yeni: `tests/test_provider_resilience.py` (122 test, yerel sahte HTTP
+    sunucusu; gerçek servise gidilmiyor), `tests/test_empty_scan.py` (28 test).
 - **Faz B1 bitti (2026-12-22): hata mesajları ve yönlendirme.** README ve
   sürüm commit'i kullanıcı kararıyla bu parçada yok.
   - rich biçimlendirmesi: `pr[a]oj` klasörü `proj` görünüyordu. `_fail` mesajı
@@ -1215,13 +1281,10 @@ iki katmanlı sağlam bir ürün (ölçüm temel, yapay zekâ üstte); önce Pyt
 bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
-**Faz A bitti (2026-12-22). Faz B1 bitti (2026-12-22).** **Sıradaki iş: Faz
-B2**, kullanıcı onaylayınca: genel OpenAI uyumlu sağlayıcı (adres, model ve
-anahtar değişkeninin adı config'ten; anahtar config'e yazılmaz;
-`openai_compat.py` yeniden kullanılır) ve yapay zekâ katmanının dayanıklılığı
-(boş, anlamsız ya da kesik yanıt, kota, zaman aşımı; pilot N4, N8, N9).
-README ve sürüm commit'i Faz B'nin sonunda, kullanıcı kararıyla. Scan şeması 4
-yayımlanmadı.
+**Faz A bitti (2026-12-22). Faz B1 ve B2 bitti (2026-12-22).** **Sıradaki iş:
+Faz B'nin kalanı, kullanıcı kararıyla:** README'nin kullanıcıya göre yeniden
+yazılması (yeni `openai_compatible` ve hata davranışları dahil) ve 3.0.0 sürüm
+commit'i (etiketi ve yayını kullanıcı yapar). Scan şeması 4 yayımlanmadı.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak

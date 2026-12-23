@@ -18,18 +18,18 @@ Tasarım ilkeleri:
 
 from __future__ import annotations
 
-from pathlib import Path
-
 from rich.console import Console
 from rich.markup import escape
 from rich.table import Table
 
 from rlens.analysis.model import ClassReport, FunctionReport, ProjectReport
-from rlens.analysis.parser import discover_files
 from rlens.analysis.scanner import count_classes, count_functions
 from rlens.analysis.thresholds import class_violations, function_violations
 from rlens.config import Config
 from rlens.report.architecture import common_prefix
+from rlens.report.empty import empty_scan_message, render_empty_scan, render_skipped
+
+__all__ = ["empty_scan_message", "render_report"]
 
 #: Hesaplanamayan değerlerin gösterimi.
 NULL_DISPLAY = "—"
@@ -233,39 +233,6 @@ def build_function_table(report: ProjectReport, config: Config) -> Table | None:
     return table
 
 
-def _render_skipped(report: ProjectReport, console: Console) -> None:
-    """Atlanan dosyaları listeler. Kullanıcı neyin ölçülmediğini bilmelidir."""
-    if not report.skipped_files:
-        return
-    count = len(report.skipped_files)
-    console.print(f"[yellow]{_plural(count, 'file', 'files')} skipped:[/]")
-    for item in report.skipped_files[:5]:
-        console.print(f"  [dim]{escape(str(item['path']))} — {escape(str(item['reason']))}[/dim]")
-    if count > 5:
-        console.print(f"  [dim]… and {count - 5} more[/dim]")
-
-
-def empty_scan_message(root, config: Config) -> str:
-    """0 dosyalı taramada nedeni söyler: dizinde `.py` yok mu, desenler mi eşleşmedi?
-
-    Desenler taranan dizine görelidir; proje kökü için yazılmış bir config alt
-    dizin taranınca hiçbir şey eşleştirmez (bu depoda `rlens scan src/rlens`).
-    """
-    root = Path(root)
-    if not discover_files(root):
-        return f"No Python files found under {root}."
-    source = f"from {config.source_path}" if config.source_path else "built-in defaults"
-    include = ", ".join(config.scan.include) or "."
-    exclude = ", ".join(config.scan.exclude) or "nothing"
-    return (
-        f"No Python files found: {root} has .py files, but none is selected by "
-        f"scan.include ({include}) once scan.exclude ({exclude}) is applied; settings "
-        f"{source}. The patterns are relative to the scanned directory, so a config written for "
-        "a project root matches nothing when you scan a subdirectory: scan the root, "
-        "or pass --config."
-    )
-
-
 def render_report(report: ProjectReport, config: Config, console: Console) -> int:
     """Raporu terminale basar ve toplam ihlal sayısını döndürür."""
     console.print(
@@ -276,13 +243,7 @@ def render_report(report: ProjectReport, config: Config, console: Console) -> in
     )
 
     if not report.modules:
-        # Dosya bulunup ayrıştırılamadıysa sorun config'te değil kodda olabilir;
-        # bu iki durumu ayırmak kullanıcıyı doğru yere yönlendirir.
-        if report.skipped_files:
-            console.print("[yellow]None of the files found could be parsed.[/]")
-            _render_skipped(report, console)
-        else:
-            console.print(f"[yellow]{escape(empty_scan_message(report.root, config))}[/]")
+        render_empty_scan(report.root, report.skipped_files, config, console)
         return 0
 
     class_table = build_class_table(report, config)
@@ -320,7 +281,7 @@ def render_report(report: ProjectReport, config: Config, console: Console) -> in
             f"for the imports that close {'it' if count == 1 else 'them'}.[/dim]"
         )
 
-    _render_skipped(report, console)
+    render_skipped(report.skipped_files, console)
 
     violations = sum(1 for cls in report.iter_classes() if class_violations(cls, config)) + sum(
         1 for module in report.modules for fn in module.functions if function_violations(fn, config)

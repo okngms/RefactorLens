@@ -180,7 +180,9 @@ class AdviceDocument:
     budget: dict = field(default_factory=dict)
     cache: dict = field(default_factory=dict)
     partial: bool = False
-    """Bütçe dolduğu için bazı hedefler atlandıysa rapor kısmidir ve bunu söyler."""
+    """Bazı hedefler atlandıysa (bütçe ya da hata) rapor kısmidir ve bunu söyler."""
+    failed: list[dict] = field(default_factory=list)
+    """Yanıtı alınamayan hedefler: `{"target", "reason"}`. Neden insan diliyle."""
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -194,6 +196,7 @@ class AdviceDocument:
             "budget": self.budget,
             "cache": self.cache,
             "partial": self.partial,
+            "failed": list(self.failed),
             "advices": [advice.to_dict() for advice in self.advices],
         }
 
@@ -494,12 +497,18 @@ def _generate(
     budget: Budget | None,
     label: str,
     cache_salt: str = "",
+    *,
+    store: bool = True,
 ) -> tuple[str, str, bool]:
     """Bir modeli çağırır; önbellek ve bütçeyi hesaba katar.
 
     Sıra bilinçlidir: **önce önbellek, sonra bütçe.** Önbellekten dönen yanıt
     para harcamadığı için bütçeden düşmez; tersi sırada, tekrarlanan bir koşu
     hiç çağrı yapmadan bütçeyi tüketirdi.
+
+    `store=False`: yanıt önbelleğe yazılmaz; çağıran ayrıştırdıktan sonra
+    `remember` ile yazar. Okunamayan yanıt önbellekte kalırsa sonraki koşu aynı
+    çöpü bedavaya geri getirir ve model yeniden sorulmaz.
 
     Returns:
         (yanıt, prompt_hash, önbellekten_mi)
@@ -526,9 +535,15 @@ def _generate(
 
     if budget is not None:
         budget.record_call(len(user) // 4, len(reply) // 4)
+    if store:
+        remember(cache, key, reply, label, config)
+    return reply, key, False
+
+
+def remember(cache: ResponseCache | None, key: str, reply: str, label: str, config) -> None:
+    """Okunabilen bir yanıtı önbelleğe yazar."""
     if cache is not None:
         cache.set(key, reply, meta={"target": label, "model": config.provider.model})
-    return reply, key, False
 
 
 def request_advice(
@@ -569,6 +584,7 @@ def request_advice(
         budget,
         target_name,
         cache_salt,
+        store=False,
     )
 
     try:
@@ -578,14 +594,17 @@ def request_advice(
         advice.truncation_notes = list(context.truncation_notes)
         advice.prompt_hash = key
         advice.from_cache = cached
+        if not cached:
+            remember(cache, key, raw, target_name, config)
         return advice, warnings
     except AdviceParseError as exc:
         # `except` değişkeni blok sonunda silinir; mesajı dışarı taşıyoruz.
         first_error = str(exc)
 
     # Tek onarım denemesi: yeni öneri değil, aynı içeriğin geçerli JSON hali.
+    repair_key, repair_cached = "", False
     try:
-        repaired_raw, _, _ = _generate(
+        repaired_raw, repair_key, repair_cached = _generate(
             provider,
             SYSTEM_INSTRUCTION,
             # İlk prompt'ta mimari blok varsa onarım şeması da onu taşımalı;
@@ -602,6 +621,7 @@ def request_advice(
             budget,
             f"{target_name} (repair)",
             cache_salt,
+            store=False,
         )
     except PROVIDER_SIDE_ERRORS:
         # Sağlayıcının sınırı, kotası ya da zaman aşımı modelin sözleşme ihlali
@@ -620,6 +640,12 @@ def request_advice(
             advice.truncation_notes = list(context.truncation_notes)
             advice.prompt_hash = key
             warnings.insert(0, f"reply needed repair: {first_error}")
+            # İkisi birlikte yazılır: tekrar koşuda ilk yanıt yine onarıma gider ve
+            # onarım önbellekten gelir. `unstructured` sonuçta hiçbiri yazılmaz.
+            if not cached:
+                remember(cache, key, raw, target_name, config)
+            if not repair_cached:
+                remember(cache, repair_key, repaired_raw, f"{target_name} (repair)", config)
             return advice, warnings
         except AdviceParseError:
             pass

@@ -22,6 +22,8 @@ from rlens.analysis.architecture import (
     UNKNOWN,
     ArchitectureResult,
 )
+from rlens.config import Config
+from rlens.report.empty import render_empty_scan
 
 #: Katman kaynaklarının gösterimi.
 _SOURCE_STYLES = {"declared": "green", "inferred": "yellow", "unknown": "dim"}
@@ -190,7 +192,7 @@ def build_module_table(result: ArchitectureResult, prefix: str = "") -> Table:
     return table
 
 
-def render_architecture(result: ArchitectureResult, console: Console) -> int:
+def render_architecture(result: ArchitectureResult, config: Config, console: Console) -> int:
     """Mimari raporunu basar ve **bloklayan** ihlal sayısını döndürür.
 
     `tentative` ihlaller sayıya girmez: `--fail-on-violation` yalnızca kesin
@@ -204,7 +206,7 @@ def render_architecture(result: ArchitectureResult, console: Console) -> int:
     )
 
     if not result.report.assignments:
-        console.print("[yellow]No Python files found.[/]")
+        render_empty_scan(result.root, result.skipped_files, config, console)
         return 0
 
     prefix = common_prefix(list(result.report.assignments))

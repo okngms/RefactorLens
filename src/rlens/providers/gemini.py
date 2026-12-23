@@ -14,8 +14,10 @@ import time
 
 from rlens.config import ProviderConfig
 from rlens.providers.base import (
-    ProviderError,
+    ProviderBadResponse,
+    ProviderEmptyReply,
     ProviderTruncated,
+    endpoint,
     post_with_retry,
     require_api_key,
     require_model,
@@ -44,7 +46,7 @@ class GeminiProvider:
     ) -> str:
         model = require_model(config, "Gemini")
         key = require_api_key(API_KEY_VARIABLE, "Gemini")
-        base_url = (config.base_url or DEFAULT_BASE_URL).rstrip("/")
+        base_url = config.base_url or DEFAULT_BASE_URL
 
         generation = {"temperature": temperature}
         if config.max_output_tokens:
@@ -55,7 +57,7 @@ class GeminiProvider:
             "generationConfig": generation,
         }
         data = post_with_retry(
-            f"{base_url}/models/{model}:generateContent",
+            endpoint(base_url, f"/models/{model}:generateContent"),
             payload,
             # Anahtar başlıkta gider, URL'de değil: URL hata mesajlarına düşer.
             {"x-goog-api-key": key, "Content-Type": "application/json"},
@@ -69,8 +71,9 @@ class GeminiProvider:
             feedback = data.get("promptFeedback") if isinstance(data, dict) else None
             blocked = (feedback or {}).get("blockReason")
             detail = f" (prompt blocked: {blocked})" if blocked else ""
-            raise ProviderError(
-                f"Unexpected response shape from Gemini; no candidate found{detail}."
+            raise ProviderBadResponse(
+                f"Gemini answered, but with no candidate{detail}. Check `provider.model`; a "
+                "blocked prompt cannot be retried as is."
             ) from exc
         # Düşünme parçaları (`thought: true`) yanıt değildir; yalnızca metin birleşir.
         parts = (candidate.get("content") or {}).get("parts") or []
@@ -86,6 +89,9 @@ class GeminiProvider:
                 "Raise `provider.max_output_tokens` in rlens.yaml.",
                 partial=content,
             )
-        if not content:
-            raise ProviderError(f"Gemini returned no text (finishReason: {reason or 'unknown'}).")
+        if not content.strip():
+            raise ProviderEmptyReply(
+                f"Gemini returned an empty reply (finishReason: {reason or 'unknown'}). There "
+                "is nothing to read and nothing was cached: run again, or try another model."
+            )
         return content

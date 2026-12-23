@@ -16,9 +16,11 @@ from __future__ import annotations
 
 import copy
 import difflib
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -28,7 +30,16 @@ CONFIG_FILENAME = "rlens.yaml"
 _THRESHOLD_KEYS = ("warn", "critical")
 
 #: M1 çekirdek sağlayıcıları + opsiyonel olanlar (bkz. Bölüm 3).
-KNOWN_PROVIDERS = ("groq", "ollama", "gemini", "nvidia", "anthropic")
+KNOWN_PROVIDERS = ("groq", "ollama", "gemini", "nvidia", "openai_compatible", "anthropic")
+
+#: `provider.api_key_env` bir ortam değişkeninin **adıdır**. Büyük harf şartı
+#: bilinçli: `gsk_...` gibi anahtarlar küçük harf taşır ve yanlışlıkla yazılmış
+#: bir anahtar böylece ad diye kabul edilmez. Uzunluk sınırı aynı amaçla.
+_ENV_NAME = re.compile(r"[A-Z_][A-Z0-9_]{0,63}")
+
+#: `provider` altında anahtarın kendisini taşıyabilecek adlar; değerleri asla
+#: mesaja yazılmaz.
+_SECRET_KEYS = ("api_key", "apikey", "key", "token", "secret", "password")
 CORE_PROVIDERS = ("groq", "ollama")
 
 
@@ -42,6 +53,9 @@ DEFAULTS: dict[str, Any] = {
         # Yoksa sağlayıcının kendi varsayılanı. Kesilen yanıt sessizce geçmez
         # (`ProviderTruncated`); Groq'ta varsayılan uzun patch'lere yetmedi.
         "max_output_tokens": None,
+        # Yalnızca `openai_compatible`: anahtarı taşıyan ortam değişkeninin ADI.
+        # Anahtarın kendisi config'e yazılmaz. Yoksa istek anahtarsız gider.
+        "api_key_env": None,
     },
     "scan": {
         # Varsayılan "her şey"dir, "src/" değil. Kullanıcı taranacak yolu zaten
@@ -122,11 +136,16 @@ class ProviderConfig:
     max_retries: int
     max_output_tokens: int | None = None
     """Yanıt başına çıktı sınırı; `None` sağlayıcının varsayılanı."""
+    api_key_env: str | None = None
+    """`openai_compatible` için anahtarın ortam değişkeni adı; `None` anahtarsız."""
 
     @property
     def is_local(self) -> bool:
         """Kod dışarı gönderiliyor mu? Gizlilik uyarısı bu bilgiye dayanır."""
-        return self.name == "ollama"
+        if self.name == "ollama":
+            return True
+        host = urlsplit(self.base_url or "").hostname
+        return self.name == "openai_compatible" and host in ("localhost", "127.0.0.1", "::1")
 
 
 @dataclass(frozen=True)
@@ -329,6 +348,20 @@ def find_config_file(start: Path) -> Path | None:
     return None
 
 
+def _yaml_problem(exc: yaml.YAMLError) -> str:
+    """YAML hatasının yeri ve nedeni, dosyadan alıntı yapmadan.
+
+    PyYAML hatalı satırı mesaja kopyalar; o satır yanlışlıkla yazılmış bir
+    anahtar ya da parolalı bir `base_url` olabilir.
+    """
+    mark = getattr(exc, "problem_mark", None)
+    if mark is None:
+        return str(exc)
+    parts = [getattr(exc, "context", None), getattr(exc, "problem", None)]
+    reason = ", ".join(part for part in parts if part) or "syntax error"
+    return f"line {mark.line + 1}, column {mark.column + 1}: {reason}"
+
+
 def load_config(path: Path | None = None, *, search_from: Path | None = None) -> Config:
     """Config'i yükler.
 
@@ -353,7 +386,9 @@ def load_config(path: Path | None = None, *, search_from: Path | None = None) ->
         try:
             parsed = yaml.safe_load(text)
         except yaml.YAMLError as exc:
-            raise ConfigError(f"Config is not valid YAML: {config_path}\n{exc}") from exc
+            raise ConfigError(
+                f"Config is not valid YAML: {config_path}\n{_yaml_problem(exc)}"
+            ) from exc
         if parsed is None:
             parsed = {}
         if not isinstance(parsed, dict):
@@ -468,6 +503,22 @@ def _reject_removed_keys(raw: dict[str, Any]) -> None:
         )
 
 
+def _reject_secrets(raw: dict[str, Any]) -> None:
+    """`provider` altında anahtar gibi duran bir alan varsa durur; değeri basmaz."""
+    provider = raw.get("provider")
+    if not isinstance(provider, dict):
+        return
+    found = sorted(key for key in provider if str(key).lower() in _SECRET_KEYS)
+    if found:
+        raise ConfigError(
+            f"rlens.yaml must not hold an API key (`provider.{found[0]}`). Remove it and "
+            "keep the key in an environment variable or a .env file; for "
+            "`openai_compatible`, put the variable's name in `provider.api_key_env`. "
+            "The value is not shown here. If it was a real key, consider it exposed and "
+            "replace it with the provider."
+        )
+
+
 def _reject_unknown_keys(raw: dict[str, Any]) -> None:
     """Yazım hatalarını sessizce yutmamak için bilinmeyen anahtarları reddeder.
 
@@ -475,6 +526,7 @@ def _reject_unknown_keys(raw: dict[str, Any]) -> None:
     yanlış ad varsa en yakın geçerli adı önerir (sertleştirme Blok 5).
     """
     _reject_removed_keys(raw)
+    _reject_secrets(raw)
     unknown_top = set(raw) - set(DEFAULTS)
     if unknown_top:
         raise ConfigError(
@@ -607,10 +659,26 @@ def _build(data: dict[str, Any], source: Path | None) -> Config:
         base_url is None or isinstance(base_url, str),
         "`provider.base_url` must be a string or empty",
     )
+    api_key_env = provider_raw["api_key_env"]
+    if api_key_env is not None:
+        # Değer mesaja yazılmaz: kullanıcı anahtarın kendisini yazmış olabilir.
+        _require(
+            isinstance(api_key_env, str) and _ENV_NAME.fullmatch(api_key_env) is not None,
+            "`provider.api_key_env` must be the name of an environment variable (capital "
+            "letters, digits and underscores, such as MY_LLM_KEY), not the key itself. The "
+            "value is not shown here. If you pasted your key, remove it from rlens.yaml "
+            "and replace the key with the provider.",
+        )
+        _require(
+            name == "openai_compatible",
+            f"`provider.api_key_env` is read only by `openai_compatible`; `{name}` reads "
+            "its key from its own fixed variable. Remove `api_key_env`.",
+        )
     provider = ProviderConfig(
         name=name,
         model=model,
         base_url=base_url,
+        api_key_env=api_key_env,
         timeout_seconds=_as_int(provider_raw["timeout_seconds"], "provider.timeout_seconds"),
         max_retries=_as_int(provider_raw["max_retries"], "provider.max_retries", minimum=0),
         max_output_tokens=(
