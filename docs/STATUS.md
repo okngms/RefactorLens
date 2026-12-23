@@ -70,15 +70,26 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
       `loop` zaten hedef bulunamadı diye 1 ile bitiyor; dokunulmadı.
     - `tests/test_report.py` satır sarmasından bağımsız: 7 çıktı testi dosyası,
       4 `--basetemp` uzunluğu ve COLUMNS 80/100/200 ile yeşil.
-    - Açık: ölçülen modül yokken `verify --fail-on-regression` 0 ile bitiyor
-      (silinen sınıf gerileme sayılmıyor), CI'da yanlış geçiş olabilir;
-      `diff` de iki boş taramada "No metric changed" deyip nedeni söylemiyor.
-      İkisi de karar bekliyor.
     - Dört kontrol yeşil: 2423 paket testi (10 atlandı; COLUMNS=100 ile de),
+      91 fikstür testi.
+  - **Ölçülemeyen projede kapılar (2026-12-23):**
+    - `verify --fail-on-regression`, `diff --fail-on regression` ve
+      `new-violation`: karşı tarafta modül varken şimdiki tarafta hiç modül
+      yoksa çıkış 1 ve tek satır neden (`cli._unmeasured_gate`). Bayrak yoksa
+      ya da karşı taraf da boşsa 0. En az bir modül ölçüldüyse davranış aynı.
+    - `diff` nedeni söylüyor; yol olarak geçici kopya değil kullanıcının yolu
+      ve revizyon yazılıyor. JSON alanları ve şema değişmedi. PR yorumuna
+      yolsuz tek satır eklendi. Action `diff`'in çıkış kodunu taşıdığı için o da
+      düzeldi (`tests/test_action.py`).
+    - Ratchet: `rlens baseline update` hiçbir şey ölçemezse dosyaya dokunmuyor
+      ve 1 ile bitiyor (eskiden kabul edilmiş bulguları siliyordu). `diff
+      --fail-on new-violation` iki taraf da boşken, kullanılan baseline
+      dosyasında bulgu varsa 1 ile bitiyor; dosya yoksa ya da boşsa 0.
+    - Dört kontrol yeşil: 2460 paket testi (10 atlandı; COLUMNS=100 ile de),
       91 fikstür testi.
   - B1 kararı CHANGELOG'da: anahtar yoksa önbellek dolu olsa da komut duruyor.
   - Yeni: `tests/test_provider_resilience.py` (122 test, yerel sahte HTTP
-    sunucusu; gerçek servise gidilmiyor), `tests/test_empty_scan.py` (28 test).
+    sunucusu; gerçek servise gidilmiyor), `tests/test_empty_scan.py` (64 test).
 - **Faz B1 bitti (2026-12-22): hata mesajları ve yönlendirme.** README ve
   sürüm commit'i kullanıcı kararıyla bu parçada yok.
   - rich biçimlendirmesi: `pr[a]oj` klasörü `proj` görünüyordu. `_fail` mesajı

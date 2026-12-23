@@ -39,6 +39,13 @@ def pr_comment(result: DiffResult) -> str:
     if not result.delta.comparable:
         lines += [f"> Not comparable: {result.delta.incompatibility}", ""]
 
+    if not result.head_modules:
+        lines += [
+            f"> Nothing was measured at `{result.head}`: no Python file was found, selected "
+            "by `scan.include` or parsed. The command's log says which.",
+            "",
+        ]
+
     entities = sorted(
         (e for e in result.delta.entities if e.summarise() in _ORDER),
         key=lambda e: (_ORDER[e.summarise()], e.qualified_name),

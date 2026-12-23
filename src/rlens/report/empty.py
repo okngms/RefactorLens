@@ -19,20 +19,24 @@ from rlens.config import Config
 MAX_SKIPPED_SHOWN = 5
 
 
-def empty_scan_message(root, config: Config) -> str:
+def empty_scan_message(root, config: Config, *, shown: str | None = None) -> str:
     """0 dosyalı taramada nedeni söyler: dizinde `.py` yok mu, desenler mi eşleşmedi?
 
     Desenler taranan dizine görelidir; proje kökü için yazılmış bir config alt
     dizin taranınca hiçbir şey eşleştirmez (bu depoda `rlens scan src/rlens`).
+
+    `shown`: `root` yerine yazılacak ad. `diff` geçici bir kopyayı tarar;
+    kullanıcı kendi yolunu görmelidir.
     """
     root = Path(root)
+    shown = shown or str(root)
     if not discover_files(root):
-        return f"No Python files found under {root}."
+        return f"No Python files found under {shown}."
     source = f"from {config.source_path}" if config.source_path else "built-in defaults"
     include = ", ".join(config.scan.include) or "."
     exclude = ", ".join(config.scan.exclude) or "nothing"
     return (
-        f"No Python files found: {root} has .py files, but none is selected by "
+        f"No Python files found: {shown} has .py files, but none is selected by "
         f"scan.include ({include}) once scan.exclude ({exclude}) is applied; settings "
         f"{source}. The patterns are relative to the scanned directory, so a config written for "
         "a project root matches nothing when you scan a subdirectory: scan the root, "
@@ -53,7 +57,12 @@ def render_skipped(skipped: list[dict], console: Console) -> None:
 
 
 def render_empty_scan(root, skipped: list[dict], config: Config, console: Console) -> None:
-    """Hiç modül ölçülmediğinde nedenini basar.
+    """Hiç modül ölçülmediğinde nedenini basar."""
+    render_unmeasured("" if skipped else empty_scan_message(root, config), skipped, console)
+
+
+def render_unmeasured(message: str, skipped: list[dict], console: Console) -> None:
+    """Nedeni basar; `message` yalnızca hiç dosya bulunmadıysa kullanılır.
 
     Dosya bulunup ayrıştırılamadıysa sorun config'te değil kodda olabilir; bu
     iki durumu ayırmak kullanıcıyı doğru yere yönlendirir.
@@ -62,4 +71,4 @@ def render_empty_scan(root, skipped: list[dict], config: Config, console: Consol
         console.print("[yellow]None of the files found could be parsed.[/]")
         render_skipped(skipped, console)
     else:
-        console.print(f"[yellow]{escape(empty_scan_message(root, config))}[/]")
+        console.print(f"[yellow]{escape(message)}[/]")

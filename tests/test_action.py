@@ -93,3 +93,11 @@ class TestDiffScript:
     def test_fail_on_none_passes(self, repo, tmp_path):
         values, _ = self.run(repo, tmp_path, "none")
         assert values["exit-code"] == "0"
+
+    def test_a_project_that_can_no_longer_be_measured_fails(self, repo, tmp_path):
+        (repo / "app" / "shop.py").unlink()
+        (repo / "app" / "__init__.py").unlink()
+        git(repo, "commit", "-qam", "nothing left to measure")
+        values, comment = self.run(repo, tmp_path, "new-violation")
+        assert values["exit-code"] == "1"
+        assert "> Nothing was measured at `HEAD`" in comment

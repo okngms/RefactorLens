@@ -128,7 +128,7 @@ src/rlens/
 │
 └── report/                 Everything the user sees or reads later
     ├── terminal.py         scan tables
-    ├── empty.py            Why a scan measured nothing, shared by scan, advise, explain, arch, verify
+    ├── empty.py            Why a scan measured nothing, shared by scan, advise, explain, arch, verify, diff
     ├── architecture.py     arch output, terminal and markdown
     ├── advice.py           advise output, terminal and markdown
     ├── verify.py           verify output, terminal and markdown
@@ -219,7 +219,7 @@ tests/
 ├── test_prompts.py         Prompt construction
 ├── test_providers.py       Adapters, retry, .env (fake HTTP)
 ├── test_provider_resilience.py  openai_compatible, error messages, partial advise, cache (local HTTP server)
-├── test_empty_scan.py      Commands on a project where nothing is measured
+├── test_empty_scan.py      Commands and CI gates on a project where nothing is measured
 ├── test_advisor.py         Response parsing and schema validation
 ├── test_advice_report.py   advise output
 ├── test_diff.py            Metric deltas

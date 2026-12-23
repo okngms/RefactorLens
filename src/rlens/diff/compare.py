@@ -18,6 +18,7 @@ from rlens.apply.worktree import repository_root
 from rlens.config import Config
 from rlens.diff.baseline import findings, load_baseline
 from rlens.diff.git_refs import changed_python_files, checkout, resolve
+from rlens.report.empty import empty_scan_message
 from rlens.verify import goodhart as goodhart_module
 from rlens.verify.diff import REGRESSED, ProjectDelta, diff_reports
 
@@ -44,6 +45,18 @@ class DiffResult:
 
     accepted_from: str = "base"
     """`baseline` ya da `base`: yeni bulgular neye göre yeni."""
+
+    baseline_findings: int = 0
+    """Baseline dosyasının kabul ettiği bulgu sayısı; dosya yoksa 0."""
+
+    base_modules: int = 0
+    head_modules: int = 0
+    empty_message: str = ""
+    """`head`'de hiç dosya bulunmadıysa nedeni. Tarama kopyası silindiği için
+    burada saklanır. `accepted_from`'dan sonraki alanlar JSON raporuna girmez."""
+
+    skipped_files: list[dict] = field(default_factory=list)
+    """`head`'de ayrıştırılamayan dosyalar."""
 
     @property
     def regressed(self) -> bool:
@@ -104,6 +117,10 @@ def run_diff(
     with checkout(root, base) as old_tree, checkout(root, head) as new_tree:
         before = scan_project(old_tree / prefix, config).to_dict()
         after = scan_project(new_tree / prefix, config).to_dict()
+        empty_message = ""
+        if not after["modules"] and not after["skipped_files"]:
+            shown = f"{Path(path).resolve()} at {head}"
+            empty_message = empty_scan_message(new_tree / prefix, config, shown=shown)
         refactorings = detect(_sources(old_tree, changed), _sources(new_tree, changed))
 
     delta = diff_reports(before, after)
@@ -124,4 +141,9 @@ def run_diff(
         moved_findings=moved_findings(fixed, delta),
         deferred_findings=sorted(deferred),
         accepted_from="baseline" if baseline else "base",
+        baseline_findings=len(accepted) if baseline else 0,
+        base_modules=len(before["modules"]),
+        head_modules=len(after["modules"]),
+        empty_message=empty_message,
+        skipped_files=after["skipped_files"],
     )

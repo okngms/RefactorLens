@@ -79,7 +79,7 @@ from rlens.providers.base import (
 from rlens.report.advice import render_advice
 from rlens.report.apply import chartests_line, render_apply
 from rlens.report.architecture import render_architecture
-from rlens.report.empty import render_empty_scan
+from rlens.report.empty import render_empty_scan, render_unmeasured
 from rlens.report.explain import render_explanation, render_template
 from rlens.report.files import (
     ReportError,
@@ -237,6 +237,18 @@ def _warn_uncached(command):
             _open_caches.clear()
 
     return wrapper
+
+
+def _unmeasured_gate(option: str, evidence: str, console: Console) -> None:
+    """Kapı, karşılaştırılacak ölçüm kalmadığı için kırıldı: nedeni tek satır.
+
+    `evidence`: projenin bir zamanlar ölçülebildiğini gösteren şey.
+    """
+    console.print(f"[red]Failing: {option}: nothing was measured now, but {escape(evidence)}.[/]")
+
+
+def _count(number: int, noun: str) -> str:
+    return f"{number} {noun}{'' if number == 1 else 's'}"
 
 
 def _config_note(cfg: Config, path: Path, output_format: str) -> None:
@@ -980,7 +992,16 @@ def verify(
     treat_suspicious = cfg.verify is not None and cfg.verify.treat_suspicious_as_regression
     blocking = regressed or (treat_suspicious and suspicions.any_suspicious)
 
-    if fail_on_regression and delta.comparable and blocking:
+    # Ölçülemeyen proje kapıdan geçmez: hiçbir sınıfın kalmaması gerileme
+    # sayılmaz, ama iyi olduğunu da göstermez. Taban da boşsa kaybolan bir şey yok.
+    unmeasured = bool(baseline.get("modules")) and not measured.modules
+    if fail_on_regression and delta.comparable and unmeasured:
+        _unmeasured_gate(
+            "--fail-on-regression",
+            f"the baseline has {_count(len(baseline['modules']), 'module')}",
+            _status(output_format),
+        )
+    if fail_on_regression and delta.comparable and (blocking or unmeasured):
         raise typer.Exit(code=1)
 
 
@@ -1346,6 +1367,8 @@ def diff_command(
     except ApplyError as exc:
         raise _fail(str(exc)) from exc
 
+    if not result.head_modules:
+        render_unmeasured(result.empty_message, result.skipped_files, _status(output_format))
     if output_format == "json":
         _emit(json.dumps(result.to_dict(), indent=2, ensure_ascii=False))
     elif output_format == "pr-comment":
@@ -1377,6 +1400,17 @@ def diff_command(
         fail_on == "regression"
         and (result.regressed or (treat_suspicious and result.goodhart.any_suspicious))
     ) or (fail_on == "new-violation" and bool(result.new_findings))
+    evidence = ""
+    if result.base_modules:
+        evidence = f"{base} has {_count(result.base_modules, 'module')}"
+    elif fail_on == "new-violation" and result.baseline_findings:
+        # Bozuk durum bir kez birleşince base de boş olur; kabul edilmiş
+        # bulgular projenin ölçülebildiğini hâlâ gösterir.
+        evidence = f"{baseline} accepts {_count(result.baseline_findings, 'finding')}"
+    unmeasured = fail_on != "none" and evidence and not result.head_modules
+    if unmeasured and result.delta.comparable:
+        _unmeasured_gate(f"--fail-on {fail_on}", evidence, _status(output_format))
+        raise typer.Exit(code=1)
     if failed and result.delta.comparable:
         _status(output_format).print(f"[red]Failing: --fail-on {fail_on}.[/]")
         raise typer.Exit(code=1)
@@ -1402,7 +1436,19 @@ def baseline_update(
         cfg = load_config(config, search_from=path)
     except ConfigError as exc:
         raise _fail(str(exc)) from exc
-    accepted = findings(scan_project(path, cfg).to_dict(), cfg)
+    measured = scan_project(path, cfg)
+    if not measured.modules:
+        # Boş liste yazmak kabul edilmiş bulguları siler; tarama düzelince hepsi
+        # yeni sayılırdı.
+        render_empty_scan(measured.root, measured.skipped_files, cfg, err_console)
+        target = Path(path) / BASELINE_FILE
+        state = "was not changed" if target.is_file() else "was not written"
+        raise _fail(
+            f"Nothing was measured, so {target} {state}. Fix the cause above and run "
+            "`rlens baseline update` again. If the project has no Python code any more, "
+            "it needs no baseline file."
+        )
+    accepted = findings(measured.to_dict(), cfg)
     written = write_baseline(path, accepted)
     console.print(
         f"{len(accepted)} finding(s) accepted in {escape(str(written))}. Commit it with your code."

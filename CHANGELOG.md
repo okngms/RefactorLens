@@ -134,6 +134,13 @@ benchmark results are published.
 - `advise`, `explain`, `arch` and `verify` say why nothing was measured (no
   Python files, no pattern matched, or no file could be parsed), like `scan`.
   `advise` used to say "Nothing over threshold". Exit codes are unchanged.
+- `verify --fail-on-regression` and `diff --fail-on regression` or
+  `new-violation` exit 1 when nothing could be measured now but the other side
+  has modules; they used to pass. `new-violation` also fails when both sides
+  are empty but the baseline file accepts findings. `diff` says why nothing was
+  measured. `rlens baseline update` exits 1 in that case and leaves the
+  baseline file alone; it used to replace the accepted findings with an empty
+  list.
 - When a reply cannot be parsed as JSON, `advise` and `explain` say to run
   again or try another model.
 - One warning at the end of a run (on stderr) when replies could not be
