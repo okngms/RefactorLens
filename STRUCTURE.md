@@ -245,6 +245,8 @@ tests/
 ├── test_explain_cli.py     rlens explain end to end
 ├── test_explain_template.py  explain --no-llm: sentence templates, isolation from prompts
 ├── test_experiments_v2.py  Logic of the phase-5a experiment scripts
+├── conftest.py             Turns off CI's forced colour before typer is imported
+├── test_ci_environment.py  Help tests pass in a process where the environment forces colour
 ├── test_packaging.py       Published-package contract: links, version, entry point
 ├── test_apply_worktree.py  apply invariants on real git repos: the user's branch never changes
 ├── test_apply_patch.py     Exact-match applier: numberless hunks, CRLF, ambiguity, atomicity

@@ -14,6 +14,20 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **CI kırmızıydı, testler ortamdan bağımsız yapıldı (2026-12-23).** GitHub'da
+  "Package tests" adımı 3d49d89'dan (2026-10-03) beri her push'ta düşüyordu.
+  - **Neden:** typer, `GITHUB_ACTIONS`, `FORCE_COLOR` ya da `PY_COLORS`
+    tanımlıysa `--help` çıktısını renkli yazıyor; renk kodları düz metin
+    aramasını bozuyor. Düşen testler `test_action.py` (3d49d89) ve
+    `test_explain_cli.py` (143023f) içindeydi. Ürün hatası değil.
+  - **Düzeltme:** `tests/conftest.py` bu değişkenleri typer içe aktarılmadan
+    kaldırıyor; `tests/test_ci_environment.py` ilgili testleri renk zorlanan ayrı bir
+    süreçte koşuyor.
+  - CI taklidi: sığ temiz klon, yeni venv (`.[dev]`), boş git ayarı, anahtarsız,
+    `GITHUB_ACTIONS`, `CI`, `FORCE_COLOR`, `COLUMNS=100`: 2497 geçti, 32
+    atlandı. Normal ortamda 2519 geçti, 10 atlandı; fikstür 91.
+  - **Linux'ta ve Python 3.11-3.13'te denenmedi; CI günlüğü okunamadı.
+    `v3.0.0` etiketinden önce CI'ın yeşil olduğu görülmeli.**
 - **3.0.0 sürüm commit'i hazırlandı (2026-12-23), etiket atılmadı.**
   - Sürüm numarası, "Production/Stable" sınıflandırması, CHANGELOG ("Upgrading
     from 2.3.0" ile), README'de iki cümle, `action/` belgeleri, `docs/06` notu.
