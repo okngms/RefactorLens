@@ -112,6 +112,8 @@ anlaşılır bir hatayla reddediyor.
   Etiketi ve yayını kullanıcı yapar.
 - README kullanıcıya göre yeniden yazılır: ne işe yarar, kurulum, ilk tarama,
   çıktının nasıl okunacağı; araştırma ayrıntıları ayrı belgeye taşınır.
+  **Bitti (2026-12-23):** `docs/metrics.md`, `docs/commands.md`,
+  `docs/research.md`; `tests/test_docs.py` koddan ayrışmayı yakalıyor.
 - `rlens scan .` çıktısının sonunda "sıradaki adım" yönlendirmesi.
   **Bitti (B1, 2026-12-22):** yalnızca etkileşimli terminalde; boru ve
   `--format json` görmez.

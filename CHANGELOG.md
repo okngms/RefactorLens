@@ -97,6 +97,13 @@ benchmark results are published.
 
 ### Changed
 
+- The README is rewritten for first-time users. Metric definitions, detailed
+  command usage and the research background moved to `docs/metrics.md`,
+  `docs/commands.md` and `docs/research.md`.
+- `explain` no longer sends the project's directory path to the model; the
+  explain report still records it in `root`. Cached replies to the old prompt
+  are not reused.
+- `explain --help` says the command is experimental without `--no-llm`.
 - `scan` ends with a short next step on an interactive terminal: `explain
   --no-llm` and `advise` when there are findings, `verify` once a report is
   written. Piped output and `--format json` never show it.
@@ -219,6 +226,9 @@ benchmark results are published.
 
 ### Fixed
 
+- `provider.name: anthropic` passed the config check although there is no such
+  adapter; it is now refused with the list of valid names. `env.example` no
+  longer asks for `ANTHROPIC_API_KEY`.
 - Paths and other text containing square brackets were printed wrong: a
   project in `pr[a]oj` showed as `proj`, because rich read `[a]` as markup.
   Error messages, report paths, skipped-file reasons, notes and model-written

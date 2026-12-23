@@ -511,7 +511,7 @@ def dcc(
     **İsim çözümü en-iyi-çaba.** Python dinamik tipli olduğu için ad eşleşmesine
     dayanılır: gövdede geçen bir ad, projede tanımlı bir sınıf adıyla aynıysa
     referans sayılır. Bunun bilinen bedeli, bir sınıfla aynı adı taşıyan
-    değişkenin yanlış sayılmasıdır. Bu sınırlılık README'de belgelenir.
+    değişkenin yanlış sayılmasıdır. Bu sınırlılık `docs/metrics.md`'de belgelenir.
 
     İki ek kaynak ad eşleşmesinin göremediği referansları kapatır: string
     annotation'lar ve modülün import takma adları (`aliases`, bkz.

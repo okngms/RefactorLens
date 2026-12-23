@@ -122,7 +122,8 @@ class TestReport:
 
         console = Console(width=200, no_color=True, record=True)
         assert render_report(report, config, console) == 0
-        text = console.export_text()
+        # Başlıktaki yol çıkarılır: pytest'in klasörü `pytest-316` olabilir.
+        text = " ".join(console.export_text().split()).replace(str(root), "")
         assert "31" not in text and "nested" not in text
         assert findings(report.to_dict(), config) == set()
 

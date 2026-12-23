@@ -335,8 +335,8 @@ class TestGoldenCleanClasses:
     kohezyonsuz gösterir.** Sınıf kötü tasarlanmış değildir.
 
     Fikstürü metriği memnun edecek şekilde değiştirmiyoruz; bu tam olarak
-    aracın uyardığı Goodhart tuzağı olurdu. Sınırlılık README'nin
-    "Metric Definitions & Adaptations" bölümünde belgelenir.
+    aracın uyardığı Goodhart tuzağı olurdu. Sınırlılık
+    `docs/metrics.md`'nin "LCOM4 and data classes" bölümünde belgelidir.
     """
 
     @pytest.mark.parametrize(

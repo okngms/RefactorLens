@@ -16,7 +16,9 @@ fixture's own 91 behaviour tests.
 ```
 refactorlens/
 ├── pyproject.toml          Packaging, dependencies, ruff and pytest config
-├── README.md               The public documentation (this is what PyPI shows)
+├── README.md               The first page for a new user (this is what PyPI shows)
+├── docs/                   User docs in English: metrics.md, commands.md, research.md;
+│                           the rest are planning documents, mostly in Turkish
 ├── STRUCTURE.md            You are here
 ├── AGENTS.md               Why the code is shaped this way; locked decisions
 ├── CLAUDE.md               Claude Code entry point: imports AGENTS.md, adds the session workflow
@@ -179,7 +181,7 @@ This is not a demo. It is a measuring instrument, and it does four jobs:
 1. **Gold values for the metric tests.** Every number in `SMELLS.md` was computed
    by hand first, then asserted in `tests/test_class_metrics.py` and
    `tests/test_func_metrics.py`.
-2. **The README demo.**
+2. **The sample output in the README** (`tests/test_docs.py` keeps it current).
 3. **The subject of the phase 5 experiment.**
 4. **The ground on which "did the refactoring break the code" is decided.**
 
@@ -219,6 +221,8 @@ tests/
 ├── test_prompts.py         Prompt construction
 ├── test_providers.py       Adapters, retry, .env (fake HTTP)
 ├── test_provider_resilience.py  openai_compatible, error messages, partial advise, cache (local HTTP server)
+├── test_prompt_privacy.py  no request carries the project's path (all model commands, local server)
+├── test_docs.py            README and user docs against the CLI, the config loader and link targets
 ├── test_empty_scan.py      Commands and CI gates on a project where nothing is measured
 ├── test_advisor.py         Response parsing and schema validation
 ├── test_advice_report.py   advise output
@@ -498,3 +502,18 @@ be inspected without installing anything.
   about thirty lines to implement; Gemini and NVIDIA are optional adapters.
 
 See [FUTURE.md](FUTURE.md) for the parking lot.
+
+---
+
+## Development setup
+
+```bash
+git clone https://github.com/okngms/RefactorLens
+cd RefactorLens
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+
+pytest tests                        # the package's own tests
+pytest examples/messy_project/tests # the fixture's behaviour tests
+ruff check . && ruff format --check .
+```

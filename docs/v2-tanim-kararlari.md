@@ -125,7 +125,7 @@ koşulunu geçen 107 sınıfın 34'ü yalnızca bu yüzden kokudan kaçıyor
 - **LCOM4'ü değiştirmek yanlış yer.** LCOM4 literatürdeki tanımıyla doğru
   ölçüyor; sorun ölçü değil, onun `god_class` için kapı olarak kullanılması.
 
-**Bu arada.** Yanlış negatif README'de sınırlılık olarak yazılı. Blok 1b'nin
+**Bu arada.** Yanlış negatif `docs/metrics.md`'de sınırlılık olarak yazılı. Blok 1b'nin
 dağılım tablosu "boyut koşulunu geçen ama LCOM4'te elenen" sınıf sayısını ayrı
 satır olarak raporlar. v2.2'deki "modül düzeyi kohezyon" çalışmasına sınıf içi
 yoğunluk ölçüsü de aday olarak eklenir.
@@ -1226,7 +1226,7 @@ Yol haritasının sınırlarıyla (≥ 20 fonksiyon ve toplam ≥ 50):
 
 **Maliyet.**
 - `total_complexity` fonksiyonların CC'lerinin toplamı **değildir**; okuyan
-  toplayınca farklı sayı bulur. README'de yazılı.
+  toplayınca farklı sayı bulur. `docs/metrics.md`'de yazılı.
 - Eşik olmadığı için büyük modül kendiliğinden öne çıkmaz. Eşik ancak A7'nin
   hata geçmişi ölçümü boyutun ayırt ediciliğini gösterirse tartılır.
 

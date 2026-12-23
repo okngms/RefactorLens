@@ -139,7 +139,7 @@ seviyesine koyuyor. Korpusun p90'ı 3, p95'i 4.65. `critical` (4) %7.5 ile
 diğer uyarı eşiklerinin yerine denk geliyor.
 
 Kütüphanelerde oran %43 (sqlalchemy %62, pandas %60). Bu sınıfların neden
-bölünmüş göründüğü tek tek incelenmedi; `README` "LCOM4 and data classes"
+bölünmüş göründüğü tek tek incelenmedi; `docs/metrics.md` "LCOM4 and data classes"
 sınırlılığı (attribute paylaşmayan erişimciler) olası açıklamalardan biri.
 
 ### 3. DCC: ağırlıklandırma burada fark ediyor, tür de

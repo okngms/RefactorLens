@@ -13,6 +13,39 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **README işinden çıkan üç küçük düzeltme (2026-12-23), ayrı commit.**
+  - Modelli `explain` projenin yolunu göndermiyor: `root:` satırı istemden
+    kalktı, rapordaki `root` alanı duruyor. Eski `explain` önbelleği bir kez
+    geçersiz kalır. `tests/test_prompt_privacy.py` beş model komutunun yerel
+    sahte sunucuya giden isteklerini (onarım ve `loop` geri beslemesi dahil)
+    yol için tarar; `advise`, `apply`, `chartests` ve `loop` zaten temizdi.
+  - `provider.name: anthropic` config'te reddediliyor; `KNOWN_PROVIDERS` ile
+    adaptör listesinin aynılığı testli. `env.example`'dan anahtar satırı çıktı.
+  - `explain --help` komutun `--no-llm` olmadan deneysel olduğunu söylüyor.
+  - Dört kontrol yeşil: 2510 paket testi (10 atlandı; COLUMNS=100 ile de), 91
+    fikstür testi.
+- **Faz B: README yeniden yazıldı (2026-12-23).** Okuyucu aracı ilk kez gören
+  Python geliştiricisi; 880 satırdan 332 satıra indi.
+  - Ayrıntı üç İngilizce belgeye taşındı: `docs/metrics.md` (tanımlar,
+    eşikler, kokular, sınırlılıklar), `docs/commands.md` (komutlar, bütün
+    seçenekler, tam `rlens.yaml`), `docs/research.md` (deneyler, LensBench,
+    korpus, dogfooding). Çıkanlar: yol haritası tablosu, sürüm anlatımı,
+    "(unreleased)" etiketleri. Geliştirme kurulumu STRUCTURE.md'de.
+  - Metin 3.0.0 yayımlanmış gibi yazıldı; Action örneği `@v3.0.0` diyor.
+    `__version__` 2.3.0 kaldı. `action/README.md` hâlâ "Not released yet" ve
+    `<release-tag>` diyor: sürüm commit'inde düzelmeli.
+  - Eskimiş ifadeler koda göre düzeltildi: `selector` bulgusu kapandığı için
+    öz tarama 10 `LV-SKIP` + 2 `LV-DIR` (toplam 12).
+  - `tests/test_docs.py`: komut tablosu ve seçenekler CLI ile birebir, YAML
+    örnekleri yükleyiciden geçiyor, tam config varsayılanlara eşit, örnek
+    çıktı bugünkü çıktı, bağlantılar ve çapalar var olan hedeflere gidiyor.
+  - Yazarken bulunan beş tutarsızlığın üçü düzeltildi (aşağıdaki madde).
+    İkisi belgelendi ve öyle kalıyor: `arch.conventions` ile
+    `arch.min_confidence` kabul ediliyor, etkisi yok; `apply` testler bozulsa
+    da (`broken`) 0 ile bitiyor.
+  - Dört kontrol yeşil: 2495 paket testi (10 atlandı; COLUMNS=100 ile de), 91
+    fikstür testi. `tests/test_nested_complexity.py`'de yola bağlı bir test
+    (`pytest-316` klasöründeki "31") düzeltildi.
 - **Faz B2 bitti (2026-12-22): yapay zekâ katmanı.** Önce ayrı bir test
   düzeltmesi, sonra B2.
   - **Test düzeltmesi:** `tests/test_cli_guidance.py` satır sarmasına bağlıydı
@@ -1293,9 +1326,8 @@ bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
 **Faz A bitti (2026-12-22). Faz B1 ve B2 bitti (2026-12-22).** **Sıradaki iş:
-Faz B'nin kalanı, kullanıcı kararıyla:** README'nin kullanıcıya göre yeniden
-yazılması (yeni `openai_compatible` ve hata davranışları dahil) ve 3.0.0 sürüm
-commit'i (etiketi ve yayını kullanıcı yapar). Scan şeması 4 yayımlanmadı.
+Faz B'nin kalanı, kullanıcı kararıyla:** 3.0.0 sürüm commit'i, `action/README.md`
+ile birlikte (etiketi ve yayını kullanıcı yapar). README bitti (2026-12-23). Scan şeması 4 yayımlanmadı.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak
@@ -1393,7 +1425,7 @@ docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 - **`god_class` durumsuz sınıflarda yanlış pozitif veriyor** (K9). Taslak
   arayüzler K10 ile çıkarıldı (3 sınıf); `@staticmethod` resolver'lı graphene
   tipleri (5) ve yalnızca ortak yardımcıya devreden katalog sınıfları hâlâ
-  koku alıyor. README'de yazılı. A7 de kapıyı desteklemedi (belirsiz); kapı
+  koku alıyor. `docs/metrics.md`'de yazılı. A7 de kapıyı desteklemedi (belirsiz); kapı
   değişmedi, metinler yumuşatıldı (A8). Yeniden tanım Faz C'den sonra.
 - **K10'un 0.5 sınırı bir tanım seçimi**, kalibre edilmiş eşik değil. Kısmen
   soyut bir sınıfın gerçek metotları god class oluşturuyorsa kaçırılır;
@@ -1456,14 +1488,14 @@ docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
   Referans setinin tag'leri 3.8/3.9 destekliyor, iki deyim de sette yok.
   Blok 1b korpusu en az bir 3.10+ proje içermeli.
 - **Betik tarzı ve modül düzeyi kod ölçülmüyor.** nanoGPT'nin mantığının %56'sı,
-  httpie'nin %18'i hiçbir metriğe görünmüyor (corpus.md Bulgu 2). README'de
-  yazılı. Kapsam genişletmesi (modül düzeyi kod için bir birim) v2.2'nin
+  httpie'nin %18'i hiçbir metriğe görünmüyor (corpus.md Bulgu 2).
+  `docs/metrics.md`'de yazılı. Kapsam genişletmesi (modül düzeyi kod için bir birim) v2.2'nin
   "modül düzeyi kohezyon" ölçüsüyle birlikte düşünülmeli.
 - **`god_class` LCOM4 kapısı büyük sınıfların üçte birini kaçırıyor** (K4:
   v2.2'ye kadar bilinçli olarak açık; K9: iki yoğunluk adayı reddedildi). Ortak
   yardımcı metodu olan sınıflarda çağrı kenarları LCOM4'ü 1-2'ye indiriyor;
   boyut koşulunu geçen 107 sınıfın 34'ü yalnızca bu yüzden elenir. Tanım
-  kararı; sıradaki işte 2. madde. README'de sınırlılık olarak yazılı.
+  kararı; sıradaki işte 2. madde. `docs/metrics.md`'de sınırlılık olarak yazılı.
 - ~~**DCC: sınıfın kendi iç içe sınıfı referans sayılıyor**~~ Şema 3 K3 ile düzeltildi. (elle sayımda 2/154
   yanlış pozitif). `docs/04 §2.2` "farklı proje-içi sınıf" diyor; kendi iç
   içe sınıfının "farklı" olup olmadığı tanımda belirsiz. `node.name` gibi

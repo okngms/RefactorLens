@@ -45,8 +45,8 @@ Bu, LCOM4'ün literatürde bilinen zayıflığıdır: **veri taşıyıcı sını
 kohezyonsuz gösterir.** Sınıf kötü tasarlanmış değildir.
 
 Fikstürü metriği memnun edecek şekilde değiştirmiyoruz — bu tam olarak aracın
-uyardığı Goodhart tuzağı olurdu. Sınırlılık README'nin "Metric Definitions &
-Adaptations" bölümünde belgelenecektir.
+uyardığı Goodhart tuzağı olurdu. Sınırlılık `docs/metrics.md`'nin "LCOM4 and
+data classes" bölümünde belgelidir.
 
 Temiz ile kirli arasındaki asıl ayrım LCOM4'te değil **WMC ve DCC'de** görünür:
 `Customer` 6 / 0, `OrderManager` 49 / 8.

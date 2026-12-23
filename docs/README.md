@@ -1,6 +1,15 @@
 # docs/
 
-Planning documents and corrections that are not part of the package.
+## For users (English)
+
+| File | Contents |
+|---|---|
+| [metrics.md](metrics.md) | Metric definitions, thresholds, smells, known limitations |
+| [commands.md](commands.md) | Every command and option, exit codes, the full `rlens.yaml` |
+| [research.md](research.md) | The research question, the experiments, how the metrics were checked |
+
+Everything else here is planning documents and corrections, mostly in Turkish,
+that are not part of the package.
 
 ## Corrections to the v2-v4 planning set
 

@@ -270,7 +270,7 @@ adapted, may differ.
 
 **The metrics are adapted to Python.** CAM needs annotations and often reports
 nothing; DCC resolves names rather than types; LCOM4 flags well-written data
-classes as uncohesive. These adaptations are documented in the README, and they
+classes as uncohesive. These adaptations are documented in `docs/metrics.md`, and they
 shape what "correct prediction" means here.
 
 **Metric improvement is not design improvement.** The tool measures the former.

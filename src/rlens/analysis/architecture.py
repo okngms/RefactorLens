@@ -65,7 +65,7 @@ LV_LEAK = "LV-LEAK"
 #: Kodlar kısa ve grep'lenebilir olduğu için kalır, ama rapor okuyucusunun
 #: bulguyu literatürle eşleştirebilmesi gerekir. Arcan'ın `cyclic dependency`
 #: kokusu `LV-CYCLE` ile, `unstable dependency` ise `LV-DIR` ile örtüşür;
-#: ilişki README'de belgelenir.
+#: ilişki `docs/commands.md`'de belgelenir.
 ALIASES = {
     LV_DIR: "back-call",
     LV_SKIP: "skip-call",
