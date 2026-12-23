@@ -180,9 +180,11 @@ class TestViolations:
 
 
 def render_to_text(report, config) -> str:
+    """Satır sarması düzlenir: başlık satırı proje yoluyla başlar ve yol uzunsa
+    "1 class," ortasından kırılır."""
     console = Console(width=120, no_color=True, record=True)
     render_report(report, config, console)
-    return console.export_text()
+    return " ".join(console.export_text().split())
 
 
 @pytest.fixture(scope="module")

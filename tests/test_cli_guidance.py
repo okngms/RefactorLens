@@ -31,9 +31,19 @@ def settings(name: str, model: str | None) -> ProviderConfig:
     return ProviderConfig(name=name, model=model, base_url=None, timeout_seconds=1, max_retries=0)
 
 
-def flat(text: str) -> str:
-    """rich'in satır kırmalarını kaldırır; yollar satır sonunda bölünebilir."""
-    return re.sub(r"\s*\n\s*", "", text)
+#: Boşluk, satır sonu ve rich/typer kutu kenarları. Satır genişliği (COLUMNS)
+#: ve tmp yolunun uzunluğu kırılma yerini değiştirir; kutulu hata mesajında
+#: kırılan satırın arasına `│` girer.
+_LAYOUT = re.compile(r"[\s\u2500-\u257f]+")
+
+
+def squash(text: str) -> str:
+    return _LAYOUT.sub("", text)
+
+
+def contains(output: str, needle: str) -> bool:
+    """Satır sarmasından bağımsız karşılaştırma: iki taraf da sıkıştırılır."""
+    return squash(needle) in squash(output)
 
 
 @pytest.fixture
@@ -48,19 +58,18 @@ class TestMarkupInPaths:
     def test_error_keeps_the_brackets(self, bracketed):
         result = runner.invoke(app, ["verify", str(bracketed)])
         assert result.exit_code == 1
-        assert "pr[a]oj" in flat(result.output)
+        assert contains(result.output, "pr[a]oj")
 
     def test_scan_header_keeps_the_brackets(self, bracketed):
         (bracketed / "m.py").write_text(CLASS, encoding="utf-8")
         result = runner.invoke(app, ["scan", str(bracketed)])
         assert result.exit_code == 0
-        text = flat(result.output)
-        assert f"{bracketed}—" in text.replace(" ", "")
-        assert "Report:" in text and "pr[a]oj" in text.split("Report:")[1]
+        assert contains(result.output, f"{bracketed} — 1 module")
+        assert "pr[a]oj" in squash(result.output).split("Report:")[1]
 
     def test_empty_scan_keeps_the_brackets(self, bracketed):
         result = runner.invoke(app, ["scan", str(bracketed), "--no-report"])
-        assert "pr[a]oj" in flat(result.output)
+        assert contains(result.output, "pr[a]oj")
 
     def test_fail_escapes_markup(self, capsys):
         console = Console(file=io.StringIO(), width=200)
@@ -78,8 +87,8 @@ class TestConfigNotFound:
         (tmp_path / "m.py").write_text(CLASS, encoding="utf-8")
         result = runner.invoke(app, ["scan", str(tmp_path), "--no-report"])
         assert result.exit_code == 0
-        assert "No rlens.yaml found" in flat(result.output)
-        assert "built-in defaults" in flat(result.output)
+        assert contains(result.output, "No rlens.yaml found")
+        assert contains(result.output, "built-in defaults")
 
     def test_no_note_when_a_config_exists(self, tmp_path):
         (tmp_path / "rlens.yaml").write_text("scan:\n  include: ['.']\n", encoding="utf-8")
@@ -96,7 +105,7 @@ class TestConfigNotFound:
     def test_explicit_missing_config_is_an_error(self, tmp_path):
         result = runner.invoke(app, ["scan", str(tmp_path), "--config", str(tmp_path / "x.yaml")])
         assert result.exit_code != 0
-        assert "does not exist" in flat(result.output)
+        assert contains(result.output, "does not exist")
 
 
 class TestZeroFiles:
@@ -112,11 +121,13 @@ class TestZeroFiles:
         (package / "m.py").write_text(CLASS, encoding="utf-8")
         result = runner.invoke(app, ["scan", str(package), "--no-report"])
         assert result.exit_code == 0
-        text = flat(result.output)
-        assert "No Python files found" in text
-        assert "scan.include (src/)" in text
-        assert "rlens.yaml" in text
-        assert "relative to the scanned directory" in text
+        for needle in (
+            "No Python files found",
+            "scan.include (src/)",
+            f"settings from {tmp_path / 'rlens.yaml'}",
+            "relative to the scanned directory",
+        ):
+            assert contains(result.output, needle), needle
 
     def test_only_hidden_files_count_as_none(self, tmp_path):
         (tmp_path / ".venv").mkdir()
