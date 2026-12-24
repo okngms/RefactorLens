@@ -18,7 +18,8 @@ refactorlens/
 ├── pyproject.toml          Packaging, dependencies, ruff and pytest config
 ├── README.md               The first page for a new user (this is what PyPI shows)
 ├── docs/                   User docs in English: metrics.md, commands.md, research.md;
-│                           the rest are planning documents, mostly in Turkish
+│                           action-denemeleri.md logs the Action's real runs; the rest are
+│                           planning documents, mostly in Turkish
 ├── STRUCTURE.md            You are here
 ├── AGENTS.md               Why the code is shaped this way; locked decisions
 ├── CLAUDE.md               Claude Code entry point: imports AGENTS.md, adds the session workflow
@@ -27,6 +28,8 @@ refactorlens/
 ├── env.example             Which API keys are needed; copy to .env
 ├── .gitignore
 ├── src/rlens/              The package pip installs
+├── .github/workflows/      publish.yml (tests, PyPI release); refactorlens.yml (the released
+│                           Action on this repository's own pull requests)
 ├── action/                 GitHub Action running rlens diff on pull requests (v2.4)
 ├── bench/                  LensBench suites; bench/results/ holds committed raw results
 ├── examples/               Test fixture and sample output
@@ -257,7 +260,7 @@ tests/
 ├── test_loop.py            loop: stop rules, feedback without thresholds, Brier gold value
 ├── test_refactoring_types.py  Five kinds on hand-written pairs, delegating wrappers, unknown
 ├── test_diff_command.py    rlens diff on a real two-commit repo; ratchet; baseline; PR comment
-├── test_action.py          action.yml: inputs, and its diff script run locally on a repo
+├── test_action.py          action.yml inputs, its diff script on a local repo, this repo's own workflow
 ├── test_bench.py           LensBench: real suite shape and cost, run and resume, verdict rules
 ├── test_apply_chartests.py apply on examples/untested_project: gate level 2, no_gate, rlens chartests
 ├── apply_support.py        Shared project and helpers for the apply tests

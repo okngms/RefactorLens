@@ -1,0 +1,24 @@
+name: refactorlens
+
+# RefactorLens'in kendi Action'ı bu depoda, dış bir kullanıcının kuracağı haliyle
+# çalışır: yayımlanmış etiket ve PyPI'daki paket, yerel `./action` ya da PR'ın
+# kendi kodu değil. `version` sabittir ki sonuç tekrarlanabilsin; yeni sürümden
+# sonra ikisi birlikte yükseltilir. Denemeler: docs/action-denemeleri.md.
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write   # to post the comment
+
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # the base commit must be available
+      - uses: okngms/RefactorLens/action@v3.0.0
+        with:
+          fail-on: new-violation
+          version: "3.0.0"

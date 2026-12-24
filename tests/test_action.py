@@ -48,6 +48,28 @@ class TestDefinition:
         assert names.index("Comment on the pull request") < names.index("Apply the gate")
 
 
+class TestOwnWorkflow:
+    """Bu depo Action'ı dış bir kullanıcı gibi kullanır: yayımlanmış etiketle."""
+
+    @pytest.fixture
+    def workflow(self):
+        path = ROOT / ".github" / "workflows" / "refactorlens.yml"
+        return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+    def test_it_runs_on_pull_requests_with_the_least_permissions(self, workflow):
+        assert workflow[True] == "pull_request"  # YAML 1.1 `on`'u True okur
+        assert workflow["permissions"] == {"contents": "read", "pull-requests": "write"}
+
+    def test_it_pins_the_released_action_and_the_same_package_version(self, workflow):
+        checkout, action = workflow["jobs"]["diff"]["steps"]
+        assert checkout["with"] == {"fetch-depth": 0}
+        assert action["with"]["fail-on"] == "new-violation"
+        assert set(action["with"]) <= set(ACTION["inputs"])
+        name, tag = action["uses"].split("@")
+        assert name == "okngms/RefactorLens/action"
+        assert tag == f"v{action['with']['version']}"
+
+
 @pytest.mark.skipif(
     shutil.which("git") is None or shutil.which("bash") is None, reason="needs git and bash"
 )

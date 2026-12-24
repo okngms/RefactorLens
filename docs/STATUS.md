@@ -13,6 +13,31 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Faz C, adım 1 hazır (2026-12-24): Action bu depoda.** GitHub'da henüz
+  koşmadı; sırada kullanıcının açacağı iki deneme PR'ı var.
+  - `.github/workflows/refactorlens.yml`: README'deki kullanım, yayımlanmış
+    `action@v3.0.0` ve sabit `version: "3.0.0"`. Yerel `./action` değil: amaç
+    dış kullanıcının göreceği yolu denemek.
+  - **`.rlens-baseline.json` eklenmedi:** karşılaştırma tabanı PR'ın base
+    commit'i. Var olan bulgular base'de de olduğu için kapıyı düşürmez; dosya
+    ise main değiştikçe elle tazelenmek ister ve eskirse yanlış sonuç verir.
+  - Kayıt: `docs/action-denemeleri.md` (yalnız GitHub'daki gerçek koşular).
+  - **Action'da bulunan, düzeltilmeyen** (betik yerelde, gerçek `gh` ve sahte
+    API ile koşuldu; düzeltme yeni sürüm ister, karar kullanıcının):
+    - Token salt okunursa (fork PR'ı) yorum adımı düşüyor, "Apply the gate"
+      atlanıyor: bulgusuz PR da, `fail-on: none` da kırmızı.
+    - `gh pr comment --edit-last`, `github-actions` hesabının son yorumunu
+      değiştiriyor: başka bir iş akışının yorumunun üzerine yazıyor.
+    - `rlens` hata verince iş kırmızı, ama yorum ve iş özeti boş; eski yorum
+      yerinde kalıyor. Neden yalnız günlükte.
+    - Taban `pull_request.base.sha`. Birleşim commit'i daha yeni bir main
+      içeriyorsa main'in bulguları PR'a yazılıyor (yerelde kuruldu; GitHub'da
+      ne sıklıkta olduğu incelenmedi).
+    - Yeni bulgu yokken yorum bunu söylemiyor, yalnız "No metric changed." ya da
+      metrik tablosu var.
+    - İki taraf da PR'daki `rlens.yaml` ile taranıyor: eşiği aynı PR'da
+      yükselten değişiklik kapıdan geçiyor.
+  - Dört kontrol yeşil: 2521 paket testi (10 atlandı), 91 fikstür testi.
 - **CI kırmızıydı, testler ortamdan bağımsız yapıldı (2026-12-23).** GitHub'da
   "Package tests" adımı 3d49d89'dan (2026-10-03) beri her push'ta düşüyordu.
   - **Neden:** typer, `GITHUB_ACTIONS`, `FORCE_COLOR` ya da `PY_COLORS`
@@ -1350,7 +1375,8 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 
 **Faz A bitti (2026-12-22). Faz B bitti: 3.0.0 PyPI'da (2026-12-23).**
 **Sıradaki iş Faz C'dir:** Action ve ratchet önce bu depoda, sonra 3–5 dış
-projede.
+projede. İlk adım: iki deneme PR'ı (biri temiz, biri bilerek yeni bulgulu) ve
+sonuçlarının `docs/action-denemeleri.md`'ye yazılması.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak

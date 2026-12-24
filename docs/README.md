@@ -8,6 +8,9 @@
 | [commands.md](commands.md) | Every command and option, exit codes, the full `rlens.yaml` |
 | [research.md](research.md) | The research question, the experiments, how the metrics were checked |
 
+`action-denemeleri.md` (Turkish) records every real run of the GitHub Action on a
+pull request.
+
 Everything else here is planning documents and corrections, mostly in Turkish,
 that are not part of the package.
 
