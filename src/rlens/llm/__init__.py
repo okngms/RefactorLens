@@ -1,5 +1,5 @@
 """RefactorLens llm paketi: bütçe ve yanıt önbelleği.
 
-Sağlayıcıdan bağımsız katmanlar. Hangi model kullanılırsa kullanılsın çağrı
+Sağlayıcıdan bağımsız iki katman. Hangi model kullanılırsa kullanılsın çağrı
 sayısı sınırlanır ve aynı prompt iki kez ücretlendirilmez.
 """
