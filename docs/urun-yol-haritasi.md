@@ -103,11 +103,14 @@ anlaşılır bir hatayla reddediyor.
   uyarısı basıp 0 ile çıkıyordu; artık taramadan önce hatayla duruyor (çıkış 1)
   ve tabanın nasıl yeniden üretileceğini söylüyor (iki test).
 
-### Faz B — Yayın ve ilk kullanım · karar verildi · hazır, etiket bekliyor
+### Faz B — Yayın ve ilk kullanım · karar verildi · bitti (2026-12-24)
 
-**Durum (2026-12-23):** bütün işler bitti, 3.0.0 sürüm commit'i hazır. "Sürüm
-PyPI'da" koşulu **henüz sağlanmadı**: kullanıcının `v3.0.0` etiketini bekliyor.
-Faz B, sürüm PyPI'da doğrulanınca kapanır.
+**Kanıt (2026-12-24 denetimi):** `v3.0.0` etiketi ae9f6b0'ı gösteriyor; test
+(Python 3.11-3.14) ve yayın işleri yeşil; PyPI'da 3.0.0 wheel ve sdist var
+(2026-12-23). PyPI'dan temiz venv'e kurulumdan sonra `scan .`, `explain .
+--no-llm` ve `advise . --dry-run` 0 ile bitti. Paketteki 74 `.py` dosyası
+depodakiyle aynı. README komut tablosunun CLI ile aynılığını
+`tests/test_docs.py` denetliyor.
 
 - Faz A ile 2.4 komutları (`apply`, `chartests`, `loop`, `diff`, `baseline`,
   Action) tek sürümde yayımlanır: **3.0.0, ilk kararlı ürün sürümü**

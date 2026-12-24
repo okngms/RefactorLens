@@ -1,13 +1,12 @@
-# STATUS — 2026-12-23
+# STATUS — 2026-12-24
 
 ## Sürüm
-**3.0.0 hazır, etiket bekliyor (2026-12-23).** İlk kararlı ürün sürümü:
-`__version__` 3.0.0, `CHANGELOG.md` "3.0.0 — 2026-12-23" (başında "Upgrading
-from 2.3.0"), 2.4 komutları ve şema 4 aynı sürümde. Yayını kullanıcı yapar:
-commit'leri push'la, CI yeşil olunca `git tag v3.0.0` ve
-`git push origin v3.0.0`, sonra PyPI'da sürümü doğrula. **PyPI'daki son sürüm o
-ana kadar 2.3.0.** `v2.4.0` tag'i atılmaz. Etiket başka bir güne kalırsa
-CHANGELOG'daki tarih güncellenir.
+**3.0.0 PyPI'da (2026-12-23; doğrulandı 2026-12-24).** İlk kararlı ürün sürümü;
+`v3.0.0` etiketi ae9f6b0'ı gösteriyor. Etiketin test (Python 3.11-3.14) ve
+yayın işleri yeşil, PyPI'da wheel ve sdist var. PyPI'dan temiz venv'e kurulan
+paketle `scan .`, `explain . --no-llm` ve `advise . --dry-run` 0 ile bitti.
+Scan şeması 4 yayımlandı: sonraki alan anlamı değişikliği şemayı artırır.
+Action ya da ürün değişikliği yeni sürüm ister.
 **v2.3.0 PyPI'da** (doğrulandı 2026-10-02). `v2.3.0` tag'i ile GitHub Actions
 üzerinden, Trusted Publishing (OIDC) ile; yayın işi tag ile `__version__`'ı
 derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: v2.2.0
@@ -26,9 +25,8 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
   - CI taklidi: sığ temiz klon, yeni venv (`.[dev]`), boş git ayarı, anahtarsız,
     `GITHUB_ACTIONS`, `CI`, `FORCE_COLOR`, `COLUMNS=100`: 2497 geçti, 32
     atlandı. Normal ortamda 2519 geçti, 10 atlandı; fikstür 91.
-  - **Linux'ta ve Python 3.11-3.13'te denenmedi; CI günlüğü okunamadı.
-    `v3.0.0` etiketinden önce CI'ın yeşil olduğu görülmeli.**
-- **3.0.0 sürüm commit'i hazırlandı (2026-12-23), etiket atılmadı.**
+  - Düzeltmeden sonra CI Linux'ta, Python 3.11-3.14'te yeşil (2026-12-24).
+- **3.0.0 sürüm commit'i hazırlandı (2026-12-23).**
   - Sürüm numarası, "Production/Stable" sınıflandırması, CHANGELOG ("Upgrading
     from 2.3.0" ile), README'de iki cümle, `action/` belgeleri, `docs/06` notu.
   - `bench/results/` sdist'ten çıkarıldı (pilotun ham kayıtları; depoda duruyor).
@@ -1350,11 +1348,9 @@ iki katmanlı sağlam bir ürün (ölçüm temel, yapay zekâ üstte); önce Pyt
 bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
-**Faz A bitti (2026-12-22). Faz B'nin bütün işleri bitti (2026-12-23); 3.0.0
-hazır, `v3.0.0` etiketini kullanıcı atar.** Sürüm PyPI'da doğrulanınca Faz B
-kapanır ve **sıradaki iş Faz C'dir** (Action ve ratchet önce bu depoda, sonra
-3–5 dış projede). Scan şeması 4 etiketle birlikte yayımlanmış olur; sonraki
-alan anlamı değişikliği şemayı artırır.
+**Faz A bitti (2026-12-22). Faz B bitti: 3.0.0 PyPI'da (2026-12-23).**
+**Sıradaki iş Faz C'dir:** Action ve ratchet önce bu depoda, sonra 3–5 dış
+projede.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak
