@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import shutil
+from dataclasses import replace
 
 import pytest
 from apply_support import SHOP, git, make_repo
@@ -225,6 +226,54 @@ class TestPrComment:
         assert "`threshold app.shop:ship PARAMS`" in text
         assert "extract_method Pricing.label → Pricing._name" in text
         assert "behaviour tests" in text
+        assert "No new findings" not in text
+
+    def test_a_branch_or_tag_keeps_its_name(self, repo):
+        result = diff(repo)
+        text = pr_comment(result)
+        assert f"`v1` ({result.base_commit[:8]}) → `HEAD` ({result.head_commit[:8]})" in text
+        assert "Not in `v1`:" in text
+
+    @pytest.mark.parametrize("length", [40, 12])
+    def test_a_sha_is_shown_once_and_short(self, repo, length):
+        commit = git(repo, "rev-parse", "v1")
+        result = diff(repo, f"{commit[:length]}..HEAD")
+        text = pr_comment(result)
+        assert f"\n`{commit[:8]}` → `HEAD` (" in text
+        assert f"Not in `{commit[:8]}`:" in text
+        assert commit[:9] not in text
+        assert result.to_dict()["base"] == commit[:length]
+
+    def test_a_name_that_looks_like_a_sha_is_still_a_name(self, repo):
+        git(repo, "tag", "deadbeef", "v1")
+        assert "\n`deadbeef` (" in pr_comment(diff(repo, "deadbeef..HEAD"))
+
+
+class TestNoNewFindings:
+    """ "Yok" yalnızca gerçekten bakıldıysa denir."""
+
+    LINE = "No new findings compared with"
+
+    def comment(self, repo, **changes):
+        return pr_comment(replace(diff(repo, "HEAD..HEAD"), **changes))
+
+    def test_it_is_said(self, repo):
+        assert f"{self.LINE} `HEAD`.\n" in self.comment(repo)
+
+    def test_the_baseline_is_named(self, repo):
+        assert f"{self.LINE} the baseline.\n" in self.comment(repo, accepted_from="baseline")
+
+    def test_not_when_nothing_was_measured(self, repo):
+        assert self.LINE not in self.comment(repo, head_modules=0)
+
+    def test_not_when_the_reports_are_not_comparable(self, repo):
+        delta = replace(diff(repo).delta, comparable=False, incompatibility="another schema")
+        assert self.LINE not in self.comment(repo, delta=delta)
+
+    @pytest.mark.parametrize(("count", "words"), [(1, "1 file that"), (2, "2 files that")])
+    def test_files_that_did_not_parse_are_named(self, repo, count, words):
+        text = self.comment(repo, skipped_files=[{"path": "x.py"}] * count)
+        assert f"{self.LINE} `HEAD`. Not measured: {words} did not parse." in text
 
 
 class TestCli:

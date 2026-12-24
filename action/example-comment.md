@@ -1,8 +1,8 @@
-<!-- Real output: rlens diff on a copy of examples/layered_project, main against a branch left by rlens loop (2026-10-03). -->
+<!-- Real output of the action's script on a local repository: examples/layered_project, with experiments/v2/cases/arch__openai_gpt-oss-120b__src.services.order_service_OrderService/applied.diff as the pull request (2026-12-24). -->
 
 ## RefactorLens
 
-`main` (844eafbb) → `rlens/20261003-092012-736c/src.services.order_service-OrderService` (3cbfe5b9)
+`ec59affe` → `HEAD` (7722ffd0)
 
 ### Metric changes
 
@@ -16,7 +16,7 @@
 
 ### New findings (2)
 
-Not in `main`:
+Not in `ec59affe`:
 
 - `smell feature_envy_candidate @ src.services.order_service:OrderLifecycleService.close`
 - `threshold src.services.order_service:PricingService LCOM4`

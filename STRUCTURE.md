@@ -260,7 +260,8 @@ tests/
 ├── test_loop.py            loop: stop rules, feedback without thresholds, Brier gold value
 ├── test_refactoring_types.py  Five kinds on hand-written pairs, delegating wrappers, unknown
 ├── test_diff_command.py    rlens diff on a real two-commit repo; ratchet; baseline; PR comment
-├── test_action.py          action.yml inputs, its diff script on a local repo, this repo's own workflow
+├── action_support.py       Runs action.yml's steps with real gh and git against a fake GitHub API
+├── test_action.py          The action: gate, read-only token, comments, base, errors; workflows
 ├── test_bench.py           LensBench: real suite shape and cost, run and resume, verdict rules
 ├── test_apply_chartests.py apply on examples/untested_project: gate level 2, no_gate, rlens chartests
 ├── apply_support.py        Shared project and helpers for the apply tests

@@ -13,6 +13,31 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **3.0.1, parça 1 (2026-12-24): Action düzeltmeleri.** Kapsamı kullanıcı
+  onayladı. Sürüm numarası değişmedi; sürüm commit'i ayrı parça. Yeni Action
+  GitHub'da henüz koşmadı; aşağıdakiler yerel sonuçlardır.
+  - **Salt okunur token (fork PR'ı):** yorum yazılamazsa uyarı; sonuç iş
+    özetinde, kapı her durumda uygulanıyor.
+  - **Yorum:** gizli işaretle başlayan ve aynı token'ın yazdığı yorum
+    güncelleniyor. İşaret `path`'in özetini taşıyor; `path` başına bir yorum.
+    `path` `.` değilse yorumun sonunda yazıyor.
+  - **Taban:** `base` girdisi; yoksa HEAD'in ikinci ebeveyni PR head'i ise
+    HEAD^1; değilse `base.sha` ile merge-base. Eksik geçmişte `fetch-depth: 0`
+    diyen hata.
+  - **Araç hatası:** iş kırmızı (`fail-on: none` iken de), neden yorumda ve
+    özette. Kapıdan ayrımı: `rlens` yorumu ancak karşılaştırma bitince yazar;
+    çıkış 1 iken stdout'ta yorum varsa kapı, yoksa hata.
+  - **`--format pr-comment`:** karşılaştırma yapıldıysa ve yeni bulgu yoksa
+    bunu yazıyor; SHA bir kez ve kısa. JSON ve terminal değişmedi.
+  - `checkout@v7` ve `setup-python@v7` (Node 24); belgelerdeki ve bu depodaki iş
+    adı `refactorlens`.
+  - Testler action.yml'ın betiklerini gerçek `git`, `gh` ve `rlens` ile, sahte
+    API'ye karşı koşuyor (`tests/action_support.py`). Aynı testler PyPI'daki
+    3.0.0 paketiyle de geçiyor (`RLENS_ACTION_BIN`).
+  - **Bilinen sınırlar:** paket kurulumu düşerse yorum güncellenmiyor, neden
+    yalnız günlükte. PR head'i checkout edilmişken taban `base.sha`'ya bağlı;
+    GitHub'ın onu ne zaman tazelediği incelenmedi.
+  - Dört kontrol yeşil: 2569 paket testi (10 atlandı), 91 fikstür testi.
 - **Faz C, adım 1 (2026-12-24): Action bu depoda, GitHub'da koştu.** Bilerek
   hazırlanmış iki deneme PR'ı beklenen sonucu verdi: #1 (temiz) yeşil, #2 (yeni
   bulgulu) kırmızı ve yorumda iki bulgu. İkisinde de testler yeşil, yanlış alarm
@@ -24,30 +49,8 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
     commit'i. Var olan bulgular base'de de olduğu için kapıyı düşürmez; dosya
     ise main değiştikçe elle tazelenmek ister ve eskirse yanlış sonuç verir.
   - Kayıt: `docs/action-denemeleri.md` (yalnız GitHub'daki gerçek koşular).
-  - **Action'da bulunan, düzeltilmeyen** (ilk altısı yerelde, gerçek `gh` ve
-    sahte API ile; son üçü GitHub'daki iki denemede. Action düzeltmesi yeni
-    sürüm ister, karar kullanıcının):
-    - Token salt okunursa (fork PR'ı) yorum adımı düşüyor, "Apply the gate"
-      atlanıyor: bulgusuz PR da, `fail-on: none` da kırmızı.
-    - `gh pr comment --edit-last`, `github-actions` hesabının son yorumunu
-      değiştiriyor: başka bir iş akışının yorumunun üzerine yazıyor.
-    - `rlens` hata verince iş kırmızı, ama yorum ve iş özeti boş; eski yorum
-      yerinde kalıyor. Neden yalnız günlükte.
-    - Taban `pull_request.base.sha`. Birleşim commit'i daha yeni bir main
-      içeriyorsa main'in bulguları PR'a yazılıyor (yerelde kuruldu; GitHub'da
-      ne sıklıkta olduğu incelenmedi).
-    - Yeni bulgu yokken yorum bunu söylemiyor, yalnız "No metric changed." ya da
-      metrik tablosu var.
-    - İki taraf da PR'daki `rlens.yaml` ile taranıyor: eşiği aynı PR'da
-      yükselten değişiklik kapıdan geçiyor.
-    - PR'daki kontrolün adı `diff` (işin adı); "refactorlens" iş akışının adı.
-      Kontrol listesinde neyi denetlediği anlaşılmıyor.
-    - Yorumda taban commit iki kez yazıyor: 40 haneli SHA ve yanında kısa SHA.
-      Bulgu listesinin "Not in `<40 hane>`" satırı da uzun.
-    - GitHub "Node.js 20 is deprecated" uyarısı veriyor: `checkout@v4` ve
-      `setup-python@v5` Node 24'te zorla koşuyor. `checkout@v4` iki iş akışımızda
-      ve `action/README.md` örneğinde, `setup-python@v5` `publish.yml` ile
-      `action/action.yml`'da.
+  - Bulunan dokuz sorunun sekizi 3.0.1 için düzeltildi (üstteki madde); eşiğin
+    PR'daki `rlens.yaml`'dan okunması bilinçli tasarım olarak kaldı.
   - Dört kontrol yeşil: 2521 paket testi (10 atlandı), 91 fikstür testi.
 - **CI kırmızıydı, testler ortamdan bağımsız yapıldı (2026-12-23).** GitHub'da
   "Package tests" adımı 3d49d89'dan (2026-10-03) beri her push'ta düşüyordu.
@@ -1387,9 +1390,10 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 **Faz A bitti (2026-12-22). Faz B bitti: 3.0.0 PyPI'da (2026-12-23).**
 **Sıradaki iş Faz C'dir:** Action ve ratchet önce bu depoda, sonra 3–5 dış
 projede. Bu depodaki iki deneme PR'ı koştu ve kaydedildi
-(`docs/action-denemeleri.md`). Sırada 3.0.1 var (Action düzeltmeleri; liste
-"Bitenler"in ilk maddesinde): **kullanıcı kararı bekliyor**, karardan önce
-başlanmaz. Sonra dış projeler.
+(`docs/action-denemeleri.md`). 3.0.1'in Action düzeltmeleri yazıldı
+("Bitenler"in ilk maddesi). Sırada: inceleme, yayından önce Action'ın commit
+SHA'sıyla GitHub'da denenmesi (biri fork'tan), 3.0.1 sürüm commit'i, sonra dış
+projeler.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak

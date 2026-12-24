@@ -7,6 +7,8 @@ testler geçmeden bir şey ifade etmez (invariant).
 
 from __future__ import annotations
 
+import re
+
 from rlens.diff.compare import DiffResult
 from rlens.verify.diff import ADDED, IMPROVED, MIXED, NESTED_NOTE, REGRESSED, REMOVED
 
@@ -29,11 +31,24 @@ def _limited(lines: list[str]) -> list[str]:
     return [*lines[:MAX_ROWS], f"- … and {len(lines) - MAX_ROWS} more (see the JSON report)"]
 
 
+def _short(revision: str, commit: str) -> str:
+    """SHA ise kısası; dal ya da etiket adı olduğu gibi."""
+    is_sha = re.fullmatch(r"[0-9a-f]{4,64}", revision) and commit.startswith(revision)
+    return commit[:8] if is_sha else revision
+
+
+def _side(revision: str, commit: str) -> str:
+    name = _short(revision, commit)
+    return f"`{name}`" if name == commit[:8] else f"`{name}` ({commit[:8]})"
+
+
 def pr_comment(result: DiffResult) -> str:
+    base = _short(result.base, result.base_commit)
+    head = _short(result.head, result.head_commit)
     lines = [
         "## RefactorLens",
         "",
-        f"`{result.base}` ({result.base_commit[:8]}) → `{result.head}` ({result.head_commit[:8]})",
+        f"{_side(result.base, result.base_commit)} → {_side(result.head, result.head_commit)}",
         "",
     ]
     if not result.delta.comparable:
@@ -41,7 +56,7 @@ def pr_comment(result: DiffResult) -> str:
 
     if not result.head_modules:
         lines += [
-            f"> Nothing was measured at `{result.head}`: no Python file was found, selected "
+            f"> Nothing was measured at `{head}`: no Python file was found, selected "
             "by `scan.include` or parsed. The command's log says which.",
             "",
         ]
@@ -62,7 +77,7 @@ def pr_comment(result: DiffResult) -> str:
     else:
         lines += ["No metric changed.", ""]
 
-    source = "the baseline" if result.accepted_from == "baseline" else f"`{result.base}`"
+    source = "the baseline" if result.accepted_from == "baseline" else f"`{base}`"
     if result.new_findings:
         lines += [
             f"### New findings ({len(result.new_findings)})",
@@ -72,6 +87,13 @@ def pr_comment(result: DiffResult) -> str:
             *_limited([f"- `{item}`" for item in result.new_findings]),
             "",
         ]
+    elif result.delta.comparable and result.head_modules:
+        # Ölçülmeyen kod için "yok" denmez: ayrıştırılamayan dosya sayısı söylenir.
+        line = f"No new findings compared with {source}."
+        if result.skipped_files:
+            count = len(result.skipped_files)
+            line += f" Not measured: {count} file{'s' if count > 1 else ''} that did not parse."
+        lines += [line, ""]
     if result.fixed_findings:
         lines += [
             f"### Resolved findings ({len(result.fixed_findings)})",

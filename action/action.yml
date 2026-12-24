@@ -13,13 +13,17 @@ inputs:
     description: Directory to scan on both sides, relative to the repository root.
     default: "."
   base:
-    description: Base revision. Defaults to the pull request's base commit.
+    description: >-
+      Base revision. Defaults to the commit the pull request is merged into, or
+      to the merge base when the pull request's head is checked out.
     default: ""
   fail-on:
     description: "none, regression (a metric got worse) or new-violation (a finding not in the baseline, or not in base)."
     default: "none"
   comment:
-    description: Post the result as a pull request comment ("true" or "false").
+    description: >-
+      Post the result as a pull request comment ("true" or "false"). A read-only
+      token, as on a pull request from a fork, gives a warning instead.
     default: "true"
   version:
     description: refactorlens version to install (3.0.0 or later). Empty installs the latest.
@@ -33,13 +37,13 @@ inputs:
 
 outputs:
   exit-code:
-    description: Exit code of `rlens diff` (1 when --fail-on triggered).
+    description: 0, or not 0 when --fail-on triggered or the comparison could not be finished.
     value: ${{ steps.diff.outputs.exit-code }}
 
 runs:
   using: composite
   steps:
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
       with:
         python-version: ${{ inputs.python-version }}
 
@@ -56,42 +60,180 @@ runs:
         fi
 
     # Girdiler yalnızca env üzerinden gelir: betik yerelde aynen çalıştırılıp
-    # test edilebilir (tests/test_action.py).
+    # test edilebilir (tests/test_action.py). Bu adım kendisi düşmez; sonucu
+    # yazar, kapıyı son adım uygular.
     - id: diff
       name: Compare with the base
       shell: bash
       env:
-        RLENS_BASE: ${{ inputs.base || github.event.pull_request.base.sha }}
+        RLENS_BASE: ${{ inputs.base }}
+        RLENS_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        RLENS_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         RLENS_PATH: ${{ inputs.path }}
         RLENS_FAIL_ON: ${{ inputs.fail-on }}
       run: |
-        if [ -z "$RLENS_BASE" ]; then
-          echo "::error::No base revision. Set the 'base' input, or run on pull_request."
-          exit 1
-        fi
         comment="${RUNNER_TEMP:-/tmp}/rlens-comment.md"
-        set +e
-        rlens diff "$RLENS_BASE..HEAD" --path "$RLENS_PATH" --format pr-comment \
-          --fail-on "$RLENS_FAIL_ON" > "$comment"
-        status=$?
-        set -e
-        echo "exit-code=$status" >> "$GITHUB_OUTPUT"
-        echo "comment=$comment" >> "$GITHUB_OUTPUT"
-        cat "$comment" >> "$GITHUB_STEP_SUMMARY"
+        log="${RUNNER_TEMP:-/tmp}/rlens-log.txt"
 
+        finish() {  # outcome (pass, gate or error), exit code
+          {
+            echo "outcome=$1"
+            echo "exit-code=$2"
+            echo "comment=$comment"
+          } >> "$GITHUB_OUTPUT"
+          if [ "$RLENS_PATH" != "." ]; then
+            printf '\n<sub>Path: `%s`</sub>\n' "$RLENS_PATH" >> "$comment"
+          fi
+          cat "$comment" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+        }
+
+        # Neden, girintili kod bloğu olarak yazılır: çit işaretinin aksine
+        # içindeki hiçbir metin bloğu kapatamaz.
+        report_error() {  # exit code; the reason is in $log
+          {
+            printf '## RefactorLens\n\n'
+            printf '**RefactorLens could not finish the comparison, so there is no result.**\n\n'
+            if grep -q '[^[:space:]]' "$log"; then
+              LC_ALL=C sed $'s/\x1b\\[[0-9;?]*[a-zA-Z]//g' "$log" \
+                | LC_ALL=C tr -d '\000-\010\013-\037\177' \
+                | tail -n 20 | LC_ALL=C cut -c 1-400 | sed 's/^/    /'
+            else
+              printf 'It exited with code %s and printed no message.\n' "$1"
+            fi
+            printf '\n[Job log](%s/%s/actions/runs/%s)\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+          } > "$comment"
+          finish error "$1"
+        }
+
+        stop() {
+          printf 'Error: %s\n' "$1" | tee "$log" >&2
+          report_error 1
+        }
+
+        is_commit() { git rev-parse --verify --quiet "$1^{commit}" > /dev/null; }
+        full_history="Set 'fetch-depth: 0' on the actions/checkout step."
+
+        if ! git rev-parse --verify HEAD > /dev/null 2> "$log"; then
+          stop "This is not a usable git checkout; run actions/checkout first. $(cat "$log")"
+        fi
+        if [ -n "$RLENS_BASE" ]; then
+          base="$RLENS_BASE"
+          is_commit "$base" || stop "The 'base' input '$base' is not a commit in this checkout. \
+        A branch needs its remote name, for example origin/main. $full_history"
+        elif [ -z "$RLENS_BASE_SHA" ]; then
+          stop "No base revision. Set the 'base' input, or run on pull_request."
+        else
+          second_parent=$(git rev-parse --verify --quiet HEAD^2) || true
+          if [ "$second_parent" = "$RLENS_HEAD_SHA" ]; then
+            # GitHub'ın birleşim commit'i: ilk ebeveyn, PR'ın birleştiği base.
+            # `base.sha` daha eski olabilir; o zaman base'in kendi bulguları PR'a
+            # yazılırdı.
+            base=$(git rev-parse HEAD^1)
+          else
+            # PR head'i, ya da ebeveynleri kesilmiş sığ bir klon.
+            base=$(git merge-base "$RLENS_BASE_SHA" HEAD 2> /dev/null) \
+              || stop "No common commit of the base $RLENS_BASE_SHA and HEAD is in this checkout: \
+        its history is cut. $full_history"
+          fi
+        fi
+
+        status=0
+        rlens diff "$base..HEAD" --path "$RLENS_PATH" --format pr-comment \
+          --fail-on "$RLENS_FAIL_ON" > "$comment" 2> "$log" || status=$?
+        cat "$log" >&2
+
+        # Kapı da hata da 1 döndürür. rlens yorumu ancak karşılaştırma bitince
+        # yazar; hatada stdout boş kalır.
+        if [ "$status" -eq 0 ]; then
+          finish pass 0
+        elif [ "$status" -eq 1 ] && [ "$RLENS_FAIL_ON" != "none" ] \
+          && grep -q '^## RefactorLens' "$comment"; then
+          finish gate 1
+        fi
+        report_error "$status"
+
+    # Yorum yazılamaması (fork PR'ında token salt okunur) sonucu değiştirmez:
+    # uyarı yazılır, kapı yine uygulanır.
     - name: Comment on the pull request
       if: ${{ inputs.comment == 'true' && github.event_name == 'pull_request' }}
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.github-token }}
         RLENS_PR: ${{ github.event.pull_request.number }}
+        RLENS_PATH: ${{ inputs.path }}
         RLENS_COMMENT: ${{ steps.diff.outputs.comment }}
       run: |
-        gh pr comment "$RLENS_PR" --body-file "$RLENS_COMMENT" --edit-last \
-          || gh pr comment "$RLENS_PR" --body-file "$RLENS_COMMENT"
+        export GH_HOST="${GITHUB_SERVER_URL#*://}"
+        errors="${RUNNER_TEMP:-/tmp}/rlens-gh.txt"
+        body="${RUNNER_TEMP:-/tmp}/rlens-body.md"
+
+        not_posted() {
+          reason=$(tr '\r\n' '  ' < "$errors")
+          echo "::warning title=RefactorLens::The pull request comment could not be written:" \
+            "${reason//%/%25}. The result is in the job summary, and the gate still applies." \
+            "On a pull request from a fork the token is read-only, so this is expected;" \
+            "otherwise the job needs 'pull-requests: write'."
+          exit 0
+        }
+
+        # İşaret yolu özet olarak taşır: yol metni HTML yorumunu kapatamaz ve
+        # farklı `path` ile iki kullanım ayrı yorum tutar.
+        key=$(python -I -c 'import hashlib, os, posixpath
+        path = posixpath.normpath(os.environ["RLENS_PATH"])
+        print(hashlib.sha256(os.fsencode(path)).hexdigest()[:16])' | tr -d '\r')
+        export RLENS_MARKER="<!-- refactorlens-action:$key -->"
+        { echo "$RLENS_MARKER"; cat "$RLENS_COMMENT"; } > "$body"
+
+        # Bizim yorumumuz: bu token'ın yazdığı ve işaretle başlayan yorum.
+        # Alıntı işaretle başlamaz; başkasının kopyası bu token'ın değildir.
+        found=$(gh api graphql --paginate \
+          -f owner="${GITHUB_REPOSITORY%%/*}" -f name="${GITHUB_REPOSITORY#*/}" \
+          -F number="$RLENS_PR" -f query='
+            query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
+              repository(owner: $owner, name: $name) {
+                pullRequest(number: $number) {
+                  id
+                  comments(first: 100, after: $endCursor) {
+                    nodes { id body viewerDidAuthor }
+                    pageInfo { hasNextPage endCursor }
+                  }
+                }
+              }
+            }' --jq '
+            .data.repository.pullRequest
+            | "pr \(.id)",
+              (.comments.nodes[]
+               | select(.viewerDidAuthor)
+               | select(.body | gsub("\r"; "")
+                        | startswith(env.RLENS_MARKER + "\n## RefactorLens"))
+               | "comment \(.id)")' 2> "$errors") || not_posted
+
+        pr=$(awk '$1 == "pr" && !seen++ { print $2 }' <<< "$found")
+        mine=$(awk '$1 == "comment" && !seen++ { print $2 }' <<< "$found")
+        if [ -n "$mine" ]; then
+          gh api graphql --silent -f id="$mine" -F body=@"$body" -f query='
+            mutation($id: ID!, $body: String!) {
+              updateIssueComment(input: {id: $id, body: $body}) { issueComment { id } }
+            }' 2> "$errors" || not_posted
+        else
+          gh api graphql --silent -f id="$pr" -F body=@"$body" -f query='
+            mutation($id: ID!, $body: String!) {
+              addComment(input: {subjectId: $id, body: $body}) { subject { id } }
+            }' 2> "$errors" || not_posted
+        fi
 
     - name: Apply the gate
       shell: bash
       env:
+        RLENS_OUTCOME: ${{ steps.diff.outputs.outcome }}
         RLENS_STATUS: ${{ steps.diff.outputs.exit-code }}
-      run: exit "$RLENS_STATUS"
+        RLENS_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        case "$RLENS_OUTCOME" in
+          gate) echo "::error title=RefactorLens::The gate failed: fail-on is $RLENS_FAIL_ON." ;;
+          error) echo "::error title=RefactorLens::The comparison could not be finished;" \
+            "the job summary says why." ;;
+        esac
+        exit "$RLENS_STATUS"

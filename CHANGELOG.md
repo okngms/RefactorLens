@@ -4,6 +4,41 @@ Scan, advice and explain reports carry their own `schema_version`; `verify`
 refuses to compare scan reports whose schema versions differ. After upgrading,
 regenerate any `before` report with the new version.
 
+## Unreleased
+
+Fixes for the GitHub Action, and a clearer pull request comment. Metrics, report
+schemas, the terminal output and the JSON output are unchanged.
+
+### GitHub Action
+
+- **Pull requests from forks no longer fail.** Their token is read-only, so the
+  comment cannot be posted. That is now a warning: the result is in the job
+  summary and the gate still applies. Before, every such pull request was red,
+  even a clean one.
+- **It updates only its own comment**, found by a hidden marker and its author.
+  Before, it could overwrite the last comment of another workflow. Two uses with
+  a different `path` keep one comment each. A comment posted by 3.0.0 has no
+  marker and is left as it is, so a pull request open during the upgrade gets a
+  second comment once.
+- **Findings the base branch gained later are not blamed on the pull request.**
+  The base is the commit the pull request is merged into, or the merge base when
+  its head is checked out. A `base` input still wins. A clone that is too shallow
+  now gets a message that says what to set.
+- **When RefactorLens cannot finish, the comment and the job summary say why.**
+  Before, the summary was empty and an old comment stayed. The job is red, as
+  before.
+- `setup-python` moved to v7, which runs on Node 24. The documented workflow uses
+  `checkout@v7` and names its job `refactorlens` instead of `diff`. If a branch
+  protection rule requires the `diff` check, update the rule when you rename the
+  job. Self-hosted runners need version 2.327.1 or later.
+
+### `rlens diff --format pr-comment`
+
+- It says "No new findings" when the comparison was made and found none, and
+  names how many files did not parse.
+- A revision given as a commit SHA is shown once, in its short form. Branch and
+  tag names stay as they are.
+
 ## 3.0.0 — 2026-12-23
 
 The first stable product release.

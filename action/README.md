@@ -15,10 +15,10 @@ permissions:
   pull-requests: write   # to post the comment
 
 jobs:
-  diff:
+  refactorlens:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0       # the base commit must be available
       - uses: okngms/RefactorLens/action@v3.0.0
@@ -29,19 +29,38 @@ jobs:
 | Input | Default | Meaning |
 |---|---|---|
 | `path` | `.` | Directory to scan on both sides |
-| `base` | the PR's base commit | Revision to compare against |
+| `base` | see below | Revision to compare against: a commit, tag or remote branch (`origin/main`) |
 | `fail-on` | `none` | `none`, `regression` (a metric got worse) or `new-violation` |
-| `comment` | `true` | Post the result as a PR comment (edits the previous one) |
+| `comment` | `true` | Post the result as a PR comment (updates its own earlier one) |
 | `version` | latest | refactorlens version to install |
 | `python-version` | `3.12` | Python used to run RefactorLens |
+| `github-token` | the job's token | Token used to post the comment |
 
 **Ratchet.** With `fail-on: new-violation`, a finding fails the build only if
 it is not accepted: by `.rlens-baseline.json` in `path` when that file exists,
 otherwise by the base revision. Create or refresh the baseline with
 `rlens baseline update` and commit it.
 
-The comment also goes to the job summary. See
-[example-comment.md](example-comment.md) for real output.
+**Base.** Without a `base` input, the pull request is compared with the commit
+it is merged into: `actions/checkout` checks out GitHub's merge commit, and its
+first parent is the base. If you check out the pull request's head instead, the
+base is the merge base of the two branches. Either way, findings that the base
+branch gained in the meantime are not blamed on the pull request. If the commit
+is missing because the clone is shallow, the action says so; set
+`fetch-depth: 0`.
+
+**Comment.** Each `path` has one comment per pull request, and later runs update
+it. The action recognises it by a hidden marker and by its author, so it never
+edits a comment from a person or from another workflow. The same text goes to the
+job summary. See [example-comment.md](example-comment.md) for real output.
+
+**Pull requests from forks.** GitHub gives them a read-only token, so the comment
+cannot be posted. The action logs a warning, the result is in the job summary,
+and the gate works as usual. Nothing needs to be configured for this.
+
+**Errors.** If RefactorLens cannot finish, for example because `rlens.yaml` is not
+valid, the job fails even with `fail-on: none`. The comment and the job summary
+then show the reason instead of a result.
 
 ## Versioning
 
