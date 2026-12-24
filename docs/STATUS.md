@@ -13,8 +13,10 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
-- **Faz C, adım 1 hazır (2026-12-24): Action bu depoda.** GitHub'da henüz
-  koşmadı; sırada kullanıcının açacağı iki deneme PR'ı var.
+- **Faz C, adım 1 (2026-12-24): Action bu depoda, GitHub'da koştu.** Bilerek
+  hazırlanmış iki deneme PR'ı beklenen sonucu verdi: #1 (temiz) yeşil, #2 (yeni
+  bulgulu) kırmızı ve yorumda iki bulgu. İkisinde de testler yeşil, yanlış alarm
+  yok, izin ya da kurulum sorunu görülmedi.
   - `.github/workflows/refactorlens.yml`: README'deki kullanım, yayımlanmış
     `action@v3.0.0` ve sabit `version: "3.0.0"`. Yerel `./action` değil: amaç
     dış kullanıcının göreceği yolu denemek.
@@ -22,8 +24,9 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
     commit'i. Var olan bulgular base'de de olduğu için kapıyı düşürmez; dosya
     ise main değiştikçe elle tazelenmek ister ve eskirse yanlış sonuç verir.
   - Kayıt: `docs/action-denemeleri.md` (yalnız GitHub'daki gerçek koşular).
-  - **Action'da bulunan, düzeltilmeyen** (betik yerelde, gerçek `gh` ve sahte
-    API ile koşuldu; düzeltme yeni sürüm ister, karar kullanıcının):
+  - **Action'da bulunan, düzeltilmeyen** (ilk altısı yerelde, gerçek `gh` ve
+    sahte API ile; son üçü GitHub'daki iki denemede. Action düzeltmesi yeni
+    sürüm ister, karar kullanıcının):
     - Token salt okunursa (fork PR'ı) yorum adımı düşüyor, "Apply the gate"
       atlanıyor: bulgusuz PR da, `fail-on: none` da kırmızı.
     - `gh pr comment --edit-last`, `github-actions` hesabının son yorumunu
@@ -37,6 +40,14 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
       metrik tablosu var.
     - İki taraf da PR'daki `rlens.yaml` ile taranıyor: eşiği aynı PR'da
       yükselten değişiklik kapıdan geçiyor.
+    - PR'daki kontrolün adı `diff` (işin adı); "refactorlens" iş akışının adı.
+      Kontrol listesinde neyi denetlediği anlaşılmıyor.
+    - Yorumda taban commit iki kez yazıyor: 40 haneli SHA ve yanında kısa SHA.
+      Bulgu listesinin "Not in `<40 hane>`" satırı da uzun.
+    - GitHub "Node.js 20 is deprecated" uyarısı veriyor: `checkout@v4` ve
+      `setup-python@v5` Node 24'te zorla koşuyor. `checkout@v4` iki iş akışımızda
+      ve `action/README.md` örneğinde, `setup-python@v5` `publish.yml` ile
+      `action/action.yml`'da.
   - Dört kontrol yeşil: 2521 paket testi (10 atlandı), 91 fikstür testi.
 - **CI kırmızıydı, testler ortamdan bağımsız yapıldı (2026-12-23).** GitHub'da
   "Package tests" adımı 3d49d89'dan (2026-10-03) beri her push'ta düşüyordu.
@@ -1375,8 +1386,10 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 
 **Faz A bitti (2026-12-22). Faz B bitti: 3.0.0 PyPI'da (2026-12-23).**
 **Sıradaki iş Faz C'dir:** Action ve ratchet önce bu depoda, sonra 3–5 dış
-projede. İlk adım: iki deneme PR'ı (biri temiz, biri bilerek yeni bulgulu) ve
-sonuçlarının `docs/action-denemeleri.md`'ye yazılması.
+projede. Bu depodaki iki deneme PR'ı koştu ve kaydedildi
+(`docs/action-denemeleri.md`). Sırada 3.0.1 var (Action düzeltmeleri; liste
+"Bitenler"in ilk maddesinde): **kullanıcı kararı bekliyor**, karardan önce
+başlanmaz. Sonra dış projeler.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak
