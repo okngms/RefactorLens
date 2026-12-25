@@ -69,6 +69,10 @@ Katman **çıkarımı** (v2.1), tip çıkarımı, `apply`, Action, history.
 > sağlayıcıları. LensBench v1 pilot olarak kapandı (ön kayıt N9);
 > FINDINGS-3 LensBench v2'ye kaldı. Tip çıkarımı ve
 > Marketplace listelemesi kullanıcı kararıyla atlandı (`FUTURE.md`).
+>
+> **3.0.1 (düzeltme sürümü):** GitHub Action düzeltmeleri (fork PR'ı, kendi
+> yorumu, taban seçimi, hata nedeni) ve `--format pr-comment` metni. Yeni komut
+> ya da metrik yok.
 
 Konvansiyon + framework tanıma + bağımlılık yönü → katman + güven; `unknown`; `tentative` ihlaller. Kabul: 3 gerçek projede elle doğrulanmış doğruluk ≥%80; altında "weak signal".
 

@@ -4,7 +4,7 @@ Scan, advice and explain reports carry their own `schema_version`; `verify`
 refuses to compare scan reports whose schema versions differ. After upgrading,
 regenerate any `before` report with the new version.
 
-## Unreleased
+## 3.0.1 — 2026-12-25
 
 Fixes for the GitHub Action, and a clearer pull request comment. Metrics, report
 schemas, the terminal output and the JSON output are unchanged.
@@ -17,7 +17,8 @@ schemas, the terminal output and the JSON output are unchanged.
   even a clean one.
 - **It updates only its own comment**, found by a hidden marker and its author.
   Before, it could overwrite the last comment of another workflow. Two uses with
-  a different `path` keep one comment each. A comment posted by 3.0.0 has no
+  a different `path` keep one comment each, and the comment names the path when
+  it is not the repository root. A comment posted by 3.0.0 has no
   marker and is left as it is, so a pull request open during the upgrade gets a
   second comment once.
 - **Findings the base branch gained later are not blamed on the pull request.**

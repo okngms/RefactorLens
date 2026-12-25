@@ -1,6 +1,8 @@
-# STATUS — 2026-12-24
+# STATUS — 2026-12-25
 
 ## Sürüm
+**3.0.1 yayına hazır (2026-12-25), yayımlanmadı.** Yalnız Action düzeltmeleri ve
+PR yorumunun metni; şemalar aynı. Kalan: sürüm commit'i, `v3.0.1` etiketi.
 **3.0.0 PyPI'da (2026-12-23; doğrulandı 2026-12-24).** İlk kararlı ürün sürümü;
 `v3.0.0` etiketi ae9f6b0'ı gösteriyor. Etiketin test (Python 3.11-3.14) ve
 yayın işleri yeşil, PyPI'da wheel ve sdist var. PyPI'dan temiz venv'e kurulan
@@ -13,9 +15,22 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **3.0.1, parça 2 (2026-12-25): GitHub denemesi ve sürüm hazırlığı.**
+  - **Deneme:** parça 1'in Action'ı (326df93) PR #3'te iki koşuda, dörder işle
+    beklenen sonucu verdi: kapı, salt okunur izin, yorumun yerinde
+    güncellenmesi, yabancı yorumların değişmemesi, araç hatası. Yanlış alarm yok.
+  - **Denenmeyen:** gerçek fork'tan PR ve main'in ilerlediği durum. 3.0.0 paketi
+    kurulduğu için yorumun yeni metinleri de görülmedi. Kayıt:
+    `docs/action-denemeleri.md`.
+  - **Sürüm:** `__version__`, CHANGELOG başlığı ve belgelerdeki Action etiketi
+    3.0.1. `.github/workflows/refactorlens.yml` etiket çıkana kadar v3.0.0'da.
+  - **Paket:** temiz klondan derlendi, `twine check` geçti; içinde
+    `bench/results` ve özel dosya yok. Temiz venv'de `rlens 3.0.1`; `scan .`,
+    `explain . --no-llm` ve `advise . --dry-run` 0. `diff --format pr-comment`
+    kısa SHA ve "No new findings" yazıyor. Action'ın 47 testi bu wheel ile geçti.
+  - Dört kontrol yeşil: 2569 paket testi (10 atlandı), 91 fikstür testi.
 - **3.0.1, parça 1 (2026-12-24): Action düzeltmeleri.** Kapsamı kullanıcı
-  onayladı. Sürüm numarası değişmedi; sürüm commit'i ayrı parça. Yeni Action
-  GitHub'da henüz koşmadı; aşağıdakiler yerel sonuçlardır.
+  onayladı. Commit 326df93; CI Python 3.11-3.14'te yeşil.
   - **Salt okunur token (fork PR'ı):** yorum yazılamazsa uyarı; sonuç iş
     özetinde, kapı her durumda uygulanıyor.
   - **Yorum:** gizli işaretle başlayan ve aynı token'ın yazdığı yorum
@@ -1390,10 +1405,13 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 **Faz A bitti (2026-12-22). Faz B bitti: 3.0.0 PyPI'da (2026-12-23).**
 **Sıradaki iş Faz C'dir:** Action ve ratchet önce bu depoda, sonra 3–5 dış
 projede. Bu depodaki iki deneme PR'ı koştu ve kaydedildi
-(`docs/action-denemeleri.md`). 3.0.1'in Action düzeltmeleri yazıldı
-("Bitenler"in ilk maddesi). Sırada: inceleme, yayından önce Action'ın commit
-SHA'sıyla GitHub'da denenmesi (biri fork'tan), 3.0.1 sürüm commit'i, sonra dış
-projeler.
+(`docs/action-denemeleri.md`). 3.0.1 (Action düzeltmeleri) GitHub'da denendi ve
+yayına hazır. Sırada:
+
+1. Sürüm commit'i ve `v3.0.1` etiketi (kullanıcı).
+2. Yayından sonra `.github/workflows/refactorlens.yml`: Action etiketi ve
+   `version` birlikte 3.0.1.
+3. Dış projeler: hangileri olacağı kullanıcıya sorulacak.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak
