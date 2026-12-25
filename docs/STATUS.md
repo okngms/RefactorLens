@@ -1,8 +1,11 @@
 # STATUS — 2026-12-25
 
 ## Sürüm
-**3.0.1 yayına hazır (2026-12-25), yayımlanmadı.** Yalnız Action düzeltmeleri ve
-PR yorumunun metni; şemalar aynı. Kalan: sürüm commit'i, `v3.0.1` etiketi.
+**3.0.1 PyPI'da (2026-12-25; aynı gün doğrulandı).** Yalnız Action düzeltmeleri
+ve PR yorumunun metni; şemalar aynı. `v3.0.1` etiketi 1c6039e'yi gösteriyor;
+etiketin test (Python 3.11-3.14) ve yayın işleri yeşil, PyPI'da wheel ve sdist
+var. PyPI'dan temiz venv'e kurulumda `scan .`, `explain . --no-llm` ve
+`advise . --dry-run` 0; kurulan 74 `.py` dosyası etiketle aynı.
 **3.0.0 PyPI'da (2026-12-23; doğrulandı 2026-12-24).** İlk kararlı ürün sürümü;
 `v3.0.0` etiketi ae9f6b0'ı gösteriyor. Etiketin test (Python 3.11-3.14) ve
 yayın işleri yeşil, PyPI'da wheel ve sdist var. PyPI'dan temiz venv'e kurulan
@@ -23,7 +26,8 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
     kurulduğu için yorumun yeni metinleri de görülmedi. Kayıt:
     `docs/action-denemeleri.md`.
   - **Sürüm:** `__version__`, CHANGELOG başlığı ve belgelerdeki Action etiketi
-    3.0.1. `.github/workflows/refactorlens.yml` etiket çıkana kadar v3.0.0'da.
+    3.0.1. Yayından sonra `.github/workflows/refactorlens.yml` de 3.0.1'e geçti
+    (Action etiketi ve `version`); **bu haliyle GitHub'da henüz koşmadı**.
   - **Paket:** temiz klondan derlendi, `twine check` geçti; içinde
     `bench/results` ve özel dosya yok. Temiz venv'de `rlens 3.0.1`; `scan .`,
     `explain . --no-llm` ve `advise . --dry-run` 0. `diff --format pr-comment`
@@ -58,7 +62,7 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
   bulgulu) kırmızı ve yorumda iki bulgu. İkisinde de testler yeşil, yanlış alarm
   yok, izin ya da kurulum sorunu görülmedi.
   - `.github/workflows/refactorlens.yml`: README'deki kullanım, yayımlanmış
-    `action@v3.0.0` ve sabit `version: "3.0.0"`. Yerel `./action` değil: amaç
+    Action etiketi ve aynı sürüme sabit `version`. Yerel `./action` değil: amaç
     dış kullanıcının göreceği yolu denemek.
   - **`.rlens-baseline.json` eklenmedi:** karşılaştırma tabanı PR'ın base
     commit'i. Var olan bulgular base'de de olduğu için kapıyı düşürmez; dosya
@@ -1405,13 +1409,10 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 **Faz A bitti (2026-12-22). Faz B bitti: 3.0.0 PyPI'da (2026-12-23).**
 **Sıradaki iş Faz C'dir:** Action ve ratchet önce bu depoda, sonra 3–5 dış
 projede. Bu depodaki iki deneme PR'ı koştu ve kaydedildi
-(`docs/action-denemeleri.md`). 3.0.1 (Action düzeltmeleri) GitHub'da denendi ve
-yayına hazır. Sırada:
+(`docs/action-denemeleri.md`). 3.0.1 (Action düzeltmeleri) PyPI'da.
 
-1. Sürüm commit'i ve `v3.0.1` etiketi (kullanıcı).
-2. Yayından sonra `.github/workflows/refactorlens.yml`: Action etiketi ve
-   `version` birlikte 3.0.1.
-3. Dış projeler: hangileri olacağı kullanıcıya sorulacak.
+**Sırada dış projeler var; hangileri olacağı kullanıcı kararı bekliyor.** Bu
+deponun iş akışı 3.0.1'e geçti, GitHub'da ilk koşusu bir sonraki PR'da olacak.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak
