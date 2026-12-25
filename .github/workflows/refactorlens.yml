@@ -1,24 +1,69 @@
-name: refactorlens
+name: action-trial
 
-# RefactorLens'in kendi Action'ı bu depoda, dış bir kullanıcının kuracağı haliyle
-# çalışır: yayımlanmış etiket ve PyPI'daki paket, yerel `./action` ya da PR'ın
-# kendi kodu değil. `version` sabittir ki sonuç tekrarlanabilsin; yeni sürümden
-# sonra ikisi birlikte yükseltilir. Denemeler: docs/action-denemeleri.md.
-
+# Trial of the unreleased action. This branch is never merged.
 on: pull_request
 
 permissions:
   contents: read
-  pull-requests: write   # to post the comment
 
 jobs:
-  refactorlens:
+  own-comment:
+    permissions:
+      contents: read
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0       # the base commit must be available
-      - uses: okngms/RefactorLens/action@v3.0.0
+          fetch-depth: 0
+      - name: Comment as another workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment "${{ github.event.pull_request.number }}" --body "Another workflow, run $GITHUB_RUN_ID. RefactorLens must not change this."
+      - uses: okngms/RefactorLens/action@326df9331acc19fb48f415c99b2ae889a4ab6c92
         with:
           fail-on: new-violation
+          version: "3.0.0"
+
+  read-only-gate:
+    permissions:
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: okngms/RefactorLens/action@326df9331acc19fb48f415c99b2ae889a4ab6c92
+        with:
+          fail-on: new-violation
+          version: "3.0.0"
+
+  read-only-none:
+    permissions:
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: okngms/RefactorLens/action@326df9331acc19fb48f415c99b2ae889a4ab6c92
+        with:
+          fail-on: none
+          version: "3.0.0"
+
+  tool-error:
+    permissions:
+      contents: read
+      pull-requests: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: okngms/RefactorLens/action@326df9331acc19fb48f415c99b2ae889a4ab6c92
+        with:
+          path: no-such-directory
+          fail-on: none
           version: "3.0.0"
