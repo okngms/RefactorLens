@@ -1,8 +1,13 @@
 # STATUS — 2026-12-27
 
 ## Sürüm
-**3.1.0 hazırlandı (2026-12-27), PyPI'a çıkmadı.** K24, K25 ve ekip belgesi; scan
-şeması 5, arch 3, diff 2. Etiket ve yayın kullanıcıda. PyPI'daki son sürüm 3.0.1.
+**3.1.0 PyPI'da (2026-12-27; aynı gün doğrulandı).** K24, K25 ve ekip belgesi; scan
+şeması 5, arch 3, diff 2. `v3.1.0` etiketi 27bfa20'yi gösteriyor; etiketin test
+(Python 3.11-3.14) ve yayın işleri ile main koşusu yeşil, PyPI'da wheel ve sdist var.
+PyPI'dan temiz venv'e kurulumda (Windows, Python 3.14) `rlens 3.1.0 (report schema
+v5)`; `scan .`, `arch .`, `explain . --no-llm` ve `advise . --dry-run` 0; `verify`
+şema 4 raporunu reddediyor (1). Kurulan paket satır sonları dışında etiketin
+`src/rlens`'iyle aynı; sdist'te `bench/results`, `.env`, `.claude` ve `.cursor` yok.
 **3.0.1 PyPI'da (2026-12-25; aynı gün doğrulandı).** Yalnız Action düzeltmeleri
 ve PR yorumunun metni; şemalar aynı. `v3.0.1` etiketi 1c6039e'yi gösteriyor;
 etiketin test (Python 3.11-3.14) ve yayın işleri yeşil, PyPI'da wheel ve sdist
@@ -20,6 +25,12 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Depo yayımlanan 3.1.0'a geçti (2026-12-27).** Ürün davranışı değişmedi.
+  - `.github/workflows/refactorlens.yml`: Action etiketi ve `version` 3.1.0. **Bu
+    haliyle GitHub'da henüz koşmadı;** ilk koşusu bir sonraki PR'da olacak.
+  - `AGENTS.md`: 3.1.0 satırı, son sürüm ve yaklaşık test sayısı.
+  - Etiket ile `version`'ın eşitliğini `tests/test_action.py` zaten denetliyor.
+  - Dört kontrol yeşil: 2704 paket testi (10 atlandı), 91 fikstür testi.
 - **3.1.0 sürüm hazırlığı (2026-12-27).** Ürün davranışı değişmedi.
   - `__version__`, CHANGELOG başlığı, README ve `action/README.md`'deki Action
     etiketi 3.1.0. `publish.yml`'in başındaki yorum artık yalnız o etiketi gönderiyor
@@ -46,7 +57,7 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
     9 commit'in 4'ü kaçıyor. `diff-trial.md`, "Bağımsız deneme".
   - `docs/planlayici.md`: her commit'te mesajdan sonra "İşlevsel özet" verilir.
   - Dört kontrol yeşil: 2703 paket testi (10 atlandı), 91 fikstür testi.
-- **`from . import x` yanlış döngüsü düzeltildi (2026-12-27, K25). Yayımlanmadı.**
+- **`from . import x` yanlış döngüsü düzeltildi (2026-12-27, K25). 3.1.0'da.**
   Tanımı, şema artışlarını ve baseline kararını kullanıcı onayladı.
   - **Kural:** alınan bütün adlar taranan alt modülse paketin `__init__`'ine kenar
     kurulmaz; nesne, `*` ya da taranmayan modül varsa kurulur.
@@ -68,7 +79,7 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
   - Ürün kodu ve testler değişmedi. Dört kontrol yeşil: 2623 paket testi (10
     atlandı), 91 fikstür testi.
 - **Dış proje denemesi, parça 1 (2026-12-25): `diff` kapısında üç düzeltme (K24).
-  Yayımlanmadı.** Deneme: 3.0.1, click, pipx ve healthchecks'in 60'ar commit'inde
+  3.1.0'da.** Deneme: 3.0.1, click, pipx ve healthchecks'in 60'ar commit'inde
   yerelde koşuldu: 180'de 33 kırmızı; elle etiket 16 gerçek, 12 sınırda, 5 yanlış
   alarm. Kapsamı kullanıcı onayladı.
   - **Envy adayı kapıyı düşürmez;** listede "candidate, does not fail the build"
@@ -96,7 +107,7 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
     `docs/action-denemeleri.md`.
   - **Sürüm:** `__version__`, CHANGELOG başlığı ve belgelerdeki Action etiketi
     3.0.1. Yayından sonra `.github/workflows/refactorlens.yml` de 3.0.1'e geçti
-    (Action etiketi ve `version`); **bu haliyle GitHub'da henüz koşmadı**.
+    (Action etiketi ve `version`).
   - **Paket:** temiz klondan derlendi, `twine check` geçti; içinde
     `bench/results` ve özel dosya yok. Temiz venv'de `rlens 3.0.1`; `scan .`,
     `explain . --no-llm` ve `advise . --dry-run` 0. `diff --format pr-comment`
@@ -1478,27 +1489,20 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 **Faz A bitti (2026-12-22). Faz B bitti: 3.0.0 PyPI'da (2026-12-23).**
 **Sıradaki iş Faz C'dir:** Action ve ratchet önce bu depoda, sonra 3–5 dış
 projede. Bu depodaki iki deneme PR'ı koştu ve kaydedildi
-(`docs/action-denemeleri.md`). 3.0.1 (Action düzeltmeleri) PyPI'da.
+(`docs/action-denemeleri.md`). PyPI'daki son sürüm 3.1.0.
 
-**Sıradaki işler (sırayla):**
+**Sıradaki tek iş: Action'ı üç dış projede GitHub'da denemek.** Projelerin,
+kullanıcının hesabındaki bağımsız kopyalarında (fork değil). Başlamadan kullanıcıya
+sorulur; asıl projelere hiçbir şey gönderilmez.
 
-1. **3.1.0'ı yayımlamak (kullanıcı):** commit ve push, testler yeşilse
-   `git tag v3.1.0 && git push origin v3.1.0`. Yayından sonra ayrı iş: PyPI'dan temiz
-   kurulumla doğrulama; `.github/workflows/refactorlens.yml` (etiket ve `version`) ve
-   AGENTS.md'nin sürüm satırları 3.1.0'a geçer. Yayından önce geçerse iş akışı kırılır.
-2. **Action'ı üç dış projede GitHub'da denemek:** projelerin, kullanıcının
-   hesabındaki bağımsız kopyalarında (fork değil). Başlamadan kullanıcıya
-   sorulur; asıl projelere hiçbir şey gönderilmez.
-
-Bu deponun iş akışı 3.0.1'e geçti, GitHub'da ilk koşusu bir sonraki PR'da
-olacak.
+Bu deponun iş akışı 3.1.0'a geçti, GitHub'da ilk koşusu bir sonraki PR'da olacak.
+Her yayında iş akışı ve AGENTS.md'nin sürüm satırları yayından **sonra** yükseltilir;
+önce yükseltilirse iş akışı kırılır.
 
 #### Henüz başka belgede olmayan bilgiler
 
 - **Deneme dalları ve PR'ları asla birleştirilmez:** `action-trial-clean`,
   `action-trial-finding`, `action-trial-301`; PR 1, 2 ve 3.
-- **bc68a5c ve d3dc5ad** push edildi, GitHub testleri yeşil (2026-12-27'de
-  bakıldı), yayımlanmadı; 3.1.0'a giriyorlar.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak
