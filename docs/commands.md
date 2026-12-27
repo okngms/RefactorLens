@@ -423,6 +423,8 @@ after. The tables and the JSON report list each finding separately.
   new gets in.
 - `--fail-on regression` fails when a metric got worse.
 
+New to a team project? See [Starting with a team](#starting-with-a-team).
+
 **Candidates.** `feature_envy_candidate` never fails `new-violation`. It goes by names
 alone, so it can mistake a module (`signal.SIGTERM`) for an object. A new one is still
 listed, marked "candidate, does not fail the build"; in the JSON report it is in
@@ -452,6 +454,45 @@ measured does not pass.
 | `--format` | table, json or pr-comment (markdown for a PR). Default: `table`. |
 | `--fail-on` | Exit 1 on: none, regression (a metric got worse), new-violation (a finding not in the baseline, or not in base; feature_envy_candidate is shown but never fails). Default: `none`. |
 | `--baseline` | Accepted findings. Defaults to .rlens-baseline.json in --path if it exists. |
+
+### Starting with a team
+
+Turn the gate on last. The steps are for the
+[GitHub Action](../action/README.md); its `fail-on` input is `--fail-on` here.
+
+**1. Only comment.** Keep `fail-on: none`, the default. Every pull request gets the
+comment and findings never fail the build. After a few pull requests, ask of each new
+finding: would we have wanted to fix this?
+
+**2. Match the limits you already enforce.** If ruff or flake8 has
+`max-complexity: 15`, put this in `rlens.yaml` in your project root:
+
+```yaml
+thresholds:
+  cyclomatic_complexity: {warn: 16, critical: 20}
+```
+
+It is 16 because those tools report values *above* their limit, and RefactorLens reports
+values *at or above* `warn`. The match is not exact: RefactorLens also counts each extra
+`and`/`or` and comprehensions, which ruff does not, so code that ruff accepts can still
+be reported.
+
+A looser limit also misses real problems. In 60 pipx commits, this setting cut the
+failing ones from 12 to 8, but of the 9 we had judged to be real problems, only 5 still
+failed. That is one project, judged by one person.
+
+`diff` measures both sides with the `rlens.yaml` you have checked out, so changing a
+limit does not by itself create new findings. It also means a pull request that loosens
+a limit is judged by the looser one: review changes to that file like code.
+
+**3. Turn the gate on.** Set `fail-on: new-violation`. Findings the base branch already
+has do not fail the build.
+
+You do not need a baseline file for this. Add one with
+[`rlens baseline update`](#baseline-update) only if you want the accepted findings as a
+list in your repository. Then that list alone decides: a finding missing from it fails
+even if the base branch already has it, so run the command again after making a limit
+stricter.
 
 ## baseline update
 

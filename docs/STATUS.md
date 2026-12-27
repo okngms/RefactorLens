@@ -18,6 +18,16 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Ekip için kademeli başlama yolu yazıldı (2026-12-27). Yalnız belge.**
+  - **Karar (kullanıcı):** pipx'te 60 commit'in 24'ü kırmızı olsa da varsayılan
+    eşikler ve kapının kuralı aynı kalır; bunun yerine ekibe yol gösterilir.
+  - **Yol:** `docs/commands.md`, "Starting with a team": önce yalnızca yorum, sonra
+    eşikleri ekibin linter sınırına getirmek, en son kapı. README ve
+    `action/README.md` örnekleri artık `fail-on: none` ile başlıyor.
+  - **Ölçüm:** `warn: 16` ile kırmızı 24 → 16; etiketli 60'ta 12 → 8, ama "gerçek"
+    9 commit'in 4'ü kaçıyor. `diff-trial.md`, "Bağımsız deneme".
+  - `docs/planlayici.md`: her commit'te mesajdan sonra "İşlevsel özet" verilir.
+  - Dört kontrol yeşil: 2703 paket testi (10 atlandı), 91 fikstür testi.
 - **`from . import x` yanlış döngüsü düzeltildi (2026-12-27, K25). Yayımlanmadı.**
   Tanımı, şema artışlarını ve baseline kararını kullanıcı onayladı.
   - **Kural:** alınan bütün adlar taranan alt modülse paketin `__init__`'ine kenar
@@ -1454,8 +1464,9 @@ projede. Bu depodaki iki deneme PR'ı koştu ve kaydedildi
 
 **Sıradaki işler (sırayla):**
 
-1. **K24 ve K25'i taşıyan sürüm:** numarası ve zamanı kullanıcıya sorulur. Önce
-   pipx konusu konuşulur (aşağıda).
+1. **3.1.0 hazırlığı:** K24, K25 ve ekip belgesi. Kullanıcı onayladı (2026-12-27).
+   Numara 3.1.0, çünkü rapor şemaları ve kapının davranışı değişti. Etiket ve yayın
+   kullanıcıda.
 2. **Action'ı üç dış projede GitHub'da denemek:** projelerin, kullanıcının
    hesabındaki bağımsız kopyalarında (fork değil). Başlamadan kullanıcıya
    sorulur; asıl projelere hiçbir şey gönderilmez.
@@ -1465,12 +1476,10 @@ olacak.
 
 #### Henüz başka belgede olmayan bilgiler
 
-- **pipx'te 60 commit'in 24'ünün kırmızı olması** (`diff-trial.md`, "Bağımsız
-  deneme") **ekibi yorabilir;** sürümden önce kullanıcıyla konuşulacak.
 - **Deneme dalları ve PR'ları asla birleştirilmez:** `action-trial-clean`,
   `action-trial-finding`, `action-trial-301`; PR 1, 2 ve 3.
-- **bc68a5c** push edildi, GitHub testleri yeşil (2026-12-27'de bakıldı),
-  yayımlanmadı.
+- **bc68a5c ve d3dc5ad** push edildi, GitHub testleri yeşil (2026-12-27'de
+  bakıldı), yayımlanmadı.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak

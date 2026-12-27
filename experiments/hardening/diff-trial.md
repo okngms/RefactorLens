@@ -75,7 +75,40 @@ Düzeltilmiş kod (bc68a5c), aynı üç projenin daha önce bakılmamış, bir �
   üretilemez.
 - Ölçülen değerlere bakıldı, belirgin yanlış alarm görülmedi. Kodlar tek tek
   okunmadı ve kırmızılar etiketlenmedi: yanlış alarm oranı bu denemeden çıkmaz.
-- K25'ten önceki kodla yapıldı, sonra yeniden koşulmadı.
+- Tablo K25'ten önceki kodladır. K25'ten sonra (d3dc5ad) yalnızca pipx yeniden
+  koşuldu: yine 24 kırmızı, çökme yok. click ve healthchecks koşulmadı.
+
+### pipx'in 24 kırmızısı ve gevşek eşik (2026-12-27)
+
+d3dc5ad'in koduyla, yerelde. Ölçümü yönetici aktardı; çıktısı depoda değil, buradan
+yeniden üretilemez. "Önceki 60" yukarıdaki pipx satırıdır (2026-12-03 – 2026-12-05),
+"etiketli 60" ilk denemenin pipx commit'leri.
+
+- 24 kırmızının hepsi eşik (CC, NESTING, PARAMS) ya da `long_method` /
+  `too_many_params`; döngü ya da katman ihlali yok.
+- 7'sinde bütün bulgular tam uyarı sınırında (CC 10 ya da NESTING 4), koku yok.
+
+pipx'in kendi ruff ayarı `max-complexity = 15`. ruff 15'i aşanı, biz `warn` ve
+üstünü bildiririz; karşılığı `cyclomatic_complexity: {warn: 16, critical: 20}`:
+
+| Kırmızı commit | Varsayılan | `warn: 16` |
+|---|---:|---:|
+| Önceki 60 | 24 | 16 |
+| Etiketli 60 | 12 | 8 |
+| – "gerçek" 9 commit'ten | 9 | 5 |
+| – "sınırda" 3 commit'ten | 3 | 2 |
+| – yeşil 48 commit'ten | 0 | 1 |
+
+- Önceki 60'ta 11 commit yeşile, 3 commit kırmızıya döndü. Kırmızıya dönmenin nedeni:
+  10–15 arasındaki değer varsayılan eşikte önceden de bulguydu; `warn: 16` ile
+  ancak 16'ya varınca, yani yeni bulgu olarak görünür.
+- Gevşek eşik gerçek sorunları da kaçırır: etiketli "gerçek" 9 commit'in 4'ü yeşil.
+- Önceki 60 etiketlenmedi ve kırmızıların kodu tek tek okunmadı: 16'nın kaçının
+  haklı olduğu bilinmiyor.
+- Tek proje, tek eşik; başka projeye genellenmez.
+
+**Karar (kullanıcı, 2026-12-27):** varsayılan eşikler ve kapının kuralı aynı kalır.
+Ekip için kademeli başlama yolu yazıldı: `docs/commands.md`, "Starting with a team".
 
 ## Sınırlar
 

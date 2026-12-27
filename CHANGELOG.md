@@ -48,6 +48,11 @@ longer closes one through the package. Class and function metrics are unchanged.
   such as `too_many_params` and `PARAMS`, with the measured value before and after.
   The heading counts findings and lines.
 
+### Documentation
+
+- New guide "Starting with a team" in `docs/commands.md`: comments first, then your
+  team's limits, then the gate. The Action examples now start with `fail-on: none`.
+
 ## 3.0.1 — 2026-12-25
 
 Fixes for the GitHub Action, and a clearer pull request comment. Metrics, report

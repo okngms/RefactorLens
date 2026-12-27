@@ -172,6 +172,15 @@ Sorarken bir öneri ve nedenini de yaz. Kapsam dışı iyi fikri `kodlayici`'ye
     git commit -m "feat(scope): ..."
     git push
 
+    İşlevsel özet
+    - Önce: kullanıcı ne yaşıyordu
+    - Şimdi: ne değişti
+    - Projenin hali: bu commit'le ne yapabiliyor, ne yayımlanmadı
+
+- **İşlevsel özet** her commit'te, commit mesajından sonra verilir (kullanıcı kuralı,
+  2026-12-27). Kısa olur ve kullanıcının gözünden yazılır, dosya ya da fonksiyon adıyla
+  değil. Ürünün davranışı değişmediyse bunu açıkça söyle. Birden çok commit varsa her
+  biri için ayrı yaz.
 - Komutlar PowerShell'de kopyalanıp çalışacak halde olsun.
 - Dosyaları tek tek `git add` ile yaz; `git add -A` ve `git commit -a` önerme.
   İlki istenmeyen dosyayı alır, ikincisi yeni dosyaları almaz.

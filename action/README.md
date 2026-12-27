@@ -23,8 +23,13 @@ jobs:
           fetch-depth: 0       # the base commit must be available
       - uses: okngms/RefactorLens/action@v3.0.1
         with:
-          fail-on: new-violation
+          fail-on: none        # comment only; new-violation turns the gate on
 ```
+
+This only comments. When the comments look right to your team, change `fail-on` to
+`new-violation`: new findings then fail the build. How to get there, and how to match the
+limits your linter already has:
+[Starting with a team](https://github.com/okngms/RefactorLens/blob/main/docs/commands.md#starting-with-a-team).
 
 | Input | Default | Meaning |
 |---|---|---|

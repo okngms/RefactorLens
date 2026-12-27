@@ -227,7 +227,7 @@ and commit the `.rlens-baseline.json` it writes:
 rlens baseline update
 ```
 
-As a GitHub Action, with a comment on each pull request:
+As a GitHub Action, start with only a comment on each pull request:
 
 ```yaml
 name: refactorlens
@@ -246,10 +246,12 @@ jobs:
           fetch-depth: 0       # the base commit must be available
       - uses: okngms/RefactorLens/action@v3.0.1
         with:
-          fail-on: new-violation
+          fail-on: none        # comment only; new-violation turns the gate on
 ```
 
-Its inputs are listed in
+Turn the gate on when the comments look right to your team:
+[Starting with a team](https://github.com/okngms/RefactorLens/blob/main/docs/commands.md#starting-with-a-team).
+The Action's inputs are listed in
 [action/README.md](https://github.com/okngms/RefactorLens/blob/main/action/README.md).
 
 Other gates: `scan --fail-on-violation`, `arch --fail-on-violation`,
