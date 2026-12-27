@@ -68,6 +68,8 @@ exclude = [
     "experiments/hardening/self",
     # LensBench pilotunun ham sonuç kayıtları.
     "bench/results",
+    # Claude Code alt ajan tanımları: yalnızca bu depoda çalışmak içindir.
+    ".claude",
 ]
 
 [tool.ruff]

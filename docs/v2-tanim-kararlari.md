@@ -1233,8 +1233,8 @@ Yol haritasının sınırlarıyla (≥ 20 fonksiyon ve toplam ≥ 50):
 
 ## K24 — `diff` kapısı: envy adayı düşürmez, taşınan kodun bulgusu yeni değildir
 
-> **Durum: üç düzeltmenin kapsamını kullanıcı onayladı (2026-12-25), uygulandı,
-> yayımlanmadı.** Eşleme kuralının ayrıntıları ve 0,8 eşiği Claude'un seçimidir.
+> **Durum: üç düzeltmenin kapsamını kullanıcı onayladı (2026-12-25), uygulandı;
+> yayın: 3.1.0.** Eşleme kuralının ayrıntıları ve 0,8 eşiği Claude'un seçimidir.
 > Diff şeması 1 → 2; scan şeması 4'te kalır. Betik:
 > `experiments/hardening/diff_trial.py`, rapor: `diff-trial.md`.
 
@@ -1339,7 +1339,7 @@ eklenen alanlardır, tek başına sürüm artırmazdı. Ama taşınan bulgu art�
 
 ## K25 — `from paket import altmodül` pakete kenar kurmaz
 
-> **Durum: onaylandı ve uygulandı (2026-12-27), yayımlanmadı.** Scan şeması 5, arch
+> **Durum: onaylandı ve uygulandı (2026-12-27); yayın: 3.1.0.** Scan şeması 5, arch
 > şeması 3. Adaylar, koşullu bağlama kararı ve seçim kuralı ölçümden önce yazıldı.
 > Aşağıda "bugün" K25'ten önceki kuraldır (`retired_imports.build_k21_graph`).
 > Betik: `experiments/hardening/package_edges.py`, çıktı:
@@ -1522,11 +1522,12 @@ söyler (`tests/test_cli.py::TestVerifyCommand::test_older_schema_*`).
 `diff_reports` kütüphane düzeyinde uyumsuzluğu işaretlemeye devam eder;
 `diff`, `apply` ve `loop` iki tarafı da kendisi tarar.
 
-## Şema 4 → 5 özeti (yayımlanmadı)
+## Şema 4 → 5 özeti (yayın: 3.1.0)
 
 | Alan | Şema 4 | Şema 5 | Karar |
 |---|---|---|---|
 | `modules[].ca`, `ce`, `instability` | `from paket import altmodül` pakete de bağımlılık sayılır | yalnızca alt modüle | K25 |
 | `violations[]` içinde `LV-CYCLE`, `deferred_cycles[]` | paket kenarı döngü kapatabilir | paket kenarı yalnızca `__init__`'ten bir ad alınınca vardır | K25 |
+| `violations[]` içinde `LV-DIR`, `LV-SKIP` | katmanı aşan `from paket import altmodül` iki ihlal: pakete ve alt modüle | yalnızca alt modüle | K25 |
 
 Alan yapısı aynıdır. `verify` şema 4 tabanını reddeder.

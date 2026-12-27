@@ -1,6 +1,8 @@
 # STATUS — 2026-12-27
 
 ## Sürüm
+**3.1.0 hazırlandı (2026-12-27), PyPI'a çıkmadı.** K24, K25 ve ekip belgesi; scan
+şeması 5, arch 3, diff 2. Etiket ve yayın kullanıcıda. PyPI'daki son sürüm 3.0.1.
 **3.0.1 PyPI'da (2026-12-25; aynı gün doğrulandı).** Yalnız Action düzeltmeleri
 ve PR yorumunun metni; şemalar aynı. `v3.0.1` etiketi 1c6039e'yi gösteriyor;
 etiketin test (Python 3.11-3.14) ve yayın işleri yeşil, PyPI'da wheel ve sdist
@@ -18,6 +20,22 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **3.1.0 sürüm hazırlığı (2026-12-27).** Ürün davranışı değişmedi.
+  - `__version__`, CHANGELOG başlığı, README ve `action/README.md`'deki Action
+    etiketi 3.1.0. `publish.yml`'in başındaki yorum artık yalnız o etiketi gönderiyor
+    (`git push origin v3.1.0`); iş akışı aynı.
+  - **CHANGELOG'da eksikti, eklendi:** K25, katmanı aşan `from paket import altmodül`
+    için iki `LV-DIR`/`LV-SKIP` yerine bir tane verir (3.0.1 ile yan yana denendi).
+    `version` verilmeyen Action en yeni paketi kurduğu için sürüm kendiliğinden gelir.
+    `docs/04` ve K25 özeti de tamamlandı.
+  - `.claude` sdist'ten çıkarıldı (testli); `docs/planlayici.md` sdist'te duruyor.
+  - **Paket denemesi:** temiz klondan wheel ve sdist, `twine check` geçti. Temiz
+    venv'de `rlens 3.1.0`; `scan`, `arch`, `explain --no-llm`, `advise --dry-run` 0;
+    kurulan 76 `.py` dosyası satır sonları dışında `src/rlens` ile aynı. `verify` şema 4
+    raporunu reddediyor (1). 3.0.1'in baseline'ıyla küçülen döngü kapıyı düşürüyor,
+    `rlens baseline update` sonrası 0. Action'ın 47 testi bu wheel ile geçti; açılan
+    sdist'te `test_cli.py` ve `test_packaging.py` geçti.
+  - Dört kontrol yeşil: 2704 paket testi (10 atlandı), 91 fikstür testi.
 - **Ekip için kademeli başlama yolu yazıldı (2026-12-27). Yalnız belge.**
   - **Karar (kullanıcı):** pipx'te 60 commit'in 24'ü kırmızı olsa da varsayılan
     eşikler ve kapının kuralı aynı kalır; bunun yerine ekibe yol gösterilir.
@@ -1464,9 +1482,10 @@ projede. Bu depodaki iki deneme PR'ı koştu ve kaydedildi
 
 **Sıradaki işler (sırayla):**
 
-1. **3.1.0 hazırlığı:** K24, K25 ve ekip belgesi. Kullanıcı onayladı (2026-12-27).
-   Numara 3.1.0, çünkü rapor şemaları ve kapının davranışı değişti. Etiket ve yayın
-   kullanıcıda.
+1. **3.1.0'ı yayımlamak (kullanıcı):** commit ve push, testler yeşilse
+   `git tag v3.1.0 && git push origin v3.1.0`. Yayından sonra ayrı iş: PyPI'dan temiz
+   kurulumla doğrulama; `.github/workflows/refactorlens.yml` (etiket ve `version`) ve
+   AGENTS.md'nin sürüm satırları 3.1.0'a geçer. Yayından önce geçerse iş akışı kırılır.
 2. **Action'ı üç dış projede GitHub'da denemek:** projelerin, kullanıcının
    hesabındaki bağımsız kopyalarında (fork değil). Başlamadan kullanıcıya
    sorulur; asıl projelere hiçbir şey gönderilmez.
@@ -1479,7 +1498,7 @@ olacak.
 - **Deneme dalları ve PR'ları asla birleştirilmez:** `action-trial-clean`,
   `action-trial-finding`, `action-trial-301`; PR 1, 2 ve 3.
 - **bc68a5c ve d3dc5ad** push edildi, GitHub testleri yeşil (2026-12-27'de
-  bakıldı), yayımlanmadı.
+  bakıldı), yayımlanmadı; 3.1.0'a giriyorlar.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak

@@ -26,8 +26,8 @@
 | scan | 3 | 2026-09-16 (yayın: 2.1.0) | alan yapısı aynı; `loc` boş/yorum/docstring saymaz, metotsuz sınıfta `lcom4` `null`, `dcc` kendi iç içe sınıflarını saymaz | `docs/v2-tanim-kararlari.md` K1-K3 |
 | scan | 4 | 2026-12-19 (yayın: 3.0.0) | `dam`, `dam_strict`, `cam`, `cam_skipped_reason` çıktı; `data_class` DAM istemez; `public_interface.accessors` yalnızca sınıfın kendi attribute'unu döndüren metotları sayar. Yol haritası Faz A'nın sonraki değişiklikleri de bu sürüme girdi | K19-K23 |
 | arch | 2 | 2026-12-19 (yayın: 3.0.0) | `LV-CYCLE` yalnızca modül başı import'larla; `deferred_cycles` eklendi; import çözümü Python'un kuralıyla | K21 |
-| scan | 5 | 2026-12-27 (yayımlanmadı) | alan yapısı aynı; `from paket import altmodül` pakete bağımlılık sayılmaz: `ca`, `ce`, `instability`, `LV-CYCLE`, `deferred_cycles` değişir | K25 |
-| arch | 3 | 2026-12-27 (yayımlanmadı) | aynı kural; kenarlar, `depth` ve `in_cycle` de değişir | K25 |
+| scan | 5 | 2026-12-27 (yayın: 3.1.0) | alan yapısı aynı; `from paket import altmodül` pakete bağımlılık sayılmaz: `ca`, `ce`, `instability`, `LV-CYCLE`, `deferred_cycles` değişir; pakete giden `LV-DIR`/`LV-SKIP` kalkar | K25 |
+| arch | 3 | 2026-12-27 (yayın: 3.1.0) | aynı kural; kenarlar, `depth` ve `in_cycle` de değişir | K25 |
 
 advice sürümünün artması salt alan eklemekten değil, **tüketim tarafından**
 gelir: kalibrasyon `confidence` alanına dayanır, v1 raporlarında bu alan yoktur

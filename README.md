@@ -24,9 +24,10 @@ pip install refactorlens      # or into the current environment
 
 Requires Python 3.11 or newer.
 
-3.0.0 is the first stable release. If you come from 2.x, read
-[Upgrading from 2.3.0](https://github.com/okngms/RefactorLens/blob/main/CHANGELOG.md#upgrading-from-230)
-first.
+If you are upgrading, read the notes first:
+[from 3.0.x](https://github.com/okngms/RefactorLens/blob/main/CHANGELOG.md#upgrading-from-301),
+[from 2.x](https://github.com/okngms/RefactorLens/blob/main/CHANGELOG.md#upgrading-from-230).
+3.0.0 was the first stable release.
 
 ## First scan
 
@@ -244,7 +245,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0       # the base commit must be available
-      - uses: okngms/RefactorLens/action@v3.0.1
+      - uses: okngms/RefactorLens/action@v3.1.0
         with:
           fail-on: none        # comment only; new-violation turns the gate on
 ```

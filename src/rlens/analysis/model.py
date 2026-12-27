@@ -38,8 +38,9 @@ from typing import Any
 #: Python'un kuralıyla, Ca/Ce ve DCC'nin takma adları değişir (K21).
 #:
 #: v5 (K25): alan yapısı aynı. `from paket import altmodül` artık pakete kenar
-#: kurmaz; `ca`, `ce`, `instability`, `LV-CYCLE` ve `deferred_cycles` değişir. Aynı
-#: kodun döngüsü başka modüllerle göründüğü için 4 ile karşılaştırma yanıltırdı.
+#: kurmaz; `ca`, `ce`, `instability`, `LV-CYCLE` ve `deferred_cycles` değişir,
+#: pakete giden `LV-DIR`/`LV-SKIP` kalkar. Aynı kodun döngüsü başka modüllerle
+#: göründüğü için 4 ile karşılaştırma yanıltırdı.
 SCHEMA_VERSION = 5
 
 #: Mimari raporu formatı sürümü. Tarama ve öneri şemalarından **ayrıdır**:

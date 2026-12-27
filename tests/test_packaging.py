@@ -116,6 +116,9 @@ class TestPackagedMetadata:
     def test_raw_experiment_records_stay_out_of_the_sdist(self, pyproject, raw):
         assert raw in pyproject["tool"]["hatch"]["build"]["targets"]["sdist"]["exclude"]
 
+    def test_the_agent_definitions_stay_out_of_the_sdist(self, pyproject):
+        assert ".claude" in pyproject["tool"]["hatch"]["build"]["targets"]["sdist"]["exclude"]
+
 
 @pytest.fixture(scope="module")
 def steps():

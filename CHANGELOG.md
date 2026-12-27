@@ -4,7 +4,7 @@ Scan, advice and explain reports carry their own `schema_version`; `verify`
 refuses to compare scan reports whose schema versions differ. After upgrading,
 regenerate any `before` report with the new version.
 
-## Unreleased
+## 3.1.0 — 2026-12-27
 
 Fewer false alarms from the `rlens diff` gate, found by running it on 180 commits
 of three outside projects, and fewer false import cycles: `from . import module` no
@@ -19,6 +19,12 @@ longer closes one through the package. Class and function metrics are unchanged.
   upgrade.** A cycle is identified by its modules, so an accepted cycle that is now
   smaller counts as a new finding and can fail an unrelated change. Without a baseline
   file nothing is needed: `diff` measures both sides with the same version.
+- **The GitHub Action may upgrade by itself.** Without a `version` input it installs the
+  newest release, even if the workflow still names an older Action tag.
+- **Expect fewer violations and lower Ca and Ce on unchanged code.** `LV-CYCLE`, and with
+  declared layers `LV-DIR` and `LV-SKIP`, can go down. Nothing to do.
+- **Expect fewer red builds from `--fail-on new-violation`.** Envy candidates and findings
+  that moved with their code no longer fail it.
 
 ### Import cycles and module coupling
 
@@ -29,6 +35,8 @@ longer closes one through the package. Class and function metrics are unchanged.
 - **Fewer and smaller `LV-CYCLE` violations.** On the 26-project corpus, load-time
   cycles went from 42 (247 modules) to 27 (138 modules). `--fail-on-violation` can now
   pass where it failed on such a cycle.
+- **One `LV-DIR` or `LV-SKIP` instead of two** when such an import crosses declared
+  layers: the submodule is reported, the package no longer is.
 - **Ca, Ce and instability change.** Ca and Ce only go down: at least one of them
   changed in 1,132 of 5,237 corpus modules. The largest drops are in the Ca of
   packages.
