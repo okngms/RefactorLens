@@ -1,4 +1,4 @@
-# STATUS — 2026-12-25
+# STATUS — 2026-12-27
 
 ## Sürüm
 **3.0.1 PyPI'da (2026-12-25; aynı gün doğrulandı).** Yalnız Action düzeltmeleri
@@ -18,6 +18,14 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Çalışma düzeni tek sohbete geçti (2026-12-27).** Ana sohbet yöneticidir:
+  planlar, dağıtır, denetler, kod yazmaz. Kodlamayı onun başlattığı `kodlayici`
+  alt ajanı yapar. Commit, push ve yayın yine kullanıcıda.
+  - Yeni: `.claude/agents/kodlayici.md`; `docs/planlayici.md` yönetici rolüne
+    uyarlandı ve depoya girdi. `CLAUDE.md` iki role ayrıldı.
+  - `AGENTS.md`'nin eski durum satırları ve `STRUCTURE.md` düzeltildi.
+  - Ürün kodu ve testler değişmedi. Dört kontrol yeşil: 2623 paket testi (10
+    atlandı), 91 fikstür testi.
 - **Dış proje denemesi, parça 1 (2026-12-25): `diff` kapısında üç düzeltme (K24).
   Yayımlanmadı.** Deneme: 3.0.1, click, pipx ve healthchecks'in 60'ar commit'inde
   yerelde koşuldu: 180'de 33 kırmızı; elle etiket 16 gerçek, 12 sınırda, 5 yanlış
@@ -31,8 +39,10 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
   - **Sonuç:** aynı 180 commit'te 27 kırmızı; 16 gerçeğin hepsi kırmızı, 147
     yeşilin hepsi yeşil. Yeşile dönenler 4 yanlış alarm ve tek bulgusu envy olan
     2 sınırda commit. Kalan yanlış alarm click fe3ad76e.
-  - **Sınır:** düzeltmeler bu commit'lerden çıktı, bağımsız sınama yok. Baseline
-    kullanan proje adı değiştiren PR'da `rlens baseline update` koşmalı.
+  - **Sınır:** düzeltmeler bu commit'lerden çıktı, bağımsız sınama yok (sonradan
+    başka 180 commit'te denendi: "Sıradaki iş / Güncel", "Henüz başka belgede
+    olmayan bilgiler"). Baseline kullanan proje adı değiştiren PR'da
+    `rlens baseline update` koşmalı.
   - Kayıt: `experiments/hardening/diff-trial.md`. Yerel denemedir; Faz C'nin "üç
     dış projede Action" ölçütünü karşılamaz.
   - Dört kontrol yeşil: 2623 paket testi (10 atlandı), 91 fikstür testi.
@@ -1429,13 +1439,35 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 projede. Bu depodaki iki deneme PR'ı koştu ve kaydedildi
 (`docs/action-denemeleri.md`). 3.0.1 (Action düzeltmeleri) PyPI'da.
 
-**Sıradaki parça:** `from . import x` döngü kuralı (K21 Karar 6; click fe3ad76e).
-Kullanıcı düzeltmeyi onayladı, ayrı parça olarak gelecek. Sonra düzeltmeleri
-taşıyan sürüm.
+**Sıradaki işler (sırayla):**
 
-Action'ın GitHub'da koşacağı dış projeler hâlâ kullanıcı kararı bekliyor; yerel
-deneme click, pipx ve healthchecks'te yapıldı. Bu deponun iş akışı 3.0.1'e geçti,
-GitHub'da ilk koşusu bir sonraki PR'da olacak.
+1. **`from . import x` yanlış döngü üretiyor** (K21 Karar 6, örnek click
+   fe3ad76e). Kullanıcı düzeltmeyi onayladı. Tanım değiştiği için önce taslak
+   yazılır ve 26 projelik korpusta etkisi ölçülür, sonuç kullanıcıya
+   gösterilir, sonra kodlanır. Aynı işte aşağıdaki bağımsız deneme
+   `experiments/hardening/diff-trial.md`'ye sınırlarıyla eklenir.
+2. **Bu düzeltmeleri (K24 ve 1. iş) taşıyan sürüm:** numarası ve zamanı
+   kullanıcıya sorulur. Önce pipx konusu konuşulur (aşağıda).
+3. **Action'ı üç dış projede GitHub'da denemek:** projelerin, kullanıcının
+   hesabındaki bağımsız kopyalarında (fork değil). Başlamadan kullanıcıya
+   sorulur; asıl projelere hiçbir şey gönderilmez.
+
+Bu deponun iş akışı 3.0.1'e geçti, GitHub'da ilk koşusu bir sonraki PR'da
+olacak.
+
+#### Henüz başka belgede olmayan bilgiler
+
+- **bc68a5c'nin bağımsız denemesi** (kullanıcının aktardığı sonuç; çıktısı
+  depoda yok): click, pipx ve healthchecks'in daha önce bakılmamış, bir önceki
+  60'ar commit'i, toplam 180. Kırmızı: click 8, pipx 24, healthchecks 0, toplam
+  32; çökme yok. 3.0.1 ile 36 olurdu (hesapla bulundu, koşulmadı). Ölçülen
+  değerlere bakıldı, belirgin yanlış alarm görülmedi; kodlar tek tek okunmadı.
+- **pipx'te 60 commit'in 24'ünün kırmızı olması ekibi yorabilir;** sürümden
+  önce kullanıcıyla konuşulacak.
+- **Deneme dalları ve PR'ları asla birleştirilmez:** `action-trial-clean`,
+  `action-trial-finding`, `action-trial-301`; PR 1, 2 ve 3.
+- **bc68a5c** push edildi, GitHub testleri yeşil (2026-12-27'de bakıldı),
+  yayımlanmadı.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak

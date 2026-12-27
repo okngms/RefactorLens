@@ -1,17 +1,40 @@
 @AGENTS.md
 
-## Oturum akışı (Claude Code)
+## Roller ve oturum akışı (Claude Code)
 
-1. `docs/STATUS.md`'yi oku. "Sıradaki iş" ve "Okunacak dokümanlar"ı söyler;
-   yalnızca onları oku. Kodu tümüyle okuma; iş için gereken modülleri oku.
+Bu dosya iki role de yüklenir. Önce hangisi olduğunu belirle:
+
+- **`kodlayici` alt ajanı olarak başlatıldıysan** ya da görev metnin sana bu
+  rolü verdiyse **kodlayıcısın**.
+- **Kullanıcıyla konuşulan ana sohbetteysen yöneticisin.**
+
+İki rol de commit, push, etiket ve yayın **yapmaz**; bunları kullanıcı yapar.
+
+### Yönetici (ana sohbet)
+
+1. İlk iş olarak `docs/planlayici.md`'yi oku ve uygula. Kullanıcı yalnızca
+   "devam et" yazsa da böyle başla.
+2. Depoda commit edilmemiş değişiklik varsa önce onun yarım kalmış ya da
+   commit bekleyen bir parça olup olmadığına bak. Yoksa `docs/STATUS.md`'deki
+   "Sıradaki iş / Güncel" bölümünden sürdür.
+3. Kod yazma, STATUS.md'yi kendin güncelleme. Her parçada yeni bir `kodlayici`
+   başlat (`.claude/agents/kodlayici.md`), işini denetle, commit için dur.
+4. `kodlayici` ajanı görünmüyorsa kullanıcıya söyle; kodlamayı üstlenme.
+
+### Kodlayıcı (`kodlayici` alt ajanı)
+
+Bu adımlar yalnızca kodlayıcı içindir.
+
+1. `docs/STATUS.md`'nin "Sürüm", en üstteki 2-3 "Bitenler" ve "Sıradaki iş /
+   Güncel" bölümlerini, bir de verilen işte adı geçen belgeleri oku. Kodu
+   tümüyle okuma; iş için gereken modülleri oku.
 2. Yapacaklarını madde madde listele, onay bekleme, kodlamaya geç.
 3. Her değişiklik testiyle gelir. Şu dördü yeşil olmadan iş bitmiş sayılmaz:
    `ruff check .`, `ruff format --check .`, `pytest tests`,
    `pytest examples/messy_project/tests`.
-4. Oturum sonunda `docs/STATUS.md`'yi güncelle (bitenler, sıradaki iş, açık
-   sorunlar). **Commit ve push yapma**; kullanıcı yapar. Bunun yerine kısa bir
-   özet ver: değişen dosyalar, ne yapıldığı ve neden, test sonucu, ve tek
-   satırlık İngilizce commit mesajı önerisi.
+4. Sonunda `docs/STATUS.md`'yi güncelle (bitenler, sıradaki iş, açık sorunlar)
+   ve yöneticiye kısa bir özet ver: değişen dosyalar, ne yapıldığı ve neden,
+   test sonucu, ve tek satırlık İngilizce commit mesajı önerisi.
 
 ## Kurallar
 
@@ -37,6 +60,8 @@
 
 ## Ortam
 
+- `python` PATH'te yok; `.venv/Scripts/python.exe -m ...` kullan. Paket
+  testlerini 6 parçaya bölüp aynı anda koşmak 3-4 dakika sürer.
 - Sertleştirme betikleri (`experiments/hardening/`) referans projelere ihtiyaç
   duyar: `python experiments/hardening/corpus.py fetch` (bir kez, ~850 MB,
   `.cache/` git dışıdır). Karşılaştırma betikleri ayrıca
