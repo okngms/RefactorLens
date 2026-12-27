@@ -50,7 +50,13 @@ from rlens.bench.runner import (
 from rlens.bench.suite import BenchError, ModelEntry, load_models, load_removed, load_suite
 from rlens.chartests.generator import SYSTEM_INSTRUCTION as CHARTESTS_SYSTEM_INSTRUCTION
 from rlens.config import Config, ConfigError, load_config
-from rlens.diff.baseline import BASELINE_FILE, findings, write_baseline
+from rlens.diff.baseline import (
+    BASELINE_FILE,
+    CANDIDATE_NOTE,
+    findings,
+    is_gating,
+    write_baseline,
+)
 from rlens.diff.compare import run_diff
 from rlens.diff.git_refs import parse_range
 from rlens.diff.pr_comment import pr_comment
@@ -1338,7 +1344,8 @@ def diff_command(
         typer.Option(
             "--fail-on",
             help="Exit 1 on: none, regression (a metric got worse), new-violation "
-            "(a finding not in the baseline, or not in base).",
+            "(a finding not in the baseline, or not in base; feature_envy_candidate "
+            "is shown but never fails).",
         ),
     ] = "none",
     baseline: Annotated[
@@ -1378,7 +1385,19 @@ def diff_command(
         source = "the baseline" if result.accepted_from == "baseline" else base
         console.print(f"[bold]{len(result.new_findings)} new finding(s)[/bold] (not in {source})")
         for item in result.new_findings:
-            console.print(f"  [yellow]+[/] {escape(item)}", highlight=False)
+            note = "" if is_gating(item) else f" ({CANDIDATE_NOTE})"
+            console.print(f"  [yellow]+[/] {escape(item)}{note}", highlight=False)
+        for moved in result.relocated_findings:
+            console.print(
+                f"  [yellow]~[/] {escape(moved.source)} -> {escape(moved.target)} "
+                "(the code was renamed or moved; not new)",
+                highlight=False,
+            )
+        if result.relocated_findings and result.accepted_from == "baseline":
+            console.print(
+                "The baseline may still list the old names; run `rlens baseline update` "
+                "in this change."
+            )
         for item in result.fixed_findings:
             if item in result.moved_findings:
                 console.print(f"  [yellow]~[/] {escape(item)} ({NESTED_NOTE})", highlight=False)
@@ -1399,7 +1418,7 @@ def diff_command(
     failed = (
         fail_on == "regression"
         and (result.regressed or (treat_suspicious and result.goodhart.any_suspicious))
-    ) or (fail_on == "new-violation" and bool(result.new_findings))
+    ) or (fail_on == "new-violation" and bool(result.gating_findings))
     evidence = ""
     if result.base_modules:
         evidence = f"{base} has {_count(result.base_modules, 'module')}"

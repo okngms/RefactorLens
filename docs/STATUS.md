@@ -18,6 +18,24 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Dış proje denemesi, parça 1 (2026-12-25): `diff` kapısında üç düzeltme (K24).
+  Yayımlanmadı.** Deneme: 3.0.1, click, pipx ve healthchecks'in 60'ar commit'inde
+  yerelde koşuldu: 180'de 33 kırmızı; elle etiket 16 gerçek, 12 sınırda, 5 yanlış
+  alarm. Kapsamı kullanıcı onayladı.
+  - **Envy adayı kapıyı düşürmez;** listede "candidate, does not fail the build"
+    diye durur. JSON'da `non_gating_findings`.
+  - **Adı değişen ya da taşınan kodun önceden de olan bulgusu yeni değil,**
+    "Findings moved with the code" (`relocated_findings`). Eşleme `diff/moves.py`; kesin
+    değilse bulgu yeni kalır. Diff şeması 2; baseline dosyaları geçerli.
+  - **Yorumda aynı nedenli bulgular tek satır,** ölçülen değerle.
+  - **Sonuç:** aynı 180 commit'te 27 kırmızı; 16 gerçeğin hepsi kırmızı, 147
+    yeşilin hepsi yeşil. Yeşile dönenler 4 yanlış alarm ve tek bulgusu envy olan
+    2 sınırda commit. Kalan yanlış alarm click fe3ad76e.
+  - **Sınır:** düzeltmeler bu commit'lerden çıktı, bağımsız sınama yok. Baseline
+    kullanan proje adı değiştiren PR'da `rlens baseline update` koşmalı.
+  - Kayıt: `experiments/hardening/diff-trial.md`. Yerel denemedir; Faz C'nin "üç
+    dış projede Action" ölçütünü karşılamaz.
+  - Dört kontrol yeşil: 2623 paket testi (10 atlandı), 91 fikstür testi.
 - **3.0.1, parça 2 (2026-12-25): GitHub denemesi ve sürüm hazırlığı.**
   - **Deneme:** parça 1'in Action'ı (326df93) PR #3'te iki koşuda, dörder işle
     beklenen sonucu verdi: kapı, salt okunur izin, yorumun yerinde
@@ -1411,8 +1429,13 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 projede. Bu depodaki iki deneme PR'ı koştu ve kaydedildi
 (`docs/action-denemeleri.md`). 3.0.1 (Action düzeltmeleri) PyPI'da.
 
-**Sırada dış projeler var; hangileri olacağı kullanıcı kararı bekliyor.** Bu
-deponun iş akışı 3.0.1'e geçti, GitHub'da ilk koşusu bir sonraki PR'da olacak.
+**Sıradaki parça:** `from . import x` döngü kuralı (K21 Karar 6; click fe3ad76e).
+Kullanıcı düzeltmeyi onayladı, ayrı parça olarak gelecek. Sonra düzeltmeleri
+taşıyan sürüm.
+
+Action'ın GitHub'da koşacağı dış projeler hâlâ kullanıcı kararı bekliyor; yerel
+deneme click, pipx ve healthchecks'te yapıldı. Bu deponun iş akışı 3.0.1'e geçti,
+GitHub'da ilk koşusu bir sonraki PR'da olacak.
 
 Yol haritasındaki "karar verildi" / "onay bekliyor" / "yapılmaz" ayrımına uy.
 "(öneri)" işaretli maddeler kullanıcının tek tek onaylamadığı ama uygulanacak

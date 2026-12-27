@@ -1,0 +1,1716 @@
+{
+ "summary": {
+  "red": {
+   "3.0.1": {
+    "green": 0,
+    "real": 16,
+    "borderline": 12,
+    "false_alarm": 5
+   },
+   "now": {
+    "green": 0,
+    "real": 16,
+    "borderline": 10,
+    "false_alarm": 1
+   }
+  },
+  "changed": [
+   "click 3cbaa76b false_alarm",
+   "healthchecks 7b6f2c5a false_alarm",
+   "click 333c28d7 false_alarm",
+   "click 7df2f823 borderline",
+   "healthchecks 49c9797e false_alarm",
+   "healthchecks ca8b9c03 borderline"
+  ]
+ },
+ "commits": [
+  {
+   "project": "click",
+   "commit": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "55fbfddafb8e8d26ed0788b63c7236d4af564868",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "427f639060ee8b1117fb19ccd40bd04f45cf2a77",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "4f776f287abe8ccccad8085ecfd8e1dbf33466f0",
+   "exit": 1,
+   "new_findings": [
+    "smell feature_envy_candidate @ src.click.core:Command._assign_args",
+    "smell feature_envy_candidate @ src.click.core:Command._build_opt_tables",
+    "smell feature_envy_candidate @ src.click.core:Command._scan_tokens",
+    "smell long_method @ src.click.core:Command._assign_args",
+    "smell long_method @ src.click.core:Command._build_opt_tables",
+    "smell long_method @ src.click.core:Command._parse_args",
+    "smell long_method @ src.click.core:Command._scan_tokens",
+    "smell long_method @ src.click.core:Parameter._handle_parse_result",
+    "smell too_many_params @ src.click.core:Command._assign_args",
+    "smell too_many_params @ src.click.core:Command._scan_tokens",
+    "threshold src.click.core:Command._assign_args CC",
+    "threshold src.click.core:Command._assign_args PARAMS",
+    "threshold src.click.core:Command._build_opt_tables CC",
+    "threshold src.click.core:Command._build_opt_tables NESTING",
+    "threshold src.click.core:Command._parse_args CC",
+    "threshold src.click.core:Command._scan_tokens CC",
+    "threshold src.click.core:Command._scan_tokens NESTING",
+    "threshold src.click.core:Command._scan_tokens PARAMS",
+    "threshold src.click.core:Parameter._consume_value CC",
+    "threshold src.click.core:Parameter._handle_parse_result CC",
+    "violation LV-CYCLE src.click ↔ src.click.core ↔ src.click.decorators ↔ src.click.shell_completion ↔ src.click.termui"
+   ],
+   "non_gating_findings": [
+    "smell feature_envy_candidate @ src.click.core:Command._assign_args",
+    "smell feature_envy_candidate @ src.click.core:Command._build_opt_tables",
+    "smell feature_envy_candidate @ src.click.core:Command._scan_tokens"
+   ],
+   "relocated_findings": [
+    {
+     "from": "threshold src.click.core:Option.consume_value CC",
+     "to": "threshold src.click.core:Option._consume_value CC"
+    }
+   ]
+  },
+  {
+   "project": "pipx",
+   "commit": "d41e03a2c7f354b2b8d81401e698cd1e348af00c",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "5d40f016fa241ed122c8a96008eb2605a283252a",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "27fe6a582d5ff9b90c4f8894b13d51eb15f882aa",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "628e07b5513933d6baa66a007dcc462e839d054a",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "e38188e9e205005d5af5f9e59df51904c984586a",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "5d02657b1abdfbf1772778a93de99ebe20dc682a",
+   "exit": 1,
+   "new_findings": [
+    "smell too_many_params @ src.pipx.commands.uninstall:uninstall",
+    "threshold src.pipx.commands.common:unavailable_shared_resources NESTING",
+    "threshold src.pipx.commands.health:_repair_environment CC",
+    "threshold src.pipx.commands.uninstall:uninstall PARAMS"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "59360d9ae21f97ad47c8b00e126fe29b561a0af1",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "a46a95c733d0ed72f63cd2915f2bc4a09a7179f9",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "85106642c8e07227e73cc619ebaf7f64f2df4d98",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "4257b2ec95ad7939d39c809a1ae16d55e3a95055",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "fdb65f4809719580436acb067410cec64433e5de",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "9c79321ac25b8b2b7412d0a87d6992a6bd3d9f63",
+   "exit": 1,
+   "new_findings": [
+    "smell long_method @ src.pipx.main:_setup_logging",
+    "threshold src.pipx.main:_setup_logging CC"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "d46613e150f06e635f23f4a210f0facd50739df9",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "dd149eb3129d887a22202c3fafa5ceb0e0d7018d",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "c1f07087f2341944cb3cf5922352b2c37ea58328",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "adabf9194e3964999ec936c04c5f456e57bb3500",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "ac0e297ec2d7d78455a7d18ce306996e668c4a85",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "b190821a7786afd617f51de73eb60de0e7dd2651",
+   "exit": 1,
+   "new_findings": [
+    "threshold src.pipx.commands.upgrade:upgrade_all NESTING"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "346886b2311762e58c5979303e5c9423534bd22e",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+   "exit": 1,
+   "new_findings": [
+    "smell god_class @ src.click.core:Parameter",
+    "threshold src.click.core:Parameter NOM"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "41a3bdd5d9e23f848cb967e99571b6c7fa6874a8",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "83a9fc56de855f358260363707b7d6990819b44e",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "06b2a678741131fd577ce170e23e5ca0aeba0309",
+   "exit": 1,
+   "new_findings": [
+    "threshold src.click.core:Option NOM"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "0f97fb7f36a351e9bd755dc04046b2aacd15e4ff",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "86e139f26156dbd7e4b50ef80e39409e8fecfd00",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "3cbaa76b6014be7427d1ab06b4af40f01e7c278e",
+   "exit": 0,
+   "new_findings": [
+    "smell feature_envy_candidate @ src.click.types:Path.coerce_path_result"
+   ],
+   "non_gating_findings": [
+    "smell feature_envy_candidate @ src.click.types:Path.coerce_path_result"
+   ],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "5092633cc83f233e645353540d402e411ba5cc77",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "486b7b1911277690937a81568a7751dead47e1d2",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "6aabf099bfdd4c1e75fe8d0e0d4241372b988ab1",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "6d35827567dc5517d8d05dab305df955deb6c5d7",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "95611cb3fe45cb1f0c60c0781aa43747fc90fd92",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "e1fd5946ab26aaf372009eaff1acf947140b40fb",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "82b33d250c8a4cba8da53c94029eb5e073dc7716",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "878c579c691bfad626689f33668cab3703e6d28b",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "2103e157683c5e4cadc8ee1838df526a54bde9a4",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "37cdf801082d53d97d54d5efc1efd4624657df3c",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "8315f458d4b9c880ae387dde2b346079930cd845",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "61b69e967e525bd502f5bf42def4d551e761fe0e",
+   "exit": 1,
+   "new_findings": [
+    "threshold src.click._termui_impl:_pager_contextmanager CC"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "abb61c31b31ad059030778dd50ac95b6f4544004",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "f926519fe07549b91dd069fbb837a30f9540178a",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "f36d58bbd7f188178de2d4fe1d0292c510375ca7",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "97fc894a636d2e865e8a686df86e68daf46e81a1",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "9fc1695a25d2dfca8ae6b2f1948f297c3b26e1ac",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "fc5c7f45da0a4443f60ba2d322fe4bf829977739",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "3fab5bf188cd4bba23785de1b630100854acfd46",
+   "exit": 1,
+   "new_findings": [
+    "threshold src.pipx.main:_setup NESTING"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "7b6f2c5a1b43ad68c85744ac99b6ea2f25013193",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": [
+    {
+     "from": "smell feature_envy_candidate @ hc.api.management.commands.settelegramwebhook:Command.handle",
+     "to": "smell feature_envy_candidate @ hc.integrations.telegram.management.commands.settelegramwebhook:Command.handle"
+    }
+   ]
+  },
+  {
+   "project": "click",
+   "commit": "150d1071d69c5cdad7de78590013ffe56cf9e3bb",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "24262fa9d6e76de041d139e73799ff6d6ab8adcf",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "4e7742e9dc6f2eec86f414b0da9d807f98a15a6d",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "8b44edfff7d9a6c895fa804148c16b3a0bc9efb5",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "fd9709bb12464f4ec3f1533eaf0120af2e2121a7",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "ac59dec93c5179cdff471894704f360d6ee5e02a",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "9c4dfdaebe0e6b2aabc566eb81f6f10eb5cd6ea1",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "56b83194af9753e218171830cba77a5d068ce632",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "c51c7125ba6667517c5e653134f9f7a0f387d636",
+   "exit": 1,
+   "new_findings": [
+    "smell god_class @ hc.accounts.models:Profile"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "00e592cea702e0b2caa0dee42489fdb1c22cd845",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "e7c05bf8fd96a6553925b1900de3a1e2f4c7ae76",
+   "exit": 1,
+   "new_findings": [
+    "smell too_many_params @ src.pipx.venv:_interpreter_component_problem",
+    "threshold src.pipx.venv:_interpreter_component_problem CC",
+    "threshold src.pipx.venv:_interpreter_component_problem PARAMS"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "4b0fd38b7a57be0bba8964191713914e02599362",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "5e906a8afb67242dffdd91404dbf31f469054b15",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "39ae2624fae7e3feda28c040d049035c5dffbc59",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "6c05a7adf266efb70f9517727bef9ea8b2bbf52f",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "cfa01eeb7894a408af70b29d28c0b24f8680f9fb",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "f850723e165f21b34ef808e3d0c572940cfc2a35",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "0c9c4a04c7948a79df159e7991154ba34d6217e4",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "333c28d79cd982990ee98eef61ec20ab1a4f38ba",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": [
+    {
+     "from": "threshold src.click.utils:make_default_short_help CC",
+     "to": "threshold src.click.utils:_make_default_short_help CC"
+    }
+   ]
+  },
+  {
+   "project": "pipx",
+   "commit": "0a52eca3d5b192bbffadb6c608cfb3f2d6d6b21c",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "cb5c9764ee483dd30864c0869cc0cbe12d3dfad8",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "7df2f82305f20f1611a9668b38d26933b648d807",
+   "exit": 0,
+   "new_findings": [
+    "smell feature_envy_candidate @ src.click.shell_completion:PowerShellComplete.format_completion"
+   ],
+   "non_gating_findings": [
+    "smell feature_envy_candidate @ src.click.shell_completion:PowerShellComplete.format_completion"
+   ],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "26492c83b18e4334f7364701571ba63612bfb996",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "3e9e4f940e7a61ee22bf3d4152b4ac4a0605c70f",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "b551fe85714c906565303fae98136d7c72b252ea",
+   "exit": 1,
+   "new_findings": [
+    "smell feature_envy_candidate @ src.click.core:Option._pick_type",
+    "smell feature_envy_candidate @ src.click.core:Option.get_default",
+    "threshold src.click.core:Option._resolve_lazy_default CC",
+    "threshold src.click.core:Option._validate CC",
+    "threshold src.click.core:Option.value_from_envvar CC"
+   ],
+   "non_gating_findings": [
+    "smell feature_envy_candidate @ src.click.core:Option._pick_type",
+    "smell feature_envy_candidate @ src.click.core:Option.get_default"
+   ],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "dbaa74262fbfaf0c43c3bd240bce291b060a444b",
+   "exit": 1,
+   "new_findings": [
+    "smell long_method @ src.pipx.paths:_PathContext.select_actions_home",
+    "threshold src.pipx.paths:_PathContext WMC",
+    "threshold src.pipx.paths:_PathContext.select_actions_home CC"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "236f6a559a2efb8d678f720c77d8498cc8de5f70",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "b67832c2167e5b0ff6764a8c04a0a9087e697b5a",
+   "exit": 1,
+   "new_findings": [
+    "smell long_method @ src.click.core:Command.get_params",
+    "threshold src.click.core:Command.get_params CC"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "b371d687e0e1dac0a8cb2d96dc052aa85f4582d4",
+   "exit": 1,
+   "new_findings": [
+    "threshold src.pipx.subprocess_runner:_prepare_command CC"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "255075ce65ee0997fd9d3b8dd04e4829a87fad5d",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "8c1a0a7abbc1c36f70d1f65f3604acc46c5ce6ab",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "6c82ccf556575eeac2b1c83985861ef7509e58c0",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "425ee0065daa82c22f63d50d26cf3d7233e409e4",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "8a4ce842564ae94ab050062db8525196ad476c19",
+   "exit": 1,
+   "new_findings": [
+    "threshold src.click.termui:_interpret_color CC"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "d7873d170ab1244695a86704c2d854e35cecb3ff",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "0413d5f615e3669d0a3fb8f9a3b63b5592db7aa0",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "a44e9f05edbfcea04b5ec91d4403976a50381c59",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "6419954b4cabc136b479983dcfc2c8bb8ffc8f17",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "cf8c7e951fe7fb9c98e77810e61916d219102031",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "94c191ca6c9598865fc5672b85cf138845b337d5",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "4bbdf8d0cfc324fff677a9b63444074a2e3f57e8",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "9fdd0394a09bd821db23339a5ef1dee4e40e2ff4",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "16fc00e2f4a2717a521084f193709a6058afc693",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "3d6bbda8dfd361a5c708159b538ec3463ccf3319",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "1a04fecb766e311e1e80557b56499184a930ba50",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "fe3ad76e5807e7a401ed7520f051071c6ae1fa6e",
+   "exit": 1,
+   "new_findings": [
+    "violation LV-CYCLE src.click ↔ src.click.core ↔ src.click.decorators ↔ src.click.termui"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "b4cf370554a09b7aa44c04d4d7ff350c8c13c25d",
+   "exit": 1,
+   "new_findings": [
+    "smell too_many_params @ src.pipx.commands.uninject:_uninject_failure",
+    "threshold src.pipx.commands.uninject:_uninject_failure PARAMS"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "930f239ca6559e79e1c0c79c881f39766dc519e4",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "240603f240a9ff179d834fede836060d897c6980",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "6d073a8949be0c6750838529b8267e97b836e283",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "ad51e47b2898df0e1d2ccb235f0691c4ffd3954b",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "679a7a0eccbdded7a6e85680bdaaf08003765e01",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "7668e2d28ab4603a260b380f43fd80df513a23cf",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "ab4b5c46d6ac8ee597ec5aefb379ecd632d6695c",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "8a1b1a33d739be05b7e91251e3c0dde77c5e152f",
+   "exit": 1,
+   "new_findings": [
+    "threshold src.click._termui_impl:get_pager_file NESTING"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "f5872d013288c865b6d2073a0451fca068cfc59e",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "f6c46b594dec66c92bca7dd56db58fbd1e4ce9fe",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "c48021040a50c659b74e24ac2b11c9c9c6620a21",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "86a2469d08d7159c2cba51075835e41d09ebbabc",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "ff4fba48c035d799de9bc843084eddb418bbb37f",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "1a994adbb114d402275a614942e2f838a654e648",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "3b0d8a175640e35b04088b48a7ef759324e1a7f1",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "6ce539003041b36915235a7a90c6d65b546dac2a",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "6a141c3681027e8124ce5a3c70e608dbbebffafb",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "113aa1a7aa1998a690fa61d4f12d22a5ea1cfead",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "7b4eb08e1e3585bae8a001e1a5ac9d05d4771ecf",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "3a40e43e8f61761cb7bd4f3e27ae3060690a84eb",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "1c0dc807238c75a786dddad5313b0ca2b4fcdf88",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "5a183c3a1e0efce7671c9073b1c0622d15faf0a5",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "c3535905c77a29afc84861b29d3ad366ce5451bd",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "17d31e82ca407da3326fef6bf67dc1f2e4ac40e6",
+   "exit": 1,
+   "new_findings": [
+    "threshold src.pipx.main:_read_windows_word CC"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "59caeef534d5f8151fd42da529c08fad6c719be2",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "bc36cd1a2b3bc18f401a98476154dbc5a2d212c9",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "fbfe65749bc310e677ef00aa3506b7ada868670d",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "f09c4397430d3e70090a0494bc1b8e732396c1cb",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "dbf4d14c712750c31e15916b659925683150533b",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "9172db9e5ce202d77ffb71ddafb58fedfea209b3",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "e6da13ae465697378738adabdb71689ec2514c53",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "e3e69e3bf8d749ac1a632f2ece4d38ec7f6588f5",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "d525d7dfce8b8e3ccc194228d42857aa69ac8dca",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "f6440d8b57b6aba62121d90c315a843153d6f69c",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "3bb230dcd5d751f8605b46e9df5a541639d5fd4e",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "87e2fdc926f2331750ebbcea5f0ac7424f2e3d6a",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "640f43db5ed9f891c87af305bb552e75d9d33732",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "63274a79d08fdc5c19220696144489f7144a8547",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "45cc923ef7e8c84cd938c83785dc19d35b10d81c",
+   "exit": 1,
+   "new_findings": [
+    "smell long_method @ src.pipx.commands.expose:_enable_exposure",
+    "threshold src.pipx.commands.expose:_enable_exposure CC"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "b101efeac98505ec6301033cf6b8bb7df234a7dc",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "7c99ebe23b931f27562d926814423cce85fd9766",
+   "exit": 1,
+   "new_findings": [
+    "smell long_method @ src.click._textwrap:TextWrapper._wrap_chunks",
+    "threshold src.click._textwrap:TextWrapper._wrap_chunks CC",
+    "threshold src.click._textwrap:TextWrapper._wrap_chunks NESTING"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "43a8b2f99ead833647c6d58cf27e7aa24e26c532",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "49c9797e21f9792f56b1eaec4f37793b40fb24a5",
+   "exit": 0,
+   "new_findings": [
+    "smell feature_envy_candidate @ hc.api.management.commands.smtpd:Command.handle"
+   ],
+   "non_gating_findings": [
+    "smell feature_envy_candidate @ hc.api.management.commands.smtpd:Command.handle"
+   ],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "d959898db264aaf07e70ad4eafa254286f9a5185",
+   "exit": 1,
+   "new_findings": [
+    "threshold src.click.testing:CliRunner.invoke NESTING"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "75355d1d64cff8054a05d9eec2502a5afe747f39",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "b932fc404aa2868c6be46e90e803d9b35f460cc0",
+   "exit": 1,
+   "new_findings": [
+    "threshold hc.front.views:edit_channel CC"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "ba745ac64037b7d4cdd0abce10446c0a2861935f",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "fcaf099686a5608822d92b0976b70b2f8bdd1247",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "ca8b9c03d1b9f27016ed61c8481eb8bce1490d15",
+   "exit": 0,
+   "new_findings": [
+    "smell feature_envy_candidate @ hc.integrations.shell.transport:Shell.notify"
+   ],
+   "non_gating_findings": [
+    "smell feature_envy_candidate @ hc.integrations.shell.transport:Shell.notify"
+   ],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "ec8226954e2657324e7a25fec6657e4fbde33bcb",
+   "exit": 1,
+   "new_findings": [
+    "smell long_method @ src.click.core:Parameter.handle_parse_result",
+    "threshold src.click.core:Parameter.handle_parse_result CC"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "69f62d33122c2d77357e57ab4116fa8eddc9f3b3",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "9b9e6f964b4221964fdb6ba5782681ef092866e5",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "3619563d9bf8763360d3f0d95eb76e43f26dea5e",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "8df6ea15031f268f4d5172cbf9315227c44ec018",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "08617cba925eae3573c00cdc62e94071f0450566",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "0039359443e73ab1034c63a1f6d58aba22c0ebc8",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "6e9c27e50c2eadcc6ca54bc259b35b8e856be2de",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "9b1e3c67d95c284808f66cfdefb87f622745a786",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "c943271a269e6941fcc51e3506ead074b9dda6be",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "04ee7754632d7ba948536f86c03bcf6627f9e770",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "ea65922ae6b3bdf3cf4cb4e3a5ed5f6e660c31ed",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "fc6c7c47edd6110b6bd5a1a5297b2035214b0cd1",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "79c33b1bf8437c3fd4cbe394536affec54b09d48",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "d5c6fabaa7103ed236fbb10d55fc0acafe46009d",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "5b9630f50fde938b72ad8c99542efe3a6f5717e2",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "f05f89e353ee72b461c5d894e3bd8de43a2829b3",
+   "exit": 1,
+   "new_findings": [
+    "smell feature_envy_candidate @ src.pipx.backends.uv:UvBackend.uses_default_replay_settings",
+    "smell feature_envy_candidate @ src.pipx.commands.inject:_InjectionBatch._source",
+    "smell feature_envy_candidate @ src.pipx.commands.manifest:_LockVersion.read",
+    "smell feature_envy_candidate @ src.pipx.venv:Venv._installed_source",
+    "smell feature_envy_candidate @ src.pipx.venv:Venv._runpip_source_matches",
+    "smell god_class @ src.pipx.venv:Venv",
+    "smell long_method @ src.pipx.backends.uv:UvBackend.install",
+    "smell long_method @ src.pipx.commands.inject:_InjectionBatch._prepare",
+    "smell long_method @ src.pipx.commands.install:_handle_existing_install",
+    "smell long_method @ src.pipx.commands.reinstall:_write_reinstall_publication",
+    "smell long_method @ src.pipx.commands.reinstall:resume_reinstall_publication",
+    "smell long_method @ src.pipx.commands.run:_get_temporary_venv_path",
+    "smell long_method @ src.pipx.commands.upgrade:_upgrade_venv_packages",
+    "smell long_method @ src.pipx.replay_constraints:_stage_replay_dependencies",
+    "smell long_method @ src.pipx.replay_provenance:_restore_archive_record",
+    "smell long_method @ src.pipx.replay_wheels:_materialize",
+    "smell long_method @ src.pipx.venv:Venv._refresh_runpip_records",
+    "smell too_many_params @ src.pipx.commands.inject:_InjectionBatch._source",
+    "smell too_many_params @ src.pipx.commands.install:_build_install",
+    "smell too_many_params @ src.pipx.commands.install:_commit_install_publication",
+    "smell too_many_params @ src.pipx.commands.reinstall:RebuildPublication.commit",
+    "smell too_many_params @ src.pipx.commands.reinstall:replay_injections",
+    "smell too_many_params @ src.pipx.package_specifier:_absolute_paths",
+    "smell too_many_params @ src.pipx.package_specifier:_split_index_options",
+    "smell too_many_params @ src.pipx.replay_constraints:_commit_snapshot_publication",
+    "smell too_many_params @ src.pipx.replay_constraints:_selected_source",
+    "smell too_many_params @ src.pipx.replay_constraints:bind_replay_sources",
+    "smell too_many_params @ src.pipx.replay_wheels:_materialize",
+    "smell too_many_params @ src.pipx.replay_wheels:_supports_preference",
+    "smell too_many_params @ src.pipx.replay_wheels:materialize_replay_wheel",
+    "smell too_many_params @ src.pipx.replay_wheels:select_replay_wheel",
+    "smell too_many_params @ src.pipx.resource_copies:_save_record",
+    "smell too_many_params @ src.pipx.script:script_installer_args",
+    "smell too_many_params @ src.pipx.venv:Venv._refresh_runpip_records",
+    "threshold src.pipx.backends.uv:UvBackend WMC",
+    "threshold src.pipx.backends.uv:UvBackend._index_environment CC",
+    "threshold src.pipx.backends.uv:UvBackend.install CC",
+    "threshold src.pipx.backends.uv:_workspace_search_leaves_project_owner CC",
+    "threshold src.pipx.commands.common:_build_resource_dir_scan NESTING",
+    "threshold src.pipx.commands.common:get_expected_venv_resource_paths NESTING",
+    "threshold src.pipx.commands.inject:_InjectionBatch._prepare CC",
+    "threshold src.pipx.commands.inject:_InjectionBatch._source PARAMS",
+    "threshold src.pipx.commands.install:_EnvironmentBuild.run NESTING",
+    "threshold src.pipx.commands.install:_build_and_expose NESTING",
+    "threshold src.pipx.commands.install:_build_install CC",
+    "threshold src.pipx.commands.install:_build_install PARAMS",
+    "threshold src.pipx.commands.install:_commit_install_publication PARAMS",
+    "threshold src.pipx.commands.install:_handle_existing_install CC",
+    "threshold src.pipx.commands.install:_snapshot_pip_args CC",
+    "threshold src.pipx.commands.reinstall:RebuildPublication.commit PARAMS",
+    "threshold src.pipx.commands.reinstall:_reinstall_args CC",
+    "threshold src.pipx.commands.reinstall:_write_reinstall_publication CC",
+    "threshold src.pipx.commands.reinstall:bind_reinstall_sources CC",
+    "threshold src.pipx.commands.reinstall:replay_injections PARAMS",
+    "threshold src.pipx.commands.run:_get_temporary_venv_path CC",
+    "threshold src.pipx.commands.run:_run_app_name CC",
+    "threshold src.pipx.commands.run_uv:run_script_via_uv_run CC",
+    "threshold src.pipx.commands.transaction:_is_backup_in_use CC",
+    "threshold src.pipx.commands.transaction:_pending_reinstall_backups CC",
+    "threshold src.pipx.commands.upgrade:_upgrade_venv_packages CC",
+    "threshold src.pipx.package_specifier:_absolute_direct_reference CC",
+    "threshold src.pipx.package_specifier:_absolute_index CC",
+    "threshold src.pipx.package_specifier:_absolute_paths CC",
+    "threshold src.pipx.package_specifier:_absolute_paths PARAMS",
+    "threshold src.pipx.package_specifier:_path_entries CC",
+    "threshold src.pipx.package_specifier:_recorded_local_path CC",
+    "threshold src.pipx.package_specifier:_source_environment_location CC",
+    "threshold src.pipx.package_specifier:_split_index_options PARAMS",
+    "threshold src.pipx.package_specifier:changeable_by_others CC",
+    "threshold src.pipx.package_specifier:installer_source_environment CC",
+    "threshold src.pipx.package_specifier:uv_index_names CC",
+    "threshold src.pipx.package_specifier:uv_run_option_value CC",
+    "threshold src.pipx.pipx_metadata_file:PipxMetadata WMC",
+    "threshold src.pipx.replay_constraints:_commit_snapshot_publication PARAMS",
+    "threshold src.pipx.replay_constraints:_restore_source_provenance CC",
+    "threshold src.pipx.replay_constraints:_selected_source PARAMS",
+    "threshold src.pipx.replay_constraints:_stage_replay_dependencies CC",
+    "threshold src.pipx.replay_constraints:bind_replay_sources PARAMS",
+    "threshold src.pipx.replay_constraints:prepare_replay_sources CC",
+    "threshold src.pipx.replay_constraints:replay_source_args CC",
+    "threshold src.pipx.replay_constraints:replay_source_constraint CC",
+    "threshold src.pipx.replay_provenance:_restore_archive_record CC",
+    "threshold src.pipx.replay_provenance:restore_replay_provenance CC",
+    "threshold src.pipx.replay_wheels:_anonymous_index_options CC",
+    "threshold src.pipx.replay_wheels:_check_resolution CC",
+    "threshold src.pipx.replay_wheels:_materialize CC",
+    "threshold src.pipx.replay_wheels:_materialize PARAMS",
+    "threshold src.pipx.replay_wheels:_resolve_wheel NESTING",
+    "threshold src.pipx.replay_wheels:_supports_preference NESTING",
+    "threshold src.pipx.replay_wheels:_supports_preference PARAMS",
+    "threshold src.pipx.replay_wheels:_without_public_indexes CC",
+    "threshold src.pipx.replay_wheels:materialize_replay_wheel CC",
+    "threshold src.pipx.replay_wheels:materialize_replay_wheel PARAMS",
+    "threshold src.pipx.replay_wheels:select_replay_wheel NESTING",
+    "threshold src.pipx.replay_wheels:select_replay_wheel PARAMS",
+    "threshold src.pipx.resource_copies:_save_record PARAMS",
+    "threshold src.pipx.resource_copies:publish_copy CC",
+    "threshold src.pipx.resource_copies:publish_copy NESTING",
+    "threshold src.pipx.script:local_script CC",
+    "threshold src.pipx.script:script_installer_args PARAMS",
+    "threshold src.pipx.subprocess_runner:get_site_packages CC",
+    "threshold src.pipx.venv:Venv._refresh_runpip_records CC",
+    "threshold src.pipx.venv:Venv._refresh_runpip_records PARAMS",
+    "threshold src.pipx.venv:Venv._runpip_requirement CC",
+    "threshold src.pipx.venv:Venv._runpip_source_matches CC"
+   ],
+   "non_gating_findings": [
+    "smell feature_envy_candidate @ src.pipx.backends.uv:UvBackend.uses_default_replay_settings",
+    "smell feature_envy_candidate @ src.pipx.commands.inject:_InjectionBatch._source",
+    "smell feature_envy_candidate @ src.pipx.commands.manifest:_LockVersion.read",
+    "smell feature_envy_candidate @ src.pipx.venv:Venv._installed_source",
+    "smell feature_envy_candidate @ src.pipx.venv:Venv._runpip_source_matches"
+   ],
+   "relocated_findings": [
+    {
+     "from": "threshold src.pipx.venv_inspect:_get_package_dependencies NESTING",
+     "to": "threshold src.pipx.venv_inspect:get_package_dependencies NESTING"
+    }
+   ]
+  },
+  {
+   "project": "healthchecks",
+   "commit": "e623fa3b3a5e6c3dbcb92d0598a1f15d8e2e92ba",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "73e155006526575548d143ef519995f540547e52",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "b638520fe17d87a20e7c9723f28cf73be2d7c7c5",
+   "exit": 1,
+   "new_findings": [
+    "smell long_method @ src.pipx.commands.reinstall:reinstall",
+    "threshold src.pipx.commands.reinstall:reinstall CC",
+    "threshold src.pipx.shared_libs:_SharedLibs._install_pip CC"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "a37fcf82131a26653d75edc18c2c0cedffc880c9",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "831c8f0948af519e45b90801d7430ff25451f972",
+   "exit": 1,
+   "new_findings": [
+    "threshold src.click.core:Group DCC"
+   ],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "d3ccd9f1d5ed3d506c2472d094baf1539a8e8d80",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "8bae8607d360a5c80c342a16dbb116fddf459c2d",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "19fd4d6e18bc9fce451f92f422696b11169faa57",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "0cfe9310e83eaeb30ede5619ddfd3b4632f2834f",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "99fd6b6a80dfe5bb5b8bcbf2e964fc0543c72497",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "c69643b60cf971cd5d8e5d3902632807ceab9b8f",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "933335dbc6da4f4cb6c7985417c7a1eff6ed95bb",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "0a9bff9c9290060577977122b943377035e88b2c",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "click",
+   "commit": "c5cced7b3096804567688df645194e3ed3dfa88b",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "pipx",
+   "commit": "d0ebf3e0427fbd73bd27f28067030616139f6d05",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  },
+  {
+   "project": "healthchecks",
+   "commit": "3addc677dbcb8ce1d36c1e4b801d034d40e2843d",
+   "exit": 0,
+   "new_findings": [],
+   "non_gating_findings": [],
+   "relocated_findings": []
+  }
+ ]
+}

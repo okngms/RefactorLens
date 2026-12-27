@@ -1,0 +1,32 @@
+{
+ "0.5": {
+  "missed": 2133,
+  "new_code_matched": 27,
+  "new_code_unmatched": 469,
+  "right": 7937
+ },
+ "0.6": {
+  "missed": 1121,
+  "new_code_matched": 28,
+  "new_code_unmatched": 468,
+  "right": 8949
+ },
+ "0.7": {
+  "missed": 598,
+  "new_code_matched": 26,
+  "new_code_unmatched": 470,
+  "right": 9472
+ },
+ "0.8": {
+  "missed": 371,
+  "new_code_matched": 23,
+  "new_code_unmatched": 473,
+  "right": 9699
+ },
+ "0.9": {
+  "missed": 318,
+  "new_code_matched": 19,
+  "new_code_unmatched": 477,
+  "right": 9752
+ }
+}

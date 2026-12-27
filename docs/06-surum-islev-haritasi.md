@@ -73,6 +73,10 @@ Katman **çıkarımı** (v2.1), tip çıkarımı, `apply`, Action, history.
 > **3.0.1 (düzeltme sürümü):** GitHub Action düzeltmeleri (fork PR'ı, kendi
 > yorumu, taban seçimi, hata nedeni) ve `--format pr-comment` metni. Yeni komut
 > ya da metrik yok.
+>
+> **Yayımlanmadı (3.0.1'den sonra):** `diff` kapısında üç düzeltme (K24): envy
+> adayı kapıyı düşürmez, taşınan kodun bulgusu yeni sayılmaz, yorumda aynı nedenli
+> bulgular tek satır. `diff` şeması 2.
 
 Konvansiyon + framework tanıma + bağımlılık yönü → katman + güven; `unknown`; `tentative` ihlaller. Kabul: 3 gerçek projede elle doğrulanmış doğruluk ≥%80; altında "weak signal".
 

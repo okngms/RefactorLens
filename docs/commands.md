@@ -408,12 +408,32 @@ refactorings detected in the changed files. It calls no model and leaves your
 working tree alone.
 
 A *finding* is an architecture violation, a smell, or a value over its threshold.
+The pull request comment puts findings with the same cause on one line, such as
+`too_many_params` and `PARAMS` of one function, with the measured value before and
+after. The tables and the JSON report list each finding separately.
 
 - `--fail-on new-violation` fails only on findings that are not accepted: by
   `.rlens-baseline.json` when it exists, otherwise by the base revision. That is a
   ratchet: an existing codebase is not blocked by what it already has, but nothing
   new gets in.
 - `--fail-on regression` fails when a metric got worse.
+
+**Candidates.** `feature_envy_candidate` never fails `new-violation`. It goes by names
+alone, so it can mistake a module (`signal.SIGTERM`) for an object. A new one is still
+listed, marked "candidate, does not fail the build"; in the JSON report it is in
+`new_findings` and in `non_gating_findings`.
+
+**Renamed and moved code.** A finding is identified by the name of its function, class
+or module. When that name changes, a finding the old code already had is reported as
+moved with the code (`relocated_findings` in the JSON report), not as new or resolved.
+This happens only when the match is certain: the old definition is gone, at least 80%
+of the lines are the same, and no other candidate is as similar. When a file or class
+was matched, what kept its name inside it follows. Otherwise the finding stays new, and
+so does any finding the old code did not have.
+
+A baseline file lists findings by name. If the change renames code whose findings are
+accepted there, the comparison passes, but run `rlens baseline update` in the same
+change: later comparisons see only the new name and report it as new.
 
 **Nothing measured.** When no module could be measured at the newer revision but
 the base has modules, both gates fail. `new-violation` also fails when both sides
@@ -425,7 +445,7 @@ measured does not pass.
 | `--path` | Directory to scan on both sides, inside the repository. Default: `.`. |
 | `--config`, `-c` | Path to rlens.yaml. |
 | `--format` | table, json or pr-comment (markdown for a PR). Default: `table`. |
-| `--fail-on` | Exit 1 on: none, regression (a metric got worse), new-violation (a finding not in the baseline, or not in base). Default: `none`. |
+| `--fail-on` | Exit 1 on: none, regression (a metric got worse), new-violation (a finding not in the baseline, or not in base; feature_envy_candidate is shown but never fails). Default: `none`. |
 | `--baseline` | Accepted findings. Defaults to .rlens-baseline.json in --path if it exists. |
 
 ## baseline update

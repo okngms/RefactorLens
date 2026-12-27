@@ -185,7 +185,8 @@ distribution, not a verdict on the code. Measurement:
 ## Smells
 
 A smell label names a pattern, usually one that needs more than one number.
-Each label carries its evidence in the JSON report. The limits below are the
+Each label carries its evidence in the JSON report. `feature_envy_candidate` goes by
+names alone, so `diff --fail-on new-violation` shows it but does not fail on it. The limits below are the
 defaults; the `smells` and `thresholds` sections of `rlens.yaml` change them.
 
 | Label | When |

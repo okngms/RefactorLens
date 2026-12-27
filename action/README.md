@@ -41,6 +41,17 @@ it is not accepted: by `.rlens-baseline.json` in `path` when that file exists,
 otherwise by the base revision. Create or refresh the baseline with
 `rlens baseline update` and commit it.
 
+Two kinds of finding are shown but do not fail the build:
+
+- `feature_envy_candidate`: a hint based on names alone, marked as a candidate.
+- A finding that moved with its code. When a function, class or file is renamed or
+  moved, the findings it already had are listed under "Findings moved with the code". If the
+  match is not certain, they count as new. With a baseline file, run
+  `rlens baseline update` in the same pull request.
+
+The details are in
+[docs/commands.md](https://github.com/okngms/RefactorLens/blob/main/docs/commands.md#diff).
+
 **Base.** Without a `base` input, the pull request is compared with the commit
 it is merged into: `actions/checkout` checks out GitHub's merge commit, and its
 first parent is the base. If you check out the pull request's head instead, the
@@ -51,7 +62,8 @@ is missing because the clone is shallow, the action says so; set
 
 **Comment.** Each `path` has one comment per pull request, and later runs update
 it. The action recognises it by a hidden marker and by its author, so it never
-edits a comment from a person or from another workflow. The same text goes to the
+edits a comment from a person or from another workflow. Findings with the same cause
+share a line, and the heading counts both findings and lines. The same text goes to the
 job summary. See [example-comment.md](example-comment.md) for real output.
 
 **Pull requests from forks.** GitHub gives them a read-only token, so the comment

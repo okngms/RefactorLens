@@ -220,7 +220,7 @@ rlens diff origin/main..HEAD --fail-on new-violation
 ```
 
 A finding is a value over its threshold, a smell, or a layer violation. Findings that
-main already has do not fail the build. To accept today's findings explicitly, run this
+main already has do not fail the build, even if the code was renamed or moved. To accept today's findings explicitly, run this
 and commit the `.rlens-baseline.json` it writes:
 
 ```bash

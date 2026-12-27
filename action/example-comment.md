@@ -1,8 +1,8 @@
-<!-- Real output of the action's script on a local repository: examples/layered_project, with experiments/v2/cases/arch__openai_gpt-oss-120b__src.services.order_service_OrderService/applied.diff as the pull request (2026-12-24). -->
+<!-- Real output of the action's script on a local repository: examples/layered_project, with experiments/v2/cases/arch__openai_gpt-oss-120b__src.services.order_service_OrderService/applied.diff as the pull request (2026-12-25). -->
 
 ## RefactorLens
 
-`ec59affe` → `HEAD` (7722ffd0)
+`38c93c62` → `HEAD` (05edb161)
 
 ### Metric changes
 
@@ -16,16 +16,15 @@
 
 ### New findings (2)
 
-Not in `ec59affe`:
+Not in `38c93c62`:
 
-- `smell feature_envy_candidate @ src.services.order_service:OrderLifecycleService.close`
-- `threshold src.services.order_service:PricingService LCOM4`
+- `src.services.order_service:PricingService`: threshold `LCOM4` (LCOM4 2)
+- `src.services.order_service:OrderLifecycleService.close`: smell `feature_envy_candidate` — candidate, does not fail the build
 
-### Resolved findings (3)
+### Resolved findings (3 in 2 lines)
 
-- `smell feature_envy_candidate @ src.services.order_service:OrderService.close`
-- `smell god_class @ src.services.order_service:OrderService`
-- `threshold src.services.order_service:OrderService WMC`
+- `src.services.order_service:OrderService.close`: smell `feature_envy_candidate`
+- `src.services.order_service:OrderService`: smell `god_class`, threshold `WMC` (NOM 26, WMC 56→26, LCOM4 5→4)
 
 ### Refactorings detected
 

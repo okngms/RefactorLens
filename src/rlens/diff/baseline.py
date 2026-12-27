@@ -19,8 +19,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from rlens import __version__
+from rlens.analysis.smells import FEATURE_ENVY
 from rlens.config import Config
-from rlens.verify.diff import smell_keys, violation_keys
+from rlens.verify.diff import (
+    CLASS_METRIC_FIELDS,
+    FUNCTION_METRIC_FIELDS,
+    smell_keys,
+    violation_keys,
+)
 
 BASELINE_FILE = ".rlens-baseline.json"
 BASELINE_SCHEMA_VERSION = 1
@@ -36,6 +42,16 @@ _FUNCTION = {
     "param_count": ("PARAMS", "max_params"),
     "max_nesting": ("NESTING", "max_nesting"),
 }
+
+
+#: Bulgu olarak görünür ama `--fail-on new-violation`'ı düşürmez (K24): isim
+#: tabanlı bir adaydır, modül adını (`signal.SIGTERM`) nesne sayabilir.
+NON_GATING_SMELLS = (FEATURE_ENVY,)
+CANDIDATE_NOTE = "candidate, does not fail the build"
+
+
+def is_gating(finding: str) -> bool:
+    return not finding.startswith(tuple(f"smell {label} @ " for label in NON_GATING_SMELLS))
 
 
 def _over(config: Config, key: str, value, layer: str | None) -> bool:
@@ -71,6 +87,27 @@ def findings(report: dict, config: Config) -> set[str]:
                 method_subject = f"{subject}.{method['name']}"
                 found |= _function_findings(method_subject, method, config, cls.get("layer"))
     return found
+
+
+def measures(report: dict) -> dict[str, dict[str, float | int | None]]:
+    """Bulgu hedeflerinin ölçülen değerleri. Aynı adlı birimler ayrılamaz, atlanır."""
+    values: dict[str, dict] = {}
+    repeated: set[str] = set()
+
+    def add(subject: str, unit: dict, fields: dict[str, str]) -> None:
+        if subject in values:
+            repeated.add(subject)
+        values[subject] = {metric: unit.get(name) for name, metric in fields.items()}
+
+    for module in report.get("modules", []):
+        for function in module.get("functions", []):
+            add(f"{module['module']}:{function['name']}", function, FUNCTION_METRIC_FIELDS)
+        for cls in module.get("classes", []):
+            subject = f"{module['module']}:{cls['name']}"
+            add(subject, cls, CLASS_METRIC_FIELDS)
+            for method in cls.get("methods", []):
+                add(f"{subject}.{method['name']}", method, FUNCTION_METRIC_FIELDS)
+    return {subject: unit for subject, unit in values.items() if subject not in repeated}
 
 
 def write_baseline(directory: Path, accepted: set[str]) -> Path:

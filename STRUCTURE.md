@@ -121,7 +121,9 @@ src/rlens/
 ├── diff/                   v2.4: two git revisions compared, ratchet, PR comment
 │   ├── git_refs.py         base..head; detached worktrees outside the repository
 │   ├── baseline.py         Findings (violations, smells, thresholds); .rlens-baseline.json
-│   ├── compare.py          Scan both sides, verify's delta, refactorings, new/resolved
+│   ├── compare.py          Scan both sides, verify's delta, refactorings, new/moved/resolved
+│   ├── moves.py            Old names of renamed or moved code, only when the match is certain (K24)
+│   ├── finding_lines.py    Findings with the same cause on one line, with measured values
 │   └── pr_comment.py       Short markdown for a pull request
 │
 ├── loop/                   v2.4: advise → apply → measure, with feedback
@@ -260,6 +262,8 @@ tests/
 ├── test_loop.py            loop: stop rules, feedback without thresholds, Brier gold value
 ├── test_refactoring_types.py  Five kinds on hand-written pairs, delegating wrappers, unknown
 ├── test_diff_command.py    rlens diff on a real two-commit repo; ratchet; baseline; PR comment
+├── test_diff_moves.py      Findings of renamed or moved code; what must stay new; baseline
+├── test_hardening_diff_trial.py  Trial labels, recorded run, scoring of the matcher
 ├── action_support.py       Runs action.yml's steps with real gh and git against a fake GitHub API
 ├── test_action.py          The action: gate, read-only token, comments, base, errors; workflows
 ├── test_bench.py           LensBench: real suite shape and cost, run and resume, verdict rules
@@ -362,6 +366,9 @@ experiments/hardening/
 ├── defect_measure.py       A7 step 4: file metrics at T0, size-matched concordance, risk difference, checks
 ├── defect-label-sample.json  Commits drawn to check the bug-fix label (A7)
 ├── defect-label-verdicts.json  Per-commit verdicts with the reason
+├── diff_trial.py           rlens diff as a gate on 180 commits of three outside projects; match threshold
+├── diff-trial.md           Result, labels, limits (phase C)
+├── diff-trial-labels.json  The commits, the 3.0.1 result and one person's label per red commit
 ├── module-cohesion.md      Pre-registration and result; both variants rejected (K16)
 ├── friction.md             Rough edges found using the tool on itself, each with a decision
 ├── robustness.py           scan, arch and advise --dry-run on the corpus via the CLI; exits, skips, prompt sizes, time
@@ -392,6 +399,8 @@ experiments/hardening/
 ├── results/module-size.json  Distribution, large modules, correlations, per project
 ├── results/nested-complexity.json  Hidden complexity per project, largest cases, sample
 ├── results/import-fix-effect.json  Coupling, DCC and layer changes, per project
+├── results/diff-trial.json  Exit code and findings per commit with today's code
+├── results/diff-trial-similarity.json  Right, wrong and missed matches per similarity limit
 ├── results/signature-docs.json  LOC before and after K20, per project
 ├── results/stateless-gate.json, stateless-gate-tables.md
 ├── results/god-class-strata.json  Strata of the sample

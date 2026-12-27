@@ -25,6 +25,8 @@ from rlens.cli import app
 from rlens.config import load_config
 from rlens.diff.baseline import BASELINE_FILE, findings, write_baseline
 from rlens.diff.compare import moved_findings, run_diff
+from rlens.diff.finding_lines import group
+from rlens.diff.finding_lines import line as finding_line
 from rlens.diff.git_refs import parse_range
 from rlens.diff.pr_comment import pr_comment
 
@@ -200,9 +202,9 @@ class TestComplexityMovedIntoNestedFunctions:
     def test_the_comment_and_the_table_say_so(self, repo):
         comment = pr_comment(diff(repo))
         assert "### Resolved findings (3)" in comment
-        for item in self.MOVED:
-            assert f"- `{item}` — {self.NOTE}" in comment
-        assert f"- `{self.REDUCED}`\n" in comment
+        for subject in ("app.big:moved", "app.big:Big.moved"):
+            assert f"- `{subject}`: threshold `CC` (CC 13→1) — {self.NOTE}" in comment
+        assert "- `app.big:reduced`: threshold `CC` (CC 13→3)\n" in comment
 
         output = runner.invoke(app, ["diff", "v1..HEAD", "--path", str(repo)]).output
         flat = " ".join(output.split())
@@ -222,8 +224,10 @@ class TestPrComment:
     def test_lists_what_a_reviewer_needs(self, repo):
         text = pr_comment(diff(repo))
         assert text.startswith("## RefactorLens")
-        assert "New findings (2)" in text
-        assert "`threshold app.shop:ship PARAMS`" in text
+        assert "### New findings (2 in 1 line)" in text
+        assert (
+            "\n- `app.shop:ship`: smell `too_many_params`, threshold `PARAMS` (PARAMS 7)\n" in text
+        )
         assert "extract_method Pricing.label → Pricing._name" in text
         assert "behaviour tests" in text
         assert "No new findings" not in text
@@ -247,6 +251,106 @@ class TestPrComment:
     def test_a_name_that_looks_like_a_sha_is_still_a_name(self, repo):
         git(repo, "tag", "deadbeef", "v1")
         assert "\n`deadbeef` (" in pr_comment(diff(repo, "deadbeef..HEAD"))
+
+
+class TestFindingLines:
+    """Aynı hedefin aynı nedenli bulguları tek satır; hiçbir bulgu kaybolmaz."""
+
+    def test_same_cause_shares_a_line(self):
+        items = [
+            "smell long_method @ m:f",
+            "smell too_many_params @ m:f",
+            "threshold m:f CC",
+            "threshold m:f NESTING",
+            "threshold m:f PARAMS",
+            "threshold m:g CC",
+            "violation LV-DIR a → b",
+        ]
+        groups = group(items)
+        assert sorted(groups) == [
+            ["smell long_method @ m:f", "threshold m:f CC"],
+            ["smell too_many_params @ m:f", "threshold m:f PARAMS"],
+            ["threshold m:f NESTING"],
+            ["threshold m:g CC"],
+            ["violation LV-DIR a → b"],
+        ]
+
+    @pytest.mark.parametrize(
+        ("found", "before", "after", "expected"),
+        [
+            (["threshold m:f CC"], {"CC": 8}, {"CC": 12}, "threshold `CC` (CC 8→12)"),
+            (["threshold m:f CC"], None, {"CC": 12}, "threshold `CC` (CC 12)"),
+            (["threshold m:f CC"], {"CC": 12}, None, "threshold `CC` (CC was 12)"),
+            (["threshold m:C LCOM4"], {"LCOM4": None}, {"LCOM4": 9}, "`LCOM4` (LCOM4 —→9)"),
+            # `long_method` uzunluktan geldi: iki ölçü de görünmeli.
+            (
+                ["smell long_method @ m:f"],
+                {"CC": 12, "LOC": 30},
+                {"CC": 12, "LOC": 50},
+                "smell `long_method` (CC 12, LOC 30→50)",
+            ),
+            (["threshold m:f CC"], None, None, "threshold `CC`"),
+        ],
+    )
+    def test_measured_values(self, found, before, after, expected):
+        assert finding_line(found, before, after).endswith(expected)
+
+    def test_a_violation_keeps_its_whole_identity(self):
+        item = "violation LV-CYCLE a ↔ b"
+        assert finding_line([item], None, None) == f"- `{item}`"
+
+
+ENVIOUS = """
+
+class Report:
+    def show(self, order):
+        return order.a + order.b + order.c + order.d + order.e
+"""
+
+
+class TestCandidatesDoNotGate:
+    """`feature_envy_candidate` görünür ama kapıyı düşürmez (K24)."""
+
+    FINDING = "smell feature_envy_candidate @ app.shop:Report.show"
+    NOTE = "candidate, does not fail the build"
+    ARGS = ("--fail-on", "new-violation")
+
+    @pytest.fixture
+    def repo(self, tmp_path):
+        root = make_repo(tmp_path)
+        git(root, "tag", "v1")
+        (root / "app" / "shop.py").write_text(SHOP + ENVIOUS, encoding="utf-8")
+        git(root, "commit", "-qam", "envy")
+        return root
+
+    def invoke(self, repo, *extra):
+        return runner.invoke(app, ["diff", "v1..HEAD", "--path", str(repo), *self.ARGS, *extra])
+
+    def test_it_is_new_and_the_gate_passes(self, repo):
+        result = self.invoke(repo, "--format", "json")
+        payload = json.loads(result.stdout)
+        assert payload["new_findings"] == payload["non_gating_findings"] == [self.FINDING]
+        assert result.exit_code == 0
+
+    def test_the_table_and_the_comment_say_so(self, repo):
+        assert f"+ {self.FINDING} ({self.NOTE})" in " ".join(self.invoke(repo).output.split())
+        comment = self.invoke(repo, "--format", "pr-comment").stdout
+        line = "- `app.shop:Report.show`: smell `feature_envy_candidate`"
+        assert f"{line} — {self.NOTE}\n" in comment
+
+    def test_another_finding_still_fails_and_comes_first(self, repo):
+        (repo / "app" / "shop.py").write_text(
+            SECOND + ENVIOUS.replace("Report", "AReport"), encoding="utf-8"
+        )
+        git(repo, "commit", "-qam", "both")
+        result = self.invoke(repo, "--format", "pr-comment")
+        assert result.exit_code == 1
+        assert result.stdout.index("app.shop:ship`: smell") < result.stdout.index("AReport.show`:")
+
+    def test_the_baseline_still_records_it(self, repo):
+        assert runner.invoke(app, ["baseline", "update", str(repo)]).exit_code == 0
+        payload = json.loads((repo / BASELINE_FILE).read_text(encoding="utf-8"))
+        assert self.FINDING in payload["accepted"]
 
 
 class TestNoNewFindings:

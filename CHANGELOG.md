@@ -4,6 +4,28 @@ Scan, advice and explain reports carry their own `schema_version`; `verify`
 refuses to compare scan reports whose schema versions differ. After upgrading,
 regenerate any `before` report with the new version.
 
+## Unreleased
+
+Fewer false alarms from the `rlens diff` gate, found by running it on 180 commits
+of three outside projects. Metrics, smells and the other commands are unchanged,
+and existing `.rlens-baseline.json` files stay valid. **The diff report's schema is
+now 2.**
+
+### `rlens diff`
+
+- **`feature_envy_candidate` no longer fails `--fail-on new-violation`.** It goes by
+  names alone and can mistake a module for an object. It is still listed, marked as
+  a candidate. JSON: new field `non_gating_findings`, a subset of `new_findings`.
+- **A finding that moved with its code is not new.** When a function, method, class
+  or file is renamed or moved, findings it already had are reported as moved, not as
+  one new and one resolved finding. The match must be certain; otherwise the finding
+  stays new. JSON: new field `relocated_findings`, and these findings are no longer in
+  `new_findings` and `fixed_findings`. With a baseline file, run
+  `rlens baseline update` in the change that renames the code.
+- **The pull request comment is shorter.** Findings with the same cause share a line,
+  such as `too_many_params` and `PARAMS`, with the measured value before and after.
+  The heading counts findings and lines.
+
 ## 3.0.1 — 2026-12-25
 
 Fixes for the GitHub Action, and a clearer pull request comment. Metrics, report

@@ -53,3 +53,14 @@ def changed_python_files(root: Path, base: str, head: str) -> list[str]:
         ["diff", "--name-only", resolve(root, base), resolve(root, head), "--", "*.py"], root
     )
     return sorted(line for line in done.stdout.splitlines() if line.strip())
+
+
+def touched_python_files(root: Path, base: str, head: str) -> list[str]:
+    """Eklenen, silinen ve değişen dosyalar; taşınan dosyanın **iki** yolu da.
+
+    `changed_python_files` git'in taşıma algılamasına bağlıdır: taşınan dosyanın
+    yalnızca yeni yolunu verir. `-z`: ASCII dışı yollar tırnaklanmaz.
+    """
+    refs = [resolve(root, base), resolve(root, head)]
+    done = git(["diff", "--name-only", "--no-renames", "-z", *refs, "--", "*.py"], root)
+    return sorted(name for name in done.stdout.split("\0") if name)

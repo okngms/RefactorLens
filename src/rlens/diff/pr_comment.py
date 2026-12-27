@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import re
 
+from rlens.diff.baseline import CANDIDATE_NOTE, is_gating
 from rlens.diff.compare import DiffResult
+from rlens.diff.finding_lines import group, heading, line, split
 from rlens.verify.diff import ADDED, IMPROVED, MIXED, NESTED_NOTE, REGRESSED, REMOVED
 
 #: Yorumda gösterilen en fazla satır; tamamı JSON raporunda.
@@ -29,6 +31,54 @@ def _limited(lines: list[str]) -> list[str]:
     if len(lines) <= MAX_ROWS:
         return lines
     return [*lines[:MAX_ROWS], f"- … and {len(lines) - MAX_ROWS} more (see the JSON report)"]
+
+
+def _new_findings(result: DiffResult, source: str) -> list[str]:
+    # Kapıyı düşürenler önce: satır sınırı onları gizlemesin.
+    groups = sorted(group(result.new_findings), key=lambda found: not is_gating(found[0]))
+    rows = []
+    for found in groups:
+        subject = split(found[0])[1]
+        before = result.before_measures.get(result.former_names.get(subject, subject))
+        row = line(found, before, result.after_measures.get(subject))
+        rows.append(row if is_gating(found[0]) else f"{row} — {CANDIDATE_NOTE}")
+    title = heading("New findings", len(result.new_findings), len(rows))
+    return [title, "", f"Not in {source}:", "", *_limited(rows), ""]
+
+
+def _resolved_findings(result: DiffResult) -> list[str]:
+    rows = []
+    for found in group(result.fixed_findings):
+        subject = split(found[0])[1]
+        measured = result.before_measures.get(subject), result.after_measures.get(subject)
+        note = f" — {NESTED_NOTE}" if set(found) & set(result.moved_findings) else ""
+        rows.append(line(found, *measured) + note)
+    title = heading("Resolved findings", len(result.fixed_findings), len(rows))
+    return [title, "", *_limited(rows), ""]
+
+
+def _relocated_findings(result: DiffResult) -> list[str]:
+    sources = {item.target: item.source for item in result.relocated_findings}
+    rows = []
+    for found in group(sources):
+        subject, former = split(found[0])[1], split(sources[found[0]])[1]
+        measured = result.before_measures.get(former), result.after_measures.get(subject)
+        rows.append(line(found, *measured, former=former))
+    lines = [
+        heading("Findings moved with the code", len(sources), len(rows)),
+        "",
+        "The code was renamed or moved and had these findings before. They are not new:",
+        "",
+        *_limited(rows),
+        "",
+    ]
+    if result.accepted_from == "baseline":
+        lines += [
+            "The baseline may still list the old names. Run `rlens baseline update` in this "
+            "change; otherwise the next comparison reports these findings as new.",
+            "",
+        ]
+    return lines
 
 
 def _short(revision: str, commit: str) -> str:
@@ -79,14 +129,7 @@ def pr_comment(result: DiffResult) -> str:
 
     source = "the baseline" if result.accepted_from == "baseline" else f"`{base}`"
     if result.new_findings:
-        lines += [
-            f"### New findings ({len(result.new_findings)})",
-            "",
-            f"Not in {source}:",
-            "",
-            *_limited([f"- `{item}`" for item in result.new_findings]),
-            "",
-        ]
+        lines += _new_findings(result, source)
     elif result.delta.comparable and result.head_modules:
         # Ölçülmeyen kod için "yok" denmez: ayrıştırılamayan dosya sayısı söylenir.
         line = f"No new findings compared with {source}."
@@ -94,18 +137,10 @@ def pr_comment(result: DiffResult) -> str:
             count = len(result.skipped_files)
             line += f" Not measured: {count} file{'s' if count > 1 else ''} that did not parse."
         lines += [line, ""]
+    if result.relocated_findings:
+        lines += _relocated_findings(result)
     if result.fixed_findings:
-        lines += [
-            f"### Resolved findings ({len(result.fixed_findings)})",
-            "",
-            *_limited(
-                [
-                    f"- `{item}`" + (f" — {NESTED_NOTE}" if item in result.moved_findings else "")
-                    for item in result.fixed_findings
-                ]
-            ),
-            "",
-        ]
+        lines += _resolved_findings(result)
     if result.deferred_findings:
         lines += [
             f"### Deferred, not resolved ({len(result.deferred_findings)})",

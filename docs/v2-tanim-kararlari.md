@@ -1230,6 +1230,111 @@ Yol haritasının sınırlarıyla (≥ 20 fonksiyon ve toplam ≥ 50):
 - Eşik olmadığı için büyük modül kendiliğinden öne çıkmaz. Eşik ancak A7'nin
   hata geçmişi ölçümü boyutun ayırt ediciliğini gösterirse tartılır.
 
+## K24 — `diff` kapısı: envy adayı düşürmez, taşınan kodun bulgusu yeni değildir
+
+> **Durum: üç düzeltmenin kapsamını kullanıcı onayladı (2026-12-25), uygulandı,
+> yayımlanmadı.** Eşleme kuralının ayrıntıları ve 0,8 eşiği Claude'un seçimidir.
+> Diff şeması 1 → 2; scan şeması 4'te kalır. Betik:
+> `experiments/hardening/diff_trial.py`, rapor: `diff-trial.md`.
+
+**Soru.** 3.0.1'in kapısı (`--fail-on new-violation`) üç dış projenin 180
+commit'inde 33 kez düştü; elle etiketlemede 5'i yanlış alarmdı. Üçü envy adayı
+(biri aynı zamanda dosya taşınması), biri yalnızca ad değişikliği, biri `from .
+import x` döngüsü. Sonuncusu bu kararın dışında.
+
+**Karar 1: `feature_envy_candidate` kapıyı düşürmez.** Koku isim tabanlıdır ve adı
+zaten "aday" der: `t.cast` ya da `signal.SIGTERM`'de modülü nesne sayar. Yol
+haritasının kuralı da budur: isme dayanan ölçü tek başına uyarı üretmez.
+
+- Kokunun tanımı, `scan`, `explain`, `advise` ve baseline'ın içeriği değişmez.
+- Yeni aday `new_findings`'te durur, `non_gating_findings`'te tekrarlanır; terminal
+  ve yorum "candidate, does not fail the build" der.
+
+**Karar 2: taşınan kodun önceden de olan bulgusu yeni değildir.** Bulgunun kimliği
+adı içerir; ad değişince aynı bulgu hem yeni hem çözülmüş görünüyordu. Eşleşme
+(`diff/moves.py`) ancak hepsi doğruysa kurulur:
+
+- Eski adın tanımı `head`'de yok, yenininki `base`'de yoktu. Raporun göstermediği
+  `if`/`try` altındaki tanım da "var" sayılır. Eski dosya `head`'de
+  ayrıştırılamıyorsa içindekiler kaybolmuş sayılmaz.
+- Satırların en az %80'i ortak: biçimden bağımsız satırlar (`ast.unparse`),
+  docstring ve fonksiyonun kendi adı hariç, parametreler dahil; 2 × ortak / toplam.
+- Bire bir: iki yönde de bu kadar benzeyen ikinci aday yok.
+- Kabı (dosyası ya da sınıfı) böyle eşlenmiş ve adı aynı kalmış birim kabını izler;
+  gövdesine bakılmaz. Taşınmamış kodda da bakılmıyor.
+
+Eşleşen adla **aynı türden** bulgu `base`'de varsa bulgu `relocated_findings`'e
+geçer, `new_findings` ve `fixed_findings`'te yer almaz. Yoksa yeni kalır. Katman
+ihlali ve döngü de dosya taşınmasını izler. Baseline varken eski adın orada kabul
+edilmiş olması da gerekir: ad değiştirmek kabul edilmemiş bulguyu kabul ettirmez.
+`moved_findings`'in anlamı (K22) değişmez.
+
+*Neden var olan algılama değil.* `refactoring_types.detect` yeniden adlandırmayı
+yalnızca aynı dosyada ve birebir gövdeyle tanıyor, dosya taşınmasını görmüyor,
+adları modülsüz veriyor. Güven değeri de bir eşiğin karşılığı değil: `inline` ve
+`extract_method` 0,6 ya da 0,9 sabitidir. `refactorings` alanı değişmedi.
+
+*Neden 0,8.* Doğru cevabı bilinen bir sınama: 180 commit'te değişen dosyaların
+bütün adları değişmiş gibi yapıldı ve en az 10 satırlık fonksiyonların kendi eski
+haline eşlenip eşlenmediği sayıldı.
+
+| Eşik | Doğru | Yanlış | Eşlenmeyen |
+|---|---:|---:|---:|
+| 0,5 | 7 937 | 0 | 2 133 |
+| 0,6 | 8 949 | 0 | 1 121 |
+| 0,7 | 9 472 | 0 | 598 |
+| **0,8** | 9 699 | 0 | 371 |
+| 0,9 | 9 752 | 0 | 318 |
+
+Yanlış eşleme hiçbir eşikte yok; koruyan şey asıl bire bir şartıdır (düşük eşikte
+aday çoğaldığı için eşlenmeyen artıyor). 0,9 biraz daha çok buluyor ama taşınırken
+düzenlenen kodu kaçırır. Aynı
+commit'lerde gerçekten kurulan eşlemeler 0,9'da 65, 0,8'de 76, 0,6'da 87. 0,9'un
+kaçırdığı 13 eşlemeden biri bulgu taşıyor (click 4f776f28, `Option.consume_value` →
+`_consume_value`, benzerlik 0,89). 0,8'in altında adı da işi de değişmiş görünen
+çiftler başlıyor (pipx e7c05bf8, 0,75: `_changeable_interpreter_path` →
+`_interpreter_path_problem`); kapı kararında onları yeni saymak daha güvenli. Bu
+okuma yalnızca adlara bakılarak yapıldı.
+
+**Karar 3: yorumda aynı nedenli bulgular tek satır.** `too_many_params` ile PARAMS,
+`long_method` ile CC, `god_class` ile NOM/WMC/LCOM4, `layer_misfit` ile DCC. Satır
+hepsinin adını ve ölçülen değeri (önce→sonra) taşır; eşik değeri yazılmaz. Başlık
+bulguyu ve satırı ayrı sayar. JSON ve terminal bulguları tek tek verir.
+
+**Neden diff şeması 2.** `non_gating_findings` ve `relocated_findings` yalnızca
+eklenen alanlardır, tek başına sürüm artırmazdı. Ama taşınan bulgu artık
+`new_findings` ve `fixed_findings`'te değil: bu iki alanın anlamı değişti.
+
+**Etki (180 commit).** Kırmızı 33'ten 27'ye indi; 147 yeşilin hepsi yeşil kaldı,
+çökme yok.
+
+| Etiket | 3.0.1 | Şimdi |
+|---|---:|---:|
+| Gerçek | 16 | 16 |
+| Sınırda | 12 | 10 |
+| Yanlış alarm | 5 | 1 |
+
+- Yeşile dönen yanlış alarmlar: click 3cbaa76b ve 333c28d7, healthchecks 7b6f2c5a
+  ve 49c9797e. Kalan fe3ad76e, `from . import x` döngüsüdür.
+- Yeşile dönen iki sınırda commit (click 7df2f823, healthchecks ca8b9c03) tek
+  bulgusu envy adayı olanlardır: Karar 1'in doğrudan sonucu.
+- Taşınmış sayılan bulgu 4, dört ayrı commit'te. İkisinde (click 4f776f28, pipx
+  f05f89e3) başka bulgular kapıyı yine düşürüyor.
+- Yorum: 33 kırmızının 180 bulgusu 135 satıra iniyor (3.0.1'in bulgularıyla).
+
+**Maliyet.**
+- Gerçek kıskançlık da kapıdan geçer; yalnızca listede görünür.
+- Baseline kullanan proje, adı değiştiren PR'da `rlens baseline update` koşmazsa
+  sonraki karşılaştırmada bulgu yeni ada göre yeni sayılır: dosya adla tutulur, eski
+  PR'ın eşlemesi bilinmez. Yorum ve terminal bunu söyler.
+- Kabını izleyen metot baştan yazılmış olabilir; aynı adı taşıyan eski bulgusu onu
+  affeder. Taşınmamış metotta bugün de böyledir.
+- Birbirinin kopyası iki fonksiyon birlikte taşınırsa ve dosyaları eşlenmemişse
+  bulguları yeni kalır (belirsizlik).
+- Yalnızca `path` altındaki dosyalar aranır; dışarıdan gelen kodun bulgusu yenidir.
+- Düzeltmeler ölçümün yapıldığı commit'lerden çıktı; başka projelerdeki yanlış
+  alarm oranı ölçülmedi.
+
 ## Korpustaki etki
 
 26 projelik kalibrasyon korpusunda (13 738 sınıf, 39 485 fonksiyon+metot) şema

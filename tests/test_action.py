@@ -165,7 +165,9 @@ class TestGate:
         assert run.outputs["exit-code"] == "1"
         assert "The gate failed: fail-on is new-violation" in run.log
         (comment,) = github.comments
-        assert "`smell too_many_params @ app.shop:ship`" in comment["body"]
+        # Satırın biçimi pakete bağlı: aynı test eski sürümle de koşar.
+        (finding,) = [x for x in comment["body"].splitlines() if "too_many_params" in x]
+        assert "app.shop:ship" in finding
         assert comment["body"].endswith(run.summary)
 
     def test_fail_on_none_is_green(self, project):
@@ -243,7 +245,7 @@ class TestOwnComment:
         project.finding()
         assert project.run().green
         (comment,) = github.comments
-        assert "New findings (2)" in comment["body"]
+        assert "New findings (2" in comment["body"]
 
     def test_comments_of_others_are_left_alone(self, project, github):
         self.post(project)
