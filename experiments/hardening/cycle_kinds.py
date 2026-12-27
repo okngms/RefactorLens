@@ -27,9 +27,10 @@ döngü olarak bulunmuyorsa. Onu doğrudan kapatan import: `u → v`, kesin kena
 
 **Ad çözümü: beş varyant.** `current` ürünün bugünkü grafiği, `k4` Karar 4,
 `k5` Karar 4 + Karar 5, `root` ayrıca kökün kendi `__init__`'ine kenar (Karar
-6), `root_strict` ayrıca kök paketken önekinsiz mutlak adı bağlamaz. **Ürün
-`root_strict`'tir**; betik bunu her projede denetler. `current` ürünün K21'den
-önceki grafiğidir ve `retired_imports.py`'den kurulur.
+6), `root_strict` ayrıca kök paketken önekinsiz mutlak adı bağlamaz. **K21'in ürünü
+`root_strict`'ti**; betik bunu dondurulmuş grafikle (`retired_imports.build_k21_graph`)
+her projede denetler. Ürün K25'ten beri paket kenarını yalnızca nesne
+alınınca kurar. `current` ürünün K21'den önceki grafiğidir ve `retired_imports.py`'den kurulur.
 Karar 4 ilk ölçümde çıktı: bugünkü çözücü mutlak `import typing`'i proje
 paketinin içindeki `typing.py`'ye bağlıyor. `FixedResolver` iki
 eşlemeyi reddeder (yalnızca mutlak import'ta):
@@ -73,7 +74,7 @@ from pathlib import Path
 
 from compare_radon import HERE
 from corpus import INVENTORY_FILE, CorpusProject, load_corpus, project_config
-from retired_imports import _absolute_name, _Resolver
+from retired_imports import _absolute_name, _Resolver, build_k21_graph
 from stdlib_names import STDLIB_NAMES
 
 from rlens.analysis.architecture import detect_deferred_cycles
@@ -325,18 +326,18 @@ def measure(project: CorpusProject) -> tuple[str, dict]:
         ),
     }
 
-    # Sağlama: seçilen varyant (`root_strict`) ürünün grafiğiyle ve döngüleriyle aynı,
-    # ürünün grafiği tarama köküne bağlı değil.
-    product = build_import_graph(parsed, root_package=root)
+    # Sağlama: seçilen varyant (`root_strict`) K21'in grafiğiyle ve döngüleriyle aynı,
+    # o grafik tarama köküne bağlı değil.
+    product = build_k21_graph(parsed, root_package=root)
     ours = {(s, t, kind != "top") for s, t, kind, *_ in variants["root_strict"]}
     if ours != {(e.source, e.target, e.weak) for e in product.edges}:
-        raise RuntimeError(f"{project.name}: edges disagree with build_import_graph")
+        raise RuntimeError(f"{project.name}: edges disagree with build_k21_graph")
     expected = deferred(names, variants["root_strict"], CANDIDATES["D1"])
     found = detect_deferred_cycles(product, {})
     closing = Counter(item.kind for cycle in found for item in cycle.closing_imports)
     if (len(found), dict(closing)) != (expected["cycles"], expected["closing_imports"]):
         raise RuntimeError(f"{project.name}: deferred cycles disagree with the product")
-    differences = product_scan_root_differences(parsed, package)
+    differences = product_scan_root_differences(parsed, package, build_k21_graph)
     if differences:
         raise RuntimeError(f"{project.name}: {differences} edges depend on the scan root")
 
@@ -367,8 +368,10 @@ def _above(modules: list[ParsedModule], package: str) -> list[ParsedModule]:
     ]
 
 
-def product_scan_root_differences(modules: list[ParsedModule], package: str | None) -> int | None:
-    """Ürünün grafiğinde tarama köküne bağlı kenar sayısı; kök paket değilse `None`."""
+def product_scan_root_differences(
+    modules: list[ParsedModule], package: str | None, build=build_import_graph
+) -> int | None:
+    """`build`'in grafiğinde tarama köküne bağlı kenar sayısı; kök paket değilse `None`."""
     if package is None:
         return None
 
@@ -380,8 +383,8 @@ def product_scan_root_differences(modules: list[ParsedModule], package: str | No
             (full(d.source), full(d.target), d.kind, d.lineno) for d in graph.deferred_imports
         }
 
-    own = shape(build_import_graph(modules, root_package=package), f"{package}.")
-    return len(own ^ shape(build_import_graph(_above(modules, package)), ""))
+    own = shape(build(modules, root_package=package), f"{package}.")
+    return len(own ^ shape(build(_above(modules, package)), ""))
 
 
 def scan_root_differences(

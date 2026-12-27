@@ -23,6 +23,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
+from rlens.analysis.model import SCHEMA_VERSION
 from rlens.cli import app
 from rlens.config import load_config
 from rlens.explain.explainer import graded_terms
@@ -62,7 +63,7 @@ def _cls(name, module="m", smells=(), **metrics):
 
 def _payload(classes=(), functions=(), module_smells=()):
     return {
-        "schema_version": 4,
+        "schema_version": SCHEMA_VERSION,
         "rlens_version": "x",
         "modules": [
             {

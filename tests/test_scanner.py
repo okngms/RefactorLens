@@ -127,9 +127,9 @@ def layered_report():
 
 
 class TestArchitectureIntegration:
-    def test_schema_version_is_four(self, layered_report):
-        """Şema 4: DAM ve CAM çıktı, `data_class` yeniden tanımlandı (K19)."""
-        assert layered_report.schema_version == 4
+    def test_schema_version_is_pinned(self, layered_report):
+        """Bir artış bilinçli olmalı (`docs/04` §1); 5, K25 ile geldi."""
+        assert layered_report.schema_version == 5
 
     def test_dam_and_cam_left_the_report(self, layered_report):
         for cls in layered_report.to_dict()["modules"][0]["classes"]:

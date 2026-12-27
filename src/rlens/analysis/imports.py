@@ -13,6 +13,10 @@ Eşleme belirsizse kenar **kurulmaz** ve `unresolved` listesine yazılır; yanl�
 kenar, olmayan kenardan kötüdür çünkü olmayan bir ihlal üretir. Göreli
 import'ta eşleme yoktur: Python'un kuralıyla tam ada çevrilir (K21).
 
+**Paket kenarı.** `from . import x`, `x` alt modülse yalnızca `x`'e bağlanır;
+`from .x import f` ve `import pkg.x` de paketin `__init__`'ine kenar kurmaz. `x`
+bir nesne ya da taranmayan bir modülse bağımlılık `__init__`'edir (K25).
+
 **Ertelenmiş importlar.** Modül gövdesinin en üstünde durmayan import gerçek bir
 bağımlılıktır ama farklı ağırlıktadır: çoğu zaman döngüyü kırmak için bilerek
 oraya konmuştur. Kenar `weak` işaretlenir, her geçişi türüyle (fonksiyon,
@@ -314,8 +318,17 @@ def _targets(
     known: set[str],
     root: str,
 ) -> tuple[list[str], list[str]]:
-    """Returns: (bağlandığı modüller, çözülememe nedenleri)."""
-    if isinstance(node, ast.ImportFrom) and node.level > 0:
+    """Returns: (bağlandığı modüller, çözülememe nedenleri).
+
+    `from pkg import a, b` alt modül olan her ada kenar kurar. Pakete kenar ancak en
+    az bir ad taranan bir alt modül değilse kurulur: o ad `__init__`'ten gelir (K25).
+    """
+    resolve = resolver.resolve
+    if isinstance(node, ast.Import):
+        names = [alias.name for alias in node.names]
+    elif node.level == 0:
+        names = [node.module or "", *(f"{node.module}.{alias.name}" for alias in node.names)]
+    else:
         # Göreli import'ta belirsizlik yoktur: ad tamdır, yalnızca tam eşleşir.
         is_package = Path(module.path).name == "__init__.py"
         base = relative_name(module.module, is_package, node.level, node.module, root)
@@ -323,21 +336,20 @@ def _targets(
             return [], []
         prefix = f"{base}." if base else ""
         names = [base or ROOT_MODULE, *(prefix + alias.name for alias in node.names)]
-        return [name for name in names if name in known], []
-    if isinstance(node, ast.Import):
-        names = [alias.name for alias in node.names]
-    else:
-        # `from pkg import mod` biçiminde `mod` bir alt modül olabilir.
-        names = [node.module or "", *(f"{node.module}.{alias.name}" for alias in node.names)]
-    found: list[str] = []
-    reasons: list[str] = []
-    for name in names:
-        target, reason = resolver.resolve(name)
-        if target is not None:
-            found.append(target)
-        elif reason != "not a project module":
-            reasons.append(f"{name}: {reason}")
-    return found, reasons
+
+        def resolve(name: str) -> tuple[str | None, str]:
+            return (name, "") if name in known else (None, "not a project module")
+
+    resolved = [resolve(name) for name in names]
+    reasons = [
+        f"{name}: {reason}"
+        for name, (target, reason) in zip(names, resolved, strict=True)
+        if target is None and reason != "not a project module"
+    ]
+    targets = [target for target, _ in resolved]
+    if isinstance(node, ast.ImportFrom) and None not in targets[1:]:
+        del targets[0]
+    return [target for target in targets if target is not None], reasons
 
 
 def build_import_graph(modules: list[ParsedModule], root_package: str | None = None) -> ImportGraph:

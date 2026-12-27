@@ -309,8 +309,8 @@ class TestInterface:
 
 
 def test_arch_schema_version_is_pinned():
-    """Bir artış bilinçli olmalı (`docs/04` §1); 2, K21 ile geldi."""
-    assert ARCH_SCHEMA_VERSION == 2
+    """Bir artış bilinçli olmalı (`docs/04` §1); 3, K25 ile geldi."""
+    assert ARCH_SCHEMA_VERSION == 3
 
 
 # --------------------------------------------------------------------------- #

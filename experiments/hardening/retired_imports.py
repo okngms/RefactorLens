@@ -1,4 +1,10 @@
-"""K21'den önceki import çözümü, dondurulmuş hali.
+"""Eski import kuralları, dondurulmuş halleriyle: K21'den ve K25'ten öncesi.
+
+`_Resolver` ve `_absolute_name` K21'den, `k21_targets` ve `build_k21_graph` K25'ten
+öncedir. K25 öncesinde `from paket import altmodül` pakete de kenar kuruyordu; K21'in
+ölçümleri (`cycle_kinds.py`, `import_fix_effect.py`) ve `package_edges.py`'nin
+"bugün" sütunu o grafiği ister. Kuralın geri kalanı K21'den beri değişmedi, o yüzden
+ürününkidir.
 
 Ürün K21 ile yeni kurala geçti (`rlens.analysis.imports`). Eski ölçümler eski
 kuralla yapıldı ve onunla yeniden üretilebilmeli:
@@ -15,7 +21,11 @@ bağlar. Düzeltilmez; ürün bu dosyayı kullanmaz.
 from __future__ import annotations
 
 import ast
+from pathlib import Path
+from unittest.mock import patch
 
+from rlens.analysis import imports
+from rlens.analysis.imports import ROOT_MODULE, ImportGraph, relative_name
 from rlens.analysis.parser import ParsedModule
 
 
@@ -88,3 +98,42 @@ def _absolute_name(module: ParsedModule, node: ast.ImportFrom) -> str | None:
     if node.module:
         base = base + node.module.split(".")
     return ".".join(base) if base else None
+
+
+def k21_targets(
+    module: ParsedModule,
+    node: ast.Import | ast.ImportFrom,
+    resolver: imports._Resolver,
+    known: set[str],
+    root: str,
+) -> tuple[list[str], list[str]]:
+    """K21'in kuralı: paket kenarı her zaman kurulur. Ürünün `_targets`'ıydı."""
+    if isinstance(node, ast.ImportFrom) and node.level > 0:
+        # Göreli import'ta belirsizlik yoktur: ad tamdır, yalnızca tam eşleşir.
+        is_package = Path(module.path).name == "__init__.py"
+        base = relative_name(module.module, is_package, node.level, node.module, root)
+        if base is None:
+            return [], []
+        prefix = f"{base}." if base else ""
+        names = [base or ROOT_MODULE, *(prefix + alias.name for alias in node.names)]
+        return [name for name in names if name in known], []
+    if isinstance(node, ast.Import):
+        names = [alias.name for alias in node.names]
+    else:
+        # `from pkg import mod` biçiminde `mod` bir alt modül olabilir.
+        names = [node.module or "", *(f"{node.module}.{alias.name}" for alias in node.names)]
+    found: list[str] = []
+    reasons: list[str] = []
+    for name in names:
+        target, reason = resolver.resolve(name)
+        if target is not None:
+            found.append(target)
+        elif reason != "not a project module":
+            reasons.append(f"{name}: {reason}")
+    return found, reasons
+
+
+def build_k21_graph(modules: list[ParsedModule], root_package: str | None = None) -> ImportGraph:
+    """K25'ten önceki `build_import_graph`."""
+    with patch.object(imports, "_targets", k21_targets):
+        return imports.build_import_graph(modules, root_package)

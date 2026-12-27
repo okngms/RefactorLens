@@ -24,7 +24,10 @@
 | Rapor | Sürüm | Tarih | Değişen | Kaynak |
 |---|---|---|---|---|
 | scan | 3 | 2026-09-16 (yayın: 2.1.0) | alan yapısı aynı; `loc` boş/yorum/docstring saymaz, metotsuz sınıfta `lcom4` `null`, `dcc` kendi iç içe sınıflarını saymaz | `docs/v2-tanim-kararlari.md` K1-K3 |
-| scan | 4 | 2026-12-19 (yayımlanmadı) | `dam`, `dam_strict`, `cam`, `cam_skipped_reason` çıktı; `data_class` DAM istemez; `public_interface.accessors` yalnızca sınıfın kendi attribute'unu döndüren metotları sayar. Yol haritası Faz A'nın sonraki değişiklikleri de bu sürüme girer | K19 |
+| scan | 4 | 2026-12-19 (yayın: 3.0.0) | `dam`, `dam_strict`, `cam`, `cam_skipped_reason` çıktı; `data_class` DAM istemez; `public_interface.accessors` yalnızca sınıfın kendi attribute'unu döndüren metotları sayar. Yol haritası Faz A'nın sonraki değişiklikleri de bu sürüme girdi | K19-K23 |
+| arch | 2 | 2026-12-19 (yayın: 3.0.0) | `LV-CYCLE` yalnızca modül başı import'larla; `deferred_cycles` eklendi; import çözümü Python'un kuralıyla | K21 |
+| scan | 5 | 2026-12-27 (yayımlanmadı) | alan yapısı aynı; `from paket import altmodül` pakete bağımlılık sayılmaz: `ca`, `ce`, `instability`, `LV-CYCLE`, `deferred_cycles` değişir | K25 |
+| arch | 3 | 2026-12-27 (yayımlanmadı) | aynı kural; kenarlar, `depth` ve `in_cycle` de değişir | K25 |
 
 advice sürümünün artması salt alan eklemekten değil, **tüketim tarafından**
 gelir: kalibrasyon `confidence` alanına dayanır, v1 raporlarında bu alan yoktur
@@ -64,7 +67,7 @@ Sınıf gövdesinde doğrudan tanımlı metotlar; dunder'lar hariç; `@property/
 ### 2.4 Modül düzeyi (v2+)
 | Metrik | Tanım |
 |---|---|
-| Ca | Bu modülü import eden proje-içi modül sayısı |
+| Ca | Bu modülü import eden proje-içi modül sayısı. `from paket import x`, `x` taranan bir alt modülse yalnızca `x`'i import etmek sayılır, paketi değil (şema 5, K25) |
 | Ce | Bu modülün import ettiği proje-içi modül sayısı |
 | I | instability = Ce / (Ca + Ce); Ca+Ce=0 → null |
 | `function_count`, `class_count` | Raporun o modül için listelediği fonksiyon ve sınıf sayısı; metot sayılmaz (K23) |
@@ -149,7 +152,7 @@ kullanır (modül fonksiyonunun koku hedefi şema 3'te `modül.fonk` idi).
 **`--format`.** `scan` ve `arch` için `table|json`, `verify` için
 `table|json|markdown`. Yük, yazılan rapor dosyasıyla aynıdır; yeni alan yok.
 - **scan:** `{schema_version, project, generated_at, classes: [{qualname, module, layer?, layer_confidence?, metrics{…}, smells[]?, public_interface[]?, violations[]?}], functions: […], modules: [{path, layer?, layer_source?, layer_confidence?, ca, ce, instability, function_count, class_count, total_complexity}]?, summary{…}}`
-- **arch (v2+):** `{schema_version, scheme, modules[], classes[], graph{edges:[[from,to,weak]]}, violations:[{code, from, to, layers, confidence, tentative}], deferred_cycles:[{members[], closing_imports:[{source, target, path, lineno, kind}]}]}`. Şema 2 (K21): `LV-CYCLE` ve `in_cycle` yalnızca modül başı import'larla; `kind` = `function|type_checking|script|conditional`. `deferred_cycles` scan şeması 4'te de aynı biçimde vardır.
+- **arch (v2+):** `{schema_version, scheme, modules[], classes[], graph{edges:[[from,to,weak]]}, violations:[{code, from, to, layers, confidence, tentative}], deferred_cycles:[{members[], closing_imports:[{source, target, path, lineno, kind}]}]}`. Şema 2 (K21): `LV-CYCLE` ve `in_cycle` yalnızca modül başı import'larla; `kind` = `function|type_checking|script|conditional`. Şema 3 (K25): `from paket import altmodül` pakete kenar kurmaz. `deferred_cycles` scan şeması 4'ten beri orada da aynı biçimde vardır.
 - **verify:** `{schema_version, before_ref, after_ref, classes:[{qualname, deltas{metric:{before,after,dir}}, outcome}], predictions:[{metric, predicted, actual, correct|unverifiable}], accuracy{arithmetic, structural, overall}, calibration{brier, buckets[]}?, behavior_gate{level, passed}?, interface_delta?, violation_deltas?, smell_deltas?, deferred_not_resolved[]?, refactoring_type?}`. Öğe farkı `moved_to_nested[]` taşır: CC'si düşen ama CC+'sı düşmeyen fonksiyonlar (K22)
 - **diff (v2.4+):** `{schema_version, base, head, base_commit, head_commit, delta{…verify farkı}, goodhart{…}, refactorings[], accepted_from: baseline|base, new_findings[], non_gating_findings[], fixed_findings[], moved_findings[], relocated_findings:[{from, to}], deferred_findings[]}`. Şema 2 (K24): adı değişen ya da taşınan kodun önceden de olan bulgusu `new_findings` ve `fixed_findings`'te değil `relocated_findings`'tedir. `non_gating_findings`, `new_findings`'in kapıyı düşürmeyen alt kümesidir; `moved_findings` K22'deki anlamındadır
 - **history (v4):** `{schema_version, points:[{ref, date, summary{…}, classes{…}}], lineage:{…}}`

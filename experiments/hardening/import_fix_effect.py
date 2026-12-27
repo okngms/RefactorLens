@@ -1,7 +1,8 @@
 """K21 Karar 4-6'nın etkisi: Ca/Ce, katman ihlalleri ve DCC, eski ve yeni import çözümüyle.
 
 Eski kenarlar `cycle_kinds.project_edges`'in `current` varyantıdır
-(`retired_imports.py`); yeniler ürünün `build_import_graph`'ı.
+(`retired_imports.py`); yeniler K21'in grafiği (`retired_imports.build_k21_graph`).
+K25'in etkisi burada değil, `package_edges.py`'dedir.
 
 * **Ca/Ce:** kaç modülün değeri değişti, hangi yönde ve en çok ne kadar.
 * **DCC:** yalnızca `from x import C as D` takma adları proje modülü kararına
@@ -25,7 +26,7 @@ from pathlib import Path
 from compare_radon import HERE
 from corpus import INVENTORY_FILE, CorpusProject, load_corpus, project_config
 from cycle_kinds import WORKERS, project_edges
-from retired_imports import _Resolver
+from retired_imports import _Resolver, build_k21_graph
 
 from rlens.analysis.architecture import (
     assign_declared_layers,
@@ -40,7 +41,6 @@ from rlens.analysis.class_metrics import (
 from rlens.analysis.imports import (
     ImportEdge,
     ImportGraph,
-    build_import_graph,
     project_module_predicate,
     root_package_name,
 )
@@ -134,7 +134,7 @@ def layer_effect(
 def effect(root: Path, config: Config, layer_root: Path) -> dict:
     parsed, _ = parse_project(root, config.scan.include, config.scan.exclude)
     package = root_package_name(root)
-    old, new = old_graph(parsed, package), build_import_graph(parsed, root_package=package)
+    old, new = old_graph(parsed, package), build_k21_graph(parsed, root_package=package)
     return {
         **coupling_effect(old, new),
         "dcc": dcc_effect(parsed, package),

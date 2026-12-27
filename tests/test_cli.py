@@ -265,6 +265,21 @@ class TestVerifyCommand:
         assert "git stash pop" in text
         assert not list((project / "reports").glob("verify-*.json"))
 
+    def test_a_real_schema_4_report_is_refused_before_scanning(self, tmp_path, monkeypatch):
+        """3.0.1'in kodunun yazdığı rapor (K25): `LV-CYCLE` ve Ca/Ce'nin anlamı değişti."""
+        old = Path(__file__).parent / "data" / "scan-schema-4.json"
+        assert json.loads(old.read_text(encoding="utf-8"))["schema_version"] == 4
+
+        def no_scan(*args, **kwargs):
+            raise AssertionError("scanned")
+
+        monkeypatch.setattr("rlens.cli.scan_project", no_scan)
+        result = runner.invoke(app, ["verify", str(tmp_path), "--before", str(old)])
+        assert result.exit_code == 1
+        text = flat(result.output)
+        assert "uses scan schema 4; this rlens writes schema 5" in text
+        assert "Make a new baseline" in text and "rlens scan" in text
+
     def test_older_schema_is_refused_when_picked_automatically(self, project):
         runner.invoke(app, ["scan", str(project)])
         report = next((project / "reports").glob("scan-*.json"))
@@ -540,7 +555,8 @@ class TestUndeclaredLayers:
 
     Döngüler ve Ca/Ce katman bilgisine ihtiyaç duymaz; katman kuralı yoktur,
     dolayısıyla kenar ihlali de yoktur. Kullanıcıya beyanın nereye yazılacağı
-    söylenir. Ca/Ce elle: `a` → pkg, b; `b` → pkg, a; `c` → pkg, a.
+    söylenir. Ca/Ce elle: `a` → b; `b` → a; `c` → a (K25: `pkg`'ye kenar
+    yok).
     """
 
     @pytest.fixture
@@ -566,7 +582,7 @@ class TestUndeclaredLayers:
     def test_coupling_is_still_measured(self, report):
         payload, _ = report
         coupling = {m["module"]: (m["ca"], m["ce"]) for m in payload["modules"]}
-        assert coupling == {"pkg": (3, 0), "pkg.a": (2, 2), "pkg.b": (1, 2), "pkg.c": (0, 2)}
+        assert coupling == {"pkg": (0, 0), "pkg.a": (2, 1), "pkg.b": (1, 1), "pkg.c": (0, 1)}
 
     def test_every_module_is_unknown(self, report):
         payload, _ = report

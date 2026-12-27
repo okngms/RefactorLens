@@ -1,0 +1,5689 @@
+{
+ "modules": 5237,
+ "today": {
+  "edges": 25795,
+  "firm": {
+   "cycles": 42,
+   "modules": 247,
+   "projects": 16
+  },
+  "deferred": {
+   "cycles": 39,
+   "modules": 2536,
+   "projects": 20
+  }
+ },
+ "A": {
+  "edges": 24572,
+  "firm": {
+   "cycles": 27,
+   "modules": 138,
+   "projects": 11
+  },
+  "deferred": {
+   "cycles": 44,
+   "modules": 1578,
+   "projects": 21
+  },
+  "removed_edges": 1223,
+  "coupling": {
+   "ca_up": 0,
+   "ca_down": 201,
+   "ce_up": 0,
+   "ce_down": 933,
+   "ca_or_ce": 1132,
+   "instability": 1000,
+   "instability_to_null": 133
+  },
+  "removed_cycles": 26,
+  "removed_cycles_with_a_rest": 9,
+  "new_cycle_names": 11,
+  "projects_with_new_cycle_names": [
+   "fastapi",
+   "sqlalchemy",
+   "pandas",
+   "yt-dlp",
+   "netbox",
+   "detectron2"
+  ]
+ },
+ "B": {
+  "edges": 24573,
+  "firm": {
+   "cycles": 27,
+   "modules": 138,
+   "projects": 11
+  },
+  "deferred": {
+   "cycles": 44,
+   "modules": 1578,
+   "projects": 21
+  },
+  "removed_edges": 1222,
+  "coupling": {
+   "ca_up": 0,
+   "ca_down": 201,
+   "ce_up": 0,
+   "ce_down": 932,
+   "ca_or_ce": 1131,
+   "instability": 1000,
+   "instability_to_null": 133
+  },
+  "removed_cycles": 26,
+  "removed_cycles_with_a_rest": 9,
+  "new_cycle_names": 11,
+  "projects_with_new_cycle_names": [
+   "fastapi",
+   "sqlalchemy",
+   "pandas",
+   "yt-dlp",
+   "netbox",
+   "detectron2"
+  ]
+ },
+ "B_not_A_edges": 1,
+ "A_drops": {
+  "statements": 1393,
+  "from_star_packages": 34
+ },
+ "firm_differs_B_A_in": [],
+ "chosen": "A",
+ "k21_disagreements": {},
+ "layers": {
+  "examples/layered_project": {
+   "today": {
+    "LV-DIR": 1,
+    "LV-SKIP": 3,
+    "LV-CYCLE": 1
+   },
+   "A": {
+    "LV-DIR": 1,
+    "LV-SKIP": 3,
+    "LV-CYCLE": 1
+   },
+   "B": {
+    "LV-DIR": 1,
+    "LV-SKIP": 3,
+    "LV-CYCLE": 1
+   },
+   "same_violations": true
+  },
+  "this repository": {
+   "today": {
+    "LV-DIR": 2,
+    "LV-SKIP": 10,
+    "LV-CYCLE": 0
+   },
+   "A": {
+    "LV-DIR": 2,
+    "LV-SKIP": 10,
+    "LV-CYCLE": 0
+   },
+   "B": {
+    "LV-DIR": 2,
+    "LV-SKIP": 10,
+    "LV-CYCLE": 0
+   },
+   "same_violations": true
+  }
+ },
+ "click_fe3ad76e": {
+  "today": {
+   "parent": [
+    [
+     "src.click",
+     "src.click.core",
+     "src.click.decorators"
+    ]
+   ],
+   "commit": [
+    [
+     "src.click",
+     "src.click.core",
+     "src.click.decorators",
+     "src.click.termui"
+    ]
+   ],
+   "gating_findings": [
+    "violation LV-CYCLE src.click ↔ src.click.core ↔ src.click.decorators ↔ src.click.termui"
+   ]
+  },
+  "A": {
+   "parent": [],
+   "commit": [],
+   "gating_findings": []
+  },
+  "B": {
+   "parent": [],
+   "commit": [],
+   "gating_findings": []
+  }
+ },
+ "upgrade": {
+  "today": {
+   "accepted": [
+    "violation LV-CYCLE pkg ↔ pkg.a ↔ pkg.b"
+   ],
+   "gating_with_baseline": [],
+   "gating_without_baseline": []
+  },
+  "A": {
+   "accepted": [
+    "violation LV-CYCLE pkg ↔ pkg.a ↔ pkg.b"
+   ],
+   "gating_with_baseline": [
+    "violation LV-CYCLE pkg.a ↔ pkg.b"
+   ],
+   "gating_without_baseline": []
+  },
+  "B": {
+   "accepted": [
+    "violation LV-CYCLE pkg ↔ pkg.a ↔ pkg.b"
+   ],
+   "gating_with_baseline": [
+    "violation LV-CYCLE pkg.a ↔ pkg.b"
+   ],
+   "gating_without_baseline": []
+  }
+ },
+ "projects": {
+  "requests": {
+   "modules": 18,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 58,
+    "firm": {
+     "cycles": 1,
+     "modules": 7
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    }
+   },
+   "A": {
+    "edges": 55,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "removed_edges": 3,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        3,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 3,
+      "largest": [
+       [
+        "api",
+        2,
+        1
+       ],
+       [
+        "help",
+        2,
+        1
+       ],
+       [
+        "utils",
+        8,
+        7
+       ]
+      ]
+     },
+     "ca_or_ce": 4,
+     "instability": 3,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "__init__",
+       "adapters",
+       "api",
+       "auth",
+       "models",
+       "sessions",
+       "utils"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "api",
+        "__init__",
+        11
+       ],
+       [
+        "utils",
+        "__init__",
+        24
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 56,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "removed_edges": 2,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        3,
+        1
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 2,
+      "largest": [
+       [
+        "api",
+        2,
+        1
+       ],
+       [
+        "utils",
+        8,
+        7
+       ]
+      ]
+     },
+     "ca_or_ce": 3,
+     "instability": 3,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "__init__",
+       "adapters",
+       "api",
+       "auth",
+       "models",
+       "sessions",
+       "utils"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "api",
+        "__init__",
+        11
+       ],
+       [
+        "utils",
+        "__init__",
+        24
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B_not_A": [
+    {
+     "source": "help",
+     "target": "__init__",
+     "line": 11,
+     "import": "from . import __version__ as requests_version"
+    }
+   ],
+   "A_drops": {
+    "statements": 3,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "httpx": {
+   "modules": 23,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 87,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 17
+    }
+   },
+   "A": {
+    "edges": 87,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 17
+    },
+    "removed_edges": 0,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ce": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ca_or_ce": 0,
+     "instability": 0,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 87,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 17
+    },
+    "removed_edges": 0,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ce": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ca_or_ce": 0,
+     "instability": 0,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 0,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "rich": {
+   "modules": 78,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 406,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 53
+    }
+   },
+   "A": {
+    "edges": 399,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 53
+    },
+    "removed_edges": 7,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        20,
+        13
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 7,
+      "largest": [
+       [
+        "__main__",
+        13,
+        12
+       ],
+       [
+        "box",
+        7,
+        6
+       ],
+       [
+        "console",
+        37,
+        36
+       ]
+      ]
+     },
+     "ca_or_ce": 8,
+     "instability": 8,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 399,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 53
+    },
+    "removed_edges": 7,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        20,
+        13
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 7,
+      "largest": [
+       [
+        "__main__",
+        13,
+        12
+       ],
+       [
+        "box",
+        7,
+        6
+       ],
+       [
+        "console",
+        37,
+        36
+       ]
+      ]
+     },
+     "ca_or_ce": 8,
+     "instability": 8,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 8,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "pydantic": {
+   "modules": 77,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 383,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 43
+    }
+   },
+   "A": {
+    "edges": 353,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 43
+    },
+    "removed_edges": 30,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 3,
+      "largest": [
+       [
+        "_internal",
+        28,
+        0
+       ],
+       [
+        "__init__",
+        10,
+        9
+       ],
+       [
+        "deprecated",
+        1,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 28,
+      "largest": [
+       [
+        "fields",
+        16,
+        14
+       ],
+       [
+        "main",
+        26,
+        24
+       ],
+       [
+        "_internal._core_utils",
+        5,
+        4
+       ]
+      ]
+     },
+     "ca_or_ce": 31,
+     "instability": 29,
+     "instability_to_null": 2
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 353,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 43
+    },
+    "removed_edges": 30,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 3,
+      "largest": [
+       [
+        "_internal",
+        28,
+        0
+       ],
+       [
+        "__init__",
+        10,
+        9
+       ],
+       [
+        "deprecated",
+        1,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 28,
+      "largest": [
+       [
+        "fields",
+        16,
+        14
+       ],
+       [
+        "main",
+        26,
+        24
+       ],
+       [
+        "_internal._core_utils",
+        5,
+        4
+       ]
+      ]
+     },
+     "ca_or_ce": 31,
+     "instability": 29,
+     "instability_to_null": 2
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 38,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "fastapi": {
+   "modules": 44,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 100,
+    "firm": {
+     "cycles": 1,
+     "modules": 9
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 18
+    }
+   },
+   "A": {
+    "edges": 94,
+    "firm": {
+     "cycles": 1,
+     "modules": 7
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 3
+    },
+    "removed_edges": 6,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        7,
+        1
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 6,
+      "largest": [
+       [
+        "_compat",
+        5,
+        4
+       ],
+       [
+        "applications",
+        11,
+        10
+       ],
+       [
+        "dependencies.utils",
+        11,
+        10
+       ]
+      ]
+     },
+     "ca_or_ce": 7,
+     "instability": 7,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "__init__",
+       "applications",
+       "dependencies.utils",
+       "exception_handlers",
+       "openapi.utils",
+       "param_functions",
+       "routing",
+       "security.oauth2",
+       "utils"
+      ],
+      "left": [
+       [
+        "__init__",
+        "applications",
+        "dependencies.utils",
+        "exception_handlers",
+        "openapi.utils",
+        "routing",
+        "utils"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "applications",
+        "__init__",
+        16
+       ],
+       [
+        "dependencies.utils",
+        "__init__",
+        22
+       ],
+       [
+        "openapi.utils",
+        "__init__",
+        6
+       ],
+       [
+        "param_functions",
+        "__init__",
+        3
+       ],
+       [
+        "routing",
+        "__init__",
+        24
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": [
+     [
+      "__init__",
+      "applications",
+      "dependencies.utils",
+      "exception_handlers",
+      "openapi.utils",
+      "routing",
+      "utils"
+     ]
+    ]
+   },
+   "B": {
+    "edges": 94,
+    "firm": {
+     "cycles": 1,
+     "modules": 7
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 3
+    },
+    "removed_edges": 6,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        7,
+        1
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 6,
+      "largest": [
+       [
+        "_compat",
+        5,
+        4
+       ],
+       [
+        "applications",
+        11,
+        10
+       ],
+       [
+        "dependencies.utils",
+        11,
+        10
+       ]
+      ]
+     },
+     "ca_or_ce": 7,
+     "instability": 7,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "__init__",
+       "applications",
+       "dependencies.utils",
+       "exception_handlers",
+       "openapi.utils",
+       "param_functions",
+       "routing",
+       "security.oauth2",
+       "utils"
+      ],
+      "left": [
+       [
+        "__init__",
+        "applications",
+        "dependencies.utils",
+        "exception_handlers",
+        "openapi.utils",
+        "routing",
+        "utils"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "applications",
+        "__init__",
+        16
+       ],
+       [
+        "dependencies.utils",
+        "__init__",
+        22
+       ],
+       [
+        "openapi.utils",
+        "__init__",
+        6
+       ],
+       [
+        "param_functions",
+        "__init__",
+        3
+       ],
+       [
+        "routing",
+        "__init__",
+        24
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": [
+     [
+      "__init__",
+      "applications",
+      "dependencies.utils",
+      "exception_handlers",
+      "openapi.utils",
+      "routing",
+      "utils"
+     ]
+    ]
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 7,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "attrs": {
+   "modules": 19,
+   "scan_root_differences": {
+    "today": null,
+    "A": null,
+    "B": null
+   },
+   "today": {
+    "edges": 50,
+    "firm": {
+     "cycles": 1,
+     "modules": 10
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    }
+   },
+   "A": {
+    "edges": 47,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 2
+    },
+    "removed_edges": 3,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "attr",
+        4,
+        1
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 3,
+      "largest": [
+       [
+        "attr._make",
+        5,
+        4
+       ],
+       [
+        "attr._next_gen",
+        5,
+        4
+       ],
+       [
+        "attr.setters",
+        4,
+        3
+       ]
+      ]
+     },
+     "ca_or_ce": 4,
+     "instability": 4,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "attr",
+       "attr._cmp",
+       "attr._funcs",
+       "attr._make",
+       "attr._next_gen",
+       "attr._version_info",
+       "attr.converters",
+       "attr.filters",
+       "attr.setters",
+       "attr.validators"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "attr._make",
+        "attr",
+        21
+       ],
+       [
+        "attr._next_gen",
+        "attr",
+        10
+       ],
+       [
+        "attr.setters",
+        "attr",
+        7
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 47,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 2
+    },
+    "removed_edges": 3,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "attr",
+        4,
+        1
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 3,
+      "largest": [
+       [
+        "attr._make",
+        5,
+        4
+       ],
+       [
+        "attr._next_gen",
+        5,
+        4
+       ],
+       [
+        "attr.setters",
+        4,
+        3
+       ]
+      ]
+     },
+     "ca_or_ce": 4,
+     "instability": 4,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "attr",
+       "attr._cmp",
+       "attr._funcs",
+       "attr._make",
+       "attr._next_gen",
+       "attr._version_info",
+       "attr.converters",
+       "attr.filters",
+       "attr.setters",
+       "attr.validators"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "attr._make",
+        "attr",
+        21
+       ],
+       [
+        "attr._next_gen",
+        "attr",
+        10
+       ],
+       [
+        "attr.setters",
+        "attr",
+        7
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 3,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "click": {
+   "modules": 16,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 60,
+    "firm": {
+     "cycles": 1,
+     "modules": 3
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 14
+    }
+   },
+   "A": {
+    "edges": 58,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 13
+    },
+    "removed_edges": 2,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        2,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 2,
+      "largest": [
+       [
+        "core",
+        10,
+        9
+       ],
+       [
+        "testing",
+        6,
+        5
+       ]
+      ]
+     },
+     "ca_or_ce": 3,
+     "instability": 2,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "__init__",
+       "core",
+       "decorators"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "core",
+        "__init__",
+        16
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 58,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 13
+    },
+    "removed_edges": 2,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        2,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 2,
+      "largest": [
+       [
+        "core",
+        10,
+        9
+       ],
+       [
+        "testing",
+        6,
+        5
+       ]
+      ]
+     },
+     "ca_or_ce": 3,
+     "instability": 2,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "__init__",
+       "core",
+       "decorators"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "core",
+        "__init__",
+        16
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 5,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "flask": {
+   "modules": 24,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 102,
+    "firm": {
+     "cycles": 1,
+     "modules": 8
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 20
+    }
+   },
+   "A": {
+    "edges": 95,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 20
+    },
+    "removed_edges": 7,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        8,
+        1
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 7,
+      "largest": [
+       [
+        "app",
+        14,
+        13
+       ],
+       [
+        "ctx",
+        7,
+        6
+       ],
+       [
+        "sansio.app",
+        11,
+        10
+       ]
+      ]
+     },
+     "ca_or_ce": 8,
+     "instability": 7,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "__init__",
+       "app",
+       "blueprints",
+       "ctx",
+       "sansio.app",
+       "sansio.blueprints",
+       "sansio.scaffold",
+       "wrappers"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "app",
+        "__init__",
+        29
+       ],
+       [
+        "ctx",
+        "__init__",
+        11
+       ],
+       [
+        "sansio.app",
+        "__init__",
+        20
+       ],
+       [
+        "sansio.blueprints",
+        "__init__",
+        8
+       ],
+       [
+        "sansio.scaffold",
+        "__init__",
+        17
+       ],
+       [
+        "wrappers",
+        "__init__",
+        10
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 95,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 20
+    },
+    "removed_edges": 7,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        8,
+        1
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 7,
+      "largest": [
+       [
+        "app",
+        14,
+        13
+       ],
+       [
+        "ctx",
+        7,
+        6
+       ],
+       [
+        "sansio.app",
+        11,
+        10
+       ]
+      ]
+     },
+     "ca_or_ce": 8,
+     "instability": 7,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "__init__",
+       "app",
+       "blueprints",
+       "ctx",
+       "sansio.app",
+       "sansio.blueprints",
+       "sansio.scaffold",
+       "wrappers"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "app",
+        "__init__",
+        29
+       ],
+       [
+        "ctx",
+        "__init__",
+        11
+       ],
+       [
+        "sansio.app",
+        "__init__",
+        20
+       ],
+       [
+        "sansio.blueprints",
+        "__init__",
+        8
+       ],
+       [
+        "sansio.scaffold",
+        "__init__",
+        17
+       ],
+       [
+        "wrappers",
+        "__init__",
+        10
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 8,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "sqlalchemy": {
+   "modules": 38,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 389,
+    "firm": {
+     "cycles": 1,
+     "modules": 35
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 37
+    }
+   },
+   "A": {
+    "edges": 365,
+    "firm": {
+     "cycles": 3,
+     "modules": 14
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 37
+    },
+    "removed_edges": 24,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        32,
+        8
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 24,
+      "largest": [
+       [
+        "attributes",
+        10,
+        9
+       ],
+       [
+        "base",
+        11,
+        10
+       ],
+       [
+        "bulk_persistence",
+        12,
+        11
+       ]
+      ]
+     },
+     "ca_or_ce": 25,
+     "instability": 25,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "__init__",
+       "_orm_constructors",
+       "attributes",
+       "base",
+       "bulk_persistence",
+       "clsregistry",
+       "collections",
+       "context",
+       "decl_api",
+       "decl_base",
+       "descriptor_props",
+       "dynamic",
+       "evaluator",
+       "events",
+       "exc",
+       "identity",
+       "instrumentation",
+       "interfaces",
+       "loading",
+       "mapped_collection",
+       "mapper",
+       "path_registry",
+       "persistence",
+       "properties",
+       "query",
+       "relationships",
+       "scoping",
+       "session",
+       "state",
+       "strategies",
+       "strategy_options",
+       "sync",
+       "unitofwork",
+       "util",
+       "writeonly"
+      ],
+      "left": [
+       [
+        "__init__",
+        "_orm_constructors",
+        "decl_api",
+        "decl_base",
+        "events"
+       ],
+       [
+        "attributes",
+        "base",
+        "collections",
+        "exc",
+        "interfaces",
+        "path_registry",
+        "util"
+       ],
+       [
+        "context",
+        "loading"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "attributes",
+        "__init__",
+        39
+       ],
+       [
+        "base",
+        "__init__",
+        30
+       ],
+       [
+        "bulk_persistence",
+        "__init__",
+        27
+       ],
+       [
+        "context",
+        "__init__",
+        25
+       ],
+       [
+        "descriptor_props",
+        "__init__",
+        34
+       ],
+       [
+        "evaluator",
+        "__init__",
+        24
+       ],
+       [
+        "identity",
+        "__init__",
+        24
+       ],
+       [
+        "instrumentation",
+        "__init__",
+        53
+       ],
+       [
+        "interfaces",
+        "__init__",
+        43
+       ],
+       [
+        "loading",
+        "__init__",
+        32
+       ],
+       [
+        "mapper",
+        "__init__",
+        47
+       ],
+       [
+        "path_registry",
+        "__init__",
+        29
+       ],
+       [
+        "persistence",
+        "__init__",
+        25
+       ],
+       [
+        "properties",
+        "__init__",
+        30
+       ],
+       [
+        "query",
+        "__init__",
+        43
+       ],
+       [
+        "relationships",
+        "__init__",
+        46
+       ],
+       [
+        "session",
+        "__init__",
+        37
+       ],
+       [
+        "state",
+        "__init__",
+        29
+       ],
+       [
+        "strategies",
+        "__init__",
+        24
+       ],
+       [
+        "strategy_options",
+        "__init__",
+        29
+       ],
+       [
+        "sync",
+        "__init__",
+        17
+       ],
+       [
+        "unitofwork",
+        "__init__",
+        26
+       ],
+       [
+        "util",
+        "__init__",
+        36
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": [
+     [
+      "__init__",
+      "_orm_constructors",
+      "decl_api",
+      "decl_base",
+      "events"
+     ],
+     [
+      "attributes",
+      "base",
+      "collections",
+      "exc",
+      "interfaces",
+      "path_registry",
+      "util"
+     ],
+     [
+      "context",
+      "loading"
+     ]
+    ]
+   },
+   "B": {
+    "edges": 365,
+    "firm": {
+     "cycles": 3,
+     "modules": 14
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 37
+    },
+    "removed_edges": 24,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        32,
+        8
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 24,
+      "largest": [
+       [
+        "attributes",
+        10,
+        9
+       ],
+       [
+        "base",
+        11,
+        10
+       ],
+       [
+        "bulk_persistence",
+        12,
+        11
+       ]
+      ]
+     },
+     "ca_or_ce": 25,
+     "instability": 25,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "__init__",
+       "_orm_constructors",
+       "attributes",
+       "base",
+       "bulk_persistence",
+       "clsregistry",
+       "collections",
+       "context",
+       "decl_api",
+       "decl_base",
+       "descriptor_props",
+       "dynamic",
+       "evaluator",
+       "events",
+       "exc",
+       "identity",
+       "instrumentation",
+       "interfaces",
+       "loading",
+       "mapped_collection",
+       "mapper",
+       "path_registry",
+       "persistence",
+       "properties",
+       "query",
+       "relationships",
+       "scoping",
+       "session",
+       "state",
+       "strategies",
+       "strategy_options",
+       "sync",
+       "unitofwork",
+       "util",
+       "writeonly"
+      ],
+      "left": [
+       [
+        "__init__",
+        "_orm_constructors",
+        "decl_api",
+        "decl_base",
+        "events"
+       ],
+       [
+        "attributes",
+        "base",
+        "collections",
+        "exc",
+        "interfaces",
+        "path_registry",
+        "util"
+       ],
+       [
+        "context",
+        "loading"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "attributes",
+        "__init__",
+        39
+       ],
+       [
+        "base",
+        "__init__",
+        30
+       ],
+       [
+        "bulk_persistence",
+        "__init__",
+        27
+       ],
+       [
+        "context",
+        "__init__",
+        25
+       ],
+       [
+        "descriptor_props",
+        "__init__",
+        34
+       ],
+       [
+        "evaluator",
+        "__init__",
+        24
+       ],
+       [
+        "identity",
+        "__init__",
+        24
+       ],
+       [
+        "instrumentation",
+        "__init__",
+        53
+       ],
+       [
+        "interfaces",
+        "__init__",
+        43
+       ],
+       [
+        "loading",
+        "__init__",
+        32
+       ],
+       [
+        "mapper",
+        "__init__",
+        47
+       ],
+       [
+        "path_registry",
+        "__init__",
+        29
+       ],
+       [
+        "persistence",
+        "__init__",
+        25
+       ],
+       [
+        "properties",
+        "__init__",
+        30
+       ],
+       [
+        "query",
+        "__init__",
+        43
+       ],
+       [
+        "relationships",
+        "__init__",
+        46
+       ],
+       [
+        "session",
+        "__init__",
+        37
+       ],
+       [
+        "state",
+        "__init__",
+        29
+       ],
+       [
+        "strategies",
+        "__init__",
+        24
+       ],
+       [
+        "strategy_options",
+        "__init__",
+        29
+       ],
+       [
+        "sync",
+        "__init__",
+        17
+       ],
+       [
+        "unitofwork",
+        "__init__",
+        26
+       ],
+       [
+        "util",
+        "__init__",
+        36
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": [
+     [
+      "__init__",
+      "_orm_constructors",
+      "decl_api",
+      "decl_base",
+      "events"
+     ],
+     [
+      "attributes",
+      "base",
+      "collections",
+      "exc",
+      "interfaces",
+      "path_registry",
+      "util"
+     ],
+     [
+      "context",
+      "loading"
+     ]
+    ]
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 102,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "pandas": {
+   "modules": 179,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 1207,
+    "firm": {
+     "cycles": 3,
+     "modules": 17
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 125
+    }
+   },
+   "A": {
+    "edges": 1154,
+    "firm": {
+     "cycles": 2,
+     "modules": 9
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 125
+    },
+    "removed_edges": 53,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 9,
+      "largest": [
+       [
+        "__init__",
+        31,
+        0
+       ],
+       [
+        "array_algos",
+        5,
+        0
+       ],
+       [
+        "computation",
+        5,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 35,
+      "largest": [
+       [
+        "arrays.timedeltas",
+        13,
+        10
+       ],
+       [
+        "config_init",
+        7,
+        4
+       ],
+       [
+        "frame",
+        44,
+        41
+       ]
+      ]
+     },
+     "ca_or_ce": 44,
+     "instability": 42,
+     "instability_to_null": 6
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "arrays",
+       "arrays.categorical",
+       "arrays.datetimes",
+       "arrays.interval",
+       "arrays.period",
+       "arrays.sparse",
+       "arrays.sparse.accessor",
+       "arrays.sparse.array",
+       "arrays.timedeltas",
+       "base"
+      ],
+      "left": [
+       [
+        "arrays",
+        "arrays.categorical",
+        "arrays.interval",
+        "arrays.sparse",
+        "arrays.sparse.accessor",
+        "arrays.sparse.array",
+        "base"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "arrays.timedeltas",
+        "arrays",
+        59
+       ]
+      ]
+     },
+     {
+      "members": [
+       "groupby",
+       "groupby.generic",
+       "groupby.groupby",
+       "groupby.grouper",
+       "groupby.ops"
+      ],
+      "left": [
+       [
+        "groupby.grouper",
+        "groupby.ops"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "groupby.generic",
+        "groupby",
+        69
+       ],
+       [
+        "groupby.groupby",
+        "groupby",
+        124
+       ],
+       [
+        "groupby.grouper",
+        "groupby",
+        39
+       ],
+       [
+        "groupby.ops",
+        "groupby",
+        53
+       ]
+      ]
+     },
+     {
+      "members": [
+       "ops",
+       "ops.array_ops"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "ops.array_ops",
+        "ops",
+        58
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": [
+     [
+      "arrays",
+      "arrays.categorical",
+      "arrays.interval",
+      "arrays.sparse",
+      "arrays.sparse.accessor",
+      "arrays.sparse.array",
+      "base"
+     ],
+     [
+      "groupby.grouper",
+      "groupby.ops"
+     ]
+    ]
+   },
+   "B": {
+    "edges": 1154,
+    "firm": {
+     "cycles": 2,
+     "modules": 9
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 125
+    },
+    "removed_edges": 53,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 9,
+      "largest": [
+       [
+        "__init__",
+        31,
+        0
+       ],
+       [
+        "array_algos",
+        5,
+        0
+       ],
+       [
+        "computation",
+        5,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 35,
+      "largest": [
+       [
+        "arrays.timedeltas",
+        13,
+        10
+       ],
+       [
+        "config_init",
+        7,
+        4
+       ],
+       [
+        "frame",
+        44,
+        41
+       ]
+      ]
+     },
+     "ca_or_ce": 44,
+     "instability": 42,
+     "instability_to_null": 6
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "arrays",
+       "arrays.categorical",
+       "arrays.datetimes",
+       "arrays.interval",
+       "arrays.period",
+       "arrays.sparse",
+       "arrays.sparse.accessor",
+       "arrays.sparse.array",
+       "arrays.timedeltas",
+       "base"
+      ],
+      "left": [
+       [
+        "arrays",
+        "arrays.categorical",
+        "arrays.interval",
+        "arrays.sparse",
+        "arrays.sparse.accessor",
+        "arrays.sparse.array",
+        "base"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "arrays.timedeltas",
+        "arrays",
+        59
+       ]
+      ]
+     },
+     {
+      "members": [
+       "groupby",
+       "groupby.generic",
+       "groupby.groupby",
+       "groupby.grouper",
+       "groupby.ops"
+      ],
+      "left": [
+       [
+        "groupby.grouper",
+        "groupby.ops"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "groupby.generic",
+        "groupby",
+        69
+       ],
+       [
+        "groupby.groupby",
+        "groupby",
+        124
+       ],
+       [
+        "groupby.grouper",
+        "groupby",
+        39
+       ],
+       [
+        "groupby.ops",
+        "groupby",
+        53
+       ]
+      ]
+     },
+     {
+      "members": [
+       "ops",
+       "ops.array_ops"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "ops.array_ops",
+        "ops",
+        58
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": [
+     [
+      "arrays",
+      "arrays.categorical",
+      "arrays.interval",
+      "arrays.sparse",
+      "arrays.sparse.accessor",
+      "arrays.sparse.array",
+      "base"
+     ],
+     [
+      "groupby.grouper",
+      "groupby.ops"
+     ]
+    ]
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 55,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "black": {
+   "modules": 25,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 62,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 2
+    }
+   },
+   "A": {
+    "edges": 62,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 2
+    },
+    "removed_edges": 0,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ce": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ca_or_ce": 0,
+     "instability": 0,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 62,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 2
+    },
+    "removed_edges": 0,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ce": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ca_or_ce": 0,
+     "instability": 0,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 0,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "mypy": {
+   "modules": 132,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 813,
+    "firm": {
+     "cycles": 5,
+     "modules": 15
+    },
+    "deferred": {
+     "cycles": 3,
+     "modules": 40
+    }
+   },
+   "A": {
+    "edges": 780,
+    "firm": {
+     "cycles": 5,
+     "modules": 15
+    },
+    "deferred": {
+     "cycles": 3,
+     "modules": 40
+    },
+    "removed_edges": 33,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 2,
+      "largest": [
+       [
+        "__init__",
+        29,
+        0
+       ],
+       [
+        "plugins",
+        4,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 30,
+      "largest": [
+       [
+        "checker",
+        40,
+        38
+       ],
+       [
+        "plugins.default",
+        16,
+        14
+       ],
+       [
+        "semanal",
+        29,
+        27
+       ]
+      ]
+     },
+     "ca_or_ce": 32,
+     "instability": 31,
+     "instability_to_null": 2
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 780,
+    "firm": {
+     "cycles": 5,
+     "modules": 15
+    },
+    "deferred": {
+     "cycles": 3,
+     "modules": 40
+    },
+    "removed_edges": 33,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 2,
+      "largest": [
+       [
+        "__init__",
+        29,
+        0
+       ],
+       [
+        "plugins",
+        4,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 30,
+      "largest": [
+       [
+        "checker",
+        40,
+        38
+       ],
+       [
+        "plugins.default",
+        16,
+        14
+       ],
+       [
+        "semanal",
+        29,
+        27
+       ]
+      ]
+     },
+     "ca_or_ce": 32,
+     "instability": 31,
+     "instability_to_null": 2
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 40,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "httpie": {
+   "modules": 78,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 211,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 3,
+     "modules": 12
+    }
+   },
+   "A": {
+    "edges": 208,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 3,
+     "modules": 12
+    },
+    "removed_edges": 3,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 2,
+      "largest": [
+       [
+        "legacy",
+        2,
+        0
+       ],
+       [
+        "output.ui",
+        1,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 3,
+      "largest": [
+       [
+        "cli.argparser",
+        11,
+        10
+       ],
+       [
+        "manager.tasks.sessions",
+        8,
+        7
+       ],
+       [
+        "sessions",
+        10,
+        9
+       ]
+      ]
+     },
+     "ca_or_ce": 5,
+     "instability": 5,
+     "instability_to_null": 2
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 208,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 3,
+     "modules": 12
+    },
+    "removed_edges": 3,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 2,
+      "largest": [
+       [
+        "legacy",
+        2,
+        0
+       ],
+       [
+        "output.ui",
+        1,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 3,
+      "largest": [
+       [
+        "cli.argparser",
+        11,
+        10
+       ],
+       [
+        "manager.tasks.sessions",
+        8,
+        7
+       ],
+       [
+        "sessions",
+        10,
+        9
+       ]
+      ]
+     },
+     "ca_or_ce": 5,
+     "instability": 5,
+     "instability_to_null": 2
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 4,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "yt-dlp": {
+   "modules": 1045,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 3658,
+    "firm": {
+     "cycles": 2,
+     "modules": 13
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 986
+    }
+   },
+   "A": {
+    "edges": 3643,
+    "firm": {
+     "cycles": 2,
+     "modules": 9
+    },
+    "deferred": {
+     "cycles": 5,
+     "modules": 53
+    },
+    "removed_edges": 15,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 7,
+      "largest": [
+       [
+        "dependencies",
+        20,
+        14
+       ],
+       [
+        "compat",
+        23,
+        19
+       ],
+       [
+        "__init__",
+        2,
+        1
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 14,
+      "largest": [
+       [
+        "downloader.hls",
+        9,
+        7
+       ],
+       [
+        "aes",
+        3,
+        2
+       ],
+       [
+        "downloader.mhtml",
+        5,
+        4
+       ]
+      ]
+     },
+     "ca_or_ce": 21,
+     "instability": 20,
+     "instability_to_null": 2
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "YoutubeDL",
+       "__init__",
+       "downloader",
+       "downloader.bunnycdn",
+       "downloader.dash",
+       "downloader.hls",
+       "downloader.soop",
+       "extractor.adobepass",
+       "extractor.afreecatv",
+       "extractor.common"
+      ],
+      "left": [
+       [
+        "downloader",
+        "downloader.bunnycdn",
+        "downloader.dash",
+        "downloader.hls",
+        "downloader.soop",
+        "extractor.afreecatv",
+        "extractor.common"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "downloader.hls",
+        "__init__",
+        9
+       ]
+      ]
+     },
+     {
+      "members": [
+       "utils",
+       "utils._utils",
+       "utils.traversal"
+      ],
+      "left": [
+       [
+        "utils._utils",
+        "utils.traversal"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "utils._utils",
+        "utils",
+        48
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": [
+     [
+      "downloader",
+      "downloader.bunnycdn",
+      "downloader.dash",
+      "downloader.hls",
+      "downloader.soop",
+      "extractor.afreecatv",
+      "extractor.common"
+     ],
+     [
+      "utils._utils",
+      "utils.traversal"
+     ]
+    ]
+   },
+   "B": {
+    "edges": 3643,
+    "firm": {
+     "cycles": 2,
+     "modules": 9
+    },
+    "deferred": {
+     "cycles": 5,
+     "modules": 53
+    },
+    "removed_edges": 15,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 7,
+      "largest": [
+       [
+        "dependencies",
+        20,
+        14
+       ],
+       [
+        "compat",
+        23,
+        19
+       ],
+       [
+        "__init__",
+        2,
+        1
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 14,
+      "largest": [
+       [
+        "downloader.hls",
+        9,
+        7
+       ],
+       [
+        "aes",
+        3,
+        2
+       ],
+       [
+        "downloader.mhtml",
+        5,
+        4
+       ]
+      ]
+     },
+     "ca_or_ce": 21,
+     "instability": 20,
+     "instability_to_null": 2
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "YoutubeDL",
+       "__init__",
+       "downloader",
+       "downloader.bunnycdn",
+       "downloader.dash",
+       "downloader.hls",
+       "downloader.soop",
+       "extractor.adobepass",
+       "extractor.afreecatv",
+       "extractor.common"
+      ],
+      "left": [
+       [
+        "downloader",
+        "downloader.bunnycdn",
+        "downloader.dash",
+        "downloader.hls",
+        "downloader.soop",
+        "extractor.afreecatv",
+        "extractor.common"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "downloader.hls",
+        "__init__",
+        9
+       ]
+      ]
+     },
+     {
+      "members": [
+       "utils",
+       "utils._utils",
+       "utils.traversal"
+      ],
+      "left": [
+       [
+        "utils._utils",
+        "utils.traversal"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "utils._utils",
+        "utils",
+        48
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": [
+     [
+      "downloader",
+      "downloader.bunnycdn",
+      "downloader.dash",
+      "downloader.hls",
+      "downloader.soop",
+      "extractor.afreecatv",
+      "extractor.common"
+     ],
+     [
+      "utils._utils",
+      "utils.traversal"
+     ]
+    ]
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 16,
+    "from_star_packages": [
+     [
+      "utils._utils",
+      48,
+      "utils",
+      [
+       "traversal"
+      ]
+     ]
+    ]
+   },
+   "firm_differs_B_A": false
+  },
+  "awscli": {
+   "modules": 426,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 857,
+    "firm": {
+     "cycles": 5,
+     "modules": 18
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    }
+   },
+   "A": {
+    "edges": 790,
+    "firm": {
+     "cycles": 1,
+     "modules": 3
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "removed_edges": 67,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 13,
+      "largest": [
+       [
+        "customizations.emr",
+        24,
+        0
+       ],
+       [
+        "customizations",
+        7,
+        0
+       ],
+       [
+        "autocomplete",
+        7,
+        2
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 63,
+      "largest": [
+       [
+        "autocomplete.generator",
+        7,
+        4
+       ],
+       [
+        "autocomplete.main",
+        10,
+        8
+       ],
+       [
+        "autoprompt.prompttoolkit",
+        9,
+        7
+       ]
+      ]
+     },
+     "ca_or_ce": 75,
+     "instability": 63,
+     "instability_to_null": 6
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "customizations.cloudformation",
+       "customizations.cloudformation.artifact_exporter",
+       "customizations.cloudformation.deploy",
+       "customizations.cloudformation.deployer",
+       "customizations.cloudformation.package"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "customizations.cloudformation.artifact_exporter",
+        "customizations.cloudformation",
+        27
+       ],
+       [
+        "customizations.cloudformation.deploy",
+        "customizations.cloudformation",
+        23
+       ],
+       [
+        "customizations.cloudformation.deployer",
+        "customizations.cloudformation",
+        22
+       ],
+       [
+        "customizations.cloudformation.package",
+        "customizations.cloudformation",
+        21
+       ]
+      ]
+     },
+     {
+      "members": [
+       "customizations.ecs",
+       "customizations.ecs.deploy",
+       "customizations.ecs.filehelpers"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "customizations.ecs.deploy",
+        "customizations.ecs",
+        24
+       ],
+       [
+        "customizations.ecs.filehelpers",
+        "customizations.ecs",
+        17
+       ]
+      ]
+     },
+     {
+      "members": [
+       "customizations.lightsail",
+       "customizations.lightsail.push_container_image"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "customizations.lightsail.push_container_image",
+        "customizations.lightsail",
+        21
+       ]
+      ]
+     },
+     {
+      "members": [
+       "customizations.servicecatalog",
+       "customizations.servicecatalog.generate",
+       "customizations.servicecatalog.generatebase",
+       "customizations.servicecatalog.generateproduct",
+       "customizations.servicecatalog.generateprovisioningartifact"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "customizations.servicecatalog.generate",
+        "customizations.servicecatalog",
+        15
+       ],
+       [
+        "customizations.servicecatalog.generatebase",
+        "customizations.servicecatalog",
+        16
+       ],
+       [
+        "customizations.servicecatalog.generateproduct",
+        "customizations.servicecatalog",
+        18
+       ],
+       [
+        "customizations.servicecatalog.generateprovisioningartifact",
+        "customizations.servicecatalog",
+        18
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 790,
+    "firm": {
+     "cycles": 1,
+     "modules": 3
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "removed_edges": 67,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 13,
+      "largest": [
+       [
+        "customizations.emr",
+        24,
+        0
+       ],
+       [
+        "customizations",
+        7,
+        0
+       ],
+       [
+        "autocomplete",
+        7,
+        2
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 63,
+      "largest": [
+       [
+        "autocomplete.generator",
+        7,
+        4
+       ],
+       [
+        "autocomplete.main",
+        10,
+        8
+       ],
+       [
+        "autoprompt.prompttoolkit",
+        9,
+        7
+       ]
+      ]
+     },
+     "ca_or_ce": 75,
+     "instability": 63,
+     "instability_to_null": 6
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "customizations.cloudformation",
+       "customizations.cloudformation.artifact_exporter",
+       "customizations.cloudformation.deploy",
+       "customizations.cloudformation.deployer",
+       "customizations.cloudformation.package"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "customizations.cloudformation.artifact_exporter",
+        "customizations.cloudformation",
+        27
+       ],
+       [
+        "customizations.cloudformation.deploy",
+        "customizations.cloudformation",
+        23
+       ],
+       [
+        "customizations.cloudformation.deployer",
+        "customizations.cloudformation",
+        22
+       ],
+       [
+        "customizations.cloudformation.package",
+        "customizations.cloudformation",
+        21
+       ]
+      ]
+     },
+     {
+      "members": [
+       "customizations.ecs",
+       "customizations.ecs.deploy",
+       "customizations.ecs.filehelpers"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "customizations.ecs.deploy",
+        "customizations.ecs",
+        24
+       ],
+       [
+        "customizations.ecs.filehelpers",
+        "customizations.ecs",
+        17
+       ]
+      ]
+     },
+     {
+      "members": [
+       "customizations.lightsail",
+       "customizations.lightsail.push_container_image"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "customizations.lightsail.push_container_image",
+        "customizations.lightsail",
+        21
+       ]
+      ]
+     },
+     {
+      "members": [
+       "customizations.servicecatalog",
+       "customizations.servicecatalog.generate",
+       "customizations.servicecatalog.generatebase",
+       "customizations.servicecatalog.generateproduct",
+       "customizations.servicecatalog.generateprovisioningartifact"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "customizations.servicecatalog.generate",
+        "customizations.servicecatalog",
+        15
+       ],
+       [
+        "customizations.servicecatalog.generatebase",
+        "customizations.servicecatalog",
+        16
+       ],
+       [
+        "customizations.servicecatalog.generateproduct",
+        "customizations.servicecatalog",
+        18
+       ],
+       [
+        "customizations.servicecatalog.generateprovisioningartifact",
+        "customizations.servicecatalog",
+        18
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 68,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "pipx": {
+   "modules": 49,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 288,
+    "firm": {
+     "cycles": 1,
+     "modules": 7
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    }
+   },
+   "A": {
+    "edges": 270,
+    "firm": {
+     "cycles": 1,
+     "modules": 7
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "removed_edges": 18,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        18,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 18,
+      "largest": [
+       [
+        "commands.common",
+        10,
+        9
+       ],
+       [
+        "commands.ensure_path",
+        5,
+        4
+       ],
+       [
+        "commands.environment",
+        8,
+        7
+       ]
+      ]
+     },
+     "ca_or_ce": 19,
+     "instability": 19,
+     "instability_to_null": 1
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 270,
+    "firm": {
+     "cycles": 1,
+     "modules": 7
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "removed_edges": 18,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 1,
+      "largest": [
+       [
+        "__init__",
+        18,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 18,
+      "largest": [
+       [
+        "commands.common",
+        10,
+        9
+       ],
+       [
+        "commands.ensure_path",
+        5,
+        4
+       ],
+       [
+        "commands.environment",
+        8,
+        7
+       ]
+      ]
+     },
+     "ca_or_ce": 19,
+     "instability": 19,
+     "instability_to_null": 1
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 18,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "healthchecks": {
+   "modules": 225,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 486,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 13
+    }
+   },
+   "A": {
+    "edges": 399,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 13
+    },
+    "removed_edges": 87,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 35,
+      "largest": [
+       [
+        "lib",
+        26,
+        0
+       ],
+       [
+        "front",
+        13,
+        0
+       ],
+       [
+        "accounts",
+        3,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 84,
+      "largest": [
+       [
+        "api.models",
+        8,
+        6
+       ],
+       [
+        "integrations.github.transport",
+        6,
+        4
+       ],
+       [
+        "integrations.slack.views",
+        8,
+        6
+       ]
+      ]
+     },
+     "ca_or_ce": 119,
+     "instability": 70,
+     "instability_to_null": 35
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 399,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 13
+    },
+    "removed_edges": 87,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 35,
+      "largest": [
+       [
+        "lib",
+        26,
+        0
+       ],
+       [
+        "front",
+        13,
+        0
+       ],
+       [
+        "accounts",
+        3,
+        0
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 84,
+      "largest": [
+       [
+        "api.models",
+        8,
+        6
+       ],
+       [
+        "integrations.github.transport",
+        6,
+        4
+       ],
+       [
+        "integrations.slack.views",
+        8,
+        6
+       ]
+      ]
+     },
+     "ca_or_ce": 119,
+     "instability": 70,
+     "instability_to_null": 35
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 87,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "netbox": {
+   "modules": 777,
+   "scan_root_differences": {
+    "today": null,
+    "A": null,
+    "B": null
+   },
+   "today": {
+    "edges": 3402,
+    "firm": {
+     "cycles": 5,
+     "modules": 48
+    },
+    "deferred": {
+     "cycles": 4,
+     "modules": 185
+    }
+   },
+   "A": {
+    "edges": 3244,
+    "firm": {
+     "cycles": 3,
+     "modules": 38
+    },
+    "deferred": {
+     "cycles": 4,
+     "modules": 185
+    },
+    "removed_edges": 158,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 40,
+      "largest": [
+       [
+        "netbox.ui",
+        23,
+        0
+       ],
+       [
+        "dcim",
+        12,
+        0
+       ],
+       [
+        "netbox.views",
+        14,
+        2
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 114,
+      "largest": [
+       [
+        "circuits.views",
+        20,
+        16
+       ],
+       [
+        "core.apps",
+        14,
+        10
+       ],
+       [
+        "core.views",
+        31,
+        27
+       ]
+      ]
+     },
+     "ca_or_ce": 154,
+     "instability": 122,
+     "instability_to_null": 34
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "core.models",
+       "core.models.change_logging",
+       "core.models.data",
+       "core.models.files",
+       "core.models.jobs",
+       "core.signals",
+       "extras.events",
+       "extras.models",
+       "extras.models.configs",
+       "extras.models.customfields",
+       "extras.models.mixins",
+       "extras.models.models",
+       "extras.models.notifications",
+       "extras.models.scripts",
+       "extras.models.tags",
+       "extras.querysets",
+       "netbox.api.authentication",
+       "netbox.models",
+       "netbox.models.features",
+       "users.models",
+       "users.models.owners",
+       "users.models.permissions",
+       "utilities.filters",
+       "utilities.forms",
+       "utilities.forms.fields",
+       "utilities.forms.fields.choices",
+       "utilities.forms.fields.dynamic",
+       "utilities.forms.fields.fields",
+       "utilities.forms.fields.generic",
+       "utilities.forms.forms",
+       "utilities.forms.mixins",
+       "utilities.querydict",
+       "utilities.tables",
+       "utilities.views"
+      ],
+      "left": [
+       [
+        "core.models",
+        "core.models.change_logging",
+        "core.models.data",
+        "core.models.files",
+        "core.models.jobs",
+        "core.signals",
+        "extras.events",
+        "extras.models",
+        "extras.models.configs",
+        "extras.models.customfields",
+        "extras.models.mixins",
+        "extras.models.models",
+        "extras.models.notifications",
+        "extras.models.scripts",
+        "extras.models.tags",
+        "extras.querysets",
+        "netbox.api.authentication",
+        "netbox.models",
+        "netbox.models.features",
+        "users.models",
+        "users.models.owners",
+        "users.models.permissions",
+        "utilities.filters",
+        "utilities.forms.fields",
+        "utilities.forms.fields.dynamic",
+        "utilities.forms.fields.generic",
+        "utilities.querydict",
+        "utilities.tables",
+        "utilities.views"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "utilities.forms.fields.choices",
+        "utilities.forms",
+        4
+       ],
+       [
+        "utilities.forms.fields.dynamic",
+        "utilities.forms",
+        6
+       ],
+       [
+        "utilities.forms.fields.fields",
+        "utilities.forms",
+        13
+       ]
+      ]
+     },
+     {
+      "members": [
+       "dcim.forms",
+       "dcim.forms.bulk_create",
+       "dcim.forms.object_create"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "dcim.forms.object_create",
+        "dcim.forms",
+        16
+       ]
+      ]
+     },
+     {
+      "members": [
+       "netbox.tables",
+       "netbox.tables.tables"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "netbox.tables.tables",
+        "netbox.tables",
+        22
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": [
+     [
+      "core.models",
+      "core.models.change_logging",
+      "core.models.data",
+      "core.models.files",
+      "core.models.jobs",
+      "core.signals",
+      "extras.events",
+      "extras.models",
+      "extras.models.configs",
+      "extras.models.customfields",
+      "extras.models.mixins",
+      "extras.models.models",
+      "extras.models.notifications",
+      "extras.models.scripts",
+      "extras.models.tags",
+      "extras.querysets",
+      "netbox.api.authentication",
+      "netbox.models",
+      "netbox.models.features",
+      "users.models",
+      "users.models.owners",
+      "users.models.permissions",
+      "utilities.filters",
+      "utilities.forms.fields",
+      "utilities.forms.fields.dynamic",
+      "utilities.forms.fields.generic",
+      "utilities.querydict",
+      "utilities.tables",
+      "utilities.views"
+     ]
+    ]
+   },
+   "B": {
+    "edges": 3244,
+    "firm": {
+     "cycles": 3,
+     "modules": 38
+    },
+    "deferred": {
+     "cycles": 4,
+     "modules": 185
+    },
+    "removed_edges": 158,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 40,
+      "largest": [
+       [
+        "netbox.ui",
+        23,
+        0
+       ],
+       [
+        "dcim",
+        12,
+        0
+       ],
+       [
+        "netbox.views",
+        14,
+        2
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 114,
+      "largest": [
+       [
+        "circuits.views",
+        20,
+        16
+       ],
+       [
+        "core.apps",
+        14,
+        10
+       ],
+       [
+        "core.views",
+        31,
+        27
+       ]
+      ]
+     },
+     "ca_or_ce": 154,
+     "instability": 122,
+     "instability_to_null": 34
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "core.models",
+       "core.models.change_logging",
+       "core.models.data",
+       "core.models.files",
+       "core.models.jobs",
+       "core.signals",
+       "extras.events",
+       "extras.models",
+       "extras.models.configs",
+       "extras.models.customfields",
+       "extras.models.mixins",
+       "extras.models.models",
+       "extras.models.notifications",
+       "extras.models.scripts",
+       "extras.models.tags",
+       "extras.querysets",
+       "netbox.api.authentication",
+       "netbox.models",
+       "netbox.models.features",
+       "users.models",
+       "users.models.owners",
+       "users.models.permissions",
+       "utilities.filters",
+       "utilities.forms",
+       "utilities.forms.fields",
+       "utilities.forms.fields.choices",
+       "utilities.forms.fields.dynamic",
+       "utilities.forms.fields.fields",
+       "utilities.forms.fields.generic",
+       "utilities.forms.forms",
+       "utilities.forms.mixins",
+       "utilities.querydict",
+       "utilities.tables",
+       "utilities.views"
+      ],
+      "left": [
+       [
+        "core.models",
+        "core.models.change_logging",
+        "core.models.data",
+        "core.models.files",
+        "core.models.jobs",
+        "core.signals",
+        "extras.events",
+        "extras.models",
+        "extras.models.configs",
+        "extras.models.customfields",
+        "extras.models.mixins",
+        "extras.models.models",
+        "extras.models.notifications",
+        "extras.models.scripts",
+        "extras.models.tags",
+        "extras.querysets",
+        "netbox.api.authentication",
+        "netbox.models",
+        "netbox.models.features",
+        "users.models",
+        "users.models.owners",
+        "users.models.permissions",
+        "utilities.filters",
+        "utilities.forms.fields",
+        "utilities.forms.fields.dynamic",
+        "utilities.forms.fields.generic",
+        "utilities.querydict",
+        "utilities.tables",
+        "utilities.views"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "utilities.forms.fields.choices",
+        "utilities.forms",
+        4
+       ],
+       [
+        "utilities.forms.fields.dynamic",
+        "utilities.forms",
+        6
+       ],
+       [
+        "utilities.forms.fields.fields",
+        "utilities.forms",
+        13
+       ]
+      ]
+     },
+     {
+      "members": [
+       "dcim.forms",
+       "dcim.forms.bulk_create",
+       "dcim.forms.object_create"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "dcim.forms.object_create",
+        "dcim.forms",
+        16
+       ]
+      ]
+     },
+     {
+      "members": [
+       "netbox.tables",
+       "netbox.tables.tables"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "netbox.tables.tables",
+        "netbox.tables",
+        22
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": [
+     [
+      "core.models",
+      "core.models.change_logging",
+      "core.models.data",
+      "core.models.files",
+      "core.models.jobs",
+      "core.signals",
+      "extras.events",
+      "extras.models",
+      "extras.models.configs",
+      "extras.models.customfields",
+      "extras.models.mixins",
+      "extras.models.models",
+      "extras.models.notifications",
+      "extras.models.scripts",
+      "extras.models.tags",
+      "extras.querysets",
+      "netbox.api.authentication",
+      "netbox.models",
+      "netbox.models.features",
+      "users.models",
+      "users.models.owners",
+      "users.models.permissions",
+      "utilities.filters",
+      "utilities.forms.fields",
+      "utilities.forms.fields.dynamic",
+      "utilities.forms.fields.generic",
+      "utilities.querydict",
+      "utilities.tables",
+      "utilities.views"
+     ]
+    ]
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 158,
+    "from_star_packages": [
+     [
+      "account.views",
+      32,
+      "netbox.views",
+      [
+       "generic"
+      ]
+     ],
+     [
+      "circuits.views",
+      14,
+      "netbox.views",
+      [
+       "generic"
+      ]
+     ],
+     [
+      "core.views",
+      52,
+      "netbox.views",
+      [
+       "generic"
+      ]
+     ],
+     [
+      "dcim.forms.object_create",
+      16,
+      "dcim.forms",
+      [
+       "model_forms"
+      ]
+     ],
+     [
+      "dcim.views",
+      36,
+      "netbox.views",
+      [
+       "generic"
+      ]
+     ],
+     [
+      "extras.views",
+      38,
+      "netbox.views",
+      [
+       "generic"
+      ]
+     ],
+     [
+      "ipam.views",
+      26,
+      "netbox.views",
+      [
+       "generic"
+      ]
+     ],
+     [
+      "netbox.plugins.urls",
+      10,
+      "netbox.plugins",
+      [
+       "views"
+      ]
+     ],
+     [
+      "netbox.tables.tables",
+      22,
+      "netbox.tables",
+      [
+       "columns"
+      ]
+     ],
+     [
+      "tenancy.tables.columns",
+      4,
+      "netbox.tables",
+      [
+       "columns"
+      ]
+     ],
+     [
+      "tenancy.views",
+      16,
+      "netbox.views",
+      [
+       "generic"
+      ]
+     ],
+     [
+      "users.views",
+      17,
+      "netbox.views",
+      [
+       "generic"
+      ]
+     ],
+     [
+      "utilities.forms.fields.choices",
+      4,
+      "utilities.forms",
+      [
+       "widgets"
+      ]
+     ],
+     [
+      "utilities.forms.fields.dynamic",
+      6,
+      "utilities.forms",
+      [
+       "widgets"
+      ]
+     ],
+     [
+      "utilities.forms.fields.fields",
+      13,
+      "utilities.forms",
+      [
+       "widgets"
+      ]
+     ],
+     [
+      "utilities.testing.tables",
+      6,
+      "netbox.views",
+      [
+       "generic"
+      ]
+     ],
+     [
+      "virtualization.views",
+      38,
+      "netbox.views",
+      [
+       "generic"
+      ]
+     ],
+     [
+      "vpn.views",
+      14,
+      "netbox.views",
+      [
+       "generic"
+      ]
+     ],
+     [
+      "wireless.views",
+      12,
+      "netbox.views",
+      [
+       "generic"
+      ]
+     ]
+    ]
+   },
+   "firm_differs_B_A": false
+  },
+  "saleor": {
+   "modules": 1164,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 10117,
+    "firm": {
+     "cycles": 7,
+     "modules": 24
+    },
+    "deferred": {
+     "cycles": 4,
+     "modules": 825
+    }
+   },
+   "A": {
+    "edges": 9557,
+    "firm": {
+     "cycles": 5,
+     "modules": 18
+    },
+    "deferred": {
+     "cycles": 4,
+     "modules": 824
+    },
+    "removed_edges": 560,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 58,
+      "largest": [
+       [
+        "product",
+        92,
+        14
+       ],
+       [
+        "account",
+        62,
+        3
+       ],
+       [
+        "order",
+        85,
+        40
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 363,
+      "largest": [
+       [
+        "graphql.meta.resolvers",
+        75,
+        41
+       ],
+       [
+        "graphql.core.enums",
+        50,
+        29
+       ],
+       [
+        "graphql.meta.mutations.base",
+        28,
+        19
+       ]
+      ]
+     },
+     "ca_or_ce": 421,
+     "instability": 401,
+     "instability_to_null": 32
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "graphql.product.mutations.product",
+       "graphql.product.mutations.product.product_create",
+       "graphql.product.mutations.product.product_update"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "graphql.product.mutations.product.product_create",
+        "graphql.product.mutations.product",
+        28
+       ],
+       [
+        "graphql.product.mutations.product.product_update",
+        "graphql.product.mutations.product",
+        20
+       ]
+      ]
+     },
+     {
+      "members": [
+       "graphql.product.mutations.product_variant",
+       "graphql.product.mutations.product_variant.product_variant_create",
+       "graphql.product.mutations.product_variant.product_variant_update"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "graphql.product.mutations.product_variant.product_variant_create",
+        "graphql.product.mutations.product_variant",
+        37
+       ],
+       [
+        "graphql.product.mutations.product_variant.product_variant_update",
+        "graphql.product.mutations.product_variant",
+        33
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 9557,
+    "firm": {
+     "cycles": 5,
+     "modules": 18
+    },
+    "deferred": {
+     "cycles": 4,
+     "modules": 824
+    },
+    "removed_edges": 560,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 58,
+      "largest": [
+       [
+        "product",
+        92,
+        14
+       ],
+       [
+        "account",
+        62,
+        3
+       ],
+       [
+        "order",
+        85,
+        40
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 363,
+      "largest": [
+       [
+        "graphql.meta.resolvers",
+        75,
+        41
+       ],
+       [
+        "graphql.core.enums",
+        50,
+        29
+       ],
+       [
+        "graphql.meta.mutations.base",
+        28,
+        19
+       ]
+      ]
+     },
+     "ca_or_ce": 421,
+     "instability": 401,
+     "instability_to_null": 32
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "graphql.product.mutations.product",
+       "graphql.product.mutations.product.product_create",
+       "graphql.product.mutations.product.product_update"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "graphql.product.mutations.product.product_create",
+        "graphql.product.mutations.product",
+        28
+       ],
+       [
+        "graphql.product.mutations.product.product_update",
+        "graphql.product.mutations.product",
+        20
+       ]
+      ]
+     },
+     {
+      "members": [
+       "graphql.product.mutations.product_variant",
+       "graphql.product.mutations.product_variant.product_variant_create",
+       "graphql.product.mutations.product_variant.product_variant_update"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "graphql.product.mutations.product_variant.product_variant_create",
+        "graphql.product.mutations.product_variant",
+        37
+       ],
+       [
+        "graphql.product.mutations.product_variant.product_variant_update",
+        "graphql.product.mutations.product_variant",
+        33
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 619,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "redash": {
+   "modules": 167,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 528,
+    "firm": {
+     "cycles": 1,
+     "modules": 5
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 65
+    }
+   },
+   "A": {
+    "edges": 484,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 58
+    },
+    "removed_edges": 44,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 3,
+      "largest": [
+       [
+        "__init__",
+        68,
+        27
+       ],
+       [
+        "metrics",
+        2,
+        0
+       ],
+       [
+        "utils",
+        46,
+        45
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 43,
+      "largest": [
+       [
+        "app",
+        14,
+        12
+       ],
+       [
+        "authentication",
+        12,
+        11
+       ],
+       [
+        "authentication.account",
+        4,
+        3
+       ]
+      ]
+     },
+     "ca_or_ce": 45,
+     "instability": 41,
+     "instability_to_null": 1
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "__init__",
+       "app",
+       "query_runner",
+       "utils",
+       "utils.requests_session"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "query_runner",
+        "__init__",
+        11
+       ],
+       [
+        "utils",
+        "__init__",
+        23
+       ],
+       [
+        "utils.requests_session",
+        "__init__",
+        3
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 484,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 2,
+     "modules": 58
+    },
+    "removed_edges": 44,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 3,
+      "largest": [
+       [
+        "__init__",
+        68,
+        27
+       ],
+       [
+        "metrics",
+        2,
+        0
+       ],
+       [
+        "utils",
+        46,
+        45
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 43,
+      "largest": [
+       [
+        "app",
+        14,
+        12
+       ],
+       [
+        "authentication",
+        12,
+        11
+       ],
+       [
+        "authentication.account",
+        4,
+        3
+       ]
+      ]
+     },
+     "ca_or_ce": 45,
+     "instability": 41,
+     "instability_to_null": 1
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "__init__",
+       "app",
+       "query_runner",
+       "utils",
+       "utils.requests_session"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "query_runner",
+        "__init__",
+        11
+       ],
+       [
+        "utils",
+        "__init__",
+        23
+       ],
+       [
+        "utils.requests_session",
+        "__init__",
+        3
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 49,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "mealie": {
+   "modules": 395,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 1791,
+    "firm": {
+     "cycles": 3,
+     "modules": 6
+    },
+    "deferred": {
+     "cycles": 3,
+     "modules": 42
+    }
+   },
+   "A": {
+    "edges": 1708,
+    "firm": {
+     "cycles": 1,
+     "modules": 2
+    },
+    "deferred": {
+     "cycles": 3,
+     "modules": 42
+    },
+    "removed_edges": 83,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 14,
+      "largest": [
+       [
+        "core",
+        30,
+        0
+       ],
+       [
+        "pkgs",
+        12,
+        0
+       ],
+       [
+        "routes._base",
+        34,
+        25
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 71,
+      "largest": [
+       [
+        "routes.recipe.recipe_crud_routes",
+        32,
+        28
+       ],
+       [
+        "core.security.providers.openid_provider",
+        13,
+        11
+       ],
+       [
+        "db.fixes.fix_slug_foods",
+        5,
+        3
+       ]
+      ]
+     },
+     "ca_or_ce": 85,
+     "instability": 81,
+     "instability_to_null": 9
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "pkgs.safehttp",
+       "pkgs.safehttp.fetch"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "pkgs.safehttp.fetch",
+        "pkgs.safehttp",
+        13
+       ]
+      ]
+     },
+     {
+      "members": [
+       "services.parser_services",
+       "services.parser_services.ingredient_parser"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "services.parser_services.ingredient_parser",
+        "services.parser_services",
+        29
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 1708,
+    "firm": {
+     "cycles": 1,
+     "modules": 2
+    },
+    "deferred": {
+     "cycles": 3,
+     "modules": 42
+    },
+    "removed_edges": 83,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 14,
+      "largest": [
+       [
+        "core",
+        30,
+        0
+       ],
+       [
+        "pkgs",
+        12,
+        0
+       ],
+       [
+        "routes._base",
+        34,
+        25
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 71,
+      "largest": [
+       [
+        "routes.recipe.recipe_crud_routes",
+        32,
+        28
+       ],
+       [
+        "core.security.providers.openid_provider",
+        13,
+        11
+       ],
+       [
+        "db.fixes.fix_slug_foods",
+        5,
+        3
+       ]
+      ]
+     },
+     "ca_or_ce": 85,
+     "instability": 81,
+     "instability_to_null": 9
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "pkgs.safehttp",
+       "pkgs.safehttp.fetch"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "pkgs.safehttp.fetch",
+        "pkgs.safehttp",
+        13
+       ]
+      ]
+     },
+     {
+      "members": [
+       "services.parser_services",
+       "services.parser_services.ingredient_parser"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "services.parser_services.ingredient_parser",
+        "services.parser_services",
+        29
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 84,
+    "from_star_packages": [
+     [
+      "routes.admin.admin_maintenance",
+      7,
+      "pkgs.stats",
+      [
+       "fs_stats"
+      ]
+     ],
+     [
+      "routes.explore.controller_public_cookbooks",
+      6,
+      "routes._base",
+      [
+       "controller"
+      ]
+     ],
+     [
+      "routes.explore.controller_public_foods",
+      4,
+      "routes._base",
+      [
+       "controller"
+      ]
+     ],
+     [
+      "routes.explore.controller_public_households",
+      3,
+      "routes._base",
+      [
+       "controller"
+      ]
+     ],
+     [
+      "routes.explore.controller_public_organizers",
+      4,
+      "routes._base",
+      [
+       "controller"
+      ]
+     ],
+     [
+      "routes.explore.controller_public_recipes",
+      7,
+      "routes._base",
+      [
+       "controller"
+      ]
+     ],
+     [
+      "routes.groups.controller_group_ai_providers",
+      5,
+      "routes._base",
+      [
+       "controller"
+      ]
+     ],
+     [
+      "routes.households.controller_mealplan",
+      10,
+      "routes._base",
+      [
+       "controller"
+      ]
+     ],
+     [
+      "routes.recipe.exports",
+      7,
+      "routes._base",
+      [
+       "controller"
+      ]
+     ],
+     [
+      "routes.recipe.recipe_crud_routes",
+      33,
+      "routes._base",
+      [
+       "controller"
+      ]
+     ],
+     [
+      "schema.group.group_statistics",
+      1,
+      "pkgs.stats",
+      [
+       "fs_stats"
+      ]
+     ],
+     [
+      "services.group_services.group_service",
+      4,
+      "pkgs.stats",
+      [
+       "fs_stats"
+      ]
+     ],
+     [
+      "services.parser_services.ingredient_parser",
+      29,
+      "services.parser_services",
+      [
+       "brute"
+      ]
+     ]
+    ]
+   },
+   "firm_differs_B_A": false
+  },
+  "nanogpt": {
+   "modules": 15,
+   "scan_root_differences": {
+    "today": null,
+    "A": null,
+    "B": null
+   },
+   "today": {
+    "edges": 3,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    }
+   },
+   "A": {
+    "edges": 3,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "removed_edges": 0,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ce": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ca_or_ce": 0,
+     "instability": 0,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 3,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "removed_edges": 0,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ce": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ca_or_ce": 0,
+     "instability": 0,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 0,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "yolov5": {
+   "modules": 53,
+   "scan_root_differences": {
+    "today": null,
+    "A": null,
+    "B": null
+   },
+   "today": {
+    "edges": 183,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 14
+    }
+   },
+   "A": {
+    "edges": 183,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 14
+    },
+    "removed_edges": 0,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ce": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ca_or_ce": 0,
+     "instability": 0,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 183,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 14
+    },
+    "removed_edges": 0,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ce": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ca_or_ce": 0,
+     "instability": 0,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 0,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "detectron2": {
+   "modules": 141,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 504,
+    "firm": {
+     "cycles": 4,
+     "modules": 22
+    },
+    "deferred": {
+     "cycles": 3,
+     "modules": 20
+    }
+   },
+   "A": {
+    "edges": 484,
+    "firm": {
+     "cycles": 3,
+     "modules": 16
+    },
+    "deferred": {
+     "cycles": 3,
+     "modules": 17
+    },
+    "removed_edges": 20,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 7,
+      "largest": [
+       [
+        "utils",
+        8,
+        0
+       ],
+       [
+        "modeling",
+        7,
+        4
+       ],
+       [
+        "modeling.proposal_generator",
+        5,
+        2
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 15,
+      "largest": [
+       [
+        "export.caffe2_patch",
+        9,
+        6
+       ],
+       [
+        "engine.defaults",
+        17,
+        15
+       ],
+       [
+        "export.c10",
+        9,
+        7
+       ]
+      ]
+     },
+     "ca_or_ce": 22,
+     "instability": 20,
+     "instability_to_null": 1
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "data",
+       "data.build",
+       "data.dataset_mapper",
+       "data.datasets",
+       "data.datasets.builtin",
+       "data.datasets.cityscapes_panoptic",
+       "data.datasets.coco",
+       "data.datasets.coco_panoptic",
+       "data.datasets.lvis",
+       "data.datasets.pascal_voc",
+       "data.detection_utils"
+      ],
+      "left": [
+       [
+        "data",
+        "data.datasets",
+        "data.datasets.builtin",
+        "data.datasets.cityscapes_panoptic",
+        "data.datasets.coco",
+        "data.datasets.coco_panoptic",
+        "data.datasets.lvis",
+        "data.datasets.pascal_voc"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "data.dataset_mapper",
+        "data",
+        10
+       ],
+       [
+        "data.detection_utils",
+        "data",
+        27
+       ]
+      ]
+     },
+     {
+      "members": [
+       "engine",
+       "engine.defaults"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "engine.defaults",
+        "engine",
+        47
+       ]
+      ]
+     },
+     {
+      "members": [
+       "modeling.proposal_generator",
+       "modeling.proposal_generator.build",
+       "modeling.proposal_generator.rpn",
+       "modeling.proposal_generator.rrpn"
+      ],
+      "left": [
+       [
+        "modeling.proposal_generator.build",
+        "modeling.proposal_generator.rpn",
+        "modeling.proposal_generator.rrpn"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "modeling.proposal_generator.build",
+        "modeling.proposal_generator",
+        12
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": [
+     [
+      "data",
+      "data.datasets",
+      "data.datasets.builtin",
+      "data.datasets.cityscapes_panoptic",
+      "data.datasets.coco",
+      "data.datasets.coco_panoptic",
+      "data.datasets.lvis",
+      "data.datasets.pascal_voc"
+     ],
+     [
+      "modeling.proposal_generator.build",
+      "modeling.proposal_generator.rpn",
+      "modeling.proposal_generator.rrpn"
+     ]
+    ]
+   },
+   "B": {
+    "edges": 484,
+    "firm": {
+     "cycles": 3,
+     "modules": 16
+    },
+    "deferred": {
+     "cycles": 3,
+     "modules": 17
+    },
+    "removed_edges": 20,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 7,
+      "largest": [
+       [
+        "utils",
+        8,
+        0
+       ],
+       [
+        "modeling",
+        7,
+        4
+       ],
+       [
+        "modeling.proposal_generator",
+        5,
+        2
+       ]
+      ]
+     },
+     "ce": {
+      "up": 0,
+      "down": 15,
+      "largest": [
+       [
+        "export.caffe2_patch",
+        9,
+        6
+       ],
+       [
+        "engine.defaults",
+        17,
+        15
+       ],
+       [
+        "export.c10",
+        9,
+        7
+       ]
+      ]
+     },
+     "ca_or_ce": 22,
+     "instability": 20,
+     "instability_to_null": 1
+    },
+    "removed_cycles": [
+     {
+      "members": [
+       "data",
+       "data.build",
+       "data.dataset_mapper",
+       "data.datasets",
+       "data.datasets.builtin",
+       "data.datasets.cityscapes_panoptic",
+       "data.datasets.coco",
+       "data.datasets.coco_panoptic",
+       "data.datasets.lvis",
+       "data.datasets.pascal_voc",
+       "data.detection_utils"
+      ],
+      "left": [
+       [
+        "data",
+        "data.datasets",
+        "data.datasets.builtin",
+        "data.datasets.cityscapes_panoptic",
+        "data.datasets.coco",
+        "data.datasets.coco_panoptic",
+        "data.datasets.lvis",
+        "data.datasets.pascal_voc"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "data.dataset_mapper",
+        "data",
+        10
+       ],
+       [
+        "data.detection_utils",
+        "data",
+        27
+       ]
+      ]
+     },
+     {
+      "members": [
+       "engine",
+       "engine.defaults"
+      ],
+      "left": [],
+      "removed_edges": [
+       [
+        "engine.defaults",
+        "engine",
+        47
+       ]
+      ]
+     },
+     {
+      "members": [
+       "modeling.proposal_generator",
+       "modeling.proposal_generator.build",
+       "modeling.proposal_generator.rpn",
+       "modeling.proposal_generator.rrpn"
+      ],
+      "left": [
+       [
+        "modeling.proposal_generator.build",
+        "modeling.proposal_generator.rpn",
+        "modeling.proposal_generator.rrpn"
+       ]
+      ],
+      "removed_edges": [
+       [
+        "modeling.proposal_generator.build",
+        "modeling.proposal_generator",
+        12
+       ]
+      ]
+     }
+    ],
+    "new_cycle_names": [
+     [
+      "data",
+      "data.datasets",
+      "data.datasets.builtin",
+      "data.datasets.cityscapes_panoptic",
+      "data.datasets.coco",
+      "data.datasets.coco_panoptic",
+      "data.datasets.lvis",
+      "data.datasets.pascal_voc"
+     ],
+     [
+      "modeling.proposal_generator.build",
+      "modeling.proposal_generator.rpn",
+      "modeling.proposal_generator.rrpn"
+     ]
+    ]
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 21,
+    "from_star_packages": [
+     [
+      "engine.defaults",
+      47,
+      "engine",
+      [
+       "hooks"
+      ]
+     ]
+    ]
+   },
+   "firm_differs_B_A": false
+  },
+  "whisper": {
+   "modules": 14,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 27,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 5
+    }
+   },
+   "A": {
+    "edges": 27,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 5
+    },
+    "removed_edges": 0,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ce": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ca_or_ce": 0,
+     "instability": 0,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 27,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 1,
+     "modules": 5
+    },
+    "removed_edges": 0,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ce": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ca_or_ce": 0,
+     "instability": 0,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 0,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  },
+  "segment-anything": {
+   "modules": 15,
+   "scan_root_differences": {
+    "today": 0,
+    "A": 0,
+    "B": 0
+   },
+   "today": {
+    "edges": 23,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    }
+   },
+   "A": {
+    "edges": 23,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "removed_edges": 0,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ce": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ca_or_ce": 0,
+     "instability": 0,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B": {
+    "edges": 23,
+    "firm": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "deferred": {
+     "cycles": 0,
+     "modules": 0
+    },
+    "removed_edges": 0,
+    "coupling": {
+     "ca": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ce": {
+      "up": 0,
+      "down": 0,
+      "largest": []
+     },
+     "ca_or_ce": 0,
+     "instability": 0,
+     "instability_to_null": 0
+    },
+    "removed_cycles": [],
+    "new_cycle_names": []
+   },
+   "B_not_A": [],
+   "A_drops": {
+    "statements": 0,
+    "from_star_packages": []
+   },
+   "firm_differs_B_A": false
+  }
+ }
+}

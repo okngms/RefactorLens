@@ -7,9 +7,31 @@ regenerate any `before` report with the new version.
 ## Unreleased
 
 Fewer false alarms from the `rlens diff` gate, found by running it on 180 commits
-of three outside projects. Metrics, smells and the other commands are unchanged,
-and existing `.rlens-baseline.json` files stay valid. **The diff report's schema is
-now 2.**
+of three outside projects, and fewer false import cycles: `from . import module` no
+longer closes one through the package. Class and function metrics are unchanged.
+**Scan schema is now 5, arch schema 3 and diff schema 2.**
+
+### Upgrading from 3.0.1
+
+- **Regenerate `before` reports.** `verify` exits 1 on a report with scan schema 4,
+  before scanning.
+- **If you commit a `.rlens-baseline.json`, run `rlens baseline update` when you
+  upgrade.** A cycle is identified by its modules, so an accepted cycle that is now
+  smaller counts as a new finding and can fail an unrelated change. Without a baseline
+  file nothing is needed: `diff` measures both sides with the same version.
+
+### Import cycles and module coupling
+
+- **`from package import submodule` no longer counts as a dependency on the package's
+  `__init__.py`.** It depends on the submodule only, as `from package.submodule import x`
+  and `import package.submodule` already did. The package counts when at least one
+  imported name is not a scanned module, such as a function, a class or `*`.
+- **Fewer and smaller `LV-CYCLE` violations.** On the 26-project corpus, load-time
+  cycles went from 42 (247 modules) to 27 (138 modules). `--fail-on-violation` can now
+  pass where it failed on such a cycle.
+- **Ca, Ce and instability change.** Ca and Ce only go down: at least one of them
+  changed in 1,132 of 5,237 corpus modules. The largest drops are in the Ca of
+  packages.
 
 ### `rlens diff`
 

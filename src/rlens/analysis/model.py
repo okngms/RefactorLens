@@ -36,9 +36,11 @@ from typing import Any
 #: `modül:fonk` (K18; v3'te `modül.fonk`). `LV-CYCLE` yalnızca modül başı
 #: import'larla oluşan döngü, kalanı `deferred_cycles`'ta; import çözümü
 #: Python'un kuralıyla, Ca/Ce ve DCC'nin takma adları değişir (K21).
-#: Yayımlanmadı: yol haritası Faz A'nın sonraki değişiklikleri de 4'e girer,
-#: sayı artmaz.
-SCHEMA_VERSION = 4
+#:
+#: v5 (K25): alan yapısı aynı. `from paket import altmodül` artık pakete kenar
+#: kurmaz; `ca`, `ce`, `instability`, `LV-CYCLE` ve `deferred_cycles` değişir. Aynı
+#: kodun döngüsü başka modüllerle göründüğü için 4 ile karşılaştırma yanıltırdı.
+SCHEMA_VERSION = 5
 
 #: Mimari raporu formatı sürümü. Tarama ve öneri şemalarından **ayrıdır**:
 #: ihlal tespiti değişmeden metrik kuralları değişebilir, ya da tersi. Tek sayaç
@@ -48,7 +50,10 @@ SCHEMA_VERSION = 4
 #: v2 (K21): `LV-CYCLE` yalnızca modül başı import'larla oluşan döngü;
 #: `deferred_cycles` alanı eklendi; modül adları Python'un import kuralıyla
 #: çözülür, kenarlar ve Ca/Ce değişir.
-ARCH_SCHEMA_VERSION = 2
+#:
+#: v3 (K25): `from paket import altmodül` pakete kenar kurmaz; kenarlar, döngüler,
+#: Ca/Ce, `depth` ve `in_cycle` değişir.
+ARCH_SCHEMA_VERSION = 3
 
 #: Öneri raporu formatı sürümü. Taramadan **ayrıdır**: metrik kuralları
 #: değişmeden öneri formatı değişebilir, ya da tersi. Tek bir sayı kullanılsaydı

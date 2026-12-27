@@ -1,0 +1,112 @@
+{
+  "root": "demo",
+  "generated_at": "2026-12-27T11:46:45+00:00",
+  "rlens_version": "3.0.1",
+  "schema_version": 4,
+  "modules": [
+    {
+      "path": "pkg/__init__.py",
+      "module": "pkg",
+      "classes": [],
+      "functions": [],
+      "layer": null,
+      "layer_source": "unknown",
+      "layer_confidence": 0.0,
+      "ca": 1,
+      "ce": 1,
+      "instability": 0.5,
+      "smells": [],
+      "function_count": 0,
+      "class_count": 0,
+      "total_complexity": 1
+    },
+    {
+      "path": "pkg/a.py",
+      "module": "pkg.a",
+      "classes": [],
+      "functions": [
+        {
+          "name": "f",
+          "lineno": 4,
+          "cyclomatic_complexity": 1,
+          "loc": 2,
+          "param_count": 0,
+          "max_nesting": 0,
+          "entry_point": null,
+          "annotation_coverage": null,
+          "returns_annotated": false,
+          "dynamic_sites": 0,
+          "duck_coupling": null,
+          "cyclomatic_complexity_with_nested": 1
+        }
+      ],
+      "layer": null,
+      "layer_source": "unknown",
+      "layer_confidence": 0.0,
+      "ca": 2,
+      "ce": 1,
+      "instability": 0.3333,
+      "smells": [],
+      "function_count": 1,
+      "class_count": 0,
+      "total_complexity": 1
+    },
+    {
+      "path": "pkg/b.py",
+      "module": "pkg.b",
+      "classes": [],
+      "functions": [
+        {
+          "name": "g",
+          "lineno": 4,
+          "cyclomatic_complexity": 1,
+          "loc": 2,
+          "param_count": 0,
+          "max_nesting": 0,
+          "entry_point": null,
+          "annotation_coverage": null,
+          "returns_annotated": false,
+          "dynamic_sites": 0,
+          "duck_coupling": null,
+          "cyclomatic_complexity_with_nested": 1
+        }
+      ],
+      "layer": null,
+      "layer_source": "unknown",
+      "layer_confidence": 0.0,
+      "ca": 1,
+      "ce": 2,
+      "instability": 0.6667,
+      "smells": [],
+      "function_count": 1,
+      "class_count": 0,
+      "total_complexity": 1
+    }
+  ],
+  "skipped_files": [],
+  "violations": [
+    {
+      "code": "LV-CYCLE",
+      "alias": "cyclic",
+      "source": "pkg",
+      "target": "pkg.b",
+      "layers": [
+        "unknown",
+        "unknown"
+      ],
+      "detail": "import cycle of 3 modules: pkg → pkg.a → pkg.b",
+      "lineno": null,
+      "tentative": false,
+      "members": [
+        "pkg",
+        "pkg.a",
+        "pkg.b"
+      ]
+    }
+  ],
+  "deferred_cycles": [],
+  "arch_notes": [
+    "No layers declared in `arch.layers`; every module is unknown, so only import cycles are checked. To check layer rules, declare `arch.layers` in rlens.yaml (see Configuration in the README) or keep an import-linter layers contract."
+  ],
+  "arch_enabled": true
+}

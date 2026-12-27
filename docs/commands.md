@@ -96,6 +96,11 @@ consequences: a file's bare `import json` is never your package's own
 `json.py`, and a vendored package exposed under a bare name at run time
 (through `sys.path` or `sys.modules`) gets no edges.
 
+`from package import name` depends on the submodule `name` when it is one of the
+scanned modules, and not on the package's `__init__.py`. When at least one imported
+name is something else (a function, a class, `*`, a module that was not scanned),
+the import also depends on `__init__.py`.
+
 **Certainty.** The `Certainty` column separates `firm` from `tentative`
 violations, and only firm ones count for `--fail-on-violation`. Today every
 violation is firm: `tentative` is reserved for inferred layers, and inference is
@@ -457,6 +462,11 @@ rlens baseline update                 # accept today's findings
 Writes every current finding to `.rlens-baseline.json` in the project directory.
 Commit that file with your code. If nothing could be measured, the command exits 1
 and leaves the file as it was.
+
+The file has its own schema, so a new RefactorLens version still reads an old one.
+When the version changes how something is measured, a finding can get a new name and
+show up as new. The [changelog](../CHANGELOG.md) says when to run this command after
+upgrading.
 
 | Option | Meaning |
 |---|---|

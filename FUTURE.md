@@ -156,4 +156,10 @@ eklenmez; amaç fikri kaybetmemek ama kapsamı şişirmemektir.
   ~30 satırlık dosyalardır.
 
 ## Takım özellikleri
+- **Kısmen çözülen döngü kapıyı düşürmesin.** Döngünün kimliği modül listesidir: 3
+  modüllük döngüyü 2'ye indiren commit, kalan döngü "yeni bulgu" olduğu için
+  `--fail-on new-violation`'ı düşürüyor. Aynı nedenle sürüm yükseltince küçülen döngü
+  eski baseline'da tanınmıyor (K25). Fikir: kabul edilmiş ya da base'de olan bir
+  döngünün alt kümesini yeni saymamak. Kapının kuralını değiştirir; kullanıcı
+  2026-12-27'de şimdilik istemedi.
 - Çoklu kullanıcı, paylaşılan rapor deposu, kalite kapıları (quality gates).

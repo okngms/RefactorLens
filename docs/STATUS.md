@@ -18,6 +18,19 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **`from . import x` yanlış döngüsü düzeltildi (2026-12-27, K25). Yayımlanmadı.**
+  Tanımı, şema artışlarını ve baseline kararını kullanıcı onayladı.
+  - **Kural:** alınan bütün adlar taranan alt modülse paketin `__init__`'ine kenar
+    kurulmaz; nesne, `*` ya da taranmayan modül varsa kurulur.
+  - **Etki (26 proje):** kesin döngü 42 → 27, modül 247 → 138; 5 237 modülün
+    1 132'sinde Ca ya da Ce azaldı. `diff` denemesinin 180 commit'i: 27 → 26
+    kırmızı, 16 gerçeğin hepsi kırmızı, click fe3ad76e yeşil.
+  - **Şema:** scan 5, arch 3. `verify` şema 4 tabanını reddeder.
+  - **Yükseltme:** baseline dosyası olan projede küçülen döngü yeni bulgu sayılır;
+    CHANGELOG `rlens baseline update` diyor. Kapının kuralı değişmedi (`FUTURE.md`).
+  - Eski kural `experiments/hardening/retired_imports.py`'de donduruldu; K21'in iki
+    betiği yeniden koşuldu, kayıtlı sonuçları aynı. Ölçüm: `package_edges.py`.
+  - Dört kontrol yeşil: 2702 paket testi (10 atlandı), 91 fikstür testi.
 - **Çalışma düzeni tek sohbete geçti (2026-12-27).** Ana sohbet yöneticidir:
   planlar, dağıtır, denetler, kod yazmaz. Kodlamayı onun başlattığı `kodlayici`
   alt ajanı yapar. Commit, push ve yayın yine kullanıcıda.
@@ -39,9 +52,9 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
   - **Sonuç:** aynı 180 commit'te 27 kırmızı; 16 gerçeğin hepsi kırmızı, 147
     yeşilin hepsi yeşil. Yeşile dönenler 4 yanlış alarm ve tek bulgusu envy olan
     2 sınırda commit. Kalan yanlış alarm click fe3ad76e.
-  - **Sınır:** düzeltmeler bu commit'lerden çıktı, bağımsız sınama yok (sonradan
-    başka 180 commit'te denendi: "Sıradaki iş / Güncel", "Henüz başka belgede
-    olmayan bilgiler"). Baseline kullanan proje adı değiştiren PR'da
+  - **Sınır:** düzeltmeler bu commit'lerden çıktı. Sonradan aynı projelerin başka 180
+    commit'inde denendi (`diff-trial.md`, "Bağımsız deneme"); yeni projede denenmedi.
+    Baseline kullanan proje adı değiştiren PR'da
     `rlens baseline update` koşmalı.
   - Kayıt: `experiments/hardening/diff-trial.md`. Yerel denemedir; Faz C'nin "üç
     dış projede Action" ölçütünü karşılamaz.
@@ -1441,14 +1454,9 @@ projede. Bu depodaki iki deneme PR'ı koştu ve kaydedildi
 
 **Sıradaki işler (sırayla):**
 
-1. **`from . import x` yanlış döngü üretiyor** (K21 Karar 6, örnek click
-   fe3ad76e). Kullanıcı düzeltmeyi onayladı. Tanım değiştiği için önce taslak
-   yazılır ve 26 projelik korpusta etkisi ölçülür, sonuç kullanıcıya
-   gösterilir, sonra kodlanır. Aynı işte aşağıdaki bağımsız deneme
-   `experiments/hardening/diff-trial.md`'ye sınırlarıyla eklenir.
-2. **Bu düzeltmeleri (K24 ve 1. iş) taşıyan sürüm:** numarası ve zamanı
-   kullanıcıya sorulur. Önce pipx konusu konuşulur (aşağıda).
-3. **Action'ı üç dış projede GitHub'da denemek:** projelerin, kullanıcının
+1. **K24 ve K25'i taşıyan sürüm:** numarası ve zamanı kullanıcıya sorulur. Önce
+   pipx konusu konuşulur (aşağıda).
+2. **Action'ı üç dış projede GitHub'da denemek:** projelerin, kullanıcının
    hesabındaki bağımsız kopyalarında (fork değil). Başlamadan kullanıcıya
    sorulur; asıl projelere hiçbir şey gönderilmez.
 
@@ -1457,13 +1465,8 @@ olacak.
 
 #### Henüz başka belgede olmayan bilgiler
 
-- **bc68a5c'nin bağımsız denemesi** (kullanıcının aktardığı sonuç; çıktısı
-  depoda yok): click, pipx ve healthchecks'in daha önce bakılmamış, bir önceki
-  60'ar commit'i, toplam 180. Kırmızı: click 8, pipx 24, healthchecks 0, toplam
-  32; çökme yok. 3.0.1 ile 36 olurdu (hesapla bulundu, koşulmadı). Ölçülen
-  değerlere bakıldı, belirgin yanlış alarm görülmedi; kodlar tek tek okunmadı.
-- **pipx'te 60 commit'in 24'ünün kırmızı olması ekibi yorabilir;** sürümden
-  önce kullanıcıyla konuşulacak.
+- **pipx'te 60 commit'in 24'ünün kırmızı olması** (`diff-trial.md`, "Bağımsız
+  deneme") **ekibi yorabilir;** sürümden önce kullanıcıyla konuşulacak.
 - **Deneme dalları ve PR'ları asla birleştirilmez:** `action-trial-clean`,
   `action-trial-finding`, `action-trial-301`; PR 1, 2 ve 3.
 - **bc68a5c** push edildi, GitHub testleri yeşil (2026-12-27'de bakıldı),

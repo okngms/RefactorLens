@@ -11,7 +11,7 @@
     "green": 0,
     "real": 16,
     "borderline": 10,
-    "false_alarm": 1
+    "false_alarm": 0
    }
   },
   "changed": [
@@ -19,6 +19,7 @@
    "healthchecks 7b6f2c5a false_alarm",
    "click 333c28d7 false_alarm",
    "click 7df2f823 borderline",
+   "click fe3ad76e false_alarm",
    "healthchecks 49c9797e false_alarm",
    "healthchecks ca8b9c03 borderline"
   ]
@@ -72,8 +73,7 @@
     "threshold src.click.core:Command._scan_tokens NESTING",
     "threshold src.click.core:Command._scan_tokens PARAMS",
     "threshold src.click.core:Parameter._consume_value CC",
-    "threshold src.click.core:Parameter._handle_parse_result CC",
-    "violation LV-CYCLE src.click ↔ src.click.core ↔ src.click.decorators ↔ src.click.shell_completion ↔ src.click.termui"
+    "threshold src.click.core:Parameter._handle_parse_result CC"
    ],
    "non_gating_findings": [
     "smell feature_envy_candidate @ src.click.core:Command._assign_args",
@@ -889,10 +889,8 @@
   {
    "project": "click",
    "commit": "fe3ad76e5807e7a401ed7520f051071c6ae1fa6e",
-   "exit": 1,
-   "new_findings": [
-    "violation LV-CYCLE src.click ↔ src.click.core ↔ src.click.decorators ↔ src.click.termui"
-   ],
+   "exit": 0,
+   "new_findings": [],
    "non_gating_findings": [],
    "relocated_findings": []
   },

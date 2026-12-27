@@ -285,7 +285,8 @@ tests/
 ├── test_hardening_god_class_sample.py  Stratified pick, blindness, verdict checks, weighting
 ├── test_stub_interfaces.py  K10: stub bodies, stub names, no god_class on interfaces
 ├── test_output_encoding.py  Redirected output in a non-UTF-8 locale
-├── test_import_cycles.py   Import resolution, firm and deferred cycles, scan-root independence (K21)
+├── test_import_cycles.py   Import resolution, firm and deferred cycles, scan-root independence (K21, K25)
+├── data/scan-schema-4.json  A scan report written before schema 5; `verify` must refuse it (K25)
 ├── test_import_fix_effect.py  The K21 before/after script on a hand-checked package
 ├── test_nested_complexity.py  Complexity with nested functions and the "moved, not reduced" note (K22)
 ├── test_module_size.py     Module size fields: hand values, JSON only, no delta (K23)
@@ -294,6 +295,7 @@ tests/
 ├── test_hardening_module_size.py  Hand-computed values for the K23 candidates
 ├── test_hardening_nested_complexity.py  Hand-computed values for the K22 candidates
 ├── test_hardening_cycle_kinds.py  Import kinds, stricter name resolution, deferred cycles (K21)
+├── test_hardening_package_edges.py  Candidate edge rules, scan root, upgrade effect, recorded result (K25)
 ├── test_hardening_signature_docs.py  The frozen schema 3 LOC and the before/after summary (K20)
 ├── test_retired_metrics.py  DAM and CAM, kept for the old measurements (K19)
 ├── test_annotation_coverage.py  K11: slots, null rule, CAM agreement, fixture gold values
@@ -354,7 +356,8 @@ experiments/hardening/
 ├── data_class_gate.py      data_class without DAM: old rule vs candidates on the corpus (K19)
 ├── cycle_kinds.py          Import cycles split into load-time and deferred, on the corpus (K21)
 ├── import_fix_effect.py    Ca/Ce, layer violations and DCC before and after K21's import rules
-├── retired_imports.py      Import resolution before K21; used only by these scripts
+├── package_edges.py        `from package import submodule` without the package edge: candidates and effect (K25)
+├── retired_imports.py      Import resolution before K21 and before K25; used only by these scripts
 ├── module_size.py          Functions, classes and total complexity per module: candidates (K23)
 ├── nested_complexity.py    Complexity inside nested functions: candidates and their effect (K22)
 ├── stdlib_names.py         Fixed list of standard library names, for a rejected K21 variant

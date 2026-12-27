@@ -998,7 +998,8 @@ döngüyü gösterir. Scan şeması 4'te kalır, arch şeması 1 → 2 olur.
 - `from paket import altmodül` pakete de kenar kurar. Yalnızca
   alt modül alan import'ların paket kenarı sayılmasa kesin döngü 42 yerine 27
   olurdu. Paketin `__init__`'i gerçekten
-  yüklendiği için kenar kalır.
+  yüklendiği için kenar kalır. **K25 bunu değiştirdi:** yalnızca alt
+  modül alan import pakete kenar kurmaz.
 - 2.x kullanıcısının CI'ında bazı `LV-CYCLE` ihlalleri kalkar.
 
 ## K22 — CC: iç içe fonksiyonların karmaşıklığı ikinci bir değerle gösterilir
@@ -1315,7 +1316,8 @@ eklenen alanlardır, tek başına sürüm artırmazdı. Ama taşınan bulgu art�
 | Yanlış alarm | 5 | 1 |
 
 - Yeşile dönen yanlış alarmlar: click 3cbaa76b ve 333c28d7, healthchecks 7b6f2c5a
-  ve 49c9797e. Kalan fe3ad76e, `from . import x` döngüsüdür.
+  ve 49c9797e. Kalan fe3ad76e, `from . import x` döngüsüdür;
+  K25 onu da yeşile döndürdü (26 kırmızı).
 - Yeşile dönen iki sınırda commit (click 7df2f823, healthchecks ca8b9c03) tek
   bulgusu envy adayı olanlardır: Karar 1'in doğrudan sonucu.
 - Taşınmış sayılan bulgu 4, dört ayrı commit'te. İkisinde (click 4f776f28, pipx
@@ -1334,6 +1336,134 @@ eklenen alanlardır, tek başına sürüm artırmazdı. Ama taşınan bulgu art�
 - Yalnızca `path` altındaki dosyalar aranır; dışarıdan gelen kodun bulgusu yenidir.
 - Düzeltmeler ölçümün yapıldığı commit'lerden çıktı; başka projelerdeki yanlış
   alarm oranı ölçülmedi.
+
+## K25 — `from paket import altmodül` pakete kenar kurmaz
+
+> **Durum: onaylandı ve uygulandı (2026-12-27), yayımlanmadı.** Scan şeması 5, arch
+> şeması 3. Adaylar, koşullu bağlama kararı ve seçim kuralı ölçümden önce yazıldı.
+> Aşağıda "bugün" K25'ten önceki kuraldır (`retired_imports.build_k21_graph`).
+> Betik: `experiments/hardening/package_edges.py`, çıktı:
+> `results/package-edges.json`.
+
+**Soru.** `from . import x`, `x` alt modül olsa da hem `x`'e hem paketin
+`__init__`'ine kenar kuruyordu. `__init__` alt modüllerini import ettiği için bu
+ikinci kenar kesin döngü kapatıyordu. Örnek click fe3ad76e: commit `termui.py`'ye
+yalnızca `from . import _compat` ekliyor, kapı `click ↔ core ↔ decorators ↔
+termui` döngüsüyle düşüyor. K21 bunu biliyordu ve "paket gerçekten yüklenir"
+diye bırakmıştı. Ama `from .x import f` ve `import paket.x` de paketi yükler, ürün
+onlarda pakete kenar kurmaz: aynı bağımlılık yazılışına göre farklı sayılıyordu.
+
+**Adaylar.** Yalnızca `from <paket> import ad1, ad2` değişir; alt modülün kendi
+kenarı hep kalır.
+
+- **A:** ifadedeki bütün adlar taranan alt modülse paket kenarı kurulmaz. En az
+  biri değilse (nesne, `*`, taranmayan modül) kurulur.
+- **B:** A gibi, ama `__init__.py` o adı modül düzeyinde açıkça başka bir şeye
+  bağlıyorsa kenar kalır, çünkü Python önce özniteliğe bakar. Koşullu bağlama da
+  sayılır (`TYPE_CHECKING` ve `__main__` blokları hariç): yüklemede çalışabilir.
+
+**Seçim kuralı** (K21'dekinin aynısı): B, kesin döngülerin modül kümelerini A'ya
+göre en az 3 projede değiştiriyorsa B, yoksa daha basit olan A.
+
+**Etki (26 proje).** Hücreler döngü / modül / proje:
+
+| | Bugün | A | B |
+|---|---:|---:|---:|
+| Kesin döngü | 42 / 247 / 16 | 27 / 138 / 11 | 27 / 138 / 11 |
+| Ertelenmiş döngü | 39 / 2 536 / 20 | 44 / 1 578 / 21 | 44 / 1 578 / 21 |
+| Kenar (modül çifti) | 25 795 | 24 572 | 24 573 |
+
+- **Sonuç: A.** B kesin döngüyü hiçbir projede değiştirmiyor; bütün korpusta tek
+  kenar farkı var: requests `help` → `__init__` (`from . import __version__`;
+  `__init__` bu adı `.__version__` modülünün aynı adlı değişkenine bağlıyor).
+- A'nın 27 / 138 / 11'i K21'in "alt modül import'ları sayılmasa" sayısıyla 26
+  projenin hepsinde aynı.
+- **Döngüler:** bugünkü 42 kesin döngünün 26'sı aynı modüllerle bulunmuyor. 17'si
+  bütünüyle kalkıyor, 9'unun yerinde daha küçük döngüler kalıyor. Ertelenmiş
+  döngünün sayısı artıyor, modülü azalıyor: yt-dlp'nin 986 modüllük iki döngüsü
+  53 modüllük beş döngüye iniyor.
+- **Ca/Ce:** 5 237 modülün 1 132'sinde (%21,6), 20 projede en az biri değişiyor,
+  hepsi azalarak: Ca 201, Ce 933 modülde. instability 1 000 modülde değişiyor,
+  133'ünde `null` oluyor. En büyük düşüşler: saleor `product` Ca 92 → 14 ve
+  `account` 62 → 3, redash kökü 68 → 27, saleor `graphql.meta.resolvers` Ce 75 → 41.
+- **Katman:** beyanı olan iki yerde ihlaller birebir aynı: `examples/layered_project`
+  `LV-DIR` 1, `LV-SKIP` 3, `LV-CYCLE` 1; bu depo 2, 10, 0.
+- **DCC etkilenmez:** takma ad kararı `_Resolver`'ı doğrudan çağırır
+  (`project_module_predicate`), değişen `_targets`'ı değil.
+- **Tarama kökü (K21 Karar 6):** kökü paket olan 22 projede iki adayda da fark sıfır.
+- **click fe3ad76e:** ebeveyninde de aynı nedenle bir döngü var (`click ↔ core ↔
+  decorators`, `core.py`'deki `from . import types`). A ile ikisinde de kesin döngü
+  kalmıyor, kapı yeşil. K24'ün 180 commit'i yeniden koşuldu: 27 kırmızı 26'ya indi,
+  değişen tek commit bu; 16 gerçeğin hepsi kırmızı, yeşilden kırmızıya dönen yok.
+
+**Elle bakılan döngüler.** Döngüsü değişen 14 projenin her birinden en küçüğü
+(eşitlikte alfabetik ilki). Döngüden silinen her kenarın ifadesine ve paketin
+`__init__`'ine bakıldı. 14'ünde de alınan ad alt modülün kendisi, `__init__`'in
+tanımladığı bir şey değil: sahteydi, gerçek bağımlılık kaybolmadı.
+
+| Proje, döngü | Silinen kenarı kuran ifade | Kalan |
+|---|---|---|
+| requests, 7 modül | `api`: `sessions`; `utils`: `certs` | yok |
+| fastapi, 9 | `applications` ve dördü daha: `routing`, `params` | 7 |
+| attrs, 10 | `_make`, `_next_gen`, `setters`: `_compat`, `_config`, `setters` | yok |
+| click, 3 | `core`: `types` | yok |
+| flask, 8 | `app`: `cli`; `wrappers`: `json`; dördü: `typing as ft` | yok |
+| sqlalchemy/orm, 35 | 23 modül: `attributes`, `base`, `exc`, `util`, `collections` | 5, 7 ve 2 |
+| pandas `ops`, 2 | `array_ops`: `missing` | yok |
+| yt-dlp `utils`, 3 | `_utils`: `traversal` | 2 |
+| awscli `lightsail`, 2 | `push_container_image`: `helptext` | yok |
+| netbox `netbox.tables`, 2 | `tables`: `columns` | yok |
+| saleor `mutations.product`, 3 | `product_create`, `product_update`: `product_cleaner` | yok |
+| redash, 5 | `query_runner`, `utils`, `requests_session`: `settings`, `utils` | yok |
+| mealie `safehttp`, 2 | `fetch`: `flaresolverr` | yok |
+| detectron2 `engine`, 2 | `defaults`: `hooks` | yok |
+
+**Karar: A.** Kural yazılışa bağlı olmaktan çıktı: `from . import x`,
+`import paket.x` gibi yalnızca `x`'e bağlar.
+
+**Reddedilen: B.** Python'a daha yakın, ama `__init__` gövdesini çözümleyen ayrı
+bir kural ister ve korpusta tek kenar değiştirir.
+
+**Şema.** `docs/04` §1'e göre alan anlamı değişirse sürüm artar; scan 4 ve arch 2
+yayımlandığı için ikisi de arttı:
+
+- **`SCHEMA_VERSION` 4 → 5:** `modules[].ca`, `ce`, `instability`, `LV-CYCLE` ve
+  `deferred_cycles` değişir. `verify` şema 4 taban raporunu taramadan reddeder,
+  çıkış 1; kullanıcı tabanı yeni sürümle yeniden üretir. Artırılmasaydı hiç
+  değişmeyen kodda `verify` bir döngüyü "gone", küçüğünü "new" gösterirdi
+  (denendi). `explain --report` eski raporu okumaya devam eder.
+- **`ARCH_SCHEMA_VERSION` 2 → 3:** kenarlar, `depth` ve `in_cycle` de değişir. Arch
+  raporunu şemasına bakarak okuyan komut yok; kullanıcıya bedeli yok.
+- **Artmayanlar:** advice, explain, diff (2) ve baseline (1). Alanlarının anlamı
+  aynı; `diff` iki tarafı da aynı sürümle tarar.
+
+**Yükseltme etkisi.** Döngünün kimliği modül listesidir, küçülen döngü yeni ad alır.
+
+- **Baseline dosyası olan proje kırmızı olabilir.** Baseline kendi sayacını taşıdığı
+  için sessizce okunur; küçülen döngü "yeni bulgu" olur ve ilgisiz bir PR'da kapı
+  düşer (küçük bir git deposunda denendi). Korpusta 6 projede 11 yeni ad çıkıyor:
+  sqlalchemy 3, pandas, yt-dlp ve detectron2 2'şer, fastapi ve netbox 1'er. Çare:
+  yükseltirken `rlens baseline update`.
+- **Baseline'sız `diff` ve Action etkilenmez:** iki taraf da yeni kuralla taranır.
+- Yükseltmeden bağımsız, bugün de olan davranış: bir döngüyü kısmen çözen commit,
+  kalan küçük döngü yüzünden kapıyı düşürür (aynı denemede görüldü).
+
+**Baseline kararı (kullanıcı, 2026-12-27).** CHANGELOG'daki yükseltme notu yeter:
+`rlens baseline update`. Kapının kuralı değişmez; kabul edilmiş bir döngünün alt kümesi
+kendiliğinden kabul edilmiş sayılmaz. O fikir `FUTURE.md`'de.
+
+**Maliyet ve sınırlar.**
+- Paketin `__init__`'i `from . import x`'te gerçekten çalışır; yan etkisine duyulan
+  bağımlılık artık bu yazılışta da görünmez.
+- `__init__` adı `*` ile nesneye bağlıyorsa B de görmez. A'nın kenar kurmadığı
+  1 393 ifadenin 34'ü `*` kullanan paketten alıyor (bu sayım ilk ölçümden sonra
+  eklendi). Geçici, depoda olmayan bir betikle ada göre 15'e indirildi, onlar okundu:
+  9'unda (hepsi mealie, `from mealie.routes._base import controller`) alınan
+  şey fonksiyon. Fonksiyonun tanımlandığı modüle kenar yine var; `routes._base` bugün
+  de hiçbir kesin döngüde değil, seçim değişmez.
+- Taranmayan modül (dışlanan klasör, C uzantısı) nesneden ayırt edilemez: paket kenarı
+  ve olası sahte döngü kalır. Korpusta sayılmadı.
+- Döngülere tek kişi, Claude, baktı; değişen 26 döngünün 12'si okunmadı.
 
 ## Korpustaki etki
 
@@ -1358,7 +1488,7 @@ eklenen alanlardır, tek başına sürüm artırmazdı. Ama taşınan bulgu art�
 projeyi yeni sürüme geçiren kullanıcı `before` raporunu yeni sürümle yeniden
 üretmelidir.
 
-## Şema 3 → 4 özeti (yayımlanmadı; Faz A sürdükçe eklenir)
+## Şema 3 → 4 özeti (3.0.0'da yayımlandı)
 
 | Alan | Şema 3 | Şema 4 | Karar |
 |---|---|---|---|
@@ -1391,3 +1521,12 @@ hangi şemada olduğunu ve tabanın bu sürümle nasıl yeniden üretileceğini
 söyler (`tests/test_cli.py::TestVerifyCommand::test_older_schema_*`).
 `diff_reports` kütüphane düzeyinde uyumsuzluğu işaretlemeye devam eder;
 `diff`, `apply` ve `loop` iki tarafı da kendisi tarar.
+
+## Şema 4 → 5 özeti (yayımlanmadı)
+
+| Alan | Şema 4 | Şema 5 | Karar |
+|---|---|---|---|
+| `modules[].ca`, `ce`, `instability` | `from paket import altmodül` pakete de bağımlılık sayılır | yalnızca alt modüle | K25 |
+| `violations[]` içinde `LV-CYCLE`, `deferred_cycles[]` | paket kenarı döngü kapatabilir | paket kenarı yalnızca `__init__`'ten bir ad alınınca vardır | K25 |
+
+Alan yapısı aynıdır. `verify` şema 4 tabanını reddeder.

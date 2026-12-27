@@ -170,11 +170,139 @@ class TestRelativeImports:
         assert edges(tmp_path / "sqlalchemy" / "orm") == {("events", "context")}
 
 
+def package(tmp_path: Path, statement: str, where: str = "pkg/user.py", init: str = "") -> set[str]:
+    """`where`'deki ifadenin kurduğu kenarların hedefleri."""
+    files = {"pkg/__init__.py": init, "pkg/mod.py": "", "pkg/other.py": "", where: statement}
+    source = where.removesuffix(".py").replace("/", ".").removesuffix(".__init__")
+    return {target for origin, target in edges(write(tmp_path, files)) if origin == source}
+
+
+class TestPackageEdge:
+    """K25: `from paket import altmodül` yalnızca alt modüle bağlanır."""
+
+    @pytest.mark.parametrize(
+        ("statement", "expected"),
+        [
+            ("from . import mod\n", {"pkg.mod"}),
+            ("from . import mod as m, other\n", {"pkg.mod", "pkg.other"}),
+            ("from pkg import mod\n", {"pkg.mod"}),
+            # En az bir ad taranan alt modül değil: nesne ya da `*`.
+            ("from . import mod, thing\n", {"pkg", "pkg.mod"}),
+            ("from pkg import mod, thing\n", {"pkg", "pkg.mod"}),
+            ("from . import thing\n", {"pkg"}),
+            ("from . import *\n", {"pkg"}),
+            ("from pkg import *\n", {"pkg"}),
+            # İki ifade tek ifadeyle aynı sonucu verir.
+            ("from . import mod\nfrom . import thing\n", {"pkg", "pkg.mod"}),
+            # Aynı bağımlılığın diğer yazılışları.
+            ("from .mod import f\n", {"pkg.mod"}),
+            ("import pkg.mod\n", {"pkg.mod"}),
+        ],
+    )
+    def test_targets(self, tmp_path, statement, expected):
+        assert package(tmp_path, statement) == expected
+
+    def test_a_subpackage_is_a_submodule(self, tmp_path):
+        files = {"pkg/__init__.py": "", "pkg/sub/__init__.py": "", "pkg/a.py": "from . import sub"}
+        assert edges(write(tmp_path, files)) == {("pkg.a", "pkg.sub")}
+
+    def test_from_a_subpackage(self, tmp_path):
+        assert package(tmp_path, "from .. import mod\n", "pkg/sub/user.py") == {"pkg.mod"}
+        assert package(tmp_path, "from .. import thing\n", "pkg/sub/user.py") == {"pkg"}
+
+    def test_the_init_itself(self, tmp_path):
+        assert package(tmp_path, "from . import mod, thing\n", "pkg/__init__.py") == {"pkg.mod"}
+
+    def test_a_module_outside_the_scan_keeps_the_package(self, tmp_path):
+        """Dışlanan `gen` nesneden ayırt edilemez."""
+        files = {"pkg/__init__.py": "", "pkg/gen.py": "", "pkg/a.py": "from . import gen\n"}
+        modules, _ = parse_project(write(tmp_path, files), (".",), ("pkg/gen.py",))
+        assert "pkg.gen" not in {module.module for module in modules}
+        assert [(e.source, e.target) for e in build_import_graph(modules).edges] == [
+            ("pkg.a", "pkg")
+        ]
+
+    @pytest.mark.parametrize("statement", ["from . import mod", "from pkg import mod"])
+    def test_the_scan_root_follows_the_same_rule(self, tmp_path, statement):
+        files = {"__init__.py": "", "mod.py": "", "a.py": f"{statement}\n"}
+        assert edges(write(tmp_path / "pkg", files)) == {("a", "mod")}
+        (tmp_path / "pkg" / "a.py").write_text(f"{statement}, thing\n", encoding="utf-8")
+        assert edges(tmp_path / "pkg") == {("a", "mod"), ("a", ROOT_MODULE)}
+
+    def test_a_deferred_import(self, tmp_path):
+        write(
+            tmp_path, {"p/__init__.py": "", "p/m.py": "", "p/a.py": "def f():\n    from . import m"}
+        )
+        graph = arch(tmp_path).graph
+        assert [(e.source, e.target, e.weak) for e in graph.edges] == [("p.a", "p.m", True)]
+        assert [(d.target, d.kind, d.lineno) for d in graph.deferred_imports] == [
+            ("p.m", "function", 2)
+        ]
+
+    #: `lib.x` iki yerde var: ad belirsizdir. `lib.y` yalnızca birinde.
+    AMBIGUOUS = {"one/lib/x.py": "", "two/lib/x.py": "", "two/lib/y.py": ""}
+
+    def test_an_ambiguous_name_is_not_a_submodule(self, tmp_path):
+        files = {**self.AMBIGUOUS, "lib/__init__.py": "", "a.py": "from lib import x\n"}
+        modules, _ = parse_project(write(tmp_path, files), (".",), ())
+        graph = build_import_graph(modules)
+        assert [(e.source, e.target) for e in graph.edges] == [("a", "lib")]
+
+    def test_an_ambiguous_name_alone_stays_unresolved(self, tmp_path):
+        files = {**self.AMBIGUOUS, "a.py": "from lib import x\n", "b.py": "from lib import y\n"}
+        modules, _ = parse_project(write(tmp_path, files), (".",), ())
+        graph = build_import_graph(modules)
+        assert [(e.source, e.target) for e in graph.edges] == [("b", "two.lib.y")]
+        (unresolved,) = graph.unresolved
+        assert (unresolved.source, unresolved.text) == ("a", "from lib import x")
+        assert "ambiguous: matches one.lib.x, two.lib.x" in unresolved.reason
+
+    def test_no_false_cycle_through_the_package(self, tmp_path):
+        """click fe3ad76e'nin küçük benzeri: `termui`, `_compat` modülünü alıyor."""
+        files = {
+            "click/__init__.py": "from .core import Command\nfrom .termui import echo\n",
+            "click/core.py": "from . import types\nfrom .termui import echo\n",
+            "click/termui.py": "from . import _compat\n",
+            "click/types.py": "",
+            "click/_compat.py": "",
+        }
+        report = arch(write(tmp_path, files)).report
+        assert report.violations == [] and report.deferred_cycles == []
+
+    def test_a_real_cycle_is_still_found_without_the_package(self, tmp_path):
+        files = {
+            "pkg/__init__.py": "from .a import f\n",
+            "pkg/a.py": "from . import b\n",
+            "pkg/b.py": "from . import a\n",
+        }
+        report = arch(write(tmp_path, files)).report
+        assert [v.members for v in report.violations] == [("pkg.a", "pkg.b")]
+
+    def test_a_cycle_through_an_object_of_the_package_is_still_found(self, tmp_path):
+        files = {"pkg/__init__.py": "from .a import f\nX = 1\n", "pkg/a.py": "from . import X\n"}
+        report = arch(write(tmp_path, files)).report
+        assert [v.members for v in report.violations] == [("pkg", "pkg.a")]
+
+    def test_coupling(self, tmp_path):
+        """`a` → `b`; `pkg` → `a`. Elle: pkg (0, 1), a (1, 1), b (1, 0)."""
+        files = {
+            "pkg/__init__.py": "from .a import f\n",
+            "pkg/a.py": "from . import b\n",
+            "pkg/b.py": "",
+        }
+        metrics = arch(write(tmp_path, files)).metrics
+        assert {name: (m.ca, m.ce) for name, m in metrics.items()} == {
+            "pkg": (0, 1),
+            "pkg.a": (1, 1),
+            "pkg.b": (1, 0),
+        }
+
+
 #: Kökü etkileyen her biçim: `__init__`'ten göreli, kardeş, önekli, önekinsiz,
 #: takma adlı, fonksiyon içi ve `TYPE_CHECKING`.
 PACKAGE = {
     "__init__.py": "from .cli import main\nfrom . import core\n",
-    "cli.py": "from . import core\nimport json\nimport botocore\n",
+    "cli.py": "from . import core, main\nimport json\nimport botocore\n",
     "core.py": "def f():\n    from pkg import main\n    import pkg.sub.deep\n",
     "json.py": "from pkg.sub import thing\n",
     "botocore/__init__.py": "import json\n",
