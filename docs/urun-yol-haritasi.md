@@ -151,6 +151,11 @@ depodakiyle aynı. README komut tablosunun CLI ile aynılığını
   çalıştırılır. Yanlış alarmlar ve takılma noktaları kayda geçer ve düzeltilir.
 - **Bitti ⇔** kendi depoda ve en az üç dış projede Action çalışıyor; kayıt
   `docs/` altında.
+- **Kanıt (2026-12-28), kapanışı kullanıcı kararı bekliyor:** Action bu depoda (PR #1,
+  #2, #3) ve click, pipx, healthchecks'in **kullanıcının hesabındaki kopyalarında**
+  (3.1.0; üç PR, dört koşu) beklenen sonucu verdi. Kopyalardaki PR'lar gerçek
+  commit'lerden hazırlandı; projelerin kendi depolarında ya da kendi ekipleriyle
+  denenmedi. Kayıt: `docs/action-denemeleri.md`.
 
 ### Faz D — Zaman ekseni · karar verildi
 

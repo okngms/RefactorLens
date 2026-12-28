@@ -1,4 +1,4 @@
-# STATUS — 2026-12-27
+# STATUS — 2026-12-28
 
 ## Sürüm
 **3.1.0 PyPI'da (2026-12-27; aynı gün doğrulandı).** K24, K25 ve ekip belgesi; scan
@@ -25,6 +25,18 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Action 3.1.0, üç dış projenin kopyalarında GitHub'da koştu (2026-12-28). Yalnız
+  kayıt; ürün davranışı değişmedi.**
+  - **Sonuç:** üç PR, dört koşu, hepsi beklendiği gibi. click yeşil; taban PR açıkken
+    ilerleyince de yeşil ve yorum yerinde güncellendi. pipx kırmızı (105 yeni bulgu).
+    healthchecks `fail-on: none` ile yeşil, yorumda bir bulgu. Yanlış alarm yok.
+  - **Takılma noktası:** iş akışı dosyası `main`'de yokken koşu başlamadı, eklenince
+    başladı. Neden GitHub belgesinden doğrulanmadı.
+  - **Sınır:** seçilmiş commit'ler, kullanıcının hesabındaki kopyalar; gerçek geliştirme
+    PR'ı ve gerçek fork denenmedi.
+  - Kayıt: `docs/action-denemeleri.md`; yorumların tam metni
+    `experiments/hardening/results/action-trial/`. Kopyalar silinebilir.
+  - Dört kontrol yeşil: 2704 paket testi (10 atlandı), 91 fikstür testi.
 - **Depo yayımlanan 3.1.0'a geçti (2026-12-27).** Ürün davranışı değişmedi.
   - `.github/workflows/refactorlens.yml`: Action etiketi ve `version` 3.1.0. **Bu
     haliyle GitHub'da henüz koşmadı;** ilk koşusu bir sonraki PR'da olacak.
@@ -1487,13 +1499,13 @@ bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
 **Faz A bitti (2026-12-22). Faz B bitti: 3.0.0 PyPI'da (2026-12-23).**
-**Sıradaki iş Faz C'dir:** Action ve ratchet önce bu depoda, sonra 3–5 dış
-projede. Bu depodaki iki deneme PR'ı koştu ve kaydedildi
-(`docs/action-denemeleri.md`). PyPI'daki son sürüm 3.1.0.
+**Faz C'nin denemeleri tamam:** Action bu depodaki üç deneme PR'ında (#1, #2, #3) ve
+üç dış projenin kopyalarında koştu (`docs/action-denemeleri.md`). PyPI'daki son sürüm
+3.1.0.
 
-**Sıradaki tek iş: Action'ı üç dış projede GitHub'da denemek.** Projelerin,
-kullanıcının hesabındaki bağımsız kopyalarında (fork değil). Başlamadan kullanıcıya
-sorulur; asıl projelere hiçbir şey gönderilmez.
+**Sıradaki iş kullanıcı kararı: Faz C kapansın mı?** Dış projeler kopya olarak denendi;
+ölçüt için yeterli olup olmadığına kullanıcı karar verir. Kapanırsa sıradaki iş Faz D'nin
+ilk işi `hotspots`'tur (`docs/urun-yol-haritasi.md`). Karar gelmeden Faz D başlamaz.
 
 Bu deponun iş akışı 3.1.0'a geçti, GitHub'da ilk koşusu bir sonraki PR'da olacak.
 Her yayında iş akışı ve AGENTS.md'nin sürüm satırları yayından **sonra** yükseltilir;

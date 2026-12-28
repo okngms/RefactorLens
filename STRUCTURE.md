@@ -405,6 +405,7 @@ experiments/hardening/
 ├── results/import-fix-effect.json  Coupling, DCC and layer changes, per project
 ├── results/diff-trial.json  Exit code and findings per commit with today's code
 ├── results/diff-trial-similarity.json  Right, wrong and missed matches per similarity limit
+├── results/action-trial/*.md  The Action's last PR comment on each of the three trial copies
 ├── results/signature-docs.json  LOC before and after K20, per project
 ├── results/stateless-gate.json, stateless-gate-tables.md
 ├── results/god-class-strata.json  Strata of the sample

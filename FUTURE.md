@@ -34,6 +34,13 @@ eklenmez; amaç fikri kaybetmemek ama kapsamı şişirmemektir.
   karmaşıklık CC 27'lik yeni bir yardımcıya taşındı ve hiçbir satırda
   görünmedi. Önerilen: eklenen birim bir eşiği aşıyorsa ayrı satırda
   söylensin. Çıktı sözleşmesi değişikliği; tek örnekten tasarlanmaz.
+- **PR yorumundaki "Refactorings detected" listesi gözden geçirene az bilgi
+  verebiliyor.** `unknown X → X (0.50)` satırı, aynı adlı birimin değiştiğini ama hiçbir
+  türe uymadığını söylüyor. Üç kopya denemesinde (2026-12-28,
+  `experiments/hardening/results/action-trial/`): healthchecks'te 11 satırın 10'u,
+  click'te tek satırın kendisi böyle; pipx'te görünen 15 satırın hiçbiri değil (209 satır
+  daha gizli, bakılmadı). Fikir: bu satırları yorumdan çıkarmak ya da tek sayıya
+  indirmek. Uygulanmadı.
 - HTML rapor çıktısı, web arayüzü, veritabanı.
 - IDE eklentisi.
 

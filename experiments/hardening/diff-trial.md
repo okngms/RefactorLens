@@ -121,4 +121,6 @@ Ekip için kademeli başlama yolu yazıldı: `docs/commands.md`, "Starting with 
   değildir. Bağımsız deneme başka commit'lerde ama aynı üç projede yapıldı; yeni
   projelerdeki oran bilinmiyor.
 - Projeler Action'ı GitHub'da koşmadı; Faz C'nin "en az üç dış projede Action
-  çalışıyor" ölçütünü bu deneme karşılamaz.
+  çalışıyor" ölçütünü bu deneme karşılamaz. **Not (2026-12-28):** bu commit'lerin üçü
+  (fe3ad76e, f05f89e3, c51c7125) sonradan projelerin kopyalarında, GitHub'da Action
+  3.1.0 ile koşuldu: [`docs/action-denemeleri.md`](../../docs/action-denemeleri.md).
