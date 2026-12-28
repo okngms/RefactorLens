@@ -25,6 +25,14 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Faz C kapandı, `hotspots` planı yazıldı (2026-12-28). Yalnız belge; ürün davranışı
+  değişmedi.**
+  - **Kapanış kullanıcı kararı.** Dış projeler kopyaydı; gerçek ekip kullanımı (en az bir
+    aylık kayıt) Faz E ölçütüne taşındı. Faz E hâlâ "onay bekliyor".
+  - **`hotspots` tanımı onaylandı, uygulanmadı:** son 12 aydaki değişiklik sayısı ×
+    `total_complexity`, eşiksiz, koku çarpanı yok. Tanım, gerekçe ve üç parça `docs/03`
+    §2.2.1'de; eski formül üstünde notla duruyor. K26 kodla birlikte yazılacak.
+  - Dört kontrol yeşil: 2704 paket testi (10 atlandı), 91 fikstür testi.
 - **Action 3.1.0, üç dış projenin kopyalarında GitHub'da koştu (2026-12-28). Yalnız
   kayıt; ürün davranışı değişmedi.**
   - **Sonuç:** üç PR, dört koşu, hepsi beklendiği gibi. click yeşil; taban PR açıkken
@@ -1499,13 +1507,17 @@ bitirilir (Faz A–E), diğer diller sonra (Faz F); 2.4 komutları şema 4
 düzeltmeleriyle aynı sürümde yayımlanır.
 
 **Faz A bitti (2026-12-22). Faz B bitti: 3.0.0 PyPI'da (2026-12-23).**
-**Faz C'nin denemeleri tamam:** Action bu depodaki üç deneme PR'ında (#1, #2, #3) ve
-üç dış projenin kopyalarında koştu (`docs/action-denemeleri.md`). PyPI'daki son sürüm
-3.1.0.
+**Faz C bitti (2026-12-28, kullanıcı kararı):** Action bu depoda ve üç dış projenin
+kopyalarında koştu (`docs/action-denemeleri.md`); gerçek ekip kullanımı Faz E'ye kaldı.
+PyPI'daki son sürüm 3.1.0.
 
-**Sıradaki iş kullanıcı kararı: Faz C kapansın mı?** Dış projeler kopya olarak denendi;
-ölçüt için yeterli olup olmadığına kullanıcı karar verir. Kapanırsa sıradaki iş Faz D'nin
-ilk işi `hotspots`'tur (`docs/urun-yol-haritasi.md`). Karar gelmeden Faz D başlamaz.
+**Sıradaki iş (Faz D), parça 1: `rlens hotspots <path>` komutu.** Tanım onaylandı
+(2026-12-28); tanım, uç durumlar ve parçalar `docs/03-v4-zaman-ve-platform.md`
+§2.2.1'de. K26 kodla birlikte yazılır. Sonra parça 2 (`advise --by hotspot`) ve
+parça 3 (korpusta sınama); sürüm kullanıcıya sorulur.
+
+**Kullanıcıya sorulacak:** `god_class` tanımı ne zaman ele alınacak ("Açık kararlar"ın
+ilk maddesi).
 
 Bu deponun iş akışı 3.1.0'a geçti, GitHub'da ilk koşusu bir sonraki PR'da olacak.
 Her yayında iş akışı ve AGENTS.md'nin sürüm satırları yayından **sonra** yükseltilir;
@@ -1597,6 +1609,11 @@ Deney protokolü: docs/v2-duzeltme-asama5.md. Metrik sınıfları:
 docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 
 ## Açık kararlar / bilinen sorunlar
+- **Faz C kapandı; `god_class` tanımının ne zaman ele alınacağı kullanıcıya
+  sorulacak.** Belgeler ayrışıyor: yol haritası (A8) "Faz C'den sonra", AGENTS.md'deki
+  kilitli karar "until v2.2" diyor. K4 eki yeniden ele almayı "gerçek projelerdeki
+  kullanım kaydına" bağlıyor; o kayıt Faz E'ye kaldı. Karar gelene kadar tanım ve bu
+  metinler değişmez.
 - **Sürüm kararı verildi (kullanıcı, 2026-12-20):** ilk kararlı ürün sürümü
   **3.0.0**; Faz B'de yayımlanır, o zamana kadar PyPI'a yeni sürüm çıkmaz.
   Eski sürümler silinmez (`docs/urun-yol-haritasi.md` kapsam kararları).

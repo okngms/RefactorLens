@@ -45,6 +45,8 @@ o alanda yarışılmaz, fikir alınır.
 | 2026-12-22 | README'ye yazılır: LCOM4 ve `god_class`'ın hata geçmişiyle ilişkisi doğrulanamadı. |
 | 2026-12-22 | A9 "bekler"e taşınır. |
 | 2026-12-22 | Faz D'de ilk iş hotspots. Gerekçe A7'nin **keşif** sonucu (karar gerekçesi olarak ön kayıtlı değildi): boyut kontrollü sıralamada en güçlü ayrım "önceki değişim sayısı × `total_complexity`", 0,612 [0,576; 0,648]. |
+| 2026-12-28 | **Faz C kapandı.** Action bu depoda ve üç dış projenin kullanıcının hesabındaki **kopyalarında** denendi; gerçek ekip kullanımı denenmedi ve Faz E ölçütüne kaldı. Sıradaki iş Faz D'nin ilk işi `hotspots`. |
+| 2026-12-28 | **`hotspots` tanımı onaylandı:** son 12 aydaki değişiklik sayısı × `total_complexity`, eşiksiz; koku çarpanı girmez. Ayrıntı `docs/03` §2.2.1; K26 kodla birlikte yazılacak. |
 | 2026-12-19 | Kullanıcı planlamayı bu belgeye göre devretti. Bu belgedeki "karar verildi" maddelerinin bir kısmı Claude'un önerisidir ve kullanıcı tarafından tek tek onaylanmadı; aşağıda **(öneri)** ile işaretli. Kullanıcı istediği maddeyi "onay bekliyor"a çevirebilir. |
 
 ## Çalışma kuralları
@@ -145,17 +147,19 @@ depodakiyle aynı. README komut tablosunun CLI ile aynılığını
   hatasız çalışır; README'de yayımlanan sürümün bütün komutları var; sürüm
   PyPI'da.
 
-### Faz C — Ekip kullanımı · karar verildi
+### Faz C — Ekip kullanımı · karar verildi · bitti (2026-12-28)
 
 - Action ve ratchet önce bu depoda, sonra 3–5 gerçek Python projesinde
   çalıştırılır. Yanlış alarmlar ve takılma noktaları kayda geçer ve düzeltilir.
 - **Bitti ⇔** kendi depoda ve en az üç dış projede Action çalışıyor; kayıt
   `docs/` altında.
-- **Kanıt (2026-12-28), kapanışı kullanıcı kararı bekliyor:** Action bu depoda (PR #1,
+- **Kanıt (2026-12-28):** Action bu depoda (PR #1,
   #2, #3) ve click, pipx, healthchecks'in **kullanıcının hesabındaki kopyalarında**
   (3.1.0; üç PR, dört koşu) beklenen sonucu verdi. Kopyalardaki PR'lar gerçek
   commit'lerden hazırlandı; projelerin kendi depolarında ya da kendi ekipleriyle
   denenmedi. Kayıt: `docs/action-denemeleri.md`.
+- **Kapanış (kullanıcı kararı, 2026-12-28):** ölçütteki "dış proje" kopyalarla
+  karşılanmış sayıldı. Gerçek ekip kullanımı Faz E ölçütüne taşındı.
 
 ### Faz D — Zaman ekseni · karar verildi
 
@@ -168,6 +172,8 @@ depodakiyle aynı. README komut tablosunun CLI ile aynılığını
   **Karmaşıklık ekseni `modules[].total_complexity`'dir** (K23, kullanıcı
   kararı, 2026-12-20): değişim sıklığı gibi dosya düzeyindedir ve sınıfsız
   dosyada da tanımlıdır. `docs/03` §2.2'deki formülün WMC'si bunun yerine geçmez.
+  **Tanım onaylandı (2026-12-28), uygulanmadı; K26 kodla birlikte yazılacak.**
+  Skor, pencere, uç durumlar ve üç parçalık plan `docs/03` §2.2.1'de.
 - **Birlikte değişen dosyalar** **(öneri)**: "bu dosya genelde şununla birlikte
   değişir, ama bu değişiklikte yok". `diff`'e ve hotspot'a girer. Fikir
   code-maat ve repowise'dan.
@@ -178,8 +184,10 @@ depodakiyle aynı. README komut tablosunun CLI ile aynılığını
 
 ### Faz E — "Python tarafı tamam" kararı · onay bekliyor
 
-- Ölçüt önerisi: Faz A–D bitti; Faz C'deki projelerde en az bir aylık
-  kullanım kaydı var; açık "yanlış alarm" kaydı kabul edilebilir düzeyde.
+- Ölçüt önerisi: Faz A–D bitti; gerçek ekip kullanımının en az bir aylık
+  kaydı var; açık "yanlış alarm" kaydı kabul edilebilir düzeyde.
+- Gerçek ekip kullanımı Faz C'den buraya kaldı (kullanıcı kararı, 2026-12-28):
+  Faz C'nin dış projeleri kopyaydı, kendi ekipleri Action'ı kullanmadı.
 - Karar kullanıcınındır. LensBench v2'nin tetikleyicisi bu karardır
   (`FUTURE.md`).
 

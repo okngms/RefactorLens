@@ -48,10 +48,78 @@ Barındırılan (hosted) servis, kullanıcı hesabı, gerçek zamanlı IDE enteg
 - **Erozyon göstergeleri:** ihlal sayısı eğimi, `god_class` sayısı eğimi, domain katmanı Ce eğimi.
 
 ### 2.2 `hotspots`
+> **Yerine geçen tanım §2.2.1'de (onaylandı, 2026-12-28).** Aşağıdaki dört madde
+> eski taslaktır, uygulanmaz; karşılaştırma için duruyor. §1.1'deki "koku" çarpanı
+> ile §6'daki `hotspots` ayarları da bu taslağa aittir.
+
 - Churn: seçilen pencerede dosya/sınıf değişiklik sayısı ve değiştiren geliştirici sayısı (git log).
 - Skor (varsayılan): `hotspot = norm(churn) × norm(total_complexity) × (1 + 0.5·smell_count)`; config ile ağırlıklar değişir. Karmaşıklık ekseni 2026-12-20'de WMC'den modülün `total_complexity`'sine çevrildi (K23, yol haritası Faz D): dosya düzeyinde, sınıfsız dosyada da tanımlı.
 - Çıktı: sıralı liste + gerekçe; "yüksek karmaşıklık, düşük churn" olanlar ayrı "dormant debt" listesinde (öncelik düşük).
 - Literatür bağı: churn × complexity (Tornhill); README'de atıf.
+
+#### 2.2.1 Geçerli tanım ve plan
+
+**Durum: tanım onaylandı (2026-12-28), uygulanmadı; K26 kodla birlikte
+yazılacak** (`docs/v2-tanim-kararlari.md`).
+
+**Tanım**
+- **Skor = değişiklik sayısı × `modules[].total_complexity`** (K23). Ham çarpım:
+  normalizasyon sıralamayı değiştirmez. Eşik, uyarı, koku ve kapı yok; yalnızca
+  sıralama.
+- **Değişiklik sayısı:** son 365 günde dosyayı değiştiren, birleştirme (merge)
+  olmayan commit sayısı. Pencere bugünden değil HEAD'in commit tarihinden geriye
+  sayılır; böylece aynı commit her gün aynı sonucu verir. `--days` ile değişir.
+- **"Dormant debt":** pencerede hiç değişmemiş dosyalar, `total_complexity`
+  sırasıyla; ayrı ve kısa bir liste.
+
+**Gerekçe.** A7'de ölçülen tam bu çarpımdır: 12 aylık pencere, boyut kontrollü
+`C` 0,612 [0,576; 0,648], 8 proje (`experiments/hardening/defect-history.md`).
+Bu bir **keşif** sonucudur, doğrulayıcı değil: 18 metrik tek tek denendi, birinin
+tesadüfen geçmesi beklenir.
+
+**Ölçümden fark.** A7 önceki değişiklikleri sayarken yeniden adlandırmayı
+izlemedi; dosya `T0`'daki adıyla sayıldı. Üründe izlenir (`git log -M`), yoksa
+adı yeni değişen dosya az değişmiş görünür. Aşağıdaki dört projede ilk 10'un ortak
+dosya sayılarında ve ilk sırada fark görülmedi; genel etki ölçülmedi.
+
+**Eski taslaktan farklar**
+
+| Taslak | Geçerli tanım | Neden |
+|---|---|---|
+| `(1 + 0.5·smell_count)` çarpanı ve ağırlık ayarları | yok | 0,5 hiç ölçülmedi. Karmaşıklığı kısmen ikinci kez sayar: `god_class` WMC'ye, `long_method` CC'ye bakar |
+| 180 günlük pencere | 365 gün | A7'de ölçülen bu |
+| Değiştiren geliştirici sayısı | yok | Kişisel veri çağrıştırır; işe yaradığına dair kanıtımız yok |
+
+**Yerel deneme (2026-12-28).** RefactorLens ile click, pipx ve healthchecks'in
+güncel klonları. Geçici betikle yapıldı; betik depoda değil ve ürün kodu değildir,
+bu yüzden sonuç depodan yeniden üretilemez. Yöneticinin betiği yeniden adlandırmayı
+izledi; izlemeyen ikinci bir hesap aynı ortak sayıları ve ilk sıraları verdi. "Kaba
+koku çarpanı" yalnızca `modules[].smells`'i sayar, sınıf ve fonksiyon kokularını değil.
+
+| Proje | İlk 10'da ortak: 12 ay ile 6 ay | İlk 10'da ortak: kaba koku çarpanıyla | İlk sıra (değişiklik × karmaşıklık) |
+|---|---:|---:|---|
+| RefactorLens | 10 | 9 | `src/rlens/cli.py` (33 × 234) |
+| click | 10 | 10 | `src/click/core.py` (63 × 562) |
+| pipx | 10 | 8 | `src/pipx/package_specifier.py` (71 × 562) |
+| healthchecks | 9 | 9 | `hc/front/views.py` (30 × 176) |
+
+Dört projede pencere ve koku çarpanı ilk 10'u az değiştirdi. Git geçmişini okumak
+her projede 0,4 sn'nin altında sürdü.
+
+**Parçalar** (her biri ayrı commit)
+1. **`rlens hotspots <path>`:** tablo ve `--format json` (kendi `schema_version`'ı,
+   1'den başlar), `--top`, `--days`. K26, küçük kurulmuş bir git deposunda elle
+   hesaplanmış altın değer, belgeler. Ağ ve model çağrısı yok. Testle kapsanacak uç
+   durumlar: git deposu değil; commit yok; sığ klon (sayı eksik olur, "dormant debt"
+   listesi de yanıltır: geçmişi eksik dosya hiç değişmemiş görünür; çıktıda açıkça
+   söylenir); alt dizin taraması; monorepo; yeniden adlandırma; silinen dosya; ASCII
+   dışı yol; commit edilmemiş değişiklik.
+2. **`advise --by hotspot`:** hedefler hotspot sırasıyla seçilir, prompt'a zaman
+   bağlamı girer ("bu dosya son 12 ayda N kez değişti"). Ham eşiğin sızmadığını
+   sınayan test yeni bloğu da kapsar. Varsayılan seçim değişmez.
+3. **Korpusta sınama ve kayıt.** Sonra sürüm; kullanıcıya sorulur.
+
+`history`, birlikte değişen dosyalar ve HTML rapor bu plana girmez.
 
 ### 2.3 `report` (HTML)
 Tek dosya, bağımlılıksız (inline SVG/CSS); bölümler: özet kartları, zaman serileri, katman haritası (modül grafiği), ihlal listesi, hotspot tablosu, son `verify` sonuçları. LLM gerektirmez; ekip paylaşımı için tasarlanır.

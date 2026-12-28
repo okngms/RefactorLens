@@ -54,7 +54,7 @@ structural effect of their own refactoring suggestions?**
 | 3.0.0 | First stable product release: schema 4, the v2.4 commands, first-run experience (roadmap Phases A-B) | done, released 2026-12-23 |
 | 3.0.1 | GitHub Action fixes | done, released 2026-12-25 |
 | 3.1.0 | Fewer false alarms from the `diff` gate (K24), no false import cycles from submodule imports (K25, scan schema 5) | done, released 2026-12-27 |
-| product | Product roadmap (`docs/urun-yol-haritasi.md`): schema 4, first-run experience, team use, time axis, then other languages | **active scope**: Phases A and B done, Phase C (team use) in progress |
+| product | Product roadmap (`docs/urun-yol-haritasi.md`): schema 4, first-run experience, team use, time axis, then other languages | **active scope**: Phases A-C done, Phase D (time axis) in progress |
 
 Published on PyPI as `refactorlens` (latest release 3.1.0). The commands of
 v2.0.0 (`scan`, `arch`, `advise`, `verify`) work end to end against a real
