@@ -25,6 +25,24 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **İki eski hata düzeltildi (2026-12-29). Yayımlanmadı.**
+  - **Git yokken Python izi:** `diff`, `apply`, `chartests`, `loop` ve `bench run` iz
+    basıyordu; artık "`git` was not found" deyip 1 ile çıkıyorlar, `diff --format json`
+    ve `pr-comment`'te stdout boş. Kaynak tek yerde çözüldü (`apply/worktree.py::git`,
+    `GitNotFound`); `bench` da artık onu kullanıyor. Çalışma dizini yoksa "git yok"
+    denmez. `baseline update` ve `loop --dry-run` git'e hiç bakmıyor, etkilenmiyordu.
+  - **Aynı modül adını taşıyan iki dosya:** hedefin kodu artık her zaman ölçüldüğü
+    dosyadan geliyor (`context._find_module`); `target_for` da yolu dolduruyor, `loop`
+    aynı düzeltmeyi alıyor. Yalnız ikinci dosyada bulunan hedefte `loop` iz basıyordu.
+  - **Öteki projelerde metin aynı:** click, pipx, healthchecks ve iki fikstürde böyle bir
+    çift yok; bütün hedeflerle `advise --dry-run` çıktısı ve `advise` (268 hedef) ile
+    `loop` (1846 ad) istemlerinin önbellek anahtarları değişiklikten önce ve sonra aynı.
+  - **`apply`, `chartests`, `loop`:** dosyayı yalnız modül adıyla seçiyor, modele yanlış
+    dosyayı gönderip ona dokunan patch'i kabul edebiliyordu. Artık hedefi içeren dosya
+    seçiliyor (`apply/runner.py::target_path`); ikisi de içeriyorsa model sorulmadan iki
+    yolu yazan hatayla 1. Modül adı tek dosyadaysa davranış aynı.
+  - `verify` düzeltilmedi ("Açık kararlar"ın ilk maddesi).
+  - Dört kontrol yeşil: 2864 paket testi (10 atlandı), 91 fikstür testi.
 - **`advise --by hotspot` kodlandı (2026-12-29, K26 eki). Faz D parça 2; yayımlanmadı.**
   - **Ne yapar:** aynı adayları (eşik aşanlar) dosyanın `hotspots` skoruna göre turlu
     sıralar: önce her dosyanın ilk hedefi, sonra ikinciler. Seçilen
@@ -1561,8 +1579,8 @@ PyPI'daki son sürüm 3.1.0.
 ve parça 2 (`advise --by hotspot`) kodlandı (K26). Tanım ve parçalar
 `docs/03-v4-zaman-ve-platform.md` §2.2.1'de. Sonra sürüm kullanıcıya sorulur.
 
-**Kullanıcıya sorulacak:** `god_class` tanımı ne zaman ele alınacak ("Açık kararlar"ın
-ilk maddesi).
+**Kullanıcıya sorulacak:** `god_class` tanımı ne zaman ele alınacak ("Açık kararlar /
+bilinen sorunlar").
 
 Bu deponun iş akışı 3.1.0'a geçti, GitHub'da ilk koşusu bir sonraki PR'da olacak.
 Her yayında iş akışı ve AGENTS.md'nin sürüm satırları yayından **sonra** yükseltilir;
@@ -1654,17 +1672,23 @@ Deney protokolü: docs/v2-duzeltme-asama5.md. Metrik sınıfları:
 docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 
 ## Açık kararlar / bilinen sorunlar
-- **Aynı modül adını taşıyan iki dosyada (`pkg.py`, `pkg/__init__.py`) `advise` yanlış
-  dosyanın kodunu gösterebilir** (2026-12-29'da görüldü). `build_context` ada göre ilk
-  dosyayı alıyor. `--by hotspot` yola bakıyor; varsayılan seçim ve `loop`, istemler
-  değişmesin diye düzeltilmedi. Korpusta ne sıklıkta olduğu ölçülmedi.
+- **`pkg.py` ve `pkg/__init__.py` aynı adı tanımlıyorsa `verify` ikisinden yalnız birini
+  ölçüyor** (2026-12-29'da denendi, düzeltilmedi). Raporda **son** gelen dosyayı tutuyor
+  (`verify/diff.py::_index_entities`): iki dosyada da `same` varken `pkg/__init__.py`'deki
+  düzeltme "değişmedi", doğru tahmin "miss" çıktı. Ad tek dosyadaysa doğru ölçüyor. Rapor
+  kimliğine yol eklenmedi. Korpusta ne sıklıkta olduğu ölçülmedi.
+- **Yan yana duran `pkg.py` ve `pkg/__init__.py`'de Python paketi import ediyor**
+  (2026-12-29'da denendi). `pkg.py`'yi değiştiren bir patch'i `import pkg` yapan testler
+  görmez; `apply`'ın davranış kapısı o dosya için boş yere geçebilir. Uyarı yok, karar
+  verilmedi.
+- **`loop` git'i ilk model çağrısından sonra arıyor** (2026-12-29'da görüldü,
+  düzeltilmedi). Git yokken ve kirli ağaçta (koddan okunduğu kadarıyla depo dışında da)
+  bir öneri çağrısı harcanıp sonra hata veriliyor; denetim `run_apply`'ın içinde.
 - **`budget.max_tokens_per_call` denetimi mimari bloğu saymıyor** (2026-12-29'da görüldü,
   düzeltilmedi). `advise` yalnız bağlamın (kod ve imzalar) tahminine bakıyor
   (`PromptContext.estimated_tokens`); kanıt bloğu, mimari blok, `--metric-rules` metni ve
   yanıt şeması dışarıda. Gönderilen istek tavanı aşabilir; mimari blok artık gerçekten
   gittiği için fark büyüdü. Ne kadar büyüdüğü ölçülmedi.
-- **`git` kurulu değilken `rlens diff` anlaşılır hata yerine Python izi basıyor**
-  (2026-12-28'de görüldü, düzeltilmedi). `hotspots` bu durumu kendisi yakalıyor.
 - **Faz C kapandı; `god_class` tanımının ne zaman ele alınacağı kullanıcıya
   sorulacak.** Belgeler ayrışıyor: yol haritası (A8) "Faz C'den sonra", AGENTS.md'deki
   kilitli karar "until v2.2" diyor. K4 eki yeniden ele almayı "gerçek projelerdeki

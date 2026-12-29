@@ -190,6 +190,51 @@ class TestLoopSendsWhatDryRunShows:
         assert (ARCH_BLOCK in provider.calls[0][1]) is (name == "layered")
 
 
+def _branches(name: str, count: int, note: str) -> str:
+    body = "".join(f"    if x > {n}:\n        x += {n}\n" for n in range(count))
+    return f"def {name}(x):\n    # {note}\n{body}    return x\n"
+
+
+class TestTwoFilesWithOneModuleName:
+    """`pkg.py` ile `pkg/__init__.py` ikisi de `pkg` modülüdür; kod hedefin dosyasından gelir."""
+
+    @pytest.fixture
+    def twins(self, tmp_path):
+        root = tmp_path / "twins"
+        files = {
+            "rlens.yaml": "thresholds:\n  cyclomatic_complexity: {warn: 2, critical: 50}\n",
+            "pkg.py": _branches("same", 4, "same, file")
+            + _branches("only_file", 3, "only in the file"),
+            "pkg/__init__.py": _branches("same", 6, "same, package")
+            + _branches("only_package", 5, "only in the package"),
+        }
+        for name, text in files.items():
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_text(text, encoding="utf-8")
+        return root
+
+    def test_advise(self, twins, send):
+        provider, _ = send(twins, "--no-report", "--top-n", "4")
+        notes = [
+            next(line.strip() for line in user.splitlines() if line.startswith("    # "))
+            for _, user in provider.calls
+        ]
+        # Karmaşıklık sırası: 7, 6, 5, 4.
+        assert notes == [
+            "# same, package",
+            "# only in the package",
+            "# same, file",
+            "# only in the file",
+        ]
+
+    @pytest.mark.parametrize("where", ["file", "package"])
+    def test_loop(self, twins, send, where):
+        command = ["loop", str(twins), "--target", f"pkg:only_{where}", "--model", "m"]
+        result = runner.invoke(app, [*command, "--dry-run"])
+        assert result.exit_code == 0, repr(result.exception)
+        assert f"# only in the {where}" in result.output
+
+
 #: Ölçümle karışmayacak eşikler. Uyarı sınırı düşük ki hedefler seçilsin.
 MARKED_THRESHOLDS = {
     "lcom4": {"warn": 1.0137, "critical": 1.0239},

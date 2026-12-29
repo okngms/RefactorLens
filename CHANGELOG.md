@@ -43,6 +43,19 @@ regenerate any `before` report with the new version.
   request.** In `rlens loop`, a target without a known layer was asked for layer fields
   the first request had not mentioned, and could be marked `rejected` by layer rules the
   model was never shown.
+- **Fixed: a clear error when git is not installed.** `rlens diff`, `apply`, `chartests`,
+  `loop` and `bench run` printed a Python traceback. They now say that `git` was not found
+  and exit 1. Commands that do not use git are unchanged.
+- **Fixed: `rlens advise` and `rlens loop` show the model the right file when two files
+  share a module name**, such as `pkg.py` next to `pkg/__init__.py`. The advice request
+  could contain the code of one file with the measurements of the other, or the target
+  could be reported as not found. Projects without such a pair get the same prompts and
+  cached replies as before. `verify` still tells them apart by module name only: if
+  both files define the same name, it measures one of the two.
+- **Fixed: `rlens apply`, `chartests` and `loop` change and test the file that defines the
+  target when two files share a module name.** They could send the other file to the model
+  and accept a patch to it. If both files define the target, they stop before asking the
+  model, name both files and exit 1.
 
 ## 3.1.0 — 2026-12-27
 

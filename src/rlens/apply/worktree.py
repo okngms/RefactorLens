@@ -23,6 +23,10 @@ class ApplyError(Exception):
     """Uygulama güvenli biçimde yapılamıyor; mesaj kullanıcıya gösterilir."""
 
 
+class GitNotFound(ApplyError):
+    """`git` programı yok."""
+
+
 @dataclass(frozen=True)
 class Worktree:
     root: Path
@@ -35,16 +39,28 @@ class Worktree:
 def git(
     args: list[str], cwd: Path, *, check: bool = True, stdin: str | None = None
 ) -> subprocess.CompletedProcess:
-    return subprocess.run(
-        ["git", *args],
-        cwd=cwd,
-        input=stdin,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        check=check,
-    )
+    """Git'i çalıştırır; program yoksa `GitNotFound`.
+
+    `cwd` yoksa da `FileNotFoundError` gelebilir: o durumda hata olduğu gibi
+    geçer, "git kurulu değil" denmez.
+    """
+    try:
+        return subprocess.run(
+            ["git", *args],
+            cwd=cwd,
+            input=stdin,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=check,
+        )
+    except FileNotFoundError as exc:
+        if not Path(cwd).is_dir():
+            raise
+        raise GitNotFound(
+            "`git` was not found. This command needs it; install git and make sure it is on PATH."
+        ) from exc
 
 
 def repository_root(path: Path) -> Path:

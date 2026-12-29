@@ -57,7 +57,7 @@ class AdviceTarget:
     """Hedefin modülünü ilgilendiren mimari ihlaller."""
 
     path: str | None = None
-    """Dosya, tarama köküne göre. `collect_targets` doldurur."""
+    """Dosya, tarama köküne göre. Kod bu dosyadan okunur (`context._find_module`)."""
 
     file_history: FileHistory | None = None
     """Yalnızca `--by hotspot` ile dolar; prompt bloğu da buradan yazılır."""
@@ -125,6 +125,54 @@ def _function_smells(module: ModuleReport, function: FunctionReport) -> list[dic
     return [smell for smell in module.smells if smell["target"] == name]
 
 
+def _violations_by_module(report: ProjectReport) -> dict[str, list[dict]]:
+    grouped: dict[str, list[dict]] = {}
+    for violation in report.violations:
+        # `LV-LEAK` kaynağı `modül:Sınıf.metot` biçimindedir.
+        grouped.setdefault(violation.get("source", "").split(":")[0], []).append(violation)
+    return grouped
+
+
+def _class_target(
+    module: ModuleReport, cls: ClassReport, flags: dict[str, str], related: list[dict]
+) -> AdviceTarget:
+    return AdviceTarget(
+        kind="class",
+        module=module.module,
+        name=cls.name,
+        lineno=cls.lineno,
+        threshold_flags=flags,
+        metrics=_class_metrics(cls),
+        score=score_violations(flags),
+        layer=cls.layer,
+        layer_source=cls.layer_source,
+        layer_confidence=cls.layer_confidence,
+        smells=list(cls.smells),
+        violations=list(related),
+        path=module.path,
+    )
+
+
+def _function_target(
+    module: ModuleReport, function: FunctionReport, flags: dict[str, str], related: list[dict]
+) -> AdviceTarget:
+    return AdviceTarget(
+        kind="function",
+        module=module.module,
+        name=function.name,
+        lineno=function.lineno,
+        threshold_flags=flags,
+        metrics=_function_metrics(function),
+        score=score_violations(flags),
+        layer=module.layer,
+        layer_source=module.layer_source,
+        layer_confidence=module.layer_confidence,
+        smells=_function_smells(module, function),
+        violations=list(related),
+        path=module.path,
+    )
+
+
 def collect_targets(report: ProjectReport, config: Config) -> list[AdviceTarget]:
     """En az bir eşiği aşan tüm hedefler, puanlarıyla birlikte.
 
@@ -133,57 +181,16 @@ def collect_targets(report: ProjectReport, config: Config) -> list[AdviceTarget]
     üzerinden verilmelidir.
     """
     targets: list[AdviceTarget] = []
-
-    module_violations: dict[str, list[dict]] = {}
-    for violation in report.violations:
-        source = violation.get("source", "")
-        # `LV-LEAK` kaynağı `modül:Sınıf.metot` biçimindedir.
-        module_key = source.split(":")[0]
-        module_violations.setdefault(module_key, []).append(violation)
+    module_violations = _violations_by_module(report)
 
     for module in report.modules:
         related = module_violations.get(module.module, [])
         for cls in module.classes:
-            violations = class_violations(cls, config)
-            if violations:
-                targets.append(
-                    AdviceTarget(
-                        kind="class",
-                        module=module.module,
-                        name=cls.name,
-                        lineno=cls.lineno,
-                        threshold_flags=violations,
-                        metrics=_class_metrics(cls),
-                        score=score_violations(violations),
-                        layer=cls.layer,
-                        layer_source=cls.layer_source,
-                        layer_confidence=cls.layer_confidence,
-                        smells=list(cls.smells),
-                        violations=list(related),
-                        path=module.path,
-                    )
-                )
-
+            if flags := class_violations(cls, config):
+                targets.append(_class_target(module, cls, flags, related))
         for fn in module.functions:
-            violations = _advice_violations(fn, config)
-            if violations:
-                targets.append(
-                    AdviceTarget(
-                        kind="function",
-                        module=module.module,
-                        name=fn.name,
-                        lineno=fn.lineno,
-                        threshold_flags=violations,
-                        metrics=_function_metrics(fn),
-                        score=score_violations(violations),
-                        layer=module.layer,
-                        layer_source=module.layer_source,
-                        layer_confidence=module.layer_confidence,
-                        smells=_function_smells(module, fn),
-                        violations=list(related),
-                        path=module.path,
-                    )
-                )
+            if flags := _advice_violations(fn, config):
+                targets.append(_function_target(module, fn, flags, related))
 
     return targets
 
@@ -259,51 +266,17 @@ def target_for(report: ProjectReport, config: Config, qualified_name: str) -> Ad
     Bu yüzden eşik aşmayan bir öğe de hedef olabilir. `threshold_flags` yine
     doldurulur; boş olması bir sorun değil, bir bilgidir.
     """
-    module_violations: dict[str, list[dict]] = {}
-    for violation in report.violations:
-        key = violation.get("source", "").split(":")[0]
-        module_violations.setdefault(key, []).append(violation)
+    module_violations = _violations_by_module(report)
 
     for module in report.modules:
         related = module_violations.get(module.module, [])
-
         for cls in module.classes:
-            if f"{module.module}:{cls.name}" != qualified_name:
-                continue
-            flags = class_violations(cls, config)
-            return AdviceTarget(
-                kind="class",
-                module=module.module,
-                name=cls.name,
-                lineno=cls.lineno,
-                threshold_flags=flags,
-                metrics=_class_metrics(cls),
-                score=score_violations(flags),
-                layer=cls.layer,
-                layer_source=cls.layer_source,
-                layer_confidence=cls.layer_confidence,
-                smells=list(cls.smells),
-                violations=list(related),
-            )
-
+            if f"{module.module}:{cls.name}" == qualified_name:
+                return _class_target(module, cls, class_violations(cls, config), related)
         for function in module.functions:
-            if f"{module.module}:{function.name}" != qualified_name:
-                continue
-            flags = _advice_violations(function, config)
-            return AdviceTarget(
-                kind="function",
-                module=module.module,
-                name=function.name,
-                lineno=function.lineno,
-                threshold_flags=flags,
-                metrics=_function_metrics(function),
-                score=score_violations(flags),
-                layer=module.layer,
-                layer_source=module.layer_source,
-                layer_confidence=module.layer_confidence,
-                smells=_function_smells(module, function),
-                violations=list(related),
-            )
+            if f"{module.module}:{function.name}" == qualified_name:
+                flags = _advice_violations(function, config)
+                return _function_target(module, function, flags, related)
     return None
 
 

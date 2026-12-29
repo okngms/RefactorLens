@@ -22,7 +22,7 @@ from datetime import UTC, datetime
 from itertools import count
 from pathlib import Path
 
-from rlens.apply.worktree import git
+from rlens.apply.worktree import GitNotFound, git
 
 SECONDS_PER_DAY = 86_400
 
@@ -90,7 +90,7 @@ class History:
 def _git(args: list[str], cwd: Path, *, stdin: str | None = None) -> subprocess.CompletedProcess:
     try:
         return git([*_LOCAL_ONLY, *args], cwd, check=False, stdin=stdin)
-    except FileNotFoundError as exc:
+    except GitNotFound as exc:
         raise HotspotError(
             "`git` was not found. Changes are counted from the git history; "
             "install git and make sure it is on PATH."

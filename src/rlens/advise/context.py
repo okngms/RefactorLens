@@ -98,15 +98,15 @@ def estimate_tokens(text: str) -> int:
 
 
 def _find_module(modules: list[ParsedModule], target: AdviceTarget) -> ParsedModule | None:
-    """Hedefin modülü. Aynı modül adını iki dosya taşıyabilir.
+    """Hedefin modülü. Aynı modül adını iki dosya taşıyabilir (`pkg.py`, `pkg/__init__.py`).
 
-    `--by hotspot`'ta sayı belirli bir dosyanındır; gösterilen kod da o dosyadan
-    gelmelidir. Varsayılan seçim ada göre ilk dosyayı alır (bilinen sınır).
+    Ölçülen değerler belirli bir dosyanındır; gösterilen kod da o dosyadan
+    gelmelidir. Yolu olmayan hedefte (elle kurulmuş) ada göre ilk dosya alınır.
     """
-    found = [m for m in modules if m.module == target.module]
-    if target.file_history is not None:
-        found = [m for m in found if m.relative_path == target.path]
-    return found[0] if found else None
+    for module in modules:
+        if module.module == target.module and target.path in (None, module.relative_path):
+            return module
+    return None
 
 
 def _find_node(module: ParsedModule, target: AdviceTarget) -> ast.AST | None:

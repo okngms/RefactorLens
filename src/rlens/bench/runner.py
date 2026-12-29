@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import json
 import shutil
-import subprocess
 import sys
 import tempfile
 import time
@@ -24,6 +23,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from rlens import __version__
+from rlens.apply.worktree import git
 from rlens.bench.suite import IGNORED_PARTS, BenchError, Suite, project_hash, prompt_hash
 from rlens.config import load_config
 from rlens.llm.budget import Budget
@@ -79,7 +79,7 @@ def materialize(source: Path, workdir: Path) -> Path:
         ["add", "."],
         [*identity, "commit", "-q", "-m", "frozen"],
     ):
-        subprocess.run(["git", *args], cwd=target, check=True, capture_output=True)
+        git(args, target)
     return target
 
 

@@ -242,6 +242,8 @@ tests/
 ├── test_diff.py            Metric deltas
 ├── test_prediction.py      Prediction scoring
 ├── test_verify_report.py   verify output
+├── test_git_missing.py     Without git on PATH: a readable error, exit 1, clean stdout; the rest still works
+├── test_module_twins.py    apply, chartests, loop when pkg.py and pkg/__init__.py both exist
 ├── test_goodhart.py        suspicious vs moved: vanished members searched project-wide
 ├── test_calibration.py     Brier score and ECE over stated confidence
 ├── test_budget.py          Per-run call and token budget

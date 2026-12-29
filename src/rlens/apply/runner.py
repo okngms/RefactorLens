@@ -137,13 +137,36 @@ def _suggestion(advice: dict, target: str, index: int) -> dict:
     raise ApplyError(f"The advice file has no advice for {target}.")
 
 
+def target_path(report: dict, target: str) -> str:
+    """Hedefin dosyası, tarama köküne göre.
+
+    Aynı modül adını iki dosya taşıyabilir (`pkg.py`, `pkg/__init__.py`): hedefi
+    içeren alınır, ikisi de içeriyorsa tahmin edilmez. Modül adı tek dosyadaysa
+    hedefin raporda olup olmadığına bakılmaz.
+    """
+    module, _, name = target.partition(":")
+    found = [entry for entry in report.get("modules", []) if entry["module"] == module]
+    if len(found) > 1:
+        found = [
+            entry
+            for entry in found
+            if any(unit["name"] == name for unit in [*entry["classes"], *entry["functions"]])
+        ]
+    if not found:
+        raise ApplyError(f"{target} is not in the scanned project; was the code changed since?")
+    if len(found) > 1:
+        raise ApplyError(
+            f"{target} is defined in more than one file: "
+            f"{', '.join(entry['path'] for entry in found)}. The files share a module name, "
+            "so the target does not say which one is meant. Rename one of the definitions "
+            "or one of the files."
+        )
+    return found[0]["path"]
+
+
 def _target_file(report: dict, target: str, scan_prefix: Path) -> str:
     """Hedefin dosyası, depo köküne göre (patch yolları bu biçimde)."""
-    module = target.split(":", 1)[0]
-    for entry in report.get("modules", []):
-        if entry["module"] == module:
-            return (scan_prefix / entry["path"]).as_posix()
-    raise ApplyError(f"{target} is not in the scanned project; was the code changed since?")
+    return (scan_prefix / target_path(report, target)).as_posix()
 
 
 def _own_output(config: Config, scan_prefix: Path) -> tuple[str, ...]:
