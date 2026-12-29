@@ -20,8 +20,9 @@ import ast
 from dataclasses import dataclass, field
 
 from rlens.advise.selector import AdviceTarget
-from rlens.analysis.class_metrics import class_methods
-from rlens.analysis.parser import ParsedModule
+from rlens.analysis.class_metrics import class_methods, iter_module_classes
+from rlens.analysis.func_metrics import iter_module_functions
+from rlens.analysis.parser import ParsedModule, source_lines
 
 #: Kırpılan gövdelerin yerine konan işaret.
 TRUNCATION_MARKER = "# ... body truncated by rlens ..."
@@ -110,17 +111,23 @@ def _find_module(modules: list[ParsedModule], target: AdviceTarget) -> ParsedMod
 
 
 def _find_node(module: ParsedModule, target: AdviceTarget) -> ast.AST | None:
-    """Hedefe karşılık gelen üst düzey düğümü bulur."""
-    wanted = (ast.ClassDef,) if target.kind == "class" else (ast.FunctionDef, ast.AsyncFunctionDef)
-    for node in module.tree.body:
-        if isinstance(node, wanted) and node.name == target.name:
+    """Ölçülen tanımın düğümü.
+
+    Bir ad dosyada birden çok kez tanımlı olabilir (`@overload` taslakları, yeniden
+    tanım). Adaylar ölçümün saydığı tanımlardır, aralarından satır numarası seçer;
+    o satırda tanım yoksa başkası gönderilmez. Satırı olmayan hedefte (elle
+    kurulmuş) ilk aday alınır.
+    """
+    measured = iter_module_classes if target.kind == "class" else iter_module_functions
+    for node in measured(module.tree):
+        if node.name == target.name and target.lineno in (None, node.lineno):
             return node
     return None
 
 
 def _segment(source: str, node: ast.AST) -> str:
     """Düğümün kaynak metni, orijinal girintisiyle."""
-    lines = source.splitlines()
+    lines = source_lines(source)
     start = node.lineno - 1
     end = getattr(node, "end_lineno", node.lineno)
     return "\n".join(lines[start:end])
@@ -210,7 +217,7 @@ def _truncate_longest_methods(
     if len(source) <= budget_chars:
         return source, []
 
-    lines = source.splitlines()
+    lines = source_lines(source)
     offset = node.lineno - 1
     notes: list[str] = []
 

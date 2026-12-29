@@ -17,6 +17,7 @@ araç bunlar yüzünden kullanılamaz hale gelmemelidir.
 from __future__ import annotations
 
 import ast
+import io
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -153,6 +154,16 @@ def module_name(root: Path, path: Path) -> str:
     if parts[-1] == "__init__":
         parts.pop()
     return ".".join(parts) if parts else relative.stem
+
+
+def source_lines(source: str, *, keepends: bool = False) -> list[str]:
+    """Kaynağı `ast` satır numaralarıyla aynı yerlerden böler: `\\n`, `\\r\\n`, `\\r`.
+
+    `str.splitlines()` form feed ve `\\u2028` gibi karakterlerde de böler; `lineno`
+    ile dilimlenirse o karakterden sonraki bütün satırlar kayar.
+    """
+    lines = list(io.StringIO(source, newline=""))
+    return lines if keepends else [line.rstrip("\r\n") for line in lines]
 
 
 def parse_file(path: Path, root: Path) -> ParsedModule | SkippedFile:

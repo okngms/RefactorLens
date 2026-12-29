@@ -153,6 +153,15 @@ class TestValidate:
         with pytest.raises(ApplyError, match="chartests.python"):
             validate(GOOD, project, python=str(project / "no-python.exe"), timeout=30)
 
+    def test_the_right_lines_are_dropped_after_a_form_feed(self, project):
+        """`ast` form feed'de satır saymaz; `str.splitlines()` sayar ve başka satır silinirdi."""
+        bad = "def test_bad():\n    assert Counter().value == 2\n"
+        head = "from pkg.counter import Counter\n\nNOTE = 'a\x0cb'\n\n\n"
+        good = "\n\ndef test_good():\n    assert Counter().value == 0\n"
+        result = check(project, head + bad + good)
+        assert result.kept == 1
+        assert result.code == head + good
+
 
 class TestGate:
     def test_level_two_passes_then_fails_after_a_behaviour_change(self, project):

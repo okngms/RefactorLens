@@ -225,6 +225,16 @@ def _emit(text: str) -> None:
     buffer.flush()
 
 
+def _echo_prompt(text: str) -> None:
+    """`--dry-run`: modele gidecek metni olduğu gibi yazar.
+
+    rich kullanılmaz: `markup=False` ile bile `:fire:`'ı emojiye çevirir, sekmeyi
+    boşluğa açar, form feed'i atar ve satırı terminal genişliğinde böler.
+    `color=True`: click'in koddaki renk kaçışlarını ayıklaması da istenmez.
+    """
+    typer.echo(text, color=True)
+
+
 #: Çalışan komutun önbellekleri; `_warn_uncached` okur.
 _open_caches: list[ResponseCache] = []
 
@@ -597,18 +607,10 @@ def advise(
         for context in contexts:
             console.print(f"\n[bold cyan]{context.target.qualified_name}[/bold cyan]")
             console.print(f"[dim]~{context.estimated_tokens} tokens[/dim]\n")
-            # markup=False zorunlu: rich köşeli parantezi biçim etiketi sanar ve
-            # `self._orders[key]` ifadesindeki `[key]` kısmını yutar. --dry-run'ın
-            # tek amacı modele ne gideceğini göstermek olduğu için, gösterilen
-            # metnin gönderilenle birebir aynı olması gerekir.
             console.print("[dim]--- system ---[/dim]")
-            console.print(SYSTEM_INSTRUCTION, markup=False, highlight=False)
+            _echo_prompt(SYSTEM_INSTRUCTION)
             console.print("[dim]--- user ---[/dim]")
-            console.print(
-                build_user_prompt(context, **prompt_options),
-                markup=False,
-                highlight=False,
-            )
+            _echo_prompt(build_user_prompt(context, **prompt_options))
         return
 
     # `.env` yalnızca gerçekten çağrı yapılacaksa okunur; --dry-run anahtarsız çalışır.
@@ -837,17 +839,10 @@ def explain(
         return
 
     if dry_run:
-        # markup=False zorunlu: rich köşeli parantezi biçim etiketi sanar ve
-        # gösterilen prompt gönderilenden farklı olur. --dry-run'ın tek amacı
-        # ikisinin aynı olduğunu göstermek.
         console.print("[dim]--- system ---[/dim]")
-        console.print(EXPLAIN_SYSTEM_INSTRUCTION, markup=False, highlight=False)
+        _echo_prompt(EXPLAIN_SYSTEM_INSTRUCTION)
         console.print("[dim]--- user ---[/dim]")
-        console.print(
-            build_explain_prompt(payload, max_classes=max_classes),
-            markup=False,
-            highlight=False,
-        )
+        _echo_prompt(build_explain_prompt(payload, max_classes=max_classes))
         return
 
     # `.env` yalnızca gerçekten çağrı yapılacaksa okunur; --dry-run anahtarsız çalışır.
@@ -1125,10 +1120,9 @@ def apply(
     try:
         if dry_run:
             console.print("[dim]--- system ---[/dim]")
-            console.print(APPLY_SYSTEM_INSTRUCTION, markup=False, highlight=False)
+            _echo_prompt(APPLY_SYSTEM_INSTRUCTION)
             console.print("[dim]--- user ---[/dim]")
-            prompt = preview_prompt(path, document, target, suggestion, cfg)
-            console.print(prompt, markup=False, highlight=False)
+            _echo_prompt(preview_prompt(path, document, target, suggestion, cfg))
             return
 
         load_env_file(path)
@@ -1219,9 +1213,9 @@ def chartests(
     try:
         if dry_run:
             console.print("[dim]--- system ---[/dim]")
-            console.print(CHARTESTS_SYSTEM_INSTRUCTION, markup=False, highlight=False)
+            _echo_prompt(CHARTESTS_SYSTEM_INSTRUCTION)
             console.print("[dim]--- user ---[/dim]")
-            console.print(preview_chartests(path, target, cfg), markup=False, highlight=False)
+            _echo_prompt(preview_chartests(path, target, cfg))
             return
         load_env_file(path)
         adapter = get_provider(cfg.provider)
@@ -1312,9 +1306,9 @@ def loop(
     try:
         if dry_run:
             console.print("[dim]--- system ---[/dim]")
-            console.print(SYSTEM_INSTRUCTION, markup=False, highlight=False)
+            _echo_prompt(SYSTEM_INSTRUCTION)
             console.print("[dim]--- user ---[/dim]")
-            console.print(preview_loop_prompt(path, target, cfg), markup=False, highlight=False)
+            _echo_prompt(preview_loop_prompt(path, target, cfg))
             return
         load_env_file(path)
         adapter = get_provider(cfg.provider)

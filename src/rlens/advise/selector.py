@@ -37,7 +37,9 @@ class AdviceTarget:
 
     module: str
     name: str
-    lineno: int
+    lineno: int | None
+    """Ölçülen tanımın `def`/`class` satırı. Aynı adlı tanımları ayıran budur
+    (`context._find_node`); `None` yalnızca elle kurulan hedefte olur."""
 
     threshold_flags: dict[str, str] = field(default_factory=dict)
     """Metrik adı → `"warn"` / `"critical"`. Eşik **sayıları** burada yoktur."""

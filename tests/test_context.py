@@ -1,5 +1,6 @@
 """Prompt bağlamı ve bütçe testleri."""
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -12,7 +13,7 @@ from rlens.advise.context import (
     estimate_tokens,
     find_dependencies,
 )
-from rlens.advise.selector import select_targets
+from rlens.advise.selector import select_targets, target_for
 from rlens.analysis.scanner import scan_project_with_sources
 from rlens.config import load_config
 
@@ -191,3 +192,95 @@ class TestBudgetInvariant:
             return
         assert context.dependency_signatures == []
         assert "body omitted" in " ".join(context.truncation_notes)
+
+
+def _scan(root, source: str):
+    """Tek dosyalık proje; her fonksiyon ve sınıf seçilecek kadar düşük eşikler."""
+    (root / "rlens.yaml").write_text(
+        "thresholds:\n  cyclomatic_complexity: {warn: 2, critical: 50}\n"
+        "  wmc: {warn: 2}\n  nom: {warn: 1}\n",
+        encoding="utf-8",
+    )
+    (root / "m.py").write_text(source, encoding="utf-8")
+    config = load_config(search_from=root)
+    result = scan_project_with_sources(root, config)
+    return result, select_targets(result.report, config, 20)
+
+
+def _source(result, target, max_tokens=100_000) -> str:
+    return build_context(target, result.modules, result.project_classes, max_tokens).source
+
+
+FIRST = "def f(x):\n    if x:\n        return 1\n    return 2\n"
+SECOND = (
+    "def f(x):\n    if x > 1:\n        return 3\n    if x > 2:\n        return 4\n    return 5\n"
+)
+STUBS = (
+    "from typing import overload\n\n\n@overload\ndef f(x: int) -> int: ...\n"
+    "@overload\ndef f(x: str) -> str: ...\n"
+)
+
+
+class TestTheMeasuredDefinitionIsSent:
+    """Aynı adlı tanımlardan ölçülen gider; ilk tanım değil."""
+
+    def test_not_the_overload_stub(self, tmp_path):
+        result, (target,) = _scan(tmp_path, STUBS + SECOND)
+        assert target.metrics["CC"] == 3
+        assert _source(result, target) + "\n" == SECOND
+
+    def test_each_of_two_functions(self, tmp_path):
+        result, targets = _scan(tmp_path, FIRST + "\n\n" + SECOND)
+        sent = {t.metrics["CC"]: _source(result, t) + "\n" for t in targets}
+        assert sent == {2: FIRST, 3: SECOND}
+
+    def test_each_of_two_classes(self, tmp_path):
+        first = "class C:\n    def a(self, x):\n        return 1 if x else 2\n"
+        second = first + "\n    def b(self):\n        return 3\n"
+        result, targets = _scan(tmp_path, first + "\n\n" + second)
+        sent = {t.metrics["NOM"]: _source(result, t) + "\n" for t in targets}
+        assert sent == {1: first, 2: second}
+
+    def test_the_line_is_the_def_line_not_the_decorator(self, tmp_path):
+        source = "import functools\n\n\n@functools.cache\n" + SECOND
+        result, (target,) = _scan(tmp_path, source)
+        assert target.lineno == 5
+        assert _source(result, target) + "\n" == SECOND
+
+    def test_without_a_line_a_stub_is_still_not_chosen(self, tmp_path):
+        result, (target,) = _scan(tmp_path, STUBS + SECOND)
+        assert _source(result, replace(target, lineno=None)) + "\n" == SECOND
+
+    def test_a_line_with_no_definition_is_an_error(self, tmp_path):
+        """Sessizce başka tanım gönderilmez; taslağın satırı da kabul edilmez."""
+        result, (target,) = _scan(tmp_path, STUBS + SECOND)
+        for lineno in (1, 5):
+            with pytest.raises(LookupError, match="Target not found"):
+                _source(result, replace(target, lineno=lineno))
+
+    def test_loop_target(self, tmp_path):
+        """`loop` hedefi adla kurar (`target_for`); satırı da gelir."""
+        result, _ = _scan(tmp_path, STUBS + SECOND)
+        target = target_for(result.report, load_config(search_from=tmp_path), "m:f")
+        assert _source(result, target) + "\n" == SECOND
+
+
+#: `str.splitlines()` hepsinde böler, `ast` hiçbirinde.
+NOT_LINE_ENDS = ["\x0b", "\x0c", "\x1c", "\x1d", "\x1e", "\x85", "\u2028", "\u2029"]
+
+
+@pytest.mark.parametrize("char", NOT_LINE_ENDS, ids=ascii)
+class TestCharactersThatDoNotEndALine:
+    def test_before_and_inside_the_target(self, tmp_path, char):
+        body = SECOND.replace("    return 5\n", f"    return 'a{char}b'\n")
+        result, (target,) = _scan(tmp_path, f"# x{char}y\nA = 1\n\n\n" + body + "\nB = 2\n")
+        assert _source(result, target) + "\n" == body
+
+    def test_truncated_class(self, tmp_path, char):
+        long = "".join(f"        x += {n}\n" for n in range(80))
+        head = f"class C:\n    note = 'a{char}b'\n\n"
+        tail = "    def b(self):\n        return 3\n"
+        source = head + f"    def a(self, x):\n{long}        return x\n\n" + tail
+        result, (target,) = _scan(tmp_path, source)
+        expected = head + f"    def a(self, x):\n        {TRUNCATION_MARKER}\n\n" + tail
+        assert _source(result, target, 60) + "\n" == expected

@@ -71,6 +71,27 @@ def test_piped_tables_survive_a_chosen_ascii_encoding():
     assert b"shared.helpers ?" in result.stdout
 
 
+@pytest.mark.parametrize("encoding", ["", "cp1254", "cp1252", "ascii"])
+def test_a_dry_run_prompt_does_not_crash(tmp_path, encoding):
+    """İstem koddan gelir; seçilen kodlamanın taşımadığı karakter komutu düşürmez."""
+    (tmp_path / "rlens.yaml").write_text("thresholds: {nom: {warn: 1}}\n", encoding="utf-8")
+    source = (
+        'class C:\n    def a(self):\n        return ":fire: → 😀"\n    def b(self):\n        pass\n'
+    )
+    (tmp_path / "m.py").write_text(source, encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, "-m", "rlens.cli", "advise", str(tmp_path), "--dry-run"],
+        capture_output=True,
+        env=environment(**({"PYTHONIOENCODING": encoding} if encoding else {})),
+        timeout=60,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr.decode(errors="replace")
+    assert b'return ":fire: ' in result.stdout
+    if not encoding:
+        assert "→ 😀".encode() in result.stdout
+
+
 @pytest.mark.parametrize("extra", [[], ["--format", "json"]])
 def test_a_reader_that_stops_early_gets_no_traceback(extra):
     """`rlens arch . | head`: okuyan uç çıktı bitmeden kapanır."""

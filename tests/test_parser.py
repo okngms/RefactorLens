@@ -17,6 +17,7 @@ from rlens.analysis.parser import (
     module_name,
     parse_file,
     parse_project,
+    source_lines,
 )
 
 MESSY_PROJECT = Path(__file__).resolve().parent.parent / "examples" / "messy_project"
@@ -172,3 +173,16 @@ class TestParseProject:
         assert skipped == []
         names = {m.module for m in modules}
         assert names == {"models", "services", "god", "reporting", "utils"}
+
+
+class TestSourceLines:
+    @pytest.mark.parametrize("text", ["", "a", "a\n", "a\n\nb", "a\r\nb\rc\n", "\n", "a\r\r\nb"])
+    def test_ordinary_text_is_split_as_before(self, text):
+        assert source_lines(text) == text.splitlines()
+        assert source_lines(text, keepends=True) == text.splitlines(keepends=True)
+
+    def test_only_where_ast_counts_a_line(self):
+        text = "a = '\x0b\x0c\x1c\x1d\x1e\x85\u2028\u2029'\nb = 1\n"
+        assert ast.parse(text).body[1].lineno == 2
+        assert source_lines(text)[1] == "b = 1"
+        assert "".join(source_lines(text, keepends=True)) == text

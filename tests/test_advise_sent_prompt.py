@@ -93,8 +93,8 @@ def unlayered(tmp_path):
 @pytest.fixture
 def send(monkeypatch, tmp_path):
     """Komutu sahte sağlayıcıyla koşar. Ağ, anahtar ve `.env` yok."""
-    # Satır sarma karşılaştırmayı bozmasın.
-    monkeypatch.setattr(cli, "console", Console(width=100_000))
+    # Dar uçbirim: gösterilen istem genişlikten etkilenmemeli.
+    monkeypatch.setattr(cli, "console", Console(width=80))
     monkeypatch.setattr(cli, "load_env_file", lambda path: None)
     monkeypatch.setattr(cli, "check_ready", lambda adapter, config: None)
 
@@ -188,6 +188,75 @@ class TestLoopSendsWhatDryRunShows:
         assert len(provider.calls) == 1
         assert _stripped(provider.calls) == _shown(dry_run.output)
         assert (ARCH_BLOCK in provider.calls[0][1]) is (name == "layered")
+
+
+#: rich'in değiştirdiği her şey: emoji kodu, biçim etiketi, uzun satır, sekme,
+#: form feed, renk kaçışı. `→` ve emoji yerel kodlamada yok.
+AWKWARD = (
+    "\x0c\nclass Kiosk:\n"
+    '    """:fire: [red]stop[/red] → 😀"""\n\n'
+    "    def sell(self, x):\n"
+    '        self.log = "a\tb \x1b[31m :warning:"\n'
+    f'        text = "{"long line " * 30}"\n'
+    "        return text if x else self.log[x]\n\n"
+    "    def close(self):\n"
+    "        return None\n"
+)
+
+
+class TestDryRunIsVerbatim:
+    """Dar uçbirimde basılan metin, sahte sağlayıcıya gidenle harfi harfine aynı."""
+
+    @pytest.fixture
+    def kiosk(self, tmp_path, monkeypatch):
+        if shutil.which("git") is None:
+            pytest.skip("git is not installed")
+        isolate_git(monkeypatch, tmp_path / "gitconfig")
+        root = init(tmp_path / "kiosk")
+        config = "thresholds:\n  nom: {warn: 1}\ntests:\n  command: 'python -c 1'\n"
+        commit(root, write={"shop.py": AWKWARD, "rlens.yaml": config})
+        return root
+
+    @pytest.fixture
+    def options(self, kiosk, tmp_path):
+        target = ["--target", "shop:Kiosk"]
+        advice = tmp_path / "advice.json"
+        entry = {"target": "shop:Kiosk", "suggestions": [{"title": ":fire: [red]split[/red]"}]}
+        advice.write_text(json.dumps({"advices": [entry]}), encoding="utf-8")
+        # `explain` kod göndermez; özel metin ancak adlarla gelebilir.
+        name = f"Kiosk:fire:[red]{'x' * 200}"
+        report = tmp_path / "scan.json"
+        classes = [{"name": name, "nom": 1, "wmc": 1, "lcom4": None, "dcc": 0}]
+        report.write_text(
+            json.dumps({"schema_version": 5, "modules": [{"module": "shop", "classes": classes}]}),
+            encoding="utf-8",
+        )
+        return {
+            "advise": [],
+            "explain": ["--report", str(report)],
+            "apply": [*target, "--advice", str(advice)],
+            "chartests": target,
+            "loop": target,
+        }
+
+    @pytest.mark.parametrize("command", ["advise", "explain", "apply", "chartests", "loop"])
+    def test_same_text(self, command, kiosk, options, send, monkeypatch, tmp_path):
+        # Öneri yok, patch yok, test yok: her komut ilk istekten sonra durur.
+        provider = FakeProvider(json.dumps({"diagnosis": "", "suggestions": []}))
+        monkeypatch.setattr(cli, "get_provider", lambda config: provider)
+        line = [command, str(kiosk), "--model", "m", "--no-cache", *options[command]]
+
+        dry_run = runner.invoke(app, [*line, "--dry-run"])
+        assert dry_run.exit_code == 0, repr(dry_run.exception)
+        assert provider.calls == []
+        runner.invoke(app, [*line, "--output-dir", str(tmp_path / "out")])
+
+        system, user = provider.calls[0]
+        assert f"--- system ---\n{system}\n--- user ---\n{user}\n" in dry_run.stdout
+        # Metin gerçekten zor olanı taşıyor.
+        assert ":fire:" in user
+        assert "[red]" in user
+        assert max(map(len, user.split("\n"))) > 200
 
 
 def _branches(name: str, count: int, note: str) -> str:

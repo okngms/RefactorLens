@@ -35,6 +35,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from rlens.analysis.parser import source_lines
 from rlens.apply.gate import GateResult
 from rlens.apply.worktree import ApplyError
 
@@ -139,7 +140,7 @@ def _without(code: str, names: set[str]) -> str:
 
     Satır aralığıyla silinir (`ast.unparse` değil): kalan kodun biçimi korunur.
     """
-    lines = code.splitlines(keepends=True)
+    lines = source_lines(code, keepends=True)
     doomed = [node for node in _test_functions(ast.parse(code)) if node.name in names]
     for node in sorted(doomed, key=lambda n: n.lineno, reverse=True):
         start = min([node.lineno, *(d.lineno for d in node.decorator_list)]) - 1

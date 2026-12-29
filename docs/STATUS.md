@@ -25,6 +25,26 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Denetçi bulguları, parça A düzeltildi (2026-12-29). Yayımlanmadı.**
+  - **Yanlış tanım:** `advise` ve `loop`, adı birden çok kez tanımlı hedefte ilk tanımın
+    (çoğunlukla `@overload` taslağının) kodunu gönderiyordu. Artık ölçümün saydığı
+    tanımlardan, ölçülen satırdaki gidiyor (`context._find_node`); yoksa hedef hatayla
+    atlanır. `loop`'ta yalnız `@overload` durumu düzeldi; gerçek yeniden tanım parça A2'de.
+  - **Etkisi:** eşik aşan hedeflerden kodu değişen: `_diff-trial` klonlarında click 4/30,
+    pipx 0/188, healthchecks 0/36; korpusun 27 projesinde 49/5837. İncelenen hiçbir
+    projede ilk 5 hedef değişmedi. Korpusta değişen 112 birimin hepsinde aynı adlı daha
+    önceki bir tanım var; geri kalanların istemi bayt bayt aynı. Ölçülüp bulunamayan
+    hedef yok.
+  - **Geçmiş deneyler etkilenmedi:** `examples/` altındaki `.py` dosyalarının git
+    geçmişindeki 30 farklı içeriğinin hiçbirinde aynı adlı iki üst düzey tanım,
+    `@overload` ya da form feed yok.
+  - **`--dry-run`:** beş komut istemi rich'ten geçirmeden yazıyor (`cli._echo_prompt`).
+    Testler 80 sütunda, basılanın sahte sağlayıcıya gidenle aynı olduğunu denetliyor.
+  - **Form feed:** satır numarasıyla dilimleyen yerler `parser.source_lines` kullanıyor
+    (`context`, `chartests`). `apply/patch.py` düzeltilmedi ("Açık kararlar").
+  - `Denetçi: 3 doğrulandı, 0 elendi`; üçü de önceden vardı, bu parçadan gelmiyor
+    (parça A2, "Açık kararlar").
+  - Dört kontrol yeşil: 2905 paket testi (10 atlandı), 91 fikstür testi.
 - **İki yeni alt ajan rolü eklendi (2026-12-29, kullanıcı onayı). Yalnız belge; ürün
   davranışı değişmedi.**
   - `denetci`: riskli parçada ve sürüm hazırlığında bağımsız denetim. `ilk-kullanici`:
@@ -1584,8 +1604,9 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 kopyalarında koştu (`docs/action-denemeleri.md`); gerçek ekip kullanımı Faz E'ye kaldı.
 PyPI'daki son sürüm 3.1.0.
 
-**Sıradaki iş: denetçi bulguları, önce parça A (modele giden kod ve `--dry-run`), sonra
-parça B (`hotspots` sayımı);** ikisi de "Açık kararlar / bilinen sorunlar"da.
+**Sıradaki iş: parça A2 (`apply`/`loop`: patch'in bozduğu satırlar, aynı adlı tanımlar,
+karışan koku etiketleri), sonra parça B (`hotspots` sayımı);** ikisi de "Açık kararlar /
+bilinen sorunlar"da. Parça A (modele giden kod ve `--dry-run`) bitti (2026-12-29).
 
 **Ardından Faz D, parça 3: korpusta sınama ve kayıt.** Parça 1 (`rlens hotspots`)
 ve parça 2 (`advise --by hotspot`) kodlandı (K26). Tanım ve parçalar
@@ -1701,17 +1722,41 @@ docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
   (`PromptContext.estimated_tokens`); kanıt bloğu, mimari blok, `--metric-rules` metni ve
   yanıt şeması dışarıda. Gönderilen istek tavanı aşabilir; mimari blok artık gerçekten
   gittiği için fark büyüdü. Ne kadar büyüdüğü ölçülmedi.
-- **Denetçi bulguları, parça A: modele giden kod ve `--dry-run`** (2026-12-29'da yeniden
-  üretildi, düzeltilmedi; sıradaki iş).
-  1. Aynı ad dosyada birden çok kez tanımlıysa (`@overload` taslakları dahil) `advise` ve
-     `loop` ilk tanımın kodunu gösteriyor, ölçüm başka tanımın
-     (`advise/context.py::_find_node`). 3.1.0'da da var; click'te görülüyor.
-  2. `--dry-run` çıktısında rich `:fire:` gibi kodları emojiye çeviriyor ve uzun satırları
-     bölüyor (`cli.py`).
-  3. Form feed içeren dosyada kod kesiti kayıyor (`advise/context.py::_segment`,
-     `str.splitlines`).
+- **Parça A2, sıradaki iş: `apply` ve `loop` form feed ve benzeri karakter içeren dosyayı
+  bozuyor** (2026-12-29'da yeniden üretildi, düzeltilmedi). `apply/patch.py` hem dosyayı
+  hem patch'i `str.splitlines()` ile bölüyor.
+  - `\x0c`, `\x0b`, `\x1c`, `\x85` ya da `\u2028` olan yerde karakter satır sonuna
+    dönüşüyor, patch oraya dokunmasa da. Patch'in eklediği satırda karakterden sonrası
+    kayboluyor. Hata verilmiyor.
+  - **Patch yarım uygulanabiliyor:** tek hunk'ta iki silme arasındaki bağlam satırı
+    `U+2028` içeriyorsa ikinci silme sessizce atlanıyor; sonuç yine `improved`,
+    `rejections` boş. Doğru patch de `broken` sayılıp modele hata olarak yazılabiliyor.
+  - Korpustaki 27 projede böyle karakter içeren taranan dosya yok.
+  - **Karar:** satırlar `parser.source_lines` ile bölünecek; patch'in dokunmadığı satırlar
+    bayt bayt korunacak.
+- **Parça A2, sıradaki iş: aynı dosyada iki kez tanımlanan ad** (2026-12-29'da yeniden
+  üretildi, düzeltilmedi). `@overload` taslakları ölçülmediği için etkilenmiyor.
+  - **`loop` ilk tanımı hedef alıyor (`target_for`), son tanımı ölçüyor**
+    (`verify/diff.py::_index_entities`). Doğru tahmin `miss` sayılıyor: ilk `f` değişti,
+    son `f` ölçüldü, CC 12 → 12.
+  - **`apply` öneri dosyasında aynı hedefin yalnız ilk kaydını okuyor**
+    (`apply/runner.py::_suggestion`); ikinci tanımın önerisine ulaşılamıyor.
+    `verify --advice` için de aynısı koddan görünüyor, denenmedi.
+  - **Koku etiketleri karışıyor:** aynı adlı iki fonksiyonun kokuları ikisine birden
+    yazılıyor (`selector._function_smells` yalnız ada bakıyor).
+  - **Karar:** adı aynı dosyada birden çok kez ölçülen hedefte `loop` ve `apply` modele
+    sormadan önce hatayla duracak; `_function_smells` başka tanımın kokusunu yazmayacak.
+- **Bütçe kırpması tek satırlık metodun imzasını da siliyor** (2026-12-29'da denendi,
+  düzeltilmedi). `def a(self): return 1` yerine yalnız kırpma işareti kalıyor
+  (`context._truncate_longest_methods`).
+- **Hedefin dekoratörleri modele gitmiyor** (2026-12-29'da görüldü). Kesit `def`/`class`
+  satırından başlıyor; `@dataclass` ya da `@app.command` gibi satırlar istemde yok.
+  Değiştirmek bütün dekoratörlü hedeflerin istemini ve önbelleğini değiştirir.
+- **Terminal raporlarında model metni hâlâ rich'ten geçiyor** (2026-12-29'da görüldü,
+  düzeltilmedi). `advise` ve `explain` terminal çıktısında `:fire:` emojiye dönüyor,
+  sekme boşluğa açılıyor (`report/advice.py`, `report/explain.py`).
 - **Denetçi bulguları, parça B: `hotspots` sayımı** (2026-12-29'da yeniden üretildi,
-  düzeltilmedi; parça A'dan sonra).
+  düzeltilmedi; parça A2'den sonra).
   4. Birleştirme commit'inde taşınan dosyanın önceki sayısı kayboluyor, bazen başka
      dosyaya yazılıyor (`git subtree add`, elle bitirilen birleştirme).
   5. Silinip yeniden açılan dosya sonra taşınırsa silinmeden önceki sayısı kayboluyor.

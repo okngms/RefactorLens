@@ -56,6 +56,20 @@ regenerate any `before` report with the new version.
   target when two files share a module name.** They could send the other file to the model
   and accept a patch to it. If both files define the target, they stop before asking the
   model, name both files and exit 1.
+- **Fixed: `rlens advise` sends the code that was measured when a file defines a name
+  more than once.** It sent the first definition, for example a one-line `@overload` stub,
+  with the metric values of another. Each definition now goes with its own values.
+  `rlens loop` no longer sends an `@overload` stub instead of the function. If the name is
+  really defined twice, `loop` still works on the first definition and measures the last.
+  Prompts for other targets are the same as before, and so are their cached replies.
+- **Fixed: `--dry-run` prints the prompt exactly as it is sent.** In `advise`, `explain`,
+  `apply`, `chartests` and `loop`, text such as `:fire:` became an emoji, long lines were
+  split at the terminal width, and tabs became spaces.
+- **Fixed: wrong lines sent from files that contain a form feed** or another character that
+  some tools treat as a line end, such as `U+2028`. The advice request of `advise` and
+  `loop` could contain the wrong lines of code. `chartests` could remove the wrong lines
+  from a generated test file. Applying a patch to such a file is not fixed: `apply` and
+  `loop` can still damage it on the branch they create.
 
 ## 3.1.0 — 2026-12-27
 
