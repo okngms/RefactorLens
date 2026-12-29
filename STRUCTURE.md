@@ -22,8 +22,10 @@ refactorlens/
 │                           planning documents, mostly in Turkish
 ├── STRUCTURE.md            You are here
 ├── AGENTS.md               Why the code is shaped this way; locked decisions
-├── CLAUDE.md               Claude Code entry point: imports AGENTS.md, splits the manager and coder roles
-├── .claude/agents/         Claude Code subagents: kodlayici.md, the coder the main chat starts
+├── CLAUDE.md               Claude Code entry point: imports AGENTS.md, splits the agent roles
+├── .claude/agents/         Claude Code subagents the main chat starts: kodlayici.md (coder),
+│                           denetci.md (independent reviewer), ilk-kullanici.md (first-time
+│                           user trial before a release)
 ├── FUTURE.md               Ideas deliberately kept out of scope
 ├── LICENSE                 MIT
 ├── env.example             Which API keys are needed; copy to .env

@@ -2,13 +2,16 @@
 
 ## Roller ve oturum akışı (Claude Code)
 
-Bu dosya iki role de yüklenir. Önce hangisi olduğunu belirle:
+Bu dosya bütün rollere yüklenir. Önce hangisi olduğunu belirle:
 
 - **`kodlayici` alt ajanı olarak başlatıldıysan** ya da görev metnin sana bu
   rolü verdiyse **kodlayıcısın**.
+- **`denetci` ya da `ilk-kullanici` olarak başlatıldıysan** ya da görev metnin
+  sana bu rolü verdiyse yalnız `.claude/agents/<ad>.md`'yi izle; aşağıdaki iki
+  akış senin için değildir.
 - **Kullanıcıyla konuşulan ana sohbetteysen yöneticisin.**
 
-İki rol de commit, push, etiket ve yayın **yapmaz**; bunları kullanıcı yapar.
+Hiçbir rol commit, push, etiket ve yayın **yapmaz**; bunları kullanıcı yapar.
 
 ### Yönetici (ana sohbet)
 
@@ -20,6 +23,8 @@ Bu dosya iki role de yüklenir. Önce hangisi olduğunu belirle:
 3. Kod yazma, STATUS.md'yi kendin güncelleme. Her parçada yeni bir `kodlayici`
    başlat (`.claude/agents/kodlayici.md`), işini denetle, commit için dur.
 4. `kodlayici` ajanı görünmüyorsa kullanıcıya söyle; kodlamayı üstlenme.
+5. Riskli parçada `denetci`, sürümden önce `ilk-kullanici` başlat
+   (`docs/planlayici.md`, "Öteki roller").
 
 ### Kodlayıcı (`kodlayici` alt ajanı)
 

@@ -25,6 +25,15 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **İki yeni alt ajan rolü eklendi (2026-12-29, kullanıcı onayı). Yalnız belge; ürün
+  davranışı değişmedi.**
+  - `denetci`: riskli parçada ve sürüm hazırlığında bağımsız denetim. `ilk-kullanici`:
+    her sürümden önce wheel ve kullanıcı belgeleriyle ilk kurulum denemesi. Tanımlar
+    `.claude/agents/`'ta, ne zaman çalıştıkları `docs/planlayici.md` "Öteki roller"de.
+  - `denetci` ilk kez `v3.1.0..9e69490` aralığında çalıştı. `Denetçi: 7 doğrulandı,
+    0 elendi`; bulgular "Açık kararlar / bilinen sorunlar"da. Yararı birkaç riskli parça
+    sonra değerlendirilecek; yarar yoksa kaldırılır.
+  - `ilk-kullanici` henüz çalıştırılmadı.
 - **İki eski hata düzeltildi (2026-12-29). Yayımlanmadı.**
   - **Git yokken Python izi:** `diff`, `apply`, `chartests`, `loop` ve `bench run` iz
     basıyordu; artık "`git` was not found" deyip 1 ile çıkıyorlar, `diff --format json`
@@ -1575,7 +1584,10 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 kopyalarında koştu (`docs/action-denemeleri.md`); gerçek ekip kullanımı Faz E'ye kaldı.
 PyPI'daki son sürüm 3.1.0.
 
-**Sıradaki iş (Faz D), parça 3: korpusta sınama ve kayıt.** Parça 1 (`rlens hotspots`)
+**Sıradaki iş: denetçi bulguları, önce parça A (modele giden kod ve `--dry-run`), sonra
+parça B (`hotspots` sayımı);** ikisi de "Açık kararlar / bilinen sorunlar"da.
+
+**Ardından Faz D, parça 3: korpusta sınama ve kayıt.** Parça 1 (`rlens hotspots`)
 ve parça 2 (`advise --by hotspot`) kodlandı (K26). Tanım ve parçalar
 `docs/03-v4-zaman-ve-platform.md` §2.2.1'de. Sonra sürüm kullanıcıya sorulur.
 
@@ -1689,6 +1701,23 @@ docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
   (`PromptContext.estimated_tokens`); kanıt bloğu, mimari blok, `--metric-rules` metni ve
   yanıt şeması dışarıda. Gönderilen istek tavanı aşabilir; mimari blok artık gerçekten
   gittiği için fark büyüdü. Ne kadar büyüdüğü ölçülmedi.
+- **Denetçi bulguları, parça A: modele giden kod ve `--dry-run`** (2026-12-29'da yeniden
+  üretildi, düzeltilmedi; sıradaki iş).
+  1. Aynı ad dosyada birden çok kez tanımlıysa (`@overload` taslakları dahil) `advise` ve
+     `loop` ilk tanımın kodunu gösteriyor, ölçüm başka tanımın
+     (`advise/context.py::_find_node`). 3.1.0'da da var; click'te görülüyor.
+  2. `--dry-run` çıktısında rich `:fire:` gibi kodları emojiye çeviriyor ve uzun satırları
+     bölüyor (`cli.py`).
+  3. Form feed içeren dosyada kod kesiti kayıyor (`advise/context.py::_segment`,
+     `str.splitlines`).
+- **Denetçi bulguları, parça B: `hotspots` sayımı** (2026-12-29'da yeniden üretildi,
+  düzeltilmedi; parça A'dan sonra).
+  4. Birleştirme commit'inde taşınan dosyanın önceki sayısı kayboluyor, bazen başka
+     dosyaya yazılıyor (`git subtree add`, elle bitirilen birleştirme).
+  5. Silinip yeniden açılan dosya sonra taşınırsa silinmeden önceki sayısı kayboluyor.
+  6. Taşıma sınırı (1000) aşılınca uyarı yok.
+  7. Yalnız diskte harf büyüklüğü değişen dosya Windows'ta sıralanmıyor; mesaj bunu
+     söylüyor. Küçük.
 - **Faz C kapandı; `god_class` tanımının ne zaman ele alınacağı kullanıcıya
   sorulacak.** Belgeler ayrışıyor: yol haritası (A8) "Faz C'den sonra", AGENTS.md'deki
   kilitli karar "until v2.2" diyor. K4 eki yeniden ele almayı "gerçek projelerdeki

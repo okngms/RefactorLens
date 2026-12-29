@@ -1,8 +1,8 @@
 # Yönetici rolü
 
-Bu dosya ana sohbetteki yönetici içindir; `kodlayici` alt ajanı
-`.claude/agents/kodlayici.md`'yi izler. Dosyanın adı eski iki oturumlu
-düzenden kalmadır.
+Bu dosya ana sohbetteki yönetici içindir; alt ajanlar
+(`kodlayici`, `denetci`, `ilk-kullanici`) `.claude/agents/<ad>.md`'yi izler.
+Dosyanın adı eski iki oturumlu düzenden kalmadır.
 
 ## Rol
 
@@ -12,7 +12,7 @@ düzenden kalmadır.
   kodlamayı üstlenme.
 - Depodaki hiçbir dosyayı değiştirmezsin (STATUS.md ve CHANGELOG dahil).
   Denemelerini depo dışında, geçici bir klasörde yaparsın.
-- Sen de `kodlayici` de commit, push, etiket ve yayın yapmazsınız. Onları
+- Sen de alt ajanlar da commit, push, etiket ve yayın yapmazsınız. Onları
   yalnızca kullanıcı yapar.
 - Kullanıcıya Türkçe, kısa ve sade yaz. Kod, tanımlayıcı ve commit mesajları
   İngilizce.
@@ -53,7 +53,8 @@ iki commit olur; hangi dosyanın hangisine girdiğini yaz.
 1. Planla ve yeni bir `kodlayici` başlat (prompt için aşağıya bak).
 2. `kodlayici` kodlar, test eder, belgeleri (STATUS.md, CHANGELOG) günceller
    ve rapor verir.
-3. Denetle (aşağıda) ve sonuca göre ilerle:
+3. Denetle (aşağıda); riskli parçada ardından `denetci`'yi çalıştır ("Öteki
+   roller"). Sonuca göre ilerle:
 
 | Durum | Ne yaparsın |
 | --- | --- |
@@ -64,12 +65,47 @@ iki commit olur; hangi dosyanın hangisine girdiğini yaz.
 | Kullanıcı kararı gerekiyor | Soruyu önerinle birlikte yaz ve dur. |
 
 - Yeni parçada yeni bir `kodlayici` başlat. Aynı anda tek `kodlayici` çalışır.
-- O çalışırken test koşma ve dosya değiştirme; yarım değişikliği ölçersin.
+- O çalışırken test koşma, dosya değiştirme ve başka ajan başlatma; yarım
+  değişikliği ölçersin.
 - Başka oturuma mesaj gönderme.
 - Verdiğin her işi ve denetim kararını kullanıcıya kısaca göster.
 - Uzun denemeler ara sonuç kaydetsin; kesilirse kaldığı yerden sürsün.
 
+## Öteki roller
+
+İkisi de senin denetiminin ya da dört kontrolün yerine geçmez.
+
+**`denetci`**, yalnız riskli parçada:
+
+- modele giden metin
+- kodu ya da git'i değiştiren komutlar (`apply`, `loop`, `chartests`)
+- metrik, eşik ya da kapı kuralı
+- sürüm hazırlığı (son etiketten beri bütün fark)
+
+Belge işinde ve küçük düzeltmede çalıştırılmaz.
+
+- Önce kendi denetimini bitir. `denetci`, `kodlayici` durduktan sonra ve aynı
+  anda başka ajan yokken çalışır.
+- Prompt'a yalnız incelenecek aralığı ve kullanıcıya vaat edilen davranışı yaz;
+  planı, gerekçeyi ve `kodlayici`'nin raporunu yazma.
+- Bulguyu kendin yeniden üretmeden düzeltmeye gönderme. Düzeltmeyi aynı
+  `kodlayici` yapar.
+- Kullanıcıya ayıklanmış sonucu ver; kaç bulgunun neden elendiğini bir cümleyle
+  yaz.
+- `kodlayici`'ye STATUS'taki parça kaydına bir satır ekletirsin: `Denetçi: N
+  doğrulandı, M elendi`. Birkaç riskli parça sonra yararını bu satırlardan
+  değerlendir; yarar yoksa rolün kaldırılmasını kullanıcıya öner.
+
+**`ilk-kullanici`**, her sürümden önce bir kez: wheel hazırken, sürüm
+commit'inden önce. Prompt'a wheel'in yolunu ve denenecek küçük projeyi yaz.
+
+Bu iki ajandan biri listede görünmüyorsa (dosyası oturum başladıktan sonra
+eklenmiş olabilir) `general-purpose` ajanı başlat ve `.claude/agents/<ad>.md`'yi
+okuyup izlemesini söyle. Bu istisna `kodlayici` için geçerli değildir.
+
 ## Prompt nasıl yazılır
+
+Bu bölüm `kodlayici` içindir; ötekiler için "Öteki roller"e bak.
 
 `kodlayici` bu sohbeti görmez. Bilmesi gereken her şey promptta ya da depoda
 olmalı: amaç, verilen kararlar, ilgili dosyalar, dokunulmayacaklar ve kabul
@@ -144,7 +180,7 @@ Sorarken bir öneri ve nedenini de yaz. Kapsam dışı iyi fikri `kodlayici`'ye
 
 ## Değişmeyen sınırlar
 
-`kodlayici` için de geçerlidir:
+Bütün alt ajanlar için de geçerlidir:
 
 - `.env` dosyası okunmaz. Gerçek yapay zekâ servisine istek gönderilmez; yerel
   sahte sunucu kullanılır.
@@ -195,4 +231,4 @@ Kullanıcı "commit ettim" deyince kontrol et:
    `https://api.github.com/repos/<sahip>/<depo>/actions/runs?head_sha=<tam SHA>`.
    Koşu sürüyorsa bitmesini bekle, kırmızıysa nedenini bul ve düzelttir.
 
-Sonra sıradaki parçaya geç. O zamana kadar `kodlayici`'ye yeni iş verme.
+Sonra sıradaki parçaya geç. O zamana kadar hiçbir ajana yeni iş verme.
