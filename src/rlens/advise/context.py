@@ -97,6 +97,18 @@ def estimate_tokens(text: str) -> int:
     return len(text) // _CHARS_PER_TOKEN
 
 
+def _find_module(modules: list[ParsedModule], target: AdviceTarget) -> ParsedModule | None:
+    """Hedefin modülü. Aynı modül adını iki dosya taşıyabilir.
+
+    `--by hotspot`'ta sayı belirli bir dosyanındır; gösterilen kod da o dosyadan
+    gelmelidir. Varsayılan seçim ada göre ilk dosyayı alır (bilinen sınır).
+    """
+    found = [m for m in modules if m.module == target.module]
+    if target.file_history is not None:
+        found = [m for m in found if m.relative_path == target.path]
+    return found[0] if found else None
+
+
 def _find_node(module: ParsedModule, target: AdviceTarget) -> ast.AST | None:
     """Hedefe karşılık gelen üst düzey düğümü bulur."""
     wanted = (ast.ClassDef,) if target.kind == "class" else (ast.FunctionDef, ast.AsyncFunctionDef)
@@ -241,7 +253,7 @@ def build_context(
     Raises:
         LookupError: Hedef, verilen modüllerde bulunamazsa.
     """
-    module = next((m for m in modules if m.module == target.module), None)
+    module = _find_module(modules, target)
     if module is None:
         raise LookupError(f"Module not found for target: {target.qualified_name}")
 

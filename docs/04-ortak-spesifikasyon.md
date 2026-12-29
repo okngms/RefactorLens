@@ -30,6 +30,13 @@
 | arch | 3 | 2026-12-27 (yayın: 3.1.0) | aynı kural; kenarlar, `depth` ve `in_cycle` de değişir | K25 |
 | hotspots | 1 | 2026-12-28 (yayımlanmadı) | yeni rapor, yalnızca stdout'ta (`HOTSPOTS_SCHEMA_VERSION`); `hotspots` ve `dormant` listeleri `--top`'tan bağımsız olarak tamdır | K26 |
 
+**advice'a eklenen alan (sürüm 2'de kaldı; 2026-12-29, yayımlanmadı, K26):** `selection`.
+`by` (`severity` | `hotspot`), `window` (`days`, `head_commit`, `history_complete`,
+`exact_renames_only`; `severity`'de `null`) ve `targets[]` (`target`, `path`, `changes`,
+`total_complexity`). Son ikisi dosyanındır, hedefin değil; `severity`'de `null`'dır, HEAD'de
+olmayan dosyada yalnız `changes` `null`'dır. Yanıt alınamayan hedefler de listededir. Eski
+raporlarda alan yoktur.
+
 advice sürümünün artması salt alan eklemekten değil, **tüketim tarafından**
 gelir: kalibrasyon `confidence` alanına dayanır, v1 raporlarında bu alan yoktur
 ve sürüm etiketi olmadan "güven verilmemiş" ile "eski format" ayırt edilemez.

@@ -14,6 +14,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+from git_history_support import commit, init, isolate_git
 from rich.console import Console
 from typer.testing import CliRunner
 
@@ -27,12 +28,15 @@ EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 ARCH_BLOCK = "## Architectural context"
 RULES_BLOCK = "## How these metrics are computed"
 SCHEMA_FIELD = "target_layer_after"
+HISTORY_BLOCK = "## Change history"
 
 FLAG_SETS = [
     [],
     ["--no-arch-context"],
     ["--metric-rules"],
     ["--no-arch-context", "--metric-rules"],
+    ["--by", "hotspot"],
+    ["--by", "hotspot", "--no-arch-context", "--metric-rules"],
 ]
 
 
@@ -87,7 +91,7 @@ def unlayered(tmp_path):
 
 
 @pytest.fixture
-def send(monkeypatch):
+def send(monkeypatch, tmp_path):
     """Komutu sahte sağlayıcıyla koşar. Ağ, anahtar ve `.env` yok."""
     # Satır sarma karşılaştırmayı bozmasın.
     monkeypatch.setattr(cli, "console", Console(width=100_000))
@@ -95,6 +99,11 @@ def send(monkeypatch):
     monkeypatch.setattr(cli, "check_ready", lambda adapter, config: None)
 
     def run(project: Path, *flags: str, provider: FakeProvider | None = None):
+        if "hotspot" in flags and not (project / ".git").exists():
+            if shutil.which("git") is None:
+                pytest.skip("git is not installed")
+            isolate_git(monkeypatch, tmp_path / "gitconfig")
+            commit(init(project))
         provider = provider or FakeProvider()
         monkeypatch.setattr(cli, "get_provider", lambda config: provider)
         result = runner.invoke(app, ["advise", str(project), "--model", "m", *flags])
@@ -137,6 +146,7 @@ class TestSentIsWhatDryRunShows:
         assert all((ARCH_BLOCK in user) is has_arch for user in users)
         assert all((SCHEMA_FIELD in user) is has_arch for user in users)
         assert all((RULES_BLOCK in user) is ("--metric-rules" in flags) for user in users)
+        assert all((HISTORY_BLOCK in user) is ("hotspot" in flags) for user in users)
 
     @pytest.mark.parametrize("flags", FLAG_SETS, ids=lambda f: " ".join(f) or "default")
     def test_dry_run_finds_the_answers_of_a_real_run(self, layered, send, flags):
@@ -150,6 +160,8 @@ class TestSentIsWhatDryRunShows:
     def test_other_flags_do_not_reuse_the_answer(self, layered, send):
         send(layered, "--no-report")
         _, output = send(layered, "--dry-run", "--metric-rules")
+        assert "already cached" not in output
+        _, output = send(layered, "--dry-run", "--by", "hotspot")
         assert "already cached" not in output
 
 
@@ -231,6 +243,7 @@ class TestNoThresholdIsSent:
         # Koku kanıtı eşiğin bir zamanlar sızdığı yerdi; metinde gerçekten bulunmalı.
         if "--no-arch-context" not in flags:
             assert any("Smell labels:" in user for _, user in provider.calls)
+        assert any(HISTORY_BLOCK in user for _, user in provider.calls) is ("hotspot" in flags)
 
         numbers = _decimals(MARKED_THRESHOLDS) + _decimals(MARKED_SMELLS)
         assert len(numbers) == 12

@@ -13,11 +13,14 @@ Model neyin sorunlu olduğunu bilir, eşiğin kaç olduğunu bilmez.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from collections import Counter
+from dataclasses import dataclass, field, replace
 
 from rlens.analysis.model import ClassReport, FunctionReport, ModuleReport, ProjectReport
 from rlens.analysis.thresholds import class_violations, function_violations
 from rlens.config import Config
+from rlens.hotspots.churn import History
+from rlens.hotspots.score import FileHistory, MeasuredFile, file_histories
 
 #: İhlal seviyelerinin puan ağırlıkları.
 #: `critical` üç kat sayılır: bir metriği ciddi biçimde aşan sınıf, üç metriği
@@ -52,6 +55,12 @@ class AdviceTarget:
 
     violations: list[dict] = field(default_factory=list)
     """Hedefin modülünü ilgilendiren mimari ihlaller."""
+
+    path: str | None = None
+    """Dosya, tarama köküne göre. `collect_targets` doldurur."""
+
+    file_history: FileHistory | None = None
+    """Yalnızca `--by hotspot` ile dolar; prompt bloğu da buradan yazılır."""
 
     @property
     def smell_labels(self) -> list[str]:
@@ -151,6 +160,7 @@ def collect_targets(report: ProjectReport, config: Config) -> list[AdviceTarget]
                         layer_confidence=cls.layer_confidence,
                         smells=list(cls.smells),
                         violations=list(related),
+                        path=module.path,
                     )
                 )
 
@@ -171,6 +181,7 @@ def collect_targets(report: ProjectReport, config: Config) -> list[AdviceTarget]
                         layer_confidence=module.layer_confidence,
                         smells=_function_smells(module, fn),
                         violations=list(related),
+                        path=module.path,
                     )
                 )
 
@@ -192,10 +203,32 @@ def rank_targets(targets: list[AdviceTarget]) -> list[AdviceTarget]:
     )
 
 
+def rank_by_hotspot(
+    targets: list[AdviceTarget], report: ProjectReport, history: History
+) -> list[AdviceTarget]:
+    """Turlu sıra (K26): skor sırasıyla her dosyanın ilk hedefi, sonra ikinciler...
+
+    Düz skor sırası ilk hedeflerin hepsini tek dosyadan seçiyordu: skor dosyanındır.
+    Dosya içinde ve eşit skorda `rank_targets` sırası geçerlidir. Hiçbir hedef elenmez:
+    skoru 0 olanlar (değişmemiş ya da HEAD'de olmayan dosya) bütün turlardan sonradır.
+    """
+    measured = [MeasuredFile(m.path, m.module, m.total_complexity) for m in report.modules]
+    files = file_histories(measured, history)
+    seen: Counter[str] = Counter()
+    keyed = []
+    for target in rank_targets(targets):
+        found = files[target.path]
+        turn = seen[target.path] if found.score else len(targets)
+        seen[target.path] += 1
+        keyed.append(((turn, -found.score), replace(target, file_history=found)))
+    return [target for _, target in sorted(keyed, key=lambda pair: pair[0])]
+
+
 def select_targets(
     report: ProjectReport,
     config: Config,
     top_n: int | None = None,
+    history: History | None = None,
 ) -> list[AdviceTarget]:
     """En sorunlu ilk N hedefi döndürür.
 
@@ -203,9 +236,13 @@ def select_targets(
         report: Tamamlanmış tarama raporu.
         config: Eşikler ve `advise.top_n` buradan okunur.
         top_n: Config'i geçersiz kılan sınır (CLI bayrağı için).
+        history: Verilirse adaylar aynı kalır, sıra `rank_by_hotspot`'tur.
     """
     limit = top_n if top_n is not None else config.advise.top_n
-    return rank_targets(collect_targets(report, config))[:limit]
+    targets = collect_targets(report, config)
+    if history is not None:
+        return rank_by_hotspot(targets, report, history)[:limit]
+    return rank_targets(targets)[:limit]
 
 
 def target_for(report: ProjectReport, config: Config, qualified_name: str) -> AdviceTarget | None:

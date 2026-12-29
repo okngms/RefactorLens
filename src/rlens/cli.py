@@ -26,7 +26,7 @@ from rich.console import Console
 from rich.markup import escape
 
 from rlens import __version__
-from rlens.advise.advisor import AdviceDocument, request_advice
+from rlens.advise.advisor import AdviceDocument, request_advice, selection_record
 from rlens.advise.context import build_context, context_budget
 from rlens.advise.prompts import SYSTEM_INSTRUCTION, build_user_prompt
 from rlens.advise.selector import select_targets
@@ -64,7 +64,7 @@ from rlens.explain.explainer import request_explanation
 from rlens.explain.prompts import SYSTEM_INSTRUCTION as EXPLAIN_SYSTEM_INSTRUCTION
 from rlens.explain.prompts import build_user_prompt as build_explain_prompt
 from rlens.explain.template import translate
-from rlens.hotspots.churn import HotspotError
+from rlens.hotspots.churn import DEFAULT_WINDOW_DAYS, History, HotspotError, read_history
 from rlens.hotspots.score import find_hotspots
 from rlens.llm.budget import Budget, BudgetExceeded
 from rlens.llm.cache import ResponseCache, prompt_hash
@@ -104,7 +104,7 @@ from rlens.report.files import (
     write_report,
     write_verify,
 )
-from rlens.report.hotspots import history_warnings, render_hotspots
+from rlens.report.hotspots import history_warnings, render_hotspots, render_selection
 from rlens.report.loop import render_loop
 from rlens.report.terminal import render_report
 from rlens.report.verify import render_verify, verify_markdown
@@ -191,10 +191,12 @@ def _fail(message: str) -> typer.Exit:
 FORMAT_HELP = "What to print on stdout: the tables, or the report itself."
 
 
-def _check_format(value: str, allowed: tuple[str, ...], command: str) -> None:
+def _check_format(
+    value: str, allowed: tuple[str, ...], command: str, option: str = "--format"
+) -> None:
     if value not in allowed:
         choices = ", ".join(allowed[:-1]) + f" or {allowed[-1]}"
-        raise _fail(f"`rlens {command}` supports --format {choices}; got {value!r}.")
+        raise _fail(f"`rlens {command}` supports {option} {choices}; got {value!r}.")
 
 
 def _status(output_format: str) -> Console:
@@ -446,6 +448,17 @@ def arch(
         raise typer.Exit(code=1)
 
 
+def _advise_history(path: Path, by: str) -> History | None:
+    """`--by hotspot` için git geçmişi; varsayılan seçim git'e hiç bakmaz."""
+    _check_format(by, ("severity", "hotspot"), "advise", "--by")
+    if by == "severity":
+        return None
+    try:
+        return read_history(path.resolve(), DEFAULT_WINDOW_DAYS)
+    except HotspotError as exc:
+        raise _fail(f"{exc} `--by severity`, the default, does not need git.") from exc
+
+
 @app.command()
 @_warn_uncached
 def advise(
@@ -473,6 +486,14 @@ def advise(
         int | None,
         typer.Option("--top-n", "-n", min=1, help="How many targets to ask about."),
     ] = None,
+    by: Annotated[
+        str,
+        typer.Option(
+            "--by",
+            help="Which targets come first: severity (worst threshold violations) or hotspot "
+            "(files with the most changes x complexity, one target per file first; needs git).",
+        ),
+    ] = "severity",
     provider: Annotated[
         str | None,
         typer.Option("--provider", "-p", help="Override the configured provider."),
@@ -530,12 +551,13 @@ def advise(
     if model is not None:
         cfg = replace(cfg, provider=replace(cfg.provider, model=model))
 
+    history = _advise_history(path, by)
     result = scan_project_with_sources(path, cfg)
     if not result.report.modules:
         # "Nothing over threshold" temiz sonuç demektir; burada ölçüm yok.
         render_empty_scan(result.report.root, result.report.skipped_files, cfg, console)
         return
-    targets = select_targets(result.report, cfg, top_n)
+    targets = select_targets(result.report, cfg, top_n, history)
 
     if not targets:
         console.print(
@@ -543,6 +565,9 @@ def advise(
             "There is nothing to ask about — run `rlens scan` to see the measurements."
         )
         return
+
+    if history is not None:
+        render_selection(targets, history, console)
 
     contexts = []
     for target in targets:
@@ -602,6 +627,7 @@ def advise(
         provider=cfg.provider.name,
         model=cfg.provider.model,
         temperature=cfg.advise.temperature,
+        selection=selection_record(targets, history),
     )
 
     stopped = False
@@ -1510,7 +1536,7 @@ def hotspots(
         typer.Option(
             "--days", min=1, help="Length of the window, counted back from the last commit."
         ),
-    ] = 365,
+    ] = DEFAULT_WINDOW_DAYS,
     output_format: Annotated[
         str, typer.Option("--format", help=f"{FORMAT_HELP} table or json.")
     ] = "table",
@@ -1530,7 +1556,7 @@ def hotspots(
 
     if output_format == "json":
         _emit(json.dumps(result.to_dict(), indent=2, ensure_ascii=False))
-        for warning in history_warnings(result):
+        for warning in history_warnings(result.history):
             err_console.print(f"[yellow]Warning:[/] {escape(warning)}")
     if not result.files_scanned:
         render_empty_scan(result.root, result.skipped_files, cfg, _status(output_format))

@@ -25,6 +25,19 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **`advise --by hotspot` kodlandı (2026-12-29, K26 eki). Faz D parça 2; yayımlanmadı.**
+  - **Ne yapar:** aynı adayları (eşik aşanlar) dosyanın `hotspots` skoruna göre turlu
+    sıralar: önce her dosyanın ilk hedefi, sonra ikinciler. Seçilen
+    hedefleri sayılarıyla gösterir, `--dry-run`'da da. Varsayılan `severity` git'e bakmaz.
+  - **Prompt:** yalnızca "dosyayı N commit değiştirdi" bloğu; eksik geçmişte "at least N",
+    HEAD'de olmayan dosyada blok yok. Bilgi hedefin üstünde taşınır, bu yüzden dry-run,
+    önbellek tahmini ve gerçek çağrı ayrışamaz. Eşik testleri bloğu kapsıyor.
+  - **Rapor:** advice JSON'a `selection` eklendi; sürüm 2'de kaldı (`docs/04` §1).
+  - **Varsayılan aynı:** click, pipx, healthchecks ve iki fikstürde `advise --dry-run`
+    çıktısı değişiklikten önceki ve sonraki kodla bayt bayt aynı.
+  - **Neden turlu:** düz skor sırasında dört projede de ilk 5 hedefin hepsi tek dosyadan
+    geldi; turlu sırada beş ayrı dosyadan geliyor (K26 eki). Yararı ölçülmedi.
+  - Dört kontrol yeşil: 2825 paket testi (10 atlandı), 91 fikstür testi.
 - **`advise` artık `--dry-run`'ın gösterdiği metni gönderiyor (2026-12-29). Yayımlanmadı.**
   - **Hata:** gerçek çağrıya `scheme` ve `metric_rules` geçmiyordu. Mimari blok ve
     `--metric-rules` metni modele gitmiyor, katman kuralı denetimi (`rejected`)
@@ -1544,9 +1557,9 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 kopyalarında koştu (`docs/action-denemeleri.md`); gerçek ekip kullanımı Faz E'ye kaldı.
 PyPI'daki son sürüm 3.1.0.
 
-**Sıradaki iş (Faz D), parça 2: `advise --by hotspot`.** Parça 1 (`rlens hotspots`)
-kodlandı (2026-12-28, K26). Tanım ve parçalar `docs/03-v4-zaman-ve-platform.md`
-§2.2.1'de. Sonra parça 3 (korpusta sınama); sürüm kullanıcıya sorulur.
+**Sıradaki iş (Faz D), parça 3: korpusta sınama ve kayıt.** Parça 1 (`rlens hotspots`)
+ve parça 2 (`advise --by hotspot`) kodlandı (K26). Tanım ve parçalar
+`docs/03-v4-zaman-ve-platform.md` §2.2.1'de. Sonra sürüm kullanıcıya sorulur.
 
 **Kullanıcıya sorulacak:** `god_class` tanımı ne zaman ele alınacak ("Açık kararlar"ın
 ilk maddesi).
@@ -1641,6 +1654,10 @@ Deney protokolü: docs/v2-duzeltme-asama5.md. Metrik sınıfları:
 docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 
 ## Açık kararlar / bilinen sorunlar
+- **Aynı modül adını taşıyan iki dosyada (`pkg.py`, `pkg/__init__.py`) `advise` yanlış
+  dosyanın kodunu gösterebilir** (2026-12-29'da görüldü). `build_context` ada göre ilk
+  dosyayı alıyor. `--by hotspot` yola bakıyor; varsayılan seçim ve `loop`, istemler
+  değişmesin diye düzeltilmedi. Korpusta ne sıklıkta olduğu ölçülmedi.
 - **`budget.max_tokens_per_call` denetimi mimari bloğu saymıyor** (2026-12-29'da görüldü,
   düzeltilmedi). `advise` yalnız bağlamın (kod ve imzalar) tahminine bakıyor
   (`PromptContext.estimated_tokens`); kanıt bloğu, mimari blok, `--metric-rules` metni ve

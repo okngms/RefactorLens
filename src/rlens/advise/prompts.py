@@ -189,6 +189,27 @@ def format_architecture(target, scheme) -> str:
     return "\n".join(lines)
 
 
+def format_file_history(target) -> str:
+    """Dosyanın değişiklik sayısı; yalnızca `--by hotspot` ile ve sayı biliniyorsa.
+
+    Skor, sıra ve "hotspot" sözü yazılmaz: modele olgu verilir, yargı değil. Sayı
+    eksik olabilirse alt sınır olarak söylenir; "en az 0" bilgi taşımaz, yazılmaz.
+    """
+    found = target.file_history
+    if found is None or found.changes is None:
+        return ""
+    if not found.counts_complete and not found.changes:
+        return ""
+    at_least = "" if found.counts_complete else "at least "
+    commits = "commit" if found.changes == 1 else "commits"
+    return (
+        "## Change history\n"
+        f"The file that contains this {target.kind} was changed by {at_least}{found.changes} "
+        f"{commits} in the {found.days} days up to the repository's last commit, merges not "
+        f"counted. The number is for the whole file, not for this {target.kind} alone."
+    )
+
+
 #: Metrik hesaplama kurallarının kısa biçimi (`--metric-rules`).
 #:
 #: FINDINGS-1'de modeller yapısal metriklerde 0/7 yanıldı ve her ıskalama
@@ -278,6 +299,10 @@ def build_user_prompt(
     parts = [format_evidence(context)]
     if architecture:
         parts.append(architecture)
+    # Bilgi hedeften gelir, ayrı seçenek değildir: dry-run, önbellek tahmini ve
+    # gerçek çağrı aynı hedefi alır, blok birinde unutulamaz.
+    if history := format_file_history(context.target):
+        parts.append(history)
     if metric_rules:
         parts.append(METRIC_RULES)
     parts += [

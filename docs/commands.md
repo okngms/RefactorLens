@@ -121,6 +121,7 @@ not implemented.
 rlens advise . --dry-run              # print the prompts, send nothing
 rlens advise .                        # the 3 worst targets
 rlens advise . --top-n 1              # just the worst one
+rlens advise . --by hotspot           # start with files that change often
 rlens advise . --provider ollama --model <model-id>
 ```
 
@@ -149,6 +150,21 @@ Replies are cached in `.rlens-cache/`, so asking the same question again makes
 no call. `--no-cache` ignores the cache. `budget` in `rlens.yaml` limits the
 calls per run and the size of one prompt.
 
+**`--by hotspot`** changes the order, not the candidates: they are still the classes and
+functions over a threshold. Files are taken by their [`hotspots`](#hotspots) score
+(changes × complexity, last 365 days), highest first. The score belongs to the file, so
+the list goes in rounds: the worst target of each file, then the second of each file, and
+so on. Within a file, and between equal scores, the usual order holds. Targets in files
+that did not change, or are not in the last commit, come after all rounds. The order says
+where to look first. It is not proof that the code is worse.
+
+With `--by hotspot` the prompt also says how many commits changed the file, as a fact
+about the whole file, and "at least" that many in an incomplete clone. The score and the
+rank are not sent. A new commit to the file changes that number, so the cached reply is
+no longer used. The option needs a git repository; `--by severity`, the default, never
+looks at git. The chosen targets and their numbers are in the `selection` field of the
+JSON report.
+
 `--no-arch-context` and `--metric-rules` change the prompt for A/B comparisons;
 normal use needs neither.
 
@@ -156,6 +172,7 @@ normal use needs neither.
 |---|---|
 | `--config`, `-c` | Path to rlens.yaml. If omitted, searched upward from the target directory. |
 | `--top-n`, `-n` | How many targets to ask about. |
+| `--by` | Which targets come first: severity (worst threshold violations) or hotspot (files with the most changes x complexity, one target per file first; needs git). Default: `severity`. |
 | `--provider`, `-p` | Override the configured provider. |
 | `--model`, `-m` | Override the configured model name. |
 | `--output-dir`, `-o` | Report directory (overrides the config). |

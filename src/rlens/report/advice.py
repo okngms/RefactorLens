@@ -192,6 +192,29 @@ def _advice_markdown(advice: Advice) -> list[str]:
     return lines
 
 
+def _selection_line(selection: dict | None) -> list[str]:
+    """`--by hotspot` raporunda hedef başına değişiklik x karmaşıklık; varsayılanda yok."""
+    if not selection or selection["by"] != "hotspot":
+        return []
+    shown = [
+        f"`{item['target']}` "
+        + (
+            "not in the last commit"
+            if item["changes"] is None
+            else f"{item['changes']} x {item['total_complexity']}"
+        )
+        for item in selection["targets"]
+    ]
+    window = selection["window"]
+    complete = window["history_complete"] and not window["exact_renames_only"]
+    return [
+        f"- **Targets ordered by:** file changes in {window['days']} days x complexity, "
+        "one per file first: "
+        + ", ".join(shown)
+        + ("" if complete else " (change counts may be too low: incomplete clone)")
+    ]
+
+
 def advice_markdown(document: AdviceDocument) -> str:
     """Öneri belgesinin markdown hali.
 
@@ -207,6 +230,7 @@ def advice_markdown(document: AdviceDocument) -> str:
         + (f" (`{document.model}`)" if document.model else ""),
         f"- **Temperature:** {document.temperature}",
         f"- **rlens:** {document.rlens_version}",
+        *_selection_line(document.selection),
         "",
         "> Each suggestion states a **predicted effect** on the metrics. After "
         "applying a change, `rlens verify --advice` checks whether the prediction "

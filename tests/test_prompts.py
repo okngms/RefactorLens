@@ -5,6 +5,7 @@ Goodhart azaltmasının temelidir ve sessizce bozulabilecek bir özelliktir.
 """
 
 import json
+import re
 from dataclasses import replace
 from pathlib import Path
 
@@ -26,6 +27,7 @@ from rlens.advise.prompts import (
 from rlens.advise.selector import select_targets
 from rlens.analysis.scanner import scan_project_with_sources
 from rlens.config import load_config
+from rlens.hotspots.score import FileHistory, MeasuredFile
 
 MESSY_PROJECT = Path(__file__).resolve().parent.parent / "examples" / "messy_project"
 
@@ -129,6 +131,24 @@ class TestNoRawThresholds:
     def test_prompt_says_thresholds_are_hidden_on_purpose(self, god_context):
         context, _ = god_context
         assert "deliberately not shown" in build_user_prompt(context)
+
+    @pytest.mark.parametrize("complete", [True, False])
+    def test_the_change_history_block_adds_only_the_count_and_the_window(
+        self, god_context, complete
+    ):
+        """`--by hotspot`: bloktaki sayılar yalnızca commit sayısı ve pencere; eşik,
+        karmaşıklık ve skor yok. İstemin kalanı aynıdır."""
+        context, config = god_context
+        history = FileHistory(MeasuredFile("god.py", "god", 6007), 7013, 365, complete)
+        target = replace(context.target, file_history=history)
+        prompt = build_user_prompt(replace(context, target=target))
+        (block,) = [p for p in prompt.split("\n\n") if p.startswith("## Change history")]
+        assert re.findall(r"\d+", block) == ["7013", "365"]
+        assert "threshold" not in block
+        assert prompt.replace(block + "\n\n", "") == build_user_prompt(context)
+        evidence = prompt.split("Code:")[0]
+        for key, threshold in config.thresholds.items():
+            assert f"{key}: {threshold.warn}" not in evidence
 
 
 class TestUserPrompt:

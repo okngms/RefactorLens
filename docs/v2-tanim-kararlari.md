@@ -1547,6 +1547,32 @@ süresi `read_history`'nin tek başına süresidir (aynı makine, üç koşunun 
 - Commit alışkanlığı sayıyı değiştirir: işi tek commit'e sıkıştıran ekipte sayılar
   küçülür. Projeler arasında skor karşılaştırılmaz.
 
+### K26 eki — `advise --by hotspot` (2026-12-29, yayımlanmadı)
+
+**Kural.** Adaylar `advise`'ınkilerle aynıdır (eşik aşan sınıf ve fonksiyonlar); yalnızca
+sıra değişir ve **turludur**: dosyalar yukarıdaki skora göre azalan sırada, ilk turda her
+dosyanın en öndeki hedefi, ikinci turda ikincileri, böyle sürer. Dosya içinde ve eşit
+skorda varsayılan sıra geçerlidir. Skoru 0 olan (değişmemiş ya da HEAD'de olmayan) dosyanın
+hedefleri elenmez, bütün turlardan sonra gelir. Pencere sabit 365 gün; ağırlık ve eşik yok.
+Prompt'a yalnızca dosyayı değiştiren commit sayısı girer, skor ve sıra girmez. Varsayılan
+(`severity`) git'e bakmaz.
+
+**Neden turlu.** İlk denemede sıra düz skor sırasıydı. Skor dosyanındır ve ilk sıradaki
+dosyada en az 5 aday vardı: dört projede de ilk 5 hedefin 5'i tek dosyadan geldi.
+
+**Ölçüm (`--dry-run` ile aynı seçim, ağsız).** Yukarıdaki `_diff-trial` klonları varsayılan
+ayarlarla, bu depo kendi `rlens.yaml`'ıyla ve bu değişikliğin kodu içindeyken. "Farklı":
+ilk 5'te olup `severity`'nin ilk 5'inde olmayan hedef.
+
+| Proje | Aday hedef | `severity`: dosya | Düz sıra: dosya / farklı | Turlu sıra: dosya / farklı | İlk dosya (aday hedefi) |
+|---|---:|---:|---:|---:|---|
+| RefactorLens | 109 | 5 | 1 / 5 | 5 / 4 | `src/rlens/cli.py` 35 × 243 (12) |
+| click | 30 | 3 | 1 / 2 | 5 / 3 | `src/click/core.py` 63 × 562 (5) |
+| pipx | 188 | 4 | 1 / 5 | 5 / 4 | `src/pipx/package_specifier.py` 71 × 562 (19) |
+| healthchecks | 36 | 4 | 1 / 5 | 5 / 2 | `hc/front/views.py` 30 × 176 (5) |
+
+Seçilen hedeflerin daha yararlı öneri ürettiği ölçülmedi.
+
 ## Korpustaki etki
 
 26 projelik kalibrasyon korpusunda (13 738 sınıf, 39 485 fonksiyon+metot) şema

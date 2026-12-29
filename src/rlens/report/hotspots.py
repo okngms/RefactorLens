@@ -6,6 +6,8 @@ from rich.console import Console
 from rich.markup import escape
 from rich.table import Table
 
+from rlens.advise.selector import AdviceTarget
+from rlens.hotspots.churn import History
 from rlens.hotspots.score import HotspotReport
 from rlens.report.empty import render_skipped
 
@@ -22,22 +24,55 @@ def _count(number: int, noun: str) -> str:
     return f"{number} {noun}{'' if number == 1 else 's'}"
 
 
-def history_warnings(report: HotspotReport) -> list[str]:
+def history_warnings(history: History) -> list[str]:
     """Değişiklik sayısının eksik olabileceği durumlar."""
     found = []
-    if not report.history.complete:
+    if not history.complete:
         found.append(
             "This is a shallow clone and its history starts inside the window, so changes "
             "are missing. Counts can be too low, and a file can look unchanged only because "
             "its history was not fetched. Run `git fetch --unshallow` for the full history."
         )
-    if report.history.exact_renames_only:
+    if history.exact_renames_only:
         found.append(
             "This is a partial clone without old file contents, and rlens does not download "
             "them. Only files renamed without any edit were followed; a file renamed and "
             "edited in one commit counts from that commit on."
         )
     return found
+
+
+def _render_warnings(history: History, console: Console) -> None:
+    for warning in history_warnings(history):
+        console.print(f"[yellow]Warning:[/] {escape(warning)}", highlight=False)
+
+
+def render_selection(targets: list[AdviceTarget], history: History, console: Console) -> None:
+    """`advise --by hotspot`: seçilen hedefler ve dosyalarının skoru."""
+    console.print(
+        "Targets ordered by file changes x complexity, one per file first, then the second "
+        f"of each file and so on; {history.days} days up to the last commit ("
+        f"{history.window_start:%Y-%m-%d} to {history.window_end:%Y-%m-%d}):",
+        highlight=False,
+    )
+    for number, target in enumerate(targets, 1):
+        found = target.file_history
+        reason = (
+            "not in the last commit, no change count"
+            if found.changes is None
+            else f"{found.changes} x {found.file.total_complexity} = {found.score}"
+        )
+        console.print(
+            f"  {number}. {target.qualified_name} ({target.path}): {reason}",
+            markup=False,
+            highlight=False,
+        )
+    console.print(
+        "Only code over a threshold is listed. The order says where to look first; "
+        "it is not proof of worse code.",
+        highlight=False,
+    )
+    _render_warnings(history, console)
 
 
 def _working_tree_notes(report: HotspotReport) -> list[str]:
@@ -101,8 +136,7 @@ def render_hotspots(report: HotspotReport, top: int, console: Console) -> None:
         "last commit; merges not counted).",
         highlight=False,
     )
-    for warning in history_warnings(report):
-        console.print(f"[yellow]Warning:[/] {escape(warning)}", highlight=False)
+    _render_warnings(window, console)
     _render_table(report, top, console)
     _render_dormant(report, console)
     for note in _working_tree_notes(report):

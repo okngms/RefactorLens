@@ -13,6 +13,16 @@ regenerate any `before` report with the new version.
   warning, nothing that fails a build. Needs a git repository; calls no model and does not
   use the network. `--format json` has its own schema, version 1. The other commands and
   report schemas are unchanged.
+- **New option: `rlens advise --by hotspot`.** Asks first about targets in the files with
+  the highest `hotspots` score (last 365 days): the worst target of each file, then the
+  second of each file, and so on. The candidates are the same as before, classes and
+  functions over a threshold; only the order changes. The output lists each chosen
+  target with its file's numbers, also with `--dry-run`. The prompt gets one more fact:
+  how many commits changed the file. Needs git.
+  The default, `--by severity`, picks the same targets and sends the same prompts as
+  without the option.
+- `advice-*.json` has a new field, `selection`: how the targets were ordered and, with
+  `--by hotspot`, each file's change count and complexity. The schema version is unchanged.
 - **Fixed: `rlens advise` now sends the prompt that `--dry-run` shows.** Since 2.0.0 a
   real run left out two blocks that `--dry-run` printed: the architectural context (the
   target's layer, its import rules, open violations and smells) and, with

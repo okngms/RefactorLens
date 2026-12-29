@@ -26,6 +26,10 @@ from rlens.apply.worktree import git
 
 SECONDS_PER_DAY = 86_400
 
+#: `hotspots --days` varsayılanı ve `advise --by hotspot`'un sabit penceresi.
+#: 365, A7'de ölçülen penceredir (K26).
+DEFAULT_WINDOW_DAYS = 365
+
 #: Benzerlik taramasının sınırı. Sabittir: git'in varsayılanı sürüme, kullanıcının
 #: `diff.renameLimit`'i makineye göre değişir. 1000, git 2.41'in varsayılanı.
 RENAME_LIMIT = 1000
@@ -61,6 +65,7 @@ class History:
     """Bir tarama kökünün değişiklik sayıları; yollar tarama köküne göredir."""
 
     head_commit: str
+    days: int
     window_start: datetime
     window_end: datetime
     commits: int
@@ -76,13 +81,18 @@ class History:
 
     exact_renames_only: bool
 
+    @property
+    def counts_complete(self) -> bool:
+        """Yanlışsa `changes` alt sınırdır: sığ klon ya da izlenemeyen taşıma."""
+        return self.complete and not self.exact_renames_only
+
 
 def _git(args: list[str], cwd: Path, *, stdin: str | None = None) -> subprocess.CompletedProcess:
     try:
         return git([*_LOCAL_ONLY, *args], cwd, check=False, stdin=stdin)
     except FileNotFoundError as exc:
         raise HotspotError(
-            "`git` was not found. `rlens hotspots` counts changes from the git history; "
+            "`git` was not found. Changes are counted from the git history; "
             "install git and make sure it is on PATH."
         ) from exc
 
@@ -106,8 +116,8 @@ def _locate(path: Path) -> tuple[Path, str]:
         reason = (done.stderr.strip().splitlines() or ["no reason given"])[0]
         raise HotspotError(
             f"{path} is not inside a git repository that git can read ({reason}). "
-            "`rlens hotspots` counts how often each file changed, so it needs the git "
-            "history; `rlens scan` works without one."
+            "How often each file changed is read from the git history; "
+            "`rlens scan` works without one."
         )
     top, _, prefix = done.stdout.partition("\n")
     return Path(top), prefix.removesuffix("\n")
@@ -287,6 +297,7 @@ def read_history(path: Path, days: int) -> History:
     counts = attribute_changes(log, head_files)
     return History(
         head_commit=window.head_commit,
+        days=days,
         window_start=_moment(window.start),
         window_end=_moment(window.end),
         commits=len(window.counted),

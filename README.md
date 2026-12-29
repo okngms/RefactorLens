@@ -202,10 +202,12 @@ provider:
 
 **What leaves your machine:**
 
-- `scan`, `arch`, `verify`, `diff`, `baseline` and `explain --no-llm` send nothing.
+- `scan`, `arch`, `verify`, `diff`, `hotspots`, `baseline` and `explain --no-llm` send
+  nothing.
 - `advise` sends the source of each selected class or function, its measurements, and the
   signatures of the project classes it depends on. Where its layer is declared, it also
-  sends the layer rules, smells and the violations involving its module.
+  sends the layer rules, smells and the violations involving its module. With
+  `--by hotspot` it also sends how many commits changed the target's file.
 - `apply` and `chartests` send the whole file that holds the target, and `apply` also the
   files you list in `apply.allow_files`. `loop` sends what `advise` and `apply` send.
 - `explain` without `--no-llm` sends module and class names, measurements and architecture

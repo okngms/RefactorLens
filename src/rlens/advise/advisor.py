@@ -36,8 +36,10 @@ from rlens.advise.prompts import (
     build_user_prompt,
     format_architecture,
 )
+from rlens.advise.selector import AdviceTarget
 from rlens.analysis.model import ADVICE_SCHEMA_VERSION
 from rlens.config import Config
+from rlens.hotspots.churn import History
 from rlens.llm.budget import Budget, BudgetExceeded
 from rlens.llm.cache import ResponseCache, prompt_hash
 from rlens.providers.base import PROVIDER_SIDE_ERRORS, Provider, ProviderError
@@ -184,6 +186,8 @@ class AdviceDocument:
     """Bazı hedefler atlandıysa (bütçe ya da hata) rapor kısmidir ve bunu söyler."""
     failed: list[dict] = field(default_factory=list)
     """Yanıtı alınamayan hedefler: `{"target", "reason"}`. Neden insan diliyle."""
+    selection: dict | None = None
+    """Hedeflerin neye göre seçildiği (`selection_record`); yanıtsız kalanlar dahil."""
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -198,6 +202,7 @@ class AdviceDocument:
             "cache": self.cache,
             "partial": self.partial,
             "failed": list(self.failed),
+            "selection": self.selection,
             "advices": [advice.to_dict() for advice in self.advices],
         }
 
@@ -234,6 +239,35 @@ class AdviceDocument:
             for suggestion in advice.suggestions
             if suggestion.constraint_agreement is False
         )
+
+
+def selection_record(targets: list[AdviceTarget], history: History | None) -> dict[str, Any]:
+    """Raporun `selection` alanı.
+
+    Pencere sayının yanında durur: "63 değişiklik" hangi commit'ten geriye ve tam mı
+    sayıldığı bilinmeden başka bir raporla karşılaştırılamaz.
+    """
+    window = None
+    if history is not None:
+        window = {
+            "days": history.days,
+            "head_commit": history.head_commit,
+            "history_complete": history.complete,
+            "exact_renames_only": history.exact_renames_only,
+        }
+    return {
+        "by": "severity" if history is None else "hotspot",
+        "window": window,
+        "targets": [
+            {
+                "target": target.qualified_name,
+                "path": target.path,
+                "changes": found.changes if (found := target.file_history) else None,
+                "total_complexity": found.file.total_complexity if found else None,
+            }
+            for target in targets
+        ],
+    }
 
 
 def strip_code_fences(text: str) -> str:

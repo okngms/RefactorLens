@@ -37,6 +37,22 @@ class Hotspot:
         return self.changes * self.file.total_complexity
 
 
+@dataclass(frozen=True)
+class FileHistory:
+    """Bir dosyanın sıralamadaki yeri; `advise --by hotspot` bunu kullanır."""
+
+    file: MeasuredFile
+    changes: int | None
+    """`None`: dosya HEAD'de yok, sayı bilinmiyor."""
+
+    days: int
+    counts_complete: bool
+
+    @property
+    def score(self) -> int:
+        return Hotspot(self.file, self.changes or 0).score
+
+
 @dataclass
 class HotspotReport:
     root: str
@@ -93,6 +109,19 @@ def rank(files: list[MeasuredFile], changes: dict[str, int]) -> list[Hotspot]:
     """Skor sırası; eşitlikte karmaşık olan, sonra yol. Değişmemiş dosya girmez."""
     found = [Hotspot(item, changes[item.path]) for item in files if changes.get(item.path)]
     return sorted(found, key=lambda h: (-h.score, -h.file.total_complexity, h.file.path))
+
+
+def file_histories(files: list[MeasuredFile], history: History) -> dict[str, FileHistory]:
+    """Yol -> geçmiş; hiç değişmemiş ve HEAD'de olmayan dosyalar dahil.
+
+    Anahtar yoldur, modül adı değil: `pkg.py` ile `pkg/__init__.py` aynı adı taşır.
+    """
+    return {
+        item.path: FileHistory(
+            item, history.changes.get(item.path), history.days, history.counts_complete
+        )
+        for item in files
+    }
 
 
 def dormant_files(files: list[MeasuredFile], history: History) -> list[MeasuredFile]:

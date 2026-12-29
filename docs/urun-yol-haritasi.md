@@ -172,12 +172,13 @@ depodakiyle aynı. README komut tablosunun CLI ile aynılığını
   **Karmaşıklık ekseni `modules[].total_complexity`'dir** (K23, kullanıcı
   kararı, 2026-12-20): değişim sıklığı gibi dosya düzeyindedir ve sınıfsız
   dosyada da tanımlıdır. `docs/03` §2.2'deki formülün WMC'si bunun yerine geçmez.
-  **Tanım onaylandı, komut kodlandı (2026-12-28; K26), yayımlanmadı.** Kalan iki
-  parça (`advise --by hotspot`, korpusta sınama) `docs/03` §2.2.1'de.
+  **Tanım onaylandı, komut (2026-12-28) ve `advise --by hotspot` (2026-12-29) kodlandı
+  (K26), yayımlanmadı.** Kalan parça (korpusta sınama) `docs/03` §2.2.1'de.
 - **Birlikte değişen dosyalar** **(öneri)**: "bu dosya genelde şununla birlikte
   değişir, ama bu değişiklikte yok". `diff`'e ve hotspot'a girer. Fikir
   code-maat ve repowise'dan.
-- `advise`'ın hedefi hotspot sırasına göre seçebilmesi (`advise --by hotspot`).
+- `advise`'ın hedefi hotspot sırasına göre seçebilmesi (`advise --by hotspot`). Kodlandı
+  (2026-12-29), yayımlanmadı.
 - Tek dosyalık HTML rapor (`docs/03` Aşama 3).
 - **Bitti ⇔** her özellik için `docs/03`'teki ölçüt; birlikte değişim için
   korpus ölçümü.

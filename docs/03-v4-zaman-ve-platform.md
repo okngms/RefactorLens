@@ -60,7 +60,8 @@ Barındırılan (hosted) servis, kullanıcı hesabı, gerçek zamanlı IDE enteg
 #### 2.2.1 Geçerli tanım ve plan
 
 **Durum: tanım onaylandı, parça 1 uygulandı (2026-12-28, yayımlanmadı); kararın
-ayrıntısı ve ölçümü K26'da** (`docs/v2-tanim-kararlari.md`). Parça 2 ve 3 sırada.
+ayrıntısı ve ölçümü K26'da** (`docs/v2-tanim-kararlari.md`). Parça 2 de uygulandı
+(2026-12-29, yayımlanmadı); parça 3 sırada.
 
 **Tanım**
 - **Skor = değişiklik sayısı × `modules[].total_complexity`** (K23). Ham çarpım:
@@ -114,9 +115,10 @@ her projede 0,4 sn'nin altında sürdü.
    listesi de yanıltır: geçmişi eksik dosya hiç değişmemiş görünür; çıktıda açıkça
    söylenir); alt dizin taraması; monorepo; yeniden adlandırma; silinen dosya; ASCII
    dışı yol; commit edilmemiş değişiklik.
-2. **`advise --by hotspot`:** hedefler hotspot sırasıyla seçilir, prompt'a zaman
-   bağlamı girer ("bu dosya son 12 ayda N kez değişti"). Ham eşiğin sızmadığını
-   sınayan test yeni bloğu da kapsar. Varsayılan seçim değişmez.
+2. **`advise --by hotspot`** (bitti; karşılaştırma K26'da)**:** hedefler hotspot sırasıyla
+   ve turlu seçilir (önce her dosyanın ilk hedefi), prompt'a zaman bağlamı girer ("bu
+   dosya son 12 ayda N kez değişti"). Ham eşiğin sızmadığını sınayan test yeni bloğu da
+   kapsar. Varsayılan seçim değişmez.
 3. **Korpusta sınama ve kayıt.** Sonra sürüm; kullanıcıya sorulur.
 
 `history`, birlikte değişen dosyalar ve HTML rapor bu plana girmez.

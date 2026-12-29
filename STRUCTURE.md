@@ -146,7 +146,7 @@ src/rlens/
     ├── verify.py           verify output, terminal and markdown
     ├── apply.py            apply output, terminal and markdown
     ├── loop.py             loop output, terminal and markdown
-    ├── hotspots.py         hotspots output: table, dormant list, warnings about the history
+    ├── hotspots.py         hotspots output: table, dormant list, warnings about the history; advise --by hotspot list
     ├── explain.py          explain output (model and template), terminal and markdown
     └── files.py            Writing and reading JSON/markdown reports
 ```
@@ -237,6 +237,7 @@ tests/
 ├── test_empty_scan.py      Commands and CI gates on a project where nothing is measured
 ├── test_advisor.py         Response parsing and schema validation
 ├── test_advise_sent_prompt.py  advise, loop: what the provider receives is what --dry-run prints; no threshold in it
+├── test_advise_by_hotspot.py  advise --by hotspot on a hand-counted git repository: order, prompt block, report (K26)
 ├── test_advice_report.py   advise output
 ├── test_diff.py            Metric deltas
 ├── test_prediction.py      Prediction scoring
@@ -270,6 +271,7 @@ tests/
 ├── test_refactoring_types.py  Five kinds on hand-written pairs, delegating wrappers, unknown
 ├── test_diff_command.py    rlens diff on a real two-commit repo; ratchet; baseline; PR comment
 ├── test_diff_moves.py      Findings of renamed or moved code; what must stay new; baseline
+├── git_history_support.py  Helpers: small git repositories with fixed commit dates
 ├── test_hotspots.py        rlens hotspots on hand-counted git repositories: renames, window, clones (K26)
 ├── test_hardening_diff_trial.py  Trial labels, recorded run, scoring of the matcher
 ├── action_support.py       Runs action.yml's steps with real gh and git against a fake GitHub API
@@ -469,7 +471,8 @@ a single pass would systematically undercount.
 ```
 cli.advise
   └─ scanner.scan_project_with_sources   report + parsed sources
-  └─ advise.selector.select_targets      worst N by violation score
+  └─ hotspots.churn.read_history         only with --by hotspot, before the scan
+  └─ advise.selector.select_targets      worst N by violation score, or by file hotspot score in rounds
   └─ advise.context.build_context        target body + dependency signatures
   └─ advise.prompts.build_user_prompt    evidence block + JSON schema
   └─ providers.get_provider              groq | ollama
