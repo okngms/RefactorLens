@@ -118,6 +118,7 @@ default thresholds and all smells:
 | [`rlens chartests`](https://github.com/okngms/RefactorLens/blob/main/docs/commands.md#chartests) | Write tests that record what a class does today | yes |
 | [`rlens loop`](https://github.com/okngms/RefactorLens/blob/main/docs/commands.md#loop) | Repeat advise, apply and measure, feeding each result back | yes |
 | [`rlens diff`](https://github.com/okngms/RefactorLens/blob/main/docs/commands.md#diff) | Compare two git revisions; can fail a CI build | no |
+| [`rlens hotspots`](https://github.com/okngms/RefactorLens/blob/main/docs/commands.md#hotspots) | Rank files by how often they change times how complex they are, from the git history | no |
 | [`rlens baseline`](https://github.com/okngms/RefactorLens/blob/main/docs/commands.md#baseline-update) | Accept today's findings, so `diff` fails only on new ones | no |
 | [`rlens bench`](https://github.com/okngms/RefactorLens/blob/main/docs/commands.md#bench-run) | Research harness for comparing models; not needed for normal use | yes |
 

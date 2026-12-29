@@ -106,7 +106,7 @@ parameters, but a single command can carry 29 of them.
 
 ### Descriptive measures
 
-These values are in the JSON report only. None of them has a threshold or a
+These values are in the JSON report of `scan` only. None of them has a threshold or a
 smell.
 
 **`annotation_coverage`.** Every function reports `annotation_coverage` (the
@@ -138,7 +138,8 @@ extracted, this value does not. There is no threshold and no terminal column,
 because large modules almost always already carry a function or class warning
 (73 of 74 on the calibration corpus). `verify` and `diff` do not compare these
 values: moving code to another file would look like an improvement here and a
-regression there.
+regression there. [`hotspots`](commands.md#hotspots) multiplies `total_complexity` by the
+number of recent changes to order files, also without a threshold.
 
 **`dynamic_sites`** counts the places in a function where static analysis cannot
 see the target: `getattr`/`setattr`/`delattr`/`hasattr` with a non-constant

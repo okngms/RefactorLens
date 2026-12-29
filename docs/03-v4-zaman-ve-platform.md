@@ -59,8 +59,8 @@ Barındırılan (hosted) servis, kullanıcı hesabı, gerçek zamanlı IDE enteg
 
 #### 2.2.1 Geçerli tanım ve plan
 
-**Durum: tanım onaylandı (2026-12-28), uygulanmadı; K26 kodla birlikte
-yazılacak** (`docs/v2-tanim-kararlari.md`).
+**Durum: tanım onaylandı, parça 1 uygulandı (2026-12-28, yayımlanmadı); kararın
+ayrıntısı ve ölçümü K26'da** (`docs/v2-tanim-kararlari.md`). Parça 2 ve 3 sırada.
 
 **Tanım**
 - **Skor = değişiklik sayısı × `modules[].total_complexity`** (K23). Ham çarpım:
@@ -107,7 +107,7 @@ Dört projede pencere ve koku çarpanı ilk 10'u az değiştirdi. Git geçmişin
 her projede 0,4 sn'nin altında sürdü.
 
 **Parçalar** (her biri ayrı commit)
-1. **`rlens hotspots <path>`:** tablo ve `--format json` (kendi `schema_version`'ı,
+1. **`rlens hotspots <path>`** (bitti)**:** tablo ve `--format json` (kendi `schema_version`'ı,
    1'den başlar), `--top`, `--days`. K26, küçük kurulmuş bir git deposunda elle
    hesaplanmış altın değer, belgeler. Ağ ve model çağrısı yok. Testle kapsanacak uç
    durumlar: git deposu değil; commit yok; sığ klon (sayı eksik olur, "dormant debt"

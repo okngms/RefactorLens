@@ -32,10 +32,13 @@ class Worktree:
     run_id: str
 
 
-def git(args: list[str], cwd: Path, *, check: bool = True) -> subprocess.CompletedProcess:
+def git(
+    args: list[str], cwd: Path, *, check: bool = True, stdin: str | None = None
+) -> subprocess.CompletedProcess:
     return subprocess.run(
         ["git", *args],
         cwd=cwd,
+        input=stdin,
         capture_output=True,
         text=True,
         encoding="utf-8",

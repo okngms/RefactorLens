@@ -25,6 +25,18 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **`rlens hotspots <path>` kodlandı (2026-12-28, K26). Faz D parça 1; yayımlanmadı.**
+  - **Ne yapar:** `scan`'in ölçtüğü dosyaları son 365 gündeki (`--days`) değişiklik
+    sayısı × `total_complexity` ile sıralar; hiç değişmemiş karmaşık dosyaları ayrı
+    listeler. Eşik, uyarı, kapı yok; ağ ve model çağrısı yok; dosya yazmaz.
+  - **Kod:** `src/rlens/hotspots/` (`churn.py`, `score.py`), `report/hotspots.py`.
+    `HOTSPOTS_SCHEMA_VERSION` 1; öteki şemalar ve komutlar aynı.
+  - **Denetim:** ilk sıralar plandaki yerel denemeyle aynı (click `core.py` 63 × 562,
+    pipx `package_specifier.py` 71 × 562, healthchecks `views.py` 30 × 176, bu depo
+    `cli.py` 33). Altı projede 220 dosya `git log --follow` ile sayıldı: 218'i aynı, ikisi
+    bölünmüş dosya. Git kısmı pandas'ta 0,56, netbox'ta 0,97 sn.
+  - **Kendi aracımız:** değişiklik yeni bulgu üretmedi (öncesi ve sonrası 237).
+  - Dört kontrol yeşil: 2757 paket testi (10 atlandı), 91 fikstür testi.
 - **Faz C kapandı, `hotspots` planı yazıldı (2026-12-28). Yalnız belge; ürün davranışı
   değişmedi.**
   - **Kapanış kullanıcı kararı.** Dış projeler kopyaydı; gerçek ekip kullanımı (en az bir
@@ -1511,10 +1523,9 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 kopyalarında koştu (`docs/action-denemeleri.md`); gerçek ekip kullanımı Faz E'ye kaldı.
 PyPI'daki son sürüm 3.1.0.
 
-**Sıradaki iş (Faz D), parça 1: `rlens hotspots <path>` komutu.** Tanım onaylandı
-(2026-12-28); tanım, uç durumlar ve parçalar `docs/03-v4-zaman-ve-platform.md`
-§2.2.1'de. K26 kodla birlikte yazılır. Sonra parça 2 (`advise --by hotspot`) ve
-parça 3 (korpusta sınama); sürüm kullanıcıya sorulur.
+**Sıradaki iş (Faz D), parça 2: `advise --by hotspot`.** Parça 1 (`rlens hotspots`)
+kodlandı (2026-12-28, K26). Tanım ve parçalar `docs/03-v4-zaman-ve-platform.md`
+§2.2.1'de. Sonra parça 3 (korpusta sınama); sürüm kullanıcıya sorulur.
 
 **Kullanıcıya sorulacak:** `god_class` tanımı ne zaman ele alınacak ("Açık kararlar"ın
 ilk maddesi).
@@ -1609,6 +1620,8 @@ Deney protokolü: docs/v2-duzeltme-asama5.md. Metrik sınıfları:
 docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 
 ## Açık kararlar / bilinen sorunlar
+- **`git` kurulu değilken `rlens diff` anlaşılır hata yerine Python izi basıyor**
+  (2026-12-28'de görüldü, düzeltilmedi). `hotspots` bu durumu kendisi yakalıyor.
 - **Faz C kapandı; `god_class` tanımının ne zaman ele alınacağı kullanıcıya
   sorulacak.** Belgeler ayrışıyor: yol haritası (A8) "Faz C'den sonra", AGENTS.md'deki
   kilitli karar "until v2.2" diyor. K4 eki yeniden ele almayı "gerçek projelerdeki

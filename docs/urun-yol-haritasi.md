@@ -46,7 +46,7 @@ o alanda yarışılmaz, fikir alınır.
 | 2026-12-22 | A9 "bekler"e taşınır. |
 | 2026-12-22 | Faz D'de ilk iş hotspots. Gerekçe A7'nin **keşif** sonucu (karar gerekçesi olarak ön kayıtlı değildi): boyut kontrollü sıralamada en güçlü ayrım "önceki değişim sayısı × `total_complexity`", 0,612 [0,576; 0,648]. |
 | 2026-12-28 | **Faz C kapandı.** Action bu depoda ve üç dış projenin kullanıcının hesabındaki **kopyalarında** denendi; gerçek ekip kullanımı denenmedi ve Faz E ölçütüne kaldı. Sıradaki iş Faz D'nin ilk işi `hotspots`. |
-| 2026-12-28 | **`hotspots` tanımı onaylandı:** son 12 aydaki değişiklik sayısı × `total_complexity`, eşiksiz; koku çarpanı girmez. Ayrıntı `docs/03` §2.2.1; K26 kodla birlikte yazılacak. |
+| 2026-12-28 | **`hotspots` tanımı onaylandı:** son 12 aydaki değişiklik sayısı × `total_complexity`, eşiksiz; koku çarpanı girmez. Ayrıntı `docs/03` §2.2.1 ve K26. |
 | 2026-12-19 | Kullanıcı planlamayı bu belgeye göre devretti. Bu belgedeki "karar verildi" maddelerinin bir kısmı Claude'un önerisidir ve kullanıcı tarafından tek tek onaylanmadı; aşağıda **(öneri)** ile işaretli. Kullanıcı istediği maddeyi "onay bekliyor"a çevirebilir. |
 
 ## Çalışma kuralları
@@ -172,8 +172,8 @@ depodakiyle aynı. README komut tablosunun CLI ile aynılığını
   **Karmaşıklık ekseni `modules[].total_complexity`'dir** (K23, kullanıcı
   kararı, 2026-12-20): değişim sıklığı gibi dosya düzeyindedir ve sınıfsız
   dosyada da tanımlıdır. `docs/03` §2.2'deki formülün WMC'si bunun yerine geçmez.
-  **Tanım onaylandı (2026-12-28), uygulanmadı; K26 kodla birlikte yazılacak.**
-  Skor, pencere, uç durumlar ve üç parçalık plan `docs/03` §2.2.1'de.
+  **Tanım onaylandı, komut kodlandı (2026-12-28; K26), yayımlanmadı.** Kalan iki
+  parça (`advise --by hotspot`, korpusta sınama) `docs/03` §2.2.1'de.
 - **Birlikte değişen dosyalar** **(öneri)**: "bu dosya genelde şununla birlikte
   değişir, ama bu değişiklikte yok". `diff`'e ve hotspot'a girer. Fikir
   code-maat ve repowise'dan.

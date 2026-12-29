@@ -28,6 +28,7 @@
 | arch | 2 | 2026-12-19 (yayın: 3.0.0) | `LV-CYCLE` yalnızca modül başı import'larla; `deferred_cycles` eklendi; import çözümü Python'un kuralıyla | K21 |
 | scan | 5 | 2026-12-27 (yayın: 3.1.0) | alan yapısı aynı; `from paket import altmodül` pakete bağımlılık sayılmaz: `ca`, `ce`, `instability`, `LV-CYCLE`, `deferred_cycles` değişir; pakete giden `LV-DIR`/`LV-SKIP` kalkar | K25 |
 | arch | 3 | 2026-12-27 (yayın: 3.1.0) | aynı kural; kenarlar, `depth` ve `in_cycle` de değişir | K25 |
+| hotspots | 1 | 2026-12-28 (yayımlanmadı) | yeni rapor, yalnızca stdout'ta (`HOTSPOTS_SCHEMA_VERSION`); `hotspots` ve `dormant` listeleri `--top`'tan bağımsız olarak tamdır | K26 |
 
 advice sürümünün artması salt alan eklemekten değil, **tüketim tarafından**
 gelir: kalibrasyon `confidence` alanına dayanır, v1 raporlarında bu alan yoktur
@@ -71,7 +72,7 @@ Sınıf gövdesinde doğrudan tanımlı metotlar; dunder'lar hariç; `@property/
 | Ce | Bu modülün import ettiği proje-içi modül sayısı |
 | I | instability = Ce / (Ca + Ce); Ca+Ce=0 → null |
 | `function_count`, `class_count` | Raporun o modül için listelediği fonksiyon ve sınıf sayısı; metot sayılmaz (K23) |
-| `total_complexity` | 1 + dosyadaki bütün karar noktaları (CC ile aynı düğümler; modül gövdesi, dunder, iç içe ve koşullu tanımlar, varsayılan değer ve dekoratör dahil). CC'lerin toplamı değildir. Betimsel, eşiksiz, yalnızca JSON'da; `verify` ve `diff` karşılaştırmaz (K23) |
+| `total_complexity` | 1 + dosyadaki bütün karar noktaları (CC ile aynı düğümler; modül gövdesi, dunder, iç içe ve koşullu tanımlar, varsayılan değer ve dekoratör dahil). CC'lerin toplamı değildir. Betimsel, eşiksiz, `scan`'de yalnızca JSON'da; `verify` ve `diff` karşılaştırmaz (K23). `hotspots` sıralamasının karmaşıklık ekseni (K26) |
 
 ### 2.5 Metrik sınıfları (deney analizinde kullanılır)
 - **Aritmetik:** CC, WMC, PARAMS, LOC, NOM — ölçülen varlık üzerinde sayma/toplama.

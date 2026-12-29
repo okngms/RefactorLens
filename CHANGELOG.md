@@ -4,6 +4,16 @@ Scan, advice and explain reports carry their own `schema_version`; `verify`
 refuses to compare scan reports whose schema versions differ. After upgrading,
 regenerate any `before` report with the new version.
 
+## Unreleased
+
+- **New command: `rlens hotspots <path>`.** Ranks the files `scan` measures by how often
+  they changed times how complex they are: commits in the last 365 days (`--days`) ×
+  `total_complexity`. Renamed files keep their earlier changes. Complex files that did not
+  change are listed apart as dormant. It is an order, not a verdict: no threshold, no
+  warning, nothing that fails a build. Needs a git repository; calls no model and does not
+  use the network. `--format json` has its own schema, version 1. The other commands and
+  report schemas are unchanged.
+
 ## 3.1.0 — 2026-12-27
 
 Fewer false alarms from the `rlens diff` gate, found by running it on 180 commits

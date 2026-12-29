@@ -64,6 +64,8 @@ from rlens.explain.explainer import request_explanation
 from rlens.explain.prompts import SYSTEM_INSTRUCTION as EXPLAIN_SYSTEM_INSTRUCTION
 from rlens.explain.prompts import build_user_prompt as build_explain_prompt
 from rlens.explain.template import translate
+from rlens.hotspots.churn import HotspotError
+from rlens.hotspots.score import find_hotspots
 from rlens.llm.budget import Budget, BudgetExceeded
 from rlens.llm.cache import ResponseCache, prompt_hash
 from rlens.loop.runner import preview_loop_prompt, run_loop
@@ -102,6 +104,7 @@ from rlens.report.files import (
     write_report,
     write_verify,
 )
+from rlens.report.hotspots import history_warnings, render_hotspots
 from rlens.report.loop import render_loop
 from rlens.report.terminal import render_report
 from rlens.report.verify import render_verify, verify_markdown
@@ -1472,6 +1475,61 @@ def baseline_update(
     console.print(
         f"{len(accepted)} finding(s) accepted in {escape(str(written))}. Commit it with your code."
     )
+
+
+@app.command()
+def hotspots(
+    path: Annotated[
+        Path,
+        typer.Argument(
+            exists=True,
+            file_okay=False,
+            dir_okay=True,
+            readable=True,
+            help="Project directory to analyse, inside a git repository.",
+        ),
+    ],
+    config: Annotated[
+        Path | None,
+        typer.Option("--config", "-c", exists=True, dir_okay=False, help="Path to rlens.yaml."),
+    ] = None,
+    top: Annotated[
+        int,
+        typer.Option(
+            "--top", "-n", min=1, help="Rows in the table. The JSON always lists every file."
+        ),
+    ] = 10,
+    days: Annotated[
+        int,
+        typer.Option(
+            "--days", min=1, help="Length of the window, counted back from the last commit."
+        ),
+    ] = 365,
+    output_format: Annotated[
+        str, typer.Option("--format", help=f"{FORMAT_HELP} table or json.")
+    ] = "table",
+) -> None:
+    """Rank files by how often they change times how complex they are. Calls no model."""
+    _check_format(output_format, ("table", "json"), "hotspots")
+    try:
+        cfg = load_config(config, search_from=path)
+    except ConfigError as exc:
+        raise _fail(str(exc)) from exc
+
+    _config_note(cfg, path, output_format)
+    try:
+        result = find_hotspots(path, cfg, days=days)
+    except HotspotError as exc:
+        raise _fail(str(exc)) from exc
+
+    if output_format == "json":
+        _emit(json.dumps(result.to_dict(), indent=2, ensure_ascii=False))
+        for warning in history_warnings(result):
+            err_console.print(f"[yellow]Warning:[/] {escape(warning)}")
+    if not result.files_scanned:
+        render_empty_scan(result.root, result.skipped_files, cfg, _status(output_format))
+    elif output_format == "table":
+        render_hotspots(result, top, console)
 
 
 bench_app = typer.Typer(help="LensBench: measure prediction accuracy across models.")

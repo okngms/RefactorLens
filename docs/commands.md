@@ -16,6 +16,7 @@ Detailed usage of every `rlens` command, every option, and the full
 | [`chartests`](#chartests) | yes | `reports/chartests-*.py`, `.json` |
 | [`loop`](#loop) | yes | git branches, `reports/loop-*.json`, `.md` |
 | [`diff`](#diff) | no | nothing |
+| [`hotspots`](#hotspots) | no | nothing |
 | [`baseline update`](#baseline-update) | no | `.rlens-baseline.json` |
 | [`bench run`](#bench-run), [`bench report`](#bench-report) | `run` only | `bench/results/` |
 
@@ -494,6 +495,71 @@ list in your repository. Then that list alone decides: a finding missing from it
 even if the base branch already has it, so run the command again after making a limit
 stricter.
 
+## hotspots
+
+```bash
+rlens hotspots .                      # the 10 highest scores of the last 365 days
+rlens hotspots . --top 25 --days 180
+rlens hotspots . --format json
+```
+
+`hotspots` answers "where is complex code changing often?". For every file `scan` would
+measure, it multiplies two numbers:
+
+- **Changes:** the commits that touched the file in the window, merges not counted. The
+  window ends at the date of the last commit, not today, so the same commit always gives
+  the same result.
+- **Complexity:** the file's `total_complexity`, one plus every decision point in it (see
+  [metrics.md](metrics.md#descriptive-measures)).
+
+This is the top of the table for the [click](https://github.com/pallets/click) repository
+at commit `433aba86`:
+
+```text
+│ # │ File                      │ Changes │ Complexity │ Score │
+│ 1 │ src/click/core.py         │      63 │        562 │ 35406 │
+│ 2 │ src/click/_termui_impl.py │      22 │        135 │  2970 │
+│ 3 │ src/click/types.py        │      18 │        132 │  2376 │
+```
+
+**How to read it.** Only the order matters. Start at the top and ask whether the file's
+complexity makes those changes harder. Scores of two projects cannot be compared.
+
+**What it does not say.** A high score is not proof of bad code: a central file of a
+healthy project changes often too. There is no threshold, no warning and nothing that can
+fail a build. The idea follows Adam Tornhill's work on hotspots.
+
+**Dormant.** Files that did not change in the window are listed apart, most complex first:
+the five most complex in the table, all of them in the JSON. They may be complex, but
+nobody is working on them now. Files without any branch are left out, and so are files with
+uncommitted changes.
+
+**Renames.** Changes made under an old name count for today's name, across several renames
+and from outside the scanned directory. Git recognises a rename when the old and new
+contents are similar enough. A file split off from another one, or copied, starts at its
+own first commit. A path that was deleted and created again counts as one file.
+
+**Uncommitted work.** Complexity is measured on the files as they are now, changes are
+counted from commits. A file that is not in the last commit has no count and is not ranked;
+the output says how many there are.
+
+**Shallow clones.** When the fetched history starts inside the window, counts are too low
+and an old file can look dormant; the output warns and suggests `git fetch --unshallow`.
+On GitHub Actions, `actions/checkout` needs `fetch-depth: 0`. In a partial clone
+(`--filter=blob:none`) `hotspots` does not download the missing contents; it then follows
+only files that were renamed without any edit, and says so.
+
+The JSON has its own `schema_version` and always lists every changed file; `--top` only
+cuts the table. Paths are relative to the scanned directory. Nothing is written to disk,
+and nothing is sent anywhere.
+
+| Option | Meaning |
+|---|---|
+| `--config`, `-c` | Path to rlens.yaml. |
+| `--top`, `-n` | Rows in the table. The JSON always lists every file. Default: `10`. |
+| `--days` | Length of the window, counted back from the last commit. Default: `365`. |
+| `--format` | What to print on stdout: the tables, or the report itself. table or json. Default: `table`. |
+
 ## baseline update
 
 ```bash
@@ -557,9 +623,9 @@ suite, project or prompt hashes differ.
 ## Machine-readable output
 
 `--format` prints the report itself on stdout instead of the tables: `json` for
-`scan`, `arch`, `verify` and `diff`, `markdown` for `verify`, and `pr-comment` for
-`diff`. It is the same content as the report file, which `scan`, `arch` and
-`verify` still write unless you pass `--no-report`. Status lines go to stderr, so
+`scan`, `arch`, `verify`, `diff` and `hotspots`, `markdown` for `verify`, and
+`pr-comment` for `diff`. It is the same content as the report file, which `scan`,
+`arch` and `verify` still write unless you pass `--no-report`. Status lines go to stderr, so
 the output can be piped. `advise`, `explain`, `apply` and `loop` write their JSON
 and markdown to files only.
 

@@ -1465,6 +1465,88 @@ kendiliğinden kabul edilmiş sayılmaz. O fikir `FUTURE.md`'de.
   ve olası sahte döngü kalır. Korpusta sayılmadı.
 - Döngülere tek kişi, Claude, baktı; değişen 26 döngünün 12'si okunmadı.
 
+## K26 — `hotspots`: değişiklik sayısı × toplam karmaşıklık, eşiksiz
+
+> **Durum: tanımı kullanıcı onayladı (2026-12-28), uygulandı; yayımlanmadı.** Tanım
+> `docs/03` §2.2.1'de. Aşağıda "uygulama kararı" denenler Claude'un seçimidir.
+> `HOTSPOTS_SCHEMA_VERSION` 1; öteki şemalar aynı.
+
+**Soru.** Bulgu listesi kodun bugünkü halini gösterir, neyin önce ele alınacağını
+söylemez. Hiç dokunulmayan karmaşık dosya ile her hafta değişen karmaşık dosya aynı
+görünür.
+
+**Karar: skor = değişiklik sayısı × `modules[].total_complexity`** (K23).
+
+- **Değişiklik:** HEAD'den erişilen, birleştirme olmayan, pencerede kalan ve dosyaya
+  dokunan commit. Dosyayı açan ve yalnızca adını değiştiren commit de sayılır.
+- **Pencere:** HEAD'in commit tarihinden 365 gün geriye (`--days`).
+- **Eşik, uyarı, koku, kapı, renk yok.** Çıktı bunun kötü kodun kanıtı olmadığını söyler.
+- **Dormant:** pencerede hiç değişmemiş, dallı (karmaşıklığı 1'den büyük) dosyalar.
+
+**Gerekçe ve sınırı.** Fikir Adam Tornhill'in hotspot yaklaşımından; kaynak metin bu
+karar için yeniden okunmadı, alıntı yok. Sayısal dayanak A7'dir: bu çarpım boyutu
+eşlenmiş dosyaları 0,612 [0,576; 0,648] ile ayırdı (8 proje), değişiklik sayısı tek başına
+0,582 [0,523; 0,640]. **Bu bir keşif sonucudur, doğrulama değil:** 18 metrik tek tek
+denendi, birinin tesadüfen geçmesi beklenir.
+
+**Ölçümden farklar.** A7 sabit bir `T0`'da ölçtü ve yeniden adlandırmayı izlemedi; ürün
+HEAD'de ölçer ve izler. A7'nin 0,612'si bu yüzden ürünün sıralaması için birebir ölçülmüş
+bir değer değildir.
+
+**Uygulama kararları.**
+
+- **`git log` değil, plumbing** (`rev-list`, `diff-tree`): `diff.renames`,
+  `log.showSignature`, `log.showRoot` gibi kullanıcı ayarları sayıyı değiştirmez. Benzerlik
+  sınırı sabittir (`-M`, `-l1000`).
+- **Kendi tarih süzgecimiz.** `git log --since` tarihi sıralı olmayan geçmişte erken
+  durabilir (on commit'lik bir depoda denendi: penceredeki 2 commit yerine 1); `--since-as-filter` git 2.37 ister. Tarihi HEAD'inkinden sonra görünen ata
+  sayılır: HEAD'den önce yapıldığı kesindir.
+- **Adın yeniden kullanımı.** `A → B` taşındıktan sonra açılan `A` kendi sayısıyla başlar.
+  Silinip yeniden açılan yol tek dosyadır. Paralel dalda eski ada yapılan değişiklik bugünkü
+  ada yazılır. HEAD'e ulaşmamış taşıma yok sayılır.
+- **Kopya izlenmez** (`-C` yok): kopyalanan ya da bölünerek açılan dosya kendi ilk
+  commit'iyle başlar.
+- **Çalışma ağacı.** Karmaşıklık diskteki dosyadan, sayı commit'lerden gelir. HEAD'de
+  olmayan dosya sıralanmaz, commit edilmemiş değişikliği olan dosya dormant sayılmaz;
+  ikisi de çıktıda ve JSON'da (`files_not_in_head`, `uncommitted_files`) söylenir.
+- **Sığ klon.** Sınır commit'inin ebeveyni olmadığı için bütün dosyaları eklemiş görünür;
+  sayılmaz. Uyarı yalnızca sınır pencerenin içindeyse verilir (`history_complete`).
+- **Kısmi klon.** Git eksik içeriği kendiliğinden indirir; komut ağa çıkmasın diye bu
+  kapatılır. İçerik eksikse yalnızca birebir taşımalar izlenir ve söylenir
+  (`exact_renames_only`).
+- **JSON tamdır,** `--top` yalnızca tabloyu keser: varsayılan 10 ile sessizce kesilmiş
+  bir rapor yanıltırdı. Dormant listesi de tabloda 5, JSON'da tamdır.
+
+**Ölçüm (2026-12-28).** Bu depo ile click, pipx ve healthchecks'in `_diff-trial`
+klonları; pandas ve netbox korpusun sabit commit'lerinde, `_history` nesneleriyle. Git
+süresi `read_history`'nin tek başına süresidir (aynı makine, üç koşunun en uzunu).
+
+| Proje | Commit | Taranan dosya | Dormant | Git | İlk sıra |
+|---|---:|---:|---:|---:|---|
+| RefactorLens | 137 | 80 | 0 | 0,60 sn | `src/rlens/cli.py` 33 × 240 |
+| click | 260 | 32 | 8 | 0,33 sn | `src/click/core.py` 63 × 562 |
+| pipx | 822 | 82 | 2 | 0,38 sn | `src/pipx/package_specifier.py` 71 × 562 |
+| healthchecks | 426 | 230 | 19 | 0,36 sn | `hc/front/views.py` 30 × 176 |
+| pandas | 881 | 385 | 107 | 0,56 sn | `pandas/core/generic.py` 51 × 849 |
+| netbox | 1 425 | 785 | 34 | 0,97 sn | `netbox/netbox/views/generic/bulk_views.py` 41 × 235 |
+
+- Plan yazılırken yapılan geçici denemenin dört ilk sırası aynı çıktı. `cli.py` orada
+  234'tü; 6 fark bu komutun kendi kodudur.
+- **Bağımsız sayım:** her projede ilk 40 dosya (click'te değişen 20'nin hepsi) `git log
+  --follow` ile tek tek sayıldı; 220 dosyanın 218'i aynı. Fark eden ikisi (click
+  `_base_utils.py` 2'ye karşı 9, pipx `subprocess_runner.py` 12'ye karşı 48) `--follow`'un
+  kopya saydığı, başka dosyadan bölünmüş dosyalardır (benzerlik %63 ve %56): bölen commit
+  kaynak dosyayı silmiyor.
+- Bütün komut pandas'ta 4,5, netbox'ta 6,3 sn sürdü (dosyalar önbellekte; ilk koşular 7,6
+  ve 12,5), `scan` aynı yerde 18,6 ve 19,0 sn. Git'in payı 1 sn'nin altındadır.
+
+**Maliyet.**
+- Sıralama dosya düzeyindedir: büyük dosyanın hangi fonksiyonunun değiştiği görünmez.
+- Bölünen dosyanın yeni parçası geçmişsiz başlar, olduğundan soğuk görünür.
+- Toplu biçimlendirme commit'i de değişikliktir, ayıklanmaz. Etkisi ölçülmedi.
+- Commit alışkanlığı sayıyı değiştirir: işi tek commit'e sıkıştıran ekipte sayılar
+  küçülür. Projeler arasında skor karşılaştırılmaz.
+
 ## Korpustaki etki
 
 26 projelik kalibrasyon korpusunda (13 738 sınıf, 39 485 fonksiyon+metot) şema

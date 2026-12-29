@@ -127,6 +127,10 @@ src/rlens/
 │   ├── finding_lines.py    Findings with the same cause on one line, with measured values
 │   └── pr_comment.py       Short markdown for a pull request
 │
+├── hotspots/               Files that change often and are complex (K26)
+│   ├── churn.py            Commits per file from the git history: window, renames, shallow clones
+│   └── score.py            Changes × total_complexity; dormant files; the JSON report
+│
 ├── loop/                   v2.4: advise → apply → measure, with feedback
 │   ├── feedback.py         What the previous attempt did: directions, gate, interface
 │   └── runner.py           Iterations from HEAD, stop rules, per-iteration Brier
@@ -142,6 +146,7 @@ src/rlens/
     ├── verify.py           verify output, terminal and markdown
     ├── apply.py            apply output, terminal and markdown
     ├── loop.py             loop output, terminal and markdown
+    ├── hotspots.py         hotspots output: table, dormant list, warnings about the history
     ├── explain.py          explain output (model and template), terminal and markdown
     └── files.py            Writing and reading JSON/markdown reports
 ```
@@ -264,6 +269,7 @@ tests/
 ├── test_refactoring_types.py  Five kinds on hand-written pairs, delegating wrappers, unknown
 ├── test_diff_command.py    rlens diff on a real two-commit repo; ratchet; baseline; PR comment
 ├── test_diff_moves.py      Findings of renamed or moved code; what must stay new; baseline
+├── test_hotspots.py        rlens hotspots on hand-counted git repositories: renames, window, clones (K26)
 ├── test_hardening_diff_trial.py  Trial labels, recorded run, scoring of the matcher
 ├── action_support.py       Runs action.yml's steps with real gh and git against a fake GitHub API
 ├── test_action.py          The action: gate, read-only token, comments, base, errors; workflows
