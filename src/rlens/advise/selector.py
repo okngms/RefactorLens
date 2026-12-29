@@ -17,6 +17,7 @@ from collections import Counter
 from dataclasses import dataclass, field, replace
 
 from rlens.analysis.model import ClassReport, FunctionReport, ModuleReport, ProjectReport
+from rlens.analysis.smells import detect_function_smells
 from rlens.analysis.thresholds import class_violations, function_violations
 from rlens.config import Config
 from rlens.hotspots.churn import History
@@ -121,10 +122,13 @@ def _advice_violations(report: FunctionReport, config: Config) -> dict[str, str]
     return violations
 
 
-def _function_smells(module: ModuleReport, function: FunctionReport) -> list[dict]:
-    """Modül fonksiyonunun kokuları; hedef adı `modül:fonk` ile tam eşleşir."""
-    name = f"{module.module}:{function.name}"
-    return [smell for smell in module.smells if smell["target"] == name]
+def _function_smells(module: ModuleReport, function: FunctionReport, config: Config) -> list[dict]:
+    """Modül fonksiyonunun kendi kokuları.
+
+    Rapordaki koku yalnız adı taşır; aynı adlı iki tanım birbirinin etiketini
+    alırdı. Bu yüzden taramanın kullandığı kural bu ölçüme yeniden uygulanır.
+    """
+    return [s.to_dict() for s in detect_function_smells(function, module.module, config)]
 
 
 def _violations_by_module(report: ProjectReport) -> dict[str, list[dict]]:
@@ -156,8 +160,9 @@ def _class_target(
 
 
 def _function_target(
-    module: ModuleReport, function: FunctionReport, flags: dict[str, str], related: list[dict]
+    module: ModuleReport, function: FunctionReport, related: list[dict], config: Config
 ) -> AdviceTarget:
+    flags = _advice_violations(function, config)
     return AdviceTarget(
         kind="function",
         module=module.module,
@@ -169,7 +174,7 @@ def _function_target(
         layer=module.layer,
         layer_source=module.layer_source,
         layer_confidence=module.layer_confidence,
-        smells=_function_smells(module, function),
+        smells=_function_smells(module, function, config),
         violations=list(related),
         path=module.path,
     )
@@ -191,8 +196,8 @@ def collect_targets(report: ProjectReport, config: Config) -> list[AdviceTarget]
             if flags := class_violations(cls, config):
                 targets.append(_class_target(module, cls, flags, related))
         for fn in module.functions:
-            if flags := _advice_violations(fn, config):
-                targets.append(_function_target(module, fn, flags, related))
+            if _advice_violations(fn, config):
+                targets.append(_function_target(module, fn, related, config))
 
     return targets
 
@@ -277,8 +282,7 @@ def target_for(report: ProjectReport, config: Config, qualified_name: str) -> Ad
                 return _class_target(module, cls, class_violations(cls, config), related)
         for function in module.functions:
             if f"{module.module}:{function.name}" == qualified_name:
-                flags = _advice_violations(function, config)
-                return _function_target(module, function, flags, related)
+                return _function_target(module, function, related, config)
     return None
 
 

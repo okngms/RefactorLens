@@ -164,6 +164,30 @@ def target_path(report: dict, target: str) -> str:
     return found[0]["path"]
 
 
+def require_single_definition(report: dict, target: str) -> None:
+    """Hedefin adı kendi dosyasında bir kez mi ölçülmüş; değilse durulur.
+
+    Rapor ve öneri tanımı yalnız adla anar: hangisinin değişeceği ve hangisinin
+    ölçüleceği belirsiz kalırdı. `@overload` taslakları ölçülmez, sayılmaz.
+    `chartests` bunu çağırmaz: çalışma anındaki (son) tanımı sınar, delta ölçmez.
+    """
+    path = target_path(report, target)
+    name = target.partition(":")[2]
+    lines = sorted(
+        unit["lineno"]
+        for entry in report["modules"]
+        if entry["path"] == path
+        for unit in [*entry["classes"], *entry["functions"]]
+        if unit["name"] == name
+    )
+    if len(lines) > 1:
+        raise ApplyError(
+            f"{target} is defined {len(lines)} times in {path} "
+            f"(lines {', '.join(map(str, lines))}). The target does not say which one is "
+            "meant. Rename one of the definitions."
+        )
+
+
 def _target_file(report: dict, target: str, scan_prefix: Path) -> str:
     """Hedefin dosyası, depo köküne göre (patch yolları bu biçimde)."""
     return (scan_prefix / target_path(report, target)).as_posix()
@@ -262,6 +286,7 @@ def preview_prompt(path: Path, advice: dict, target: str, index: int, config: Co
     root = repository_root(path)
     scan_prefix = Path(path).resolve().relative_to(root)
     report = scan_project(Path(path), config).to_dict()
+    require_single_definition(report, target)
     target_file = _target_file(report, target, scan_prefix)
     allowed = {target_file, *(config.apply.allow_files if config.apply else ())}
     files = {name: _read(root, name) for name in sorted(allowed)}
@@ -298,6 +323,7 @@ def run_apply(
     try:
         scan_root = work.path / scan_prefix
         before = scan_project(scan_root, config).to_dict()
+        require_single_definition(before, target)
         target_file = _target_file(before, target, scan_prefix)
         allowed = {target_file, *(config.apply.allow_files if config.apply else ())}
         files = {name: _read(work.path, name) for name in sorted(allowed)}

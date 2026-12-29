@@ -242,6 +242,13 @@ class ProjectDelta:
 
     smells: SetDelta = field(default_factory=SetDelta)
 
+    repeated: frozenset[str] = frozenset()
+    """Raporlardan birinde birden çok kez ölçülen nitelikli adlar.
+
+    `entities` bunların yalnız sonuncusunu taşır (`_index_entities`); tahmin
+    denetimi hangisinin kastedildiğini bilemez. Rapora yazılmaz.
+    """
+
     def by_name(self, qualified_name: str) -> EntityDelta | None:
         for entity in self.entities:
             if entity.qualified_name == qualified_name:
@@ -329,6 +336,16 @@ def _index_entities(report: dict) -> dict[tuple[str, str, str], dict]:
         for function in module.get("functions", []):
             index[("function", module_name, function.get("name", ""))] = function
     return index
+
+
+def _repeated_names(report: dict) -> set[str]:
+    """Birden çok ölçülen tanıma karşılık gelen `modül:ad`'lar, türden bağımsız."""
+    names = Counter(
+        f"{module.get('module', '')}:{unit.get('name', '')}"
+        for module in report.get("modules", [])
+        for unit in [*module.get("classes", []), *module.get("functions", [])]
+    )
+    return {name for name, count in names.items() if count > 1}
 
 
 def _metric_deltas(kind: str, before: dict | None, after: dict | None) -> dict[str, MetricDelta]:
@@ -435,6 +452,7 @@ def diff_reports(before: dict, after: dict) -> ProjectDelta:
         violations=_set_delta(_violation_keys(before) - set(deferred), _violation_keys(after)),
         deferred_not_resolved=deferred,
         smells=_set_delta(_smell_keys(before), _smell_keys(after)),
+        repeated=frozenset(_repeated_names(before) | _repeated_names(after)),
     )
 
 

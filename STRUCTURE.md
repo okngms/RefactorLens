@@ -245,6 +245,7 @@ tests/
 ├── test_prediction.py      Prediction scoring
 ├── test_verify_report.py   verify output
 ├── test_git_missing.py     Without git on PATH: a readable error, exit 1, clean stdout; the rest still works
+├── test_repeated_names.py  One name defined twice in a file: apply, loop, verify --advice, smells
 ├── test_module_twins.py    apply, chartests, loop when pkg.py and pkg/__init__.py both exist
 ├── test_goodhart.py        suspicious vs moved: vanished members searched project-wide
 ├── test_calibration.py     Brier score and ECE over stated confidence
@@ -266,7 +267,7 @@ tests/
 ├── test_ci_environment.py  Help tests pass in a process where the environment forces colour
 ├── test_packaging.py       Published-package contract: links, version, entry point
 ├── test_apply_worktree.py  apply invariants on real git repos: the user's branch never changes
-├── test_apply_patch.py     Exact-match applier: numberless hunks, CRLF, ambiguity, atomicity
+├── test_apply_patch.py     Exact-match applier: numberless hunks, untouched bytes, ambiguity, atomicity
 ├── test_apply_prompts.py   Patch request carries no prediction; reply parser; repair prompt
 ├── test_apply_runner.py    apply end to end with a fake provider: improved, broken, rejected
 ├── test_apply_cli.py       rlens apply: report, dry run, target choice, preconditions

@@ -51,7 +51,7 @@ regenerate any `before` report with the new version.
   could contain the code of one file with the measurements of the other, or the target
   could be reported as not found. Projects without such a pair get the same prompts and
   cached replies as before. `verify` still tells them apart by module name only: if
-  both files define the same name, it measures one of the two.
+  both files define the same name, it shows the metrics of one of the two.
 - **Fixed: `rlens apply`, `chartests` and `loop` change and test the file that defines the
   target when two files share a module name.** They could send the other file to the model
   and accept a patch to it. If both files define the target, they stop before asking the
@@ -59,17 +59,38 @@ regenerate any `before` report with the new version.
 - **Fixed: `rlens advise` sends the code that was measured when a file defines a name
   more than once.** It sent the first definition, for example a one-line `@overload` stub,
   with the metric values of another. Each definition now goes with its own values.
-  `rlens loop` no longer sends an `@overload` stub instead of the function. If the name is
-  really defined twice, `loop` still works on the first definition and measures the last.
+  `rlens loop` no longer sends an `@overload` stub instead of the function. The request
+  also no longer lists a smell that belongs to another function of the same name.
   Prompts for other targets are the same as before, and so are their cached replies.
+- **`rlens apply` and `rlens loop` stop when the target's name is defined more than once
+  in its file**, also with `--dry-run`. `loop` changed the first definition and measured
+  the last, so a correct prediction could count as a miss. They now name the file and the
+  lines, ask the model nothing and exit 1; rename one of the definitions. `@overload`
+  stubs do not count, and `chartests` still works on such a target.
+- **Fixed: `rlens verify --advice` no longer scores predictions for a name that is defined
+  more than once.** All of them were compared with one of the definitions. They now count
+  as unverifiable, outside the accuracy ratio, and the report says why. The terminal now
+  lists the reason for every kind of unverifiable prediction.
 - **Fixed: `--dry-run` prints the prompt exactly as it is sent.** In `advise`, `explain`,
   `apply`, `chartests` and `loop`, text such as `:fire:` became an emoji, long lines were
   split at the terminal width, and tabs became spaces.
 - **Fixed: wrong lines sent from files that contain a form feed** or another character that
   some tools treat as a line end, such as `U+2028`. The advice request of `advise` and
   `loop` could contain the wrong lines of code. `chartests` could remove the wrong lines
-  from a generated test file. Applying a patch to such a file is not fixed: `apply` and
-  `loop` can still damage it on the branch they create.
+  from a generated test file.
+- **Fixed: `rlens apply` and `rlens loop` could damage lines the patch did not touch.**
+  Your working tree was never affected, only the branch they create. A form feed, `U+2028`
+  and similar characters became line ends, and mixed line endings were made uniform. Now
+  every line the patch does not remove stays exactly as it was, including trailing spaces
+  and a missing line end at the end of the file. A file that starts with a byte order mark
+  can be patched on its first line.
+- **Fixed: `rlens apply` and `rlens loop` could apply half of a patch without saying so.**
+  Changes were lost after such a character, after a line that belongs to no hunk, after
+  three backticks inside the patched code, when a patch named the same file twice, and in a
+  new file whose lines did not all start with `+`. Renames, file mode changes and sections
+  without `---` and `+++` lines were ignored. The patch is now applied whole or rejected
+  with the reason, and the model gets its usual repair attempt. One case is left: a line
+  with no diff marker at the end of a hunk is read as a comment and skipped.
 
 ## 3.1.0 — 2026-12-27
 

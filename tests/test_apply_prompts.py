@@ -124,3 +124,83 @@ class TestRepairPrompt:
         assert long_patch not in repair
         assert "corrupt patch at line 3" in repair
         assert "too long to repeat" in repair
+
+
+class TestFence:
+    """Yanlış yerde kesilen blok yarım patch demektir: iki okuması olan yanıt reddedilir."""
+
+    HEAD = "--- a/m.py\n+++ b/m.py\n@@\n"
+    PLAIN = HEAD + "-a\n+A\n"
+    CODE = HEAD + "-a\n+A  # ```\n+```diff\n-b\n+B\n"
+    BASH = "\nRun:\n```bash\npytest\n```\n"
+
+    @pytest.mark.parametrize(
+        "reply",
+        [
+            f"Here:\n```diff\n{PLAIN}```\nDone.\n",
+            f"```diff\n{PLAIN}```",
+            f"```patch  \n{PLAIN}```  \n",
+            f"Patch: ```diff\n{PLAIN}```\n",
+            f"````diff\n{PLAIN}````\n",
+            f"```diff\n{PLAIN}````\n",
+            f"```diff\n{PLAIN}  ```\nDone.\n",
+            f"  ```diff\n{PLAIN}  ```\n{BASH}",
+            f"```diff\n{PLAIN}```\n{BASH}",
+            f"```diff\n{PLAIN}```\n\nWhat changed:\n- Removed a.\n- Added A.\n---\n",
+            f"```diff\n{PLAIN.rstrip()}```",
+            f"```diff\n{PLAIN.rstrip()}```\n\nThat is all.\n",
+            f"```diff\n{PLAIN}```\n".replace("\n", "\r\n"),
+        ],
+    )
+    def test_the_patch_is_read(self, reply):
+        assert parse_patch(reply) == self.PLAIN
+
+    @pytest.mark.parametrize(
+        "reply",
+        [
+            f"```diff\n{CODE}```\nDone.\n",
+            f"Patch: ```diff\n{CODE}```\n",
+            f"````diff\n{CODE}````\n",
+            f"```diff\n{CODE}  ```\n",
+        ],
+    )
+    def test_backticks_in_the_code_do_not_end_it(self, reply):
+        assert parse_patch(reply) == self.CODE
+
+    def test_a_longer_fence_allows_a_context_line_of_backticks(self):
+        patch = self.HEAD + "-a\n ```\n+A\n ```\n"
+        assert parse_patch(f"````diff\n{patch}````\n") == patch
+
+    @pytest.mark.parametrize(
+        "reply",
+        [
+            # Yapışık kapanış ve ardından başka bir blok: ``` dosyaya yazılıyordu.
+            f"```diff\n{PLAIN.rstrip()}```\n{BASH}",
+            f"```diff\n{PLAIN.rstrip()}```\n\nRun:\n  ```bash\n  pytest\n  ```\n",
+            f"```diff\n{PLAIN.rstrip()}```\n\nRun:\n```\npytest\n```\n",
+            # Yapışık kapanış, kodda da ``` var.
+            f"```diff\n{CODE.rstrip()}```",
+            f"```diff\n{PLAIN.rstrip()}  # ```\n-b\n+B\n",
+            # Bağlam satırı olan ``` ya da öneki unutulmuş ```.
+            f"```diff\n{PLAIN} ```\n-b\n+B\n```\n",
+            f"```diff\n{PLAIN} ```\n- b\n",
+            f"```diff\n{PLAIN}```\n-b\n+B\n```\n",
+            f"```diff\n{PLAIN}```\n x\n```\n+B\n```\n```\n",
+            f"```diff\n{PLAIN}```\n@@\n-b\n",
+            f"```diff\n{PLAIN}```\n- b\n```\n x\n```\n",
+            f"```diff\n{PLAIN}```\nx\n ```py\n-b\n ```\n",
+            f"```diff\n{PLAIN.rstrip()}````",
+        ],
+    )
+    def test_an_unclear_end_is_refused(self, reply):
+        with pytest.raises(PatchFormatError, match="unclear where the ```diff block ends"):
+            parse_patch(reply)
+
+    def test_an_open_block_is_refused(self):
+        with pytest.raises(PatchFormatError, match="not closed"):
+            parse_patch(f"```diff\n{self.PLAIN}")
+
+    @pytest.mark.parametrize("second", ["```diff", "  ```diff", "And: ```patch", "````diff"])
+    def test_two_blocks_are_refused(self, second):
+        with pytest.raises(PatchFormatError, match="2 ```diff blocks"):
+            parse_patch(f"```diff\n{self.PLAIN}```\n{second}\n-b\n```\n")

@@ -245,7 +245,8 @@ pass: an improvement in every number is worthless if the program broke, and
 `verify` cannot check that for you.
 
 **Unverifiable predictions.** A prediction about a metric that could not be
-computed, or a class that no longer exists, is counted separately and
+computed, a class that no longer exists, or a name that is defined more than once
+is counted separately and
 **excluded** from the accuracy ratio. "We could not measure it" is not "the model
 was wrong".
 
@@ -310,6 +311,14 @@ What it guarantees:
   **RefactorLens never merges.**
 - The patch may touch only the target's file and `apply.allow_files`; the commit
   contains only the files the patch touched.
+- Every line the patch does not remove stays byte for byte the same. Added lines
+  get the line ending the file uses most. If an added line becomes the last line
+  of the file, it ends with a line ending unless the patch marks it with
+  `\ No newline at end of file`.
+- A patch is applied whole or rejected with the reason. Renames, copies, file mode
+  changes and binary files are not supported and are rejected. One exception: a
+  line without a diff marker at the end of a hunk is read as the model's comment
+  and skipped.
 - If your tests fail, the worktree and the branch are deleted and the outcome is
   `broken`: no metric change counts.
 - The model gets one repair attempt for a reply that cannot be applied, and every
@@ -319,6 +328,10 @@ What it guarantees:
 
 The request holds the **whole** target file and every file in
 `apply.allow_files`.
+
+If the target's name is defined more than once in its file, `apply` stops with
+exit code 1 before asking the model: the name does not say which definition to
+change. Rename one of them. `@overload` stubs do not count.
 
 Outcomes are `improved`, `regressed`, `mixed`, `unchanged` and `suspicious`, as in
 `verify`, plus `broken` (tests failed), `rejected` (no applicable patch) and
@@ -397,7 +410,8 @@ rlens loop . --target app.orders:Orders --max-iter 5
 `loop` runs `advise` → `apply` (suggestion 1, always) → measure, then asks again
 with feedback about the previous attempt: which predictions held and which missed
 (directions only, never threshold numbers), whether the tests passed, whether
-public members were deleted. It has the same requirements as `apply`.
+public members were deleted. It has the same requirements as `apply`, including a
+target name that is defined only once in its file.
 
 Every iteration starts from HEAD; changes do not build on each other. The loop
 stops when every prediction held and the tests passed, at the iteration limit, or

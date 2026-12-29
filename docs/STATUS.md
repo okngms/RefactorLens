@@ -25,11 +25,31 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Parça A2: `apply`/`loop` dosyayı bozmuyor, aynı adlı tanımlar (2026-12-29).
+  Yayımlanmadı.**
+  - **Patch:** dosya ve patch `parser.source_lines` ile bölünüyor; silinmeyen her satır
+    bayt bayt kalıyor. Eklenen satır dosyanın en sık satır sonunu alıyor. Son satır patch'in
+    eklediğiyse satır sonuyla bitiyor, `\ No newline at end of file` yazılmışsa bitmiyor.
+  - **Patch ya bütün uygulanıyor ya nedeniyle reddediliyor:** ret alanlar hunk dışındaki
+    değişiklik satırı, yeni dosyada `+`'sız dolu satır, `---`/`+++`'sız bölüm, taşıma, kopya,
+    dosya izni, oluşturulup silinen dosya ve dosyayla uyuşmayan silme. Aynı dosyanın iki
+    bölümü özgün metinde birleşiyor. Yanıttaki çit satır satır okunuyor; blokun sonu
+    belirsizse ret.
+  - **Kayıtlı gerçek yanıtlar:** `bench/results`'taki 641 kayıt (193 farklı yanıt) eski ve
+    yeni kodda aynı: 188'i ayrıştı, 148'i uygulandı, sonuçlar ve ret nedenleri değişmedi.
+  - `Denetçi: 7 doğrulandı, 0 elendi`; hepsi patch okumasında, aynı parçada düzeltildi.
+  - **Aynı dosyada iki kez ölçülen ad:** `apply` ve `loop` modele sormadan 1 ile duruyor
+    (`apply/runner.py::require_single_definition`); `chartests` durmuyor. `verify --advice`
+    böyle hedefin tahminini "unverifiable" sayıyor (iki dosyalı `pkg` durumunda da).
+  - **Koku etiketi:** her fonksiyon kendi ölçümünün kokusunu alıyor
+    (`selector._function_smells`). Korpusun 20 projesinde eşik aşan 1204 fonksiyon hedefinin
+    hiçbirinde etiket değişmedi; bu projelerde aynı dosyada iki kez ölçülen ad yok.
+  - Dört kontrol yeşil: 3067 paket testi (10 atlandı), 91 fikstür testi.
 - **Denetçi bulguları, parça A düzeltildi (2026-12-29). Yayımlanmadı.**
   - **Yanlış tanım:** `advise` ve `loop`, adı birden çok kez tanımlı hedefte ilk tanımın
     (çoğunlukla `@overload` taslağının) kodunu gönderiyordu. Artık ölçümün saydığı
     tanımlardan, ölçülen satırdaki gidiyor (`context._find_node`); yoksa hedef hatayla
-    atlanır. `loop`'ta yalnız `@overload` durumu düzeldi; gerçek yeniden tanım parça A2'de.
+    atlanır. `loop`'ta yalnız `@overload` durumu düzeldi; gerçek yeniden tanım parça A2'de bitti.
   - **Etkisi:** eşik aşan hedeflerden kodu değişen: `_diff-trial` klonlarında click 4/30,
     pipx 0/188, healthchecks 0/36; korpusun 27 projesinde 49/5837. İncelenen hiçbir
     projede ilk 5 hedef değişmedi. Korpusta değişen 112 birimin hepsinde aynı adlı daha
@@ -41,9 +61,9 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
   - **`--dry-run`:** beş komut istemi rich'ten geçirmeden yazıyor (`cli._echo_prompt`).
     Testler 80 sütunda, basılanın sahte sağlayıcıya gidenle aynı olduğunu denetliyor.
   - **Form feed:** satır numarasıyla dilimleyen yerler `parser.source_lines` kullanıyor
-    (`context`, `chartests`). `apply/patch.py` düzeltilmedi ("Açık kararlar").
+    (`context`, `chartests`). `apply/patch.py` parça A2'de düzeltildi.
   - `Denetçi: 3 doğrulandı, 0 elendi`; üçü de önceden vardı, bu parçadan gelmiyor
-    (parça A2, "Açık kararlar").
+    (parça A2'de düzeltildi).
   - Dört kontrol yeşil: 2905 paket testi (10 atlandı), 91 fikstür testi.
 - **İki yeni alt ajan rolü eklendi (2026-12-29, kullanıcı onayı). Yalnız belge; ürün
   davranışı değişmedi.**
@@ -1604,9 +1624,9 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 kopyalarında koştu (`docs/action-denemeleri.md`); gerçek ekip kullanımı Faz E'ye kaldı.
 PyPI'daki son sürüm 3.1.0.
 
-**Sıradaki iş: parça A2 (`apply`/`loop`: patch'in bozduğu satırlar, aynı adlı tanımlar,
-karışan koku etiketleri), sonra parça B (`hotspots` sayımı);** ikisi de "Açık kararlar /
-bilinen sorunlar"da. Parça A (modele giden kod ve `--dry-run`) bitti (2026-12-29).
+**Sıradaki iş: parça B (`hotspots` sayımı);** "Açık kararlar / bilinen sorunlar"da.
+Parça A (modele giden kod ve `--dry-run`) ve parça A2 (`apply`/`loop`: patch'in bozduğu
+satırlar, aynı adlı tanımlar) bitti (2026-12-29).
 
 **Ardından Faz D, parça 3: korpusta sınama ve kayıt.** Parça 1 (`rlens hotspots`)
 ve parça 2 (`advise --by hotspot`) kodlandı (K26). Tanım ve parçalar
@@ -1708,7 +1728,8 @@ docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 - **`pkg.py` ve `pkg/__init__.py` aynı adı tanımlıyorsa `verify` ikisinden yalnız birini
   ölçüyor** (2026-12-29'da denendi, düzeltilmedi). Raporda **son** gelen dosyayı tutuyor
   (`verify/diff.py::_index_entities`): iki dosyada da `same` varken `pkg/__init__.py`'deki
-  düzeltme "değişmedi", doğru tahmin "miss" çıktı. Ad tek dosyadaysa doğru ölçüyor. Rapor
+  düzeltme "değişmedi" çıktı. Tahminler parça A2'den beri "unverifiable"; ölçüm
+  gösterimi aynı. Aynı dosyada iki kez tanımlı adda da böyle. Ad tekse doğru ölçüyor. Rapor
   kimliğine yol eklenmedi. Korpusta ne sıklıkta olduğu ölçülmedi.
 - **Yan yana duran `pkg.py` ve `pkg/__init__.py`'de Python paketi import ediyor**
   (2026-12-29'da denendi). `pkg.py`'yi değiştiren bir patch'i `import pkg` yapan testler
@@ -1722,30 +1743,15 @@ docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
   (`PromptContext.estimated_tokens`); kanıt bloğu, mimari blok, `--metric-rules` metni ve
   yanıt şeması dışarıda. Gönderilen istek tavanı aşabilir; mimari blok artık gerçekten
   gittiği için fark büyüdü. Ne kadar büyüdüğü ölçülmedi.
-- **Parça A2, sıradaki iş: `apply` ve `loop` form feed ve benzeri karakter içeren dosyayı
-  bozuyor** (2026-12-29'da yeniden üretildi, düzeltilmedi). `apply/patch.py` hem dosyayı
-  hem patch'i `str.splitlines()` ile bölüyor.
-  - `\x0c`, `\x0b`, `\x1c`, `\x85` ya da `\u2028` olan yerde karakter satır sonuna
-    dönüşüyor, patch oraya dokunmasa da. Patch'in eklediği satırda karakterden sonrası
-    kayboluyor. Hata verilmiyor.
-  - **Patch yarım uygulanabiliyor:** tek hunk'ta iki silme arasındaki bağlam satırı
-    `U+2028` içeriyorsa ikinci silme sessizce atlanıyor; sonuç yine `improved`,
-    `rejections` boş. Doğru patch de `broken` sayılıp modele hata olarak yazılabiliyor.
-  - Korpustaki 27 projede böyle karakter içeren taranan dosya yok.
-  - **Karar:** satırlar `parser.source_lines` ile bölünecek; patch'in dokunmadığı satırlar
-    bayt bayt korunacak.
-- **Parça A2, sıradaki iş: aynı dosyada iki kez tanımlanan ad** (2026-12-29'da yeniden
-  üretildi, düzeltilmedi). `@overload` taslakları ölçülmediği için etkilenmiyor.
-  - **`loop` ilk tanımı hedef alıyor (`target_for`), son tanımı ölçüyor**
-    (`verify/diff.py::_index_entities`). Doğru tahmin `miss` sayılıyor: ilk `f` değişti,
-    son `f` ölçüldü, CC 12 → 12.
-  - **`apply` öneri dosyasında aynı hedefin yalnız ilk kaydını okuyor**
-    (`apply/runner.py::_suggestion`); ikinci tanımın önerisine ulaşılamıyor.
-    `verify --advice` için de aynısı koddan görünüyor, denenmedi.
-  - **Koku etiketleri karışıyor:** aynı adlı iki fonksiyonun kokuları ikisine birden
-    yazılıyor (`selector._function_smells` yalnız ada bakıyor).
-  - **Karar:** adı aynı dosyada birden çok kez ölçülen hedefte `loop` ve `apply` modele
-    sormadan önce hatayla duracak; `_function_smells` başka tanımın kokusunu yazmayacak.
+- **Patch'te sessiz kayıp için kalan durum: hunk'ın sonundaki öneksiz satır**
+  (2026-12-29'da denendi, bilerek bırakıldı). Var olan dosyanın hunk'ı `+x = 1` ve ardından
+  `y = 2` ile biterse ikincisi açıklama sayılıp atlanıyor; `+` unutulmuş kod da olabilir,
+  ayırt edilemiyor. Yeni dosyada, ya da ardından `+`, `-` veya girintili satır gelirse ret.
+- **BOM'lu `.py` dosyası taranmıyor** (2026-12-29'da denendi, düzeltilmedi). Rapora
+  "syntax error" ile atlanmış yazılıyor; Python böyle dosyayı çalıştırır. Patch uygulayıcısı
+  BOM'u koruyor, ama dosya yalnız `apply.allow_files`'tan gelebilir.
+- **`chartests` yanıtındaki koda ``` girerse blok orada kesiliyor** (2026-12-29'da
+  denendi, düzeltilmedi; `chartests/generator.py::_FENCE`). Aynı hata `apply`'da düzeltildi.
 - **Bütçe kırpması tek satırlık metodun imzasını da siliyor** (2026-12-29'da denendi,
   düzeltilmedi). `def a(self): return 1` yerine yalnız kırpma işareti kalıyor
   (`context._truncate_longest_methods`).
@@ -1756,7 +1762,7 @@ docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
   düzeltilmedi). `advise` ve `explain` terminal çıktısında `:fire:` emojiye dönüyor,
   sekme boşluğa açılıyor (`report/advice.py`, `report/explain.py`).
 - **Denetçi bulguları, parça B: `hotspots` sayımı** (2026-12-29'da yeniden üretildi,
-  düzeltilmedi; parça A2'den sonra).
+  düzeltilmedi; sıradaki iş).
   4. Birleştirme commit'inde taşınan dosyanın önceki sayısı kayboluyor, bazen başka
      dosyaya yazılıyor (`git subtree add`, elle bitirilen birleştirme).
   5. Silinip yeniden açılan dosya sonra taşınırsa silinmeden önceki sayısı kayboluyor.

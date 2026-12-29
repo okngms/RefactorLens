@@ -24,7 +24,7 @@ from rlens.advise.advisor import request_advice
 from rlens.advise.context import build_context, context_budget
 from rlens.advise.selector import target_for
 from rlens.analysis.scanner import scan_project_with_sources
-from rlens.apply.runner import NO_GATE, SUSPICIOUS, run_apply, target_path
+from rlens.apply.runner import NO_GATE, SUSPICIOUS, require_single_definition, run_apply
 from rlens.apply.worktree import ApplyError
 from rlens.config import Config
 from rlens.llm.budget import Budget, BudgetExceeded
@@ -187,7 +187,7 @@ def _context(path: Path, target: str, config: Config):
     if advice_target is None:
         raise ApplyError(f"{target} is not in the scanned project.")
     # Belirsiz hedefi `apply` reddeder; öneri çağrısı harcanmadan önce anlaşılsın.
-    target_path(result.report.to_dict(), target)
+    require_single_definition(result.report.to_dict(), target)
     return build_context(
         advice_target, result.modules, result.project_classes, context_budget(config)
     )

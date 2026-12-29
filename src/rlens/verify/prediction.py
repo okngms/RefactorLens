@@ -191,6 +191,12 @@ def _check_one(
             reason=reason,
         )
 
+    if target in delta.repeated:
+        # Öneri bir tanım için verildi, delta sonuncusunun; hangisi olduğu bilinmez.
+        return unverifiable(
+            f"{target} is defined more than once, so its measurements cannot be "
+            "matched to one definition"
+        )
     if entity is None:
         return unverifiable("target not found in either report")
     if entity.status == REMOVED:

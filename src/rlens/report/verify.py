@@ -197,9 +197,7 @@ def _render_predictions(predictions: PredictionReport | None, console: Console) 
 
     accuracy = predictions.accuracy
     if accuracy is None:
-        console.print(
-            "[dim]No prediction could be verified — the metrics involved were not measurable.[/dim]"
-        )
+        console.print("[dim]No prediction could be verified.[/dim]")
     else:
         console.print(
             f"[bold]prediction accuracy: {predictions.hits}/"
@@ -210,6 +208,9 @@ def _render_predictions(predictions: PredictionReport | None, console: Console) 
             f"[dim]{predictions.unverifiable} prediction(s) could not be "
             f"verified; they are excluded from the ratio.[/dim]"
         )
+        checks = [check for score in predictions.scores for check in score.checks]
+        for reason in dict.fromkeys(check.reason for check in checks if check.reason):
+            console.print(f"[dim]  - {escape(reason)}[/dim]", highlight=False)
     if not predictions.filtered:
         console.print(
             "[yellow]Note:[/] every suggestion was checked, including ones "
