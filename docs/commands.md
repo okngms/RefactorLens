@@ -126,15 +126,18 @@ rlens advise . --provider ollama --model <model-id>
 
 `advise` picks the classes and functions with the worst threshold violations
 and asks the model about each one. The prompt holds the target's source, its
-measurements, the signatures of the project classes it depends on and, where
-layers are declared, its place in the architecture. Threshold numbers are never
+measurements, the signatures of the project classes it depends on and, where its
+layer is declared, its place in the architecture: the layer, what that layer may
+import, open violations and smells. Threshold numbers are never
 sent, only a `[WARN]` or `[CRITICAL]` mark: a model that knows the limit can aim
 at the number instead of the design.
 
 Every suggestion must name at least one metric and make a **measurable
 prediction**, such as "LCOM4 down, DCC up". A suggestion that names no metric is
-kept and tagged `unlinked`. A reply that cannot be parsed is kept as
-`unstructured`.
+kept and tagged `unlinked`. Where the prompt carried the layer rules, one that
+breaks them is kept and marked `rejected`: it names a layer the project does not
+have, moves work to a layer the target may not import, or says itself that it breaks
+the rules. A reply that cannot be parsed is kept as `unstructured`.
 
 If one target fails (an empty, unreadable, cut-off or timed-out reply), the
 others are still asked. A rate limit, a quota or a server error stops the run.

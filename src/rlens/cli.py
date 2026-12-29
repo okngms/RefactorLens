@@ -559,12 +559,16 @@ def advise(
     # Mimari bağlam yalnızca katmanlar biliniyorsa anlamlıdır; bilinmiyorsa
     # blok zaten üretilmez (bkz. prompts.format_architecture).
     scheme = None if no_arch_context or cfg.arch is None else cfg.arch.scheme
+    # Prompt'u değiştiren seçenekler tek yerde: dry-run, önbellek tahmini ve gerçek
+    # çağrı aynı sözlüğü alır. Yeni bir seçenek üçüne birden gider; ayrı ayrı
+    # geçirilirken gerçek çağrıda unutulmuştu.
+    prompt_options = {"scheme": scheme, "metric_rules": metric_rules}
 
     cache = _build_cache(cfg, path, disabled=no_cache)
     budget = Budget(cfg.budget)
 
     if dry_run:
-        _render_dry_run_summary(contexts, cfg, cache, budget, scheme, metric_rules)
+        _render_dry_run_summary(contexts, cfg, cache, budget, prompt_options)
         for context in contexts:
             console.print(f"\n[bold cyan]{context.target.qualified_name}[/bold cyan]")
             console.print(f"[dim]~{context.estimated_tokens} tokens[/dim]\n")
@@ -576,7 +580,7 @@ def advise(
             console.print(SYSTEM_INSTRUCTION, markup=False, highlight=False)
             console.print("[dim]--- user ---[/dim]")
             console.print(
-                build_user_prompt(context, scheme=scheme, metric_rules=metric_rules),
+                build_user_prompt(context, **prompt_options),
                 markup=False,
                 highlight=False,
             )
@@ -615,7 +619,9 @@ def advise(
         console.print(f"[dim]asking about {name}…[/dim]")
         rest = [c.target.qualified_name for c in contexts[contexts.index(context) + 1 :]]
         try:
-            advice, warnings = request_advice(adapter, context, cfg, cache=cache, budget=budget)
+            advice, warnings = request_advice(
+                adapter, context, cfg, cache=cache, budget=budget, **prompt_options
+            )
         except BudgetExceeded as exc:
             # Planlı duruş: kalan hedefler atlanır ve rapor kısmi olduğunu söyler.
             err_console.print(f"[yellow]{escape(str(exc))}[/]")
@@ -1717,7 +1723,7 @@ def _build_cache(cfg, path: Path, *, disabled: bool) -> ResponseCache:
 
 
 def _render_dry_run_summary(
-    contexts, cfg, cache: ResponseCache, budget: Budget, scheme=None, metric_rules=False
+    contexts, cfg, cache: ResponseCache, budget: Budget, prompt_options: dict
 ) -> None:
     """`--dry-run` özeti: kaç çağrı gerekecek, kaçı önbellekte hazır.
 
@@ -1729,9 +1735,7 @@ def _render_dry_run_summary(
         key = prompt_hash(
             cfg.provider.name,
             cfg.provider.model,
-            SYSTEM_INSTRUCTION
-            + "\n"
-            + build_user_prompt(context, scheme=scheme, metric_rules=metric_rules),
+            SYSTEM_INSTRUCTION + "\n" + build_user_prompt(context, **prompt_options),
         )
         if cache.get(key) is not None:
             cached += 1

@@ -13,6 +13,26 @@ regenerate any `before` report with the new version.
   warning, nothing that fails a build. Needs a git repository; calls no model and does not
   use the network. `--format json` has its own schema, version 1. The other commands and
   report schemas are unchanged.
+- **Fixed: `rlens advise` now sends the prompt that `--dry-run` shows.** Since 2.0.0 a
+  real run left out two blocks that `--dry-run` printed: the architectural context (the
+  target's layer, its import rules, open violations and smells) and, with
+  `--metric-rules`, the metric computation rules. So `--metric-rules` and
+  `--no-arch-context` had no effect on what the model got, and the `--dry-run` count of
+  cached prompts could be wrong. What changes for you:
+  - It affects targets whose layer is declared, and any run with `--metric-rules`. Other
+    prompts are the same as before, and so are their cached replies.
+  - For the affected targets the model can answer differently on unchanged code, and the
+    first run calls it again instead of using the cached reply.
+  - Suggestions for a target with a declared layer are now checked against the layer
+    rules. One that breaks them stays in the report, marked `rejected`.
+  - `--no-arch-context` gives the prompt that earlier versions really sent.
+- **Fixed: `rlens loop --dry-run` shows the whole first request.** Since 3.0.0 it left
+  out the architectural context that a real run sends for a target with a declared layer.
+  What `loop` sends is unchanged, and so are its cached replies.
+- **Fixed: the retry after an unreadable reply asks for the same fields as the first
+  request.** In `rlens loop`, a target without a known layer was asked for layer fields
+  the first request had not mentioned, and could be marked `rejected` by layer rules the
+  model was never shown.
 
 ## 3.1.0 — 2026-12-27
 

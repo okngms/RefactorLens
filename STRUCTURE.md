@@ -236,6 +236,7 @@ tests/
 ├── test_docs.py            README and user docs against the CLI, the config loader and link targets
 ├── test_empty_scan.py      Commands and CI gates on a project where nothing is measured
 ├── test_advisor.py         Response parsing and schema validation
+├── test_advise_sent_prompt.py  advise, loop: what the provider receives is what --dry-run prints; no threshold in it
 ├── test_advice_report.py   advise output
 ├── test_diff.py            Metric deltas
 ├── test_prediction.py      Prediction scoring

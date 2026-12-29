@@ -191,11 +191,16 @@ def _context(path: Path, target: str, config: Config):
     )
 
 
+def _scheme(config: Config, *, arch_context: bool = True):
+    """Öneri istemine giren katman şeması; `--dry-run` ve gerçek koşu ortak kullanır."""
+    return config.arch.scheme if arch_context and config.arch is not None else None
+
+
 def preview_loop_prompt(path: Path, target: str, config: Config) -> str:
     """`--dry-run`: ilk iterasyonun öneri istemi (geri beslemesiz)."""
     from rlens.advise.prompts import build_user_prompt
 
-    return build_user_prompt(_context(path, target, config))
+    return build_user_prompt(_context(path, target, config), scheme=_scheme(config))
 
 
 def run_loop(
@@ -215,7 +220,7 @@ def run_loop(
     `arch_context` / `metric_rules`: `advise`'ın A/B eksenleri (`--no-arch-context`,
     `--metric-rules`); LensBench koşulları bunları değiştirir.
     """
-    scheme = config.arch.scheme if arch_context and config.arch is not None else None
+    scheme = _scheme(config, arch_context=arch_context)
     limit = max_iter or (config.loop.max_iter if config.loop else 3)
     budget = budget or Budget(config.budget)
     context = _context(path, target, config)

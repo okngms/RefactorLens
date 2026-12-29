@@ -1,4 +1,4 @@
-# STATUS — 2026-12-28
+# STATUS — 2026-12-29
 
 ## Sürüm
 **3.1.0 PyPI'da (2026-12-27; aynı gün doğrulandı).** K24, K25 ve ekip belgesi; scan
@@ -25,6 +25,27 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **`advise` artık `--dry-run`'ın gösterdiği metni gönderiyor (2026-12-29). Yayımlanmadı.**
+  - **Hata:** gerçek çağrıya `scheme` ve `metric_rules` geçmiyordu. Mimari blok ve
+    `--metric-rules` metni modele gitmiyor, katman kuralı denetimi (`rejected`)
+    çalışmıyor, dry-run'ın önbellek tahmini yanlış anahtara bakıyordu. 49a8a7e
+    (2026-09-05) ile girdi; v2.0.0-v3.1.0 arasındaki bütün sürümlerde var.
+  - **Düzeltme:** dry-run, önbellek tahmini ve gerçek çağrı aynı `prompt_options`
+    sözlüğünü alıyor (`cli.py`).
+  - **Katmanı bilinmeyen hedef:** onarım isteği ilk istekte olmayan katman alanlarını
+    istiyordu ve öneri, modele gösterilmeyen kurallarla `rejected` olabiliyordu.
+    `request_advice` artık blok yoksa ikisini de yapmıyor; `loop` ve `bench` için de geçerli.
+  - **`loop --dry-run` tersini yapıyordu:** mimari bloğu göndermesine rağmen göstermiyordu
+    (v3.0.0-v3.1.0). İkisi de şemayı artık `loop/runner.py::_scheme`'den alıyor;
+    `loop`'un gönderdiği metin aynı.
+  - **Etki (`advise`):** katmanı beyan edilmiş hedefler ve `--metric-rules` koşuları; öteki
+    istemler ve önbellek anahtarları aynı. Şemalar değişmedi.
+  - **Yayımlanmış sonuçlar etkilenmedi:** deney betikleri ve `bench` bu komuttan
+    geçmiyor, ikisini de kendileri veriyor. 5a kayıtlarında dört koşulu da bulunan 20
+    (model, hedef, tekrar) grubunun hepsinde dört istem özeti birbirinden farklı.
+  - Testler sağlayıcının aldığı metne bakıyor, eşik denetimi dahil
+    (`tests/test_advise_sent_prompt.py`).
+  - Dört kontrol yeşil: 2781 paket testi (10 atlandı), 91 fikstür testi.
 - **`rlens hotspots <path>` kodlandı (2026-12-28, K26). Faz D parça 1; yayımlanmadı.**
   - **Ne yapar:** `scan`'in ölçtüğü dosyaları son 365 gündeki (`--days`) değişiklik
     sayısı × `total_complexity` ile sıralar; hiç değişmemiş karmaşık dosyaları ayrı
@@ -1620,6 +1641,11 @@ Deney protokolü: docs/v2-duzeltme-asama5.md. Metrik sınıfları:
 docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 
 ## Açık kararlar / bilinen sorunlar
+- **`budget.max_tokens_per_call` denetimi mimari bloğu saymıyor** (2026-12-29'da görüldü,
+  düzeltilmedi). `advise` yalnız bağlamın (kod ve imzalar) tahminine bakıyor
+  (`PromptContext.estimated_tokens`); kanıt bloğu, mimari blok, `--metric-rules` metni ve
+  yanıt şeması dışarıda. Gönderilen istek tavanı aşabilir; mimari blok artık gerçekten
+  gittiği için fark büyüdü. Ne kadar büyüdüğü ölçülmedi.
 - **`git` kurulu değilken `rlens diff` anlaşılır hata yerine Python izi basıyor**
   (2026-12-28'de görüldü, düzeltilmedi). `hotspots` bu durumu kendisi yakalıyor.
 - **Faz C kapandı; `god_class` tanımının ne zaman ele alınacağı kullanıcıya

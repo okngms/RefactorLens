@@ -34,6 +34,7 @@ from rlens.advise.prompts import (
     VALID_METRICS,
     build_repair_prompt,
     build_user_prompt,
+    format_architecture,
 )
 from rlens.analysis.model import ADVICE_SCHEMA_VERSION
 from rlens.config import Config
@@ -571,6 +572,10 @@ def request_advice(
         ProviderError: Ağ, yetki veya yapılandırma sorunlarında.
     """
     target_name = context.target.qualified_name
+    # Hedefin katmanı bilinmiyorsa prompt mimari bloğu taşımaz. Onarım şeması ve
+    # kısıt denetimi de aynı bilgiye uyar: model, görmediği kurallarla yargılanmaz.
+    if scheme is not None and not format_architecture(context.target, scheme):
+        scheme = None
     user_prompt = build_user_prompt(context, scheme=scheme, metric_rules=metric_rules)
     if feedback:
         user_prompt = user_prompt.rstrip("\n") + "\n\n" + feedback.rstrip("\n") + "\n"
