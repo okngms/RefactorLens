@@ -32,8 +32,8 @@
 
 **advice'a eklenen alan (sürüm 2'de kaldı; 2026-12-29, yayımlanmadı, K26):** `selection`.
 `by` (`severity` | `hotspot`), `window` (`days`, `head_commit`, `history_complete`,
-`exact_renames_only`; `severity`'de `null`) ve `targets[]` (`target`, `path`, `changes`,
-`total_complexity`). Son ikisi dosyanındır, hedefin değil; `severity`'de `null`'dır, HEAD'de
+`exact_renames_only`, `rename_limit_exceeded`; `severity`'de `null`) ve `targets[]`
+(`target`, `path`, `changes`, `total_complexity`). Son ikisi dosyanındır, hedefin değil; `severity`'de `null`'dır, HEAD'de
 olmayan dosyada yalnız `changes` `null`'dır. Yanıt alınamayan hedefler de listededir. Eski
 raporlarda alan yoktur.
 

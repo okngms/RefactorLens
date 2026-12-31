@@ -33,6 +33,7 @@ from typer.testing import CliRunner
 import rlens.cli as cli
 from rlens.advise.prompts import format_file_history
 from rlens.advise.selector import AdviceTarget
+from rlens.hotspots import churn
 from rlens.hotspots.score import FileHistory, MeasuredFile
 
 pytestmark = pytest.mark.skipif(shutil.which("git") is None, reason="git is not installed")
@@ -247,17 +248,21 @@ class TestBlock:
             (0, True, "was changed by 0 commits in the 365 days"),
             (1, True, "was changed by 1 commit in the 365 days"),
             (12, True, "was changed by 12 commits in the 365 days"),
-            (1, False, "was changed by at least 1 commit in the 365 days"),
-            (12, False, "was changed by at least 12 commits in the 365 days"),
+            (1, False, "1 commit was found that changed the file that contains this function in"),
+            (12, False, "12 commits were found that changed the file that contains this function"),
         ],
     )
     def test_wording(self, changes, complete, expected):
-        assert expected in format_file_history(self.target(changes, complete=complete))
+        block = format_file_history(self.target(changes, complete=complete))
+        assert expected in block
+        assert ("the real number may differ" in block) is not complete
+        assert "at least" not in block
 
+    @pytest.mark.parametrize("complete", [True, False])
     @pytest.mark.parametrize("kind", ["class", "function"])
-    def test_the_number_belongs_to_the_file(self, kind):
-        block = format_file_history(self.target(3, kind=kind))
-        assert f"The file that contains this {kind}" in block
+    def test_the_number_belongs_to_the_file(self, kind, complete):
+        block = format_file_history(self.target(3, kind=kind, complete=complete))
+        assert f"he file that contains this {kind}" in block
         assert f"for the whole file, not for this {kind} alone" in block
 
     def test_an_unknown_number_is_not_written(self):
@@ -265,8 +270,9 @@ class TestBlock:
         assert format_file_history(self.target(0, complete=False)) == ""
         assert format_file_history(replace(self.target(3), file_history=None)) == ""
 
-    def test_facts_only(self):
-        block = format_file_history(self.target(3)).lower()
+    @pytest.mark.parametrize("complete", [True, False])
+    def test_facts_only(self, complete):
+        block = format_file_history(self.target(3, complete=complete)).lower()
         for word in ("hotspot", "score", "rank", "complex", "threshold", "often", "27", "9"):
             assert word not in block
 
@@ -296,15 +302,16 @@ class TestTerminal:
         assert "Warning" not in output
 
     @pytest.mark.parametrize("args", [["--dry-run"], ["--no-report"]], ids=["dry-run", "real"])
-    def test_a_shallow_clone_says_the_count_is_a_lower_bound(self, gold, provider, tmp_path, args):
+    def test_a_shallow_clone_says_the_count_may_differ(self, gold, provider, tmp_path, args):
         shallow = tmp_path / "shallow"
         git(tmp_path, "clone", "-q", "--depth", "2", gold.as_uri(), str(shallow))
         result = advise(shallow, "--by", "hotspot", *args)
         assert result.exit_code == 0, result.output
         assert "This is a shallow clone" in result.output
         sent = result.output if args == ["--dry-run"] else "\n".join(provider.users)
-        assert "was changed by at least 1 commit in" in sent
-        assert "at least 0" not in sent
+        assert "1 commit was found that changed the file" in sent
+        assert "the real number may differ" in sent
+        assert "0 commits" not in sent
 
     def test_unknown_value(self, gold, provider):
         result = advise(gold, "--by", "age")
@@ -353,6 +360,7 @@ class TestReport:
             "head_commit": git(gold, "rev-parse", "HEAD"),
             "history_complete": True,
             "exact_renames_only": False,
+            "rename_limit_exceeded": False,
         }
         rows = [tuple(item.values()) for item in selection["targets"]]
         assert rows[0] == ("busy:route", "busy.py", 3, 7)
@@ -360,6 +368,44 @@ class TestReport:
         assert "one per file first: `busy:route` 3 x 7, `solo:solo` 1 x 8, " in markdown
         assert "`new:new` not in the last commit" in markdown
         assert "too low" not in markdown
+
+    def report_of(self, root, provider, tmp_path):
+        result = advise(root, "--by", "hotspot", "-o", tmp_path / "out")
+        sent = "\n".join(provider.users)
+        assert "the real number may differ" in sent
+        assert "was changed by" not in sent
+        payload, markdown = advice_report(tmp_path / "out")
+        return " ".join(result.output.split()), payload["selection"]["window"], markdown
+
+    def test_renames_skipped_by_the_limit(self, gold, provider, tmp_path, monkeypatch):
+        monkeypatch.setattr(churn, "RENAME_LIMIT", 1)
+        moves = {"busy.py": "hectic.py", "solo.py": "alone.py"}
+        commit(gold, move=moves, edit=list(moves.values()))
+        output, window, markdown = self.report_of(gold, provider, tmp_path)
+        assert "git's rename limit" in output
+        assert (window["history_complete"], window["rename_limit_exceeded"]) == (True, True)
+        cause = "renames not followed in very large commits"
+        assert f"(change counts may be too low or too high: {cause})" in markdown
+
+    @pytest.mark.parametrize(
+        ("options", "cause"),
+        [
+            (["--depth", "3"], "shallow clone"),
+            (["--filter=blob:none"], "renames not followed in a partial clone"),
+            (
+                ["--filter=blob:none", "--depth", "3"],
+                "shallow clone, renames not followed in a partial clone",
+            ),
+        ],
+        ids=["shallow", "partial", "both"],
+    )
+    def test_an_incomplete_clone(self, gold, provider, tmp_path, options, cause):
+        commit(gold, move={"busy.py": "hectic.py"}, edit=["hectic.py"])
+        commit(gold, edit=["solo.py"])
+        git(gold, "config", "uploadpack.allowFilter", "true")
+        git(tmp_path, "clone", "-q", *options, gold.as_uri(), "copy")
+        _, _, markdown = self.report_of(tmp_path / "copy", provider, tmp_path)
+        assert f"(change counts may be too low or too high: {cause})" in markdown
 
     def test_severity(self, gold, provider, tmp_path):
         advise(gold, "--top-n", "1", "-o", tmp_path / "out")

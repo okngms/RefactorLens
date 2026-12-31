@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 import subprocess
 from collections import defaultdict
-from collections.abc import Collection, Iterable
+from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from itertools import count
@@ -80,11 +80,16 @@ class History:
     """Sığ klonun sınırı pencerenin içine düşüyorsa yanlış."""
 
     exact_renames_only: bool
+    rename_limit_exceeded: bool
+    """Bir commit'te benzerlik taraması atlandı (`RENAME_LIMIT`)."""
 
     @property
     def counts_complete(self) -> bool:
-        """Yanlışsa `changes` alt sınırdır: sığ klon ya da izlenemeyen taşıma."""
-        return self.complete and not self.exact_renames_only
+        """Yanlışsa sayı eksik de fazla da olabilir: sığ klon ya da izlenemeyen taşıma.
+
+        Fazlası, eski adı sonradan başka bir dosya aldıysa olur.
+        """
+        return self.complete and not self.exact_renames_only and not self.rename_limit_exceeded
 
 
 def _git(args: list[str], cwd: Path, *, stdin: str | None = None) -> subprocess.CompletedProcess:
@@ -156,23 +161,50 @@ def _parse_changes(text: str) -> list[tuple[str, list[Change]]]:
     return log
 
 
-def _read_changes(top: Path, commits: list[str]) -> tuple[list[tuple[str, list[Change]]], bool]:
-    """Commit'lerin `.py` farkları ve yalnızca birebir taşımaların mı izlendiği.
+@dataclass(frozen=True)
+class _Changes:
+    log: list[tuple[str, list[Change]]]
+    exact_only: bool = False
+    limit_exceeded: bool = False
+
+
+def _read_changes(top: Path, commits: list[str]) -> _Changes:
+    """Commit'lerin `.py` farkları ve taşımaların ne kadar izlenebildiği.
 
     Bütün depoya bakılır: tarama kökünün dışından taşınan dosyanın eski adı
     başka dizindedir.
     """
     if not commits:
-        return [], False
+        return _Changes([])
     base = ["diff-tree", "--stdin", "-r", "--root", "--name-status", "-z", f"-l{RENAME_LIMIT}"]
     paths = ["--", ":(top,icase)*.py"]
     stdin = "".join(f"{commit}\n" for commit in commits)
     done = _git([*base, "-M", *paths], top, stdin=stdin)
     if done.returncode == 0:
-        return _parse_changes(done.stdout), False
+        # Git taramayı atladığını yalnızca stderr'de söyler. Cümle dile göre değişir,
+        # içindeki ayar adı değişmez.
+        limited = "diff.renameLimit" in done.stderr
+        return _Changes(_parse_changes(done.stdout), limit_exceeded=limited)
     # Kısmi klon: benzerlik için gereken içerik yerelde yok, kimlik karşılaştırması
     # içeriksiz de yapılır.
-    return _parse_changes(_read([*base, "-M100%", *paths], top, stdin=stdin)), True
+    exact = _read([*base, "-M100%", *paths], top, stdin=stdin)
+    return _Changes(_parse_changes(exact), exact_only=True)
+
+
+def _without_parallel(walk: Iterable[tuple[str, Sequence[str]]]) -> set[str]:
+    """Yanında paralel dal olmayan commit'ler: ötekilerin hepsi atası ya da torunudur.
+
+    `walk` çocuktan ebeveyne sıralı (commit, ebeveynler).
+    """
+    walk = list(walk)
+    known = {commit for commit, _ in walk}
+    found, waiting = set(), set()
+    for commit, parents in walk:
+        waiting.discard(commit)
+        if not waiting:
+            found.add(commit)
+        waiting |= known.intersection(parents)
+    return found
 
 
 class _Identities:
@@ -181,11 +213,14 @@ class _Identities:
     Kimlik, HEAD'deki dosyada yolun kendisidir; ötekilerde (yol, sıra) çifti.
     """
 
-    def __init__(self, head_files: Collection[str]) -> None:
+    def __init__(self, head_files: Collection[str], certain: Collection[str] | None) -> None:
         self.live = frozenset(head_files)
         self.touched: dict[object, set[str]] = defaultdict(set)
         self._names: dict[str, object] = {name: name for name in self.live}
         self._joined: dict[object, object] = {}
+        self._certain = certain
+        self._opened: dict[str, tuple[str, object]] = {}
+        self._next_use: dict[object, object] = {}
         self._serial = count()
 
     def of(self, path: str) -> object:
@@ -194,9 +229,17 @@ class _Identities:
             key = self._joined[key]
         return key
 
-    def close(self, path: str) -> None:
+    def close(self, path: str, commit: str) -> None:
         """Bu ad burada açıldı: daha eski kullanımı başka bir dosyadır."""
-        self._names.pop(path, None)
+        self._opened[path] = commit, self.of(path)
+        del self._names[path]
+
+    def delete(self, path: str, commit: str) -> None:
+        """Silinen dosya, yolun sonraki ilk kullanımıyla aynıdır."""
+        if path not in self._names and path in self._opened:
+            opening, opened = self._opened[path]
+            if self._sure({commit, opening}):
+                self._next_use[self.of(path)] = opened
 
     def rename(self, source: str, target: object) -> None:
         """Daha eski commit'lerde `source` adını taşıyan dosya `target`'tır."""
@@ -210,15 +253,35 @@ class _Identities:
         self._names[source] = target
 
     def counts(self) -> dict[str, int]:
-        # Silinip yeniden açılan yol: eski kullanımı da aynı dosyaya yazılır.
-        for key in [key for key in self.touched if key not in self.live]:
-            if key[0] in self.live:
-                self.touched[key[0]] |= self.touched[key]
-        return {name: len(self.touched.get(name, ())) for name in self.live}
+        by_path: dict[object, set[str]] = defaultdict(set)
+        by_next_use: dict[object, set[str]] = defaultdict(set)
+        for key, commits in self.touched.items():
+            # Silinip yeniden açılan yol: eski kullanımı da aynı dosyaya yazılır.
+            by_path[key if key in self.live else key[0]] |= commits
+            by_next_use[self._today(key)] |= commits
+        found = {}
+        for name in self.live:
+            sure = self._sure(by_path[name] | by_next_use[name])
+            found[name] = len((by_next_use if sure else by_path)[name])
+        return found
+
+    def _sure(self, commits: set[str]) -> bool:
+        return self._certain is None or commits.issubset(self._certain)
+
+    def _today(self, key: object) -> object:
+        """Silinen dosya sonraki ilk kullanımdır, o sonra taşınmış olsa da."""
+        seen = set()
+        # Birleştirme dosyayı geri getirmişse bağlar halka olabilir.
+        while key not in seen and (key in self._next_use or key in self._joined):
+            seen.add(key)
+            key = self._joined.get(key) or self._next_use[key]
+        return key if key in self.live else key[0]
 
 
 def attribute_changes(
-    log: Iterable[tuple[str, list[Change]]], head_files: Collection[str]
+    log: Iterable[tuple[str, list[Change]]],
+    head_files: Collection[str],
+    certain: Collection[str] | None = None,
 ) -> dict[str, int]:
     """Her değişikliği dosyanın **bugünkü** adına yazar; commit başına en çok bir kez.
 
@@ -227,17 +290,24 @@ def attribute_changes(
     sayılır. Bir yol silinip yeniden açıldıysa tek dosyadır: aynı yerdeki kod
     değişmiştir.
 
+    Silinen dosya yolun sonraki **ilk** kullanımıdır, o dosya sonra taşınmış olsa da.
+    Paralel dallarda hangisinin ilk olduğu bilinemez: kural yalnızca bütün
+    değişiklikleri `certain` içinde olan dosyaya uygulanır (verilmezse hepsine),
+    ötekilerde eski kullanım bugün o yolda duran dosyaya yazılır.
+
     Paralel dal eski adı kullanmayı sürdürmüş olabilir ve sırada taşımadan önce
     gelebilir; bugün var olmayan bu ad, taşıma görülünce yeni adla birleşir.
     """
-    files = _Identities(head_files)
+    files = _Identities(head_files, certain)
     for commit, entries in log:
         for entry in entries:
+            if entry.status == "D":
+                files.delete(entry.path, commit)
             files.touched[files.of(entry.path)].add(commit)
         moves = [(e.source, files.of(e.path)) for e in entries if e.status == "R"]
         for entry in entries:
             if entry.status in "AR":
-                files.close(entry.path)
+                files.close(entry.path, commit)
         for source, target in moves:
             files.rename(source, target)
     return files.counts()
@@ -250,6 +320,9 @@ class _Window:
     end: int
     counted: list[str]
     """Çocuktan ebeveyne sıralı, birleştirme olmayan, farkı okunabilen commit'ler."""
+
+    certain: set[str]
+    """Yanında paralel dal olmayanlar."""
 
     shallow: bool
     complete: bool
@@ -273,6 +346,7 @@ def _read_window(top: Path, days: int) -> _Window:
         start=start,
         end=end,
         counted=[sha for sha, parents in readable if len(parents) < 2],
+        certain=_without_parallel(recent),
         shallow=bool(boundary),
         complete=len(readable) == len(recent),
     )
@@ -286,7 +360,7 @@ def read_history(path: Path, days: int) -> History:
     """
     top, prefix = _locate(path)
     window = _read_window(top, days)
-    log, exact_only = _read_changes(top, window.counted)
+    read = _read_changes(top, window.counted)
     tree = _read(["ls-tree", "-r", "--full-tree", "--name-only", "-z", "HEAD"], top)
     head_files = {name for name in _names(tree) if name.lower().endswith(".py")}
     edited = _names(_read(["diff", "--name-only", "--no-renames", "-z", "HEAD", "--"], top))
@@ -294,7 +368,7 @@ def read_history(path: Path, days: int) -> History:
     def scoped(names: Iterable[str]) -> list[str]:
         return [name for name in names if name.startswith(prefix)]
 
-    counts = attribute_changes(log, head_files)
+    counts = attribute_changes(read.log, head_files, window.certain)
     return History(
         head_commit=window.head_commit,
         days=days,
@@ -307,5 +381,6 @@ def read_history(path: Path, days: int) -> History:
         ),
         shallow=window.shallow,
         complete=window.complete,
-        exact_renames_only=exact_only,
+        exact_renames_only=read.exact_only,
+        rename_limit_exceeded=read.limit_exceeded,
     )

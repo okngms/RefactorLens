@@ -159,11 +159,12 @@ that did not change, or are not in the last commit, come after all rounds. The o
 where to look first. It is not proof that the code is worse.
 
 With `--by hotspot` the prompt also says how many commits changed the file, as a fact
-about the whole file, and "at least" that many in an incomplete clone. The score and the
-rank are not sent. A new commit to the file changes that number, so the cached reply is
-no longer used. The option needs a git repository; `--by severity`, the default, never
-looks at git. The chosen targets and their numbers are in the `selection` field of the
-JSON report.
+about the whole file. When the history is incomplete (a shallow or partial clone, or git's
+rename limit exceeded) the count can be too low or too high, and the prompt says that the
+real number may differ. The score and the rank are not sent. A new commit to the file
+changes that number, so the cached reply is no longer used. The option needs a git
+repository; `--by severity`, the default, never looks at git. The chosen targets and their
+numbers are in the `selection` field of the JSON report.
 
 `--no-arch-context` and `--metric-rules` change the prompt for A/B comparisons;
 normal use needs neither.
@@ -573,15 +574,33 @@ and from outside the scanned directory. Git recognises a rename when the old and
 contents are similar enough. A file split off from another one, or copied, starts at its
 own first commit. A path that was deleted and created again counts as one file.
 
+Known limits. In these cases a file's earlier changes can be missing, or counted for
+another file that has the old name:
+
+- A rename made in the merge commit itself is not followed. Files that came in with
+  `git subtree add` lose their earlier changes.
+- A file is renamed, a new file takes the old name, and another branch keeps editing the
+  old file under the old name.
+- A file is renamed and a new file takes the old name in the same commit.
+- A file was renamed before the window, and a branch still uses the old name.
+- A file is created on two branches separately, or deleted and created again on a branch
+  while work goes on elsewhere, and is renamed later.
+
+Git does not search for similar files in a commit that adds and deletes too many Python
+files (more than 1000 of each, for example). The output says when that happened; a file
+renamed and edited in such a commit is not followed.
+
 **Uncommitted work.** Complexity is measured on the files as they are now, changes are
 counted from commits. A file that is not in the last commit has no count and is not ranked;
 the output says how many there are.
 
-**Shallow clones.** When the fetched history starts inside the window, counts are too low
-and an old file can look dormant; the output warns and suggests `git fetch --unshallow`.
+**Shallow clones.** When the fetched history starts inside the window, changes are missing.
+Counts can be too low, or too high for a file that took the old name of another one, and an
+old file can look dormant; the output warns and suggests `git fetch --unshallow`.
 On GitHub Actions, `actions/checkout` needs `fetch-depth: 0`. In a partial clone
 (`--filter=blob:none`) `hotspots` does not download the missing contents; it then follows
-only files that were renamed without any edit, and says so.
+only files that were renamed without any edit, and says so. Those counts can be too low or
+too high as well.
 
 The JSON has its own `schema_version` and always lists every changed file; `--top` only
 cuts the table. Paths are relative to the scanned directory. Nothing is written to disk,

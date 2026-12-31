@@ -8,8 +8,10 @@ regenerate any `before` report with the new version.
 
 - **New command: `rlens hotspots <path>`.** Ranks the files `scan` measures by how often
   they changed times how complex they are: commits in the last 365 days (`--days`) ×
-  `total_complexity`. Renamed files keep their earlier changes. Complex files that did not
-  change are listed apart as dormant. It is an order, not a verdict: no threshold, no
+  `total_complexity`. Renamed files keep their earlier changes; renames made inside a
+  merge commit are not followed. The output says when counts can be too low or too high:
+  shallow or partial clones, and commits too large for git's rename search. Complex files
+  that did not change are listed apart as dormant. It is an order, not a verdict: no threshold, no
   warning, nothing that fails a build. Needs a git repository; calls no model and does not
   use the network. `--format json` has its own schema, version 1. The other commands and
   report schemas are unchanged.

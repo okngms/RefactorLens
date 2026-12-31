@@ -7,7 +7,7 @@ from rich.markup import escape
 from rich.table import Table
 
 from rlens.advise.selector import AdviceTarget
-from rlens.hotspots.churn import History
+from rlens.hotspots.churn import RENAME_LIMIT, History
 from rlens.hotspots.score import HotspotReport
 from rlens.report.empty import render_skipped
 
@@ -25,19 +25,28 @@ def _count(number: int, noun: str) -> str:
 
 
 def history_warnings(history: History) -> list[str]:
-    """Değişiklik sayısının eksik olabileceği durumlar."""
+    """Değişiklik sayısının yanlış olabileceği durumlar."""
     found = []
     if not history.complete:
         found.append(
             "This is a shallow clone and its history starts inside the window, so changes "
-            "are missing. Counts can be too low, and a file can look unchanged only because "
-            "its history was not fetched. Run `git fetch --unshallow` for the full history."
+            "are missing. Counts can be too low, or too high for a file that took the old name "
+            "of another one, and a file can look unchanged only because its history was not "
+            "fetched. Run `git fetch --unshallow` for the full history."
         )
     if history.exact_renames_only:
         found.append(
             "This is a partial clone without old file contents, and rlens does not download "
             "them. Only files renamed without any edit were followed; a file renamed and "
-            "edited in one commit counts from that commit on."
+            "edited in one commit counts from that commit on. Its earlier changes are missing, "
+            "or counted for another file that now has its old name."
+        )
+    if history.rename_limit_exceeded:
+        found.append(
+            "At least one commit adds and deletes too many Python files to compare them all "
+            f"(git's rename limit, {RENAME_LIMIT} here). A file renamed and edited there may not "
+            "have been followed; its earlier changes are then missing, or counted for another "
+            "file that now has its old name."
         )
     return found
 

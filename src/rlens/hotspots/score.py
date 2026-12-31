@@ -79,6 +79,7 @@ class HotspotReport:
             "shallow_clone": self.history.shallow,
             "history_complete": self.history.complete,
             "exact_renames_only": self.history.exact_renames_only,
+            "rename_limit_exceeded": self.history.rename_limit_exceeded,
             "files_scanned": self.files_scanned,
             "uncommitted_files": list(self.uncommitted),
             "files_not_in_head": list(self.not_in_head),

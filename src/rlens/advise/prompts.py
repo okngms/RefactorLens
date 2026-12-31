@@ -192,21 +192,29 @@ def format_architecture(target, scheme) -> str:
 def format_file_history(target) -> str:
     """Dosyanın değişiklik sayısı; yalnızca `--by hotspot` ile ve sayı biliniyorsa.
 
-    Skor, sıra ve "hotspot" sözü yazılmaz: modele olgu verilir, yargı değil. Sayı
-    eksik olabilirse alt sınır olarak söylenir; "en az 0" bilgi taşımaz, yazılmaz.
+    Skor, sıra ve "hotspot" sözü yazılmaz: modele olgu verilir, yargı değil. Geçmiş
+    eksikse sayı yanlış olabilir, alt sınır bile değildir ("at least" yazılmaz): bulunan
+    sayı ve gerçeğin farklı olabileceği söylenir. O durumda 0 bilgi taşımaz, yazılmaz.
     """
     found = target.file_history
     if found is None or found.changes is None:
         return ""
     if not found.counts_complete and not found.changes:
         return ""
-    at_least = "" if found.counts_complete else "at least "
-    commits = "commit" if found.changes == 1 else "commits"
+    commits = f"{found.changes} {'commit' if found.changes == 1 else 'commits'}"
+    file = f"file that contains this {target.kind}"
+    if found.counts_complete:
+        fact, doubt = f"The {file} was changed by {commits}", ""
+    else:
+        fact = f"{commits} {'was' if found.changes == 1 else 'were'} found that changed the {file}"
+        doubt = (
+            "Part of the git history is not available, or some file renames could not be "
+            "followed, so the real number may differ. "
+        )
     return (
         "## Change history\n"
-        f"The file that contains this {target.kind} was changed by {at_least}{found.changes} "
-        f"{commits} in the {found.days} days up to the repository's last commit, merges not "
-        f"counted. The number is for the whole file, not for this {target.kind} alone."
+        f"{fact} in the {found.days} days up to the repository's last commit, merges not "
+        f"counted. {doubt}The number is for the whole file, not for this {target.kind} alone."
     )
 
 

@@ -25,6 +25,19 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Parça B: `hotspots` sayımında küçük düzeltmeler (2026-12-30). Yayımlanmadı.**
+  - **Silinip yeniden açılan, sonra taşınan dosya** silinmeden önceki sayısını koruyor;
+    paralel dal varken sayım eskisi gibi. 30 gerçek geçmişte tek fark pipx'te bir dosya.
+  - **Taşıma sınırı aşılınca** uyarı ve `rename_limit_exceeded` var.
+  - **Modele "at least N" gitmiyor:** eksik geçmişte sayı fazla da olabilir; bulunan sayı ve
+    gerçeğin farklı olabileceği yazılıyor.
+  - **Dal başına eşleme denendi, bırakıldı** (kullanıcı kararı): kazancı küçük, iki denetimde
+    de ciddi gerileme çıktı. Gerekçe ve bilinen sınırlar K26 ekinde.
+  - **Denetçi:** ilk denetim 5 doğrulandı, 0 elendi. İkinci denetimde 7 bulgu doğrulandı:
+    5'ini yönetici yeniden üretti (PR bölme gerilemesi, sığ klonda "at least", iki dalda
+    ayrı adlar, sonradan ad değişimi, yavaşlık); 2 küçük madde (pencereden eski taşıma, aynı
+    commit'te taşıma ve eski ada yeni dosya) git denemesiyle doğrulandı.
+  - Dört kontrol yeşil: 3082 paket testi (10 atlandı), 91 fikstür testi.
 - **Parça A2: `apply`/`loop` dosyayı bozmuyor, aynı adlı tanımlar (2026-12-29).
   Yayımlanmadı.**
   - **Patch:** dosya ve patch `parser.source_lines` ile bölünüyor; silinmeyen her satır
@@ -96,7 +109,7 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
   - **Ne yapar:** aynı adayları (eşik aşanlar) dosyanın `hotspots` skoruna göre turlu
     sıralar: önce her dosyanın ilk hedefi, sonra ikinciler. Seçilen
     hedefleri sayılarıyla gösterir, `--dry-run`'da da. Varsayılan `severity` git'e bakmaz.
-  - **Prompt:** yalnızca "dosyayı N commit değiştirdi" bloğu; eksik geçmişte "at least N",
+  - **Prompt:** yalnızca "dosyayı N commit değiştirdi" bloğu; eksik geçmişte gerçeğin farklı olabileceği,
     HEAD'de olmayan dosyada blok yok. Bilgi hedefin üstünde taşınır, bu yüzden dry-run,
     önbellek tahmini ve gerçek çağrı ayrışamaz. Eşik testleri bloğu kapsıyor.
   - **Rapor:** advice JSON'a `selection` eklendi; sürüm 2'de kaldı (`docs/04` §1).
@@ -1624,11 +1637,8 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 kopyalarında koştu (`docs/action-denemeleri.md`); gerçek ekip kullanımı Faz E'ye kaldı.
 PyPI'daki son sürüm 3.1.0.
 
-**Sıradaki iş: parça B (`hotspots` sayımı);** "Açık kararlar / bilinen sorunlar"da.
-Parça A (modele giden kod ve `--dry-run`) ve parça A2 (`apply`/`loop`: patch'in bozduğu
-satırlar, aynı adlı tanımlar) bitti (2026-12-29).
-
-**Ardından Faz D, parça 3: korpusta sınama ve kayıt.** Parça 1 (`rlens hotspots`)
+**Sıradaki iş: Faz D, parça 3: korpusta sınama ve kayıt.** Denetçi bulgularının parçaları
+A, A2 ve B bitti (2026-12-30). Parça 1 (`rlens hotspots`)
 ve parça 2 (`advise --by hotspot`) kodlandı (K26). Tanım ve parçalar
 `docs/03-v4-zaman-ve-platform.md` §2.2.1'de. Sonra sürüm kullanıcıya sorulur.
 
@@ -1761,14 +1771,11 @@ docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 - **Terminal raporlarında model metni hâlâ rich'ten geçiyor** (2026-12-29'da görüldü,
   düzeltilmedi). `advise` ve `explain` terminal çıktısında `:fire:` emojiye dönüyor,
   sekme boşluğa açılıyor (`report/advice.py`, `report/explain.py`).
-- **Denetçi bulguları, parça B: `hotspots` sayımı** (2026-12-29'da yeniden üretildi,
-  düzeltilmedi; sıradaki iş).
-  4. Birleştirme commit'inde taşınan dosyanın önceki sayısı kayboluyor, bazen başka
-     dosyaya yazılıyor (`git subtree add`, elle bitirilen birleştirme).
-  5. Silinip yeniden açılan dosya sonra taşınırsa silinmeden önceki sayısı kayboluyor.
-  6. Taşıma sınırı (1000) aşılınca uyarı yok.
-  7. Yalnız diskte harf büyüklüğü değişen dosya Windows'ta sıralanmıyor; mesaj bunu
-     söylüyor. Küçük.
+- **`hotspots` birleştirmenin içindeki taşımayı ve `git subtree add`'i izlemiyor.** Önceki
+  değişiklikler eksik kalıyor ya da aynı adlı başka dosyaya yazılıyor. Sınır olarak kabul
+  edildi (2026-12-30, K26 eki).
+- **Yalnız diskte harf büyüklüğü değişen dosya Windows'ta `hotspots`'ta sıralanmıyor**
+  (2026-12-29'da görüldü); mesaj bunu söylüyor. Küçük, düzeltilmedi.
 - **Faz C kapandı; `god_class` tanımının ne zaman ele alınacağı kullanıcıya
   sorulacak.** Belgeler ayrışıyor: yol haritası (A8) "Faz C'den sonra", AGENTS.md'deki
   kilitli karar "until v2.2" diyor. K4 eki yeniden ele almayı "gerçek projelerdeki

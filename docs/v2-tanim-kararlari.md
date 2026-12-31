@@ -1573,6 +1573,51 @@ ilk 5'te olup `severity`'nin ilk 5'inde olmayan hedef.
 
 Seçilen hedeflerin daha yararlı öneri ürettiği ölçülmedi.
 
+### K26 eki — eski adlar: küçük düzeltme ve bırakılan dal başına eşleme (2026-12-30, yayımlanmadı)
+
+**Değişen.**
+
+- **Silinip yeniden açılan, sonra taşınan dosya** silinmeden önceki sayısını korur: silinen
+  dosya, adın sonraki ilk kullanımıdır. Kural yalnızca dosyaya dokunan commit'lerin yanında
+  paralel dal yoksa uygulanır; öteki dosyalarda sayım eskisi gibidir.
+- **Taşıma sınırı (`-l1000`) aşılırsa** uyarı çıkar, JSON'da `rename_limit_exceeded` doğru
+  olur. Git bunu stderr'de söyler; çevrilmeyen ayar adı (`diff.renameLimit`) aranır.
+- **Eksik geçmişte sayı alt sınır değildir.** Sığ klonda, kısmi klonda ve sınır aşılınca,
+  eski adı başka dosya aldıysa onunki fazla çıkabilir. Bu yüzden modele "at least N"
+  denmez; bulunan sayı ve gerçeğin farklı olabileceği yazılır.
+
+**Etki.** 30 git geçmişinde (korpusun 26'sı; click, pipx, healthchecks ve bu depo; 365 gün ve
+bütün geçmiş) tek dosyanın sayısı değişti: pipx'in bütün geçmişinde
+`tests/pipx/test_env_parsing.py` 4 → 7. Süre aynı.
+
+Ayarda kullanılmayan 20 000 rastgele geçmişte (git çıktısı taklit edilerek) eski kodun doğru
+saydığı hiçbir geçmiş bozulmadı. 848 geçmişte sonuç değişti: 1039 dosyanın sayısı doğruya
+yaklaştı, 12'sininki uzaklaştı. O 12 dosyanın geçmişini eski kod da yanlış sayıyordu.
+Gerçek git ile kurulan 184 rastgele ekip akışında da bozulan yok; tek fark, eski kodun da
+yanlış saydığı bir dosyanın 4 yerine 6 çıkması (doğrusu 1; aşağıdaki "aynı commit" sınırı).
+
+**Bilinen sınırlar** (her biri gerçek git ile denendi; kullanıcıya `docs/commands.md`
+söylüyor). Birleştirme commit'inin kendisindeki taşıma ve `git subtree add` izlenmez. Eski
+ada yeni dosya konduktan sonra eski adı kullanan dalın değişiklikleri yeni dosyaya yazılır.
+Taşıma ile eski ada yeni dosya aynı commit'teyse taşıma izlenmez. Taşıma pencereden eskiyse
+eski adı kullanan dalın değişiklikleri yerini bulmaz. İki dalda ayrı açılan, ya da paralel
+dalda silinip yeniden açılan dosyanın adı sonradan değişirse değişikliklerin bir kısmı eksik
+kalır.
+
+**Denendi, bırakıldı: dal başına eşleme.** Eski ad → bugünkü dosya eşlemesi her commit için
+ayrı tutuldu, birleştirmenin içindeki taşımalar da okundu. Yeniden önerilmeden önce:
+
+- **Kazanç küçük:** 30 gerçek geçmişin 2'sinde fark çıktı; netbox'ta varsayılan taramada
+  olmayan 22 `migrations/` dosyası (bütün geçmişte 31) ve pipx'teki yukarıdaki dosya.
+- **Yapay ekip geçmişlerinde** (denetçinin ölçümü, 282 geçmiş) eski kod 44, yeni kod 25
+  sapma verdi.
+- **İki denetimin ikisi de ciddi gerileme buldu:** önce `git revert`, sonra dalda yazılıp
+  ayrı PR'a bölünen ve daldan silinen dosya (doğrusu 7, eski 7, yeni 1).
+- **Kendi rastgele sınamamız bunu göstermedi:** 40 000 geçmişte yanlış yoktu, çünkü üreteç
+  gerçek ekip akışlarını (PR bölme, squash, cherry-pick) kapsamıyordu.
+- **Süre:** netbox'ta yaklaşık 1,7 kat; 300 dosyalık taşıma ve 20 birleştirmede 1 yerine
+  11,8 sn (yönetici ölçümü).
+
 ## Korpustaki etki
 
 26 projelik kalibrasyon korpusunda (13 738 sınıf, 39 485 fonksiyon+metot) şema

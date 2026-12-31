@@ -206,12 +206,17 @@ def _selection_line(selection: dict | None) -> list[str]:
         for item in selection["targets"]
     ]
     window = selection["window"]
-    complete = window["history_complete"] and not window["exact_renames_only"]
+    causes = {
+        "shallow clone": not window["history_complete"],
+        "renames not followed in a partial clone": window["exact_renames_only"],
+        "renames not followed in very large commits": window["rename_limit_exceeded"],
+    }
+    reasons = ", ".join(cause for cause, applies in causes.items() if applies)
     return [
         f"- **Targets ordered by:** file changes in {window['days']} days x complexity, "
         "one per file first: "
         + ", ".join(shown)
-        + ("" if complete else " (change counts may be too low: incomplete clone)")
+        + (f" (change counts may be too low or too high: {reasons})" if reasons else "")
     ]
 
 

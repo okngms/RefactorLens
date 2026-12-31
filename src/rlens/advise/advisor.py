@@ -254,6 +254,7 @@ def selection_record(targets: list[AdviceTarget], history: History | None) -> di
             "head_commit": history.head_commit,
             "history_complete": history.complete,
             "exact_renames_only": history.exact_renames_only,
+            "rename_limit_exceeded": history.rename_limit_exceeded,
         }
     return {
         "by": "severity" if history is None else "hotspot",

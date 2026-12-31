@@ -30,6 +30,7 @@ from typer.testing import CliRunner
 from rlens.analysis.scanner import scan_project
 from rlens.cli import app
 from rlens.config import load_config
+from rlens.hotspots import churn
 from rlens.hotspots.churn import Change, attribute_changes, in_window
 
 pytestmark = pytest.mark.skipif(shutil.which("git") is None, reason="git is not installed")
@@ -319,6 +320,100 @@ class TestRenames:
             ("1", [Change("A", "a.py")]),
         ]
         assert attribute_changes(log, {"a.py"}) == {"a.py": 3}
+
+
+class TestDeletedThenCreatedAndMoved:
+    """Silinen dosya, adın sonraki ilk kullanımıyla aynıdır."""
+
+    def test_the_count_before_the_deletion_is_kept(self, tmp_path):
+        root = init(tmp_path / "r")
+        commit(root, write={"a.py": BILLING})
+        commit(root, edit=["a.py"])
+        commit(root, edit=["a.py"])
+        commit(root, delete=["a.py"])
+        commit(root, write={"a.py": HELPERS})
+        commit(root, move={"a.py": "b.py"})
+        assert changes(root) == {"b.py": 6}
+
+    def test_not_the_file_that_has_the_name_today(self, tmp_path):
+        root = init(tmp_path / "r")
+        commit(root, write={"a.py": BILLING})
+        commit(root, delete=["a.py"])
+        commit(root, write={"a.py": HELPERS})
+        commit(root, move={"a.py": "b.py"})
+        commit(root, write={"a.py": BILLING})
+        assert changes(root) == {"b.py": 4, "a.py": 1}
+
+    def test_a_file_that_moved_away_was_not_deleted(self, tmp_path):
+        """a.py taşındı, yeni adıyla silindi: sonradan açılan a.py ayrı dosyadır."""
+        root = init(tmp_path / "r")
+        commit(root, write={"a.py": BILLING})
+        commit(root, move={"a.py": "b.py"})
+        commit(root, write={"a.py": HELPERS})
+        commit(root, delete=["b.py"])
+        assert changes(root) == {"a.py": 1}
+
+    def test_a_parallel_branch_leaves_the_simple_rule(self, tmp_path):
+        """Sırayı dallar belirsizleştirir: silinmeden önceki 2 değişiklik sayılmaz."""
+        root = init(tmp_path / "r")
+        commit(root, write={"a.py": BILLING, "b.py": LEGACY})
+        git(root, "switch", "-q", "-c", "side")
+        commit(root, delete=["a.py"])
+        commit(root, write={"a.py": HELPERS})
+        git(root, "switch", "-q", "main")
+        commit(root, edit=["b.py"])
+        git(root, "merge", "-q", "-m", "merge", "side")
+        commit(root, move={"a.py": "c.py"})
+        assert changes(root) == {"b.py": 2, "c.py": 2}
+
+    def test_links_that_form_a_ring_end(self):
+        """Birleştirme eski adı açmadan geri getirmiş: a.py iki kez aynı addan taşınıyor."""
+        moved = [Change("R", "a.py", "x.py")]
+        log = [("4", [Change("D", "a.py")]), ("3", moved), ("2", [Change("D", "a.py")])]
+        log += [("1", moved), ("0", [Change("A", "x.py")])]
+        assert attribute_changes(log, {"b.py"}) == {"b.py": 0}
+        log.insert(0, ("5", [Change("A", "a.py")]))
+        assert attribute_changes(log, {"a.py"}) == {"a.py": 6}
+
+
+@pytest.fixture
+def crowded(tmp_path, monkeypatch):
+    """İki dosya bir commit'te taşınıp düzenleniyor; sınır 1 olunca 2 x 2 taranmaz."""
+    monkeypatch.setattr(churn, "RENAME_LIMIT", 1)
+    root = init(tmp_path / "r")
+    commit(root, write={"a.py": BILLING, "b.py": HELPERS})
+    # Dosya adları da değişiyor: git aynı adlıları sınırdan önce eşleştiriyor.
+    commit(root, move={"a.py": "c.py", "b.py": "d.py"}, edit=["c.py", "d.py"])
+    return root
+
+
+class TestRenameLimit:
+    def test_the_output_says_so(self, crowded):
+        payload = report(crowded)
+        assert payload["rename_limit_exceeded"] is True
+        assert payload["exact_renames_only"] is False
+        assert {i["path"]: i["changes"] for i in payload["hotspots"]} == {"c.py": 1, "d.py": 1}
+        assert "git's rename limit" in squash_lines(run(crowded).output)
+        assert "git's rename limit" in squash_lines(run(crowded, "--format", "json").stderr)
+
+    def test_within_the_limit(self, crowded, monkeypatch):
+        monkeypatch.setattr(churn, "RENAME_LIMIT", 2)
+        payload = report(crowded)
+        assert payload["rename_limit_exceeded"] is False
+        assert changes(crowded) == {"c.py": 2, "d.py": 2}
+        assert "rename limit" not in squash_lines(run(crowded).output)
+
+    def test_the_sentence_may_be_translated(self, crowded, monkeypatch):
+        """Git'in cümlesi çevrilir; tanınan yalnızca içindeki ayar adıdır."""
+        plain = churn.git
+
+        def translated(*args, **options):
+            done = plain(*args, **options)
+            done.stderr = done.stderr and "Warnung: Variable diff.renameLimit auf 2 setzen."
+            return done
+
+        monkeypatch.setattr(churn, "git", translated)
+        assert report(crowded)["rename_limit_exceeded"] is True
 
 
 class TestHistory:
