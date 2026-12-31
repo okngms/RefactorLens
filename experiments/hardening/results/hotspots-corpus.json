@@ -1,0 +1,3623 @@
+{
+ "git": "git version 2.41.0.windows.1",
+ "projects": {
+  "requests": {
+   "type": "library",
+   "commit": "0e322af87745eff34caffe4df68456ebc20d9068",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 749,
+   "files_scanned": 21,
+   "ranked": 19,
+   "dormant": 0,
+   "counts": {
+    "compared": 21,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "src/requests/utils.py",
+     8,
+     151
+    ],
+    [
+     "src/requests/adapters.py",
+     11,
+     60
+    ],
+    [
+     "src/requests/models.py",
+     3,
+     148
+    ],
+    [
+     "src/requests/sessions.py",
+     3,
+     85
+    ],
+    [
+     "src/requests/cookies.py",
+     2,
+     71
+    ],
+    [
+     "src/requests/auth.py",
+     2,
+     35
+    ],
+    [
+     "src/requests/packages.py",
+     6,
+     9
+    ],
+    [
+     "src/requests/__init__.py",
+     2,
+     13
+    ],
+    [
+     "src/requests/status_codes.py",
+     3,
+     7
+    ],
+    [
+     "src/requests/help.py",
+     1,
+     15
+    ]
+   ],
+   "shared_complexity": [
+    9,
+    10
+   ],
+   "shared_changes": [
+    6,
+    8
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 6,
+     "same_first": false,
+     "size": 10,
+     "commits": 49,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 91,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 133,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 3,
+     "shared": 6,
+     "same_first": true
+    },
+    "25": {
+     "commits": 1,
+     "shared": 9,
+     "same_first": true
+    },
+    "50": {
+     "commits": 1,
+     "shared": 9,
+     "same_first": true
+    }
+   }
+  },
+  "httpx": {
+   "type": "library",
+   "commit": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 749,
+   "files_scanned": 23,
+   "ranked": 23,
+   "dormant": 0,
+   "counts": {
+    "compared": 23,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "httpx/_models.py",
+     10,
+     201
+    ],
+    [
+     "httpx/_client.py",
+     15,
+     126
+    ],
+    [
+     "httpx/_urlparse.py",
+     9,
+     101
+    ],
+    [
+     "httpx/_config.py",
+     12,
+     40
+    ],
+    [
+     "httpx/_utils.py",
+     10,
+     41
+    ],
+    [
+     "httpx/_urls.py",
+     7,
+     46
+    ],
+    [
+     "httpx/_decoders.py",
+     6,
+     47
+    ],
+    [
+     "httpx/_main.py",
+     5,
+     50
+    ],
+    [
+     "httpx/_transports/default.py",
+     10,
+     23
+    ],
+    [
+     "httpx/_content.py",
+     5,
+     32
+    ]
+   ],
+   "shared_complexity": [
+    8,
+    9
+   ],
+   "shared_changes": [
+    7,
+    7
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 47,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 108,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 260,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 9,
+     "shared": 8,
+     "same_first": true
+    },
+    "25": {
+     "commits": 4,
+     "shared": 9,
+     "same_first": true
+    },
+    "50": {
+     "commits": 3,
+     "shared": 9,
+     "same_first": true
+    }
+   }
+  },
+  "rich": {
+   "type": "library",
+   "commit": "43d3b04725ab9731727fb1126e35980c62f32377",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 759,
+   "files_scanned": 124,
+   "ranked": 46,
+   "dormant": 54,
+   "counts": {
+    "compared": 124,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "rich/console.py",
+     9,
+     269
+    ],
+    [
+     "rich/progress.py",
+     15,
+     125
+    ],
+    [
+     "rich/text.py",
+     10,
+     181
+    ],
+    [
+     "rich/pretty.py",
+     9,
+     125
+    ],
+    [
+     "rich/traceback.py",
+     10,
+     81
+    ],
+    [
+     "rich/segment.py",
+     8,
+     89
+    ],
+    [
+     "rich/table.py",
+     4,
+     158
+    ],
+    [
+     "rich/syntax.py",
+     5,
+     90
+    ],
+    [
+     "rich/cells.py",
+     11,
+     27
+    ],
+    [
+     "rich/markdown.py",
+     3,
+     77
+    ]
+   ],
+   "shared_complexity": [
+    9,
+    9
+   ],
+   "shared_changes": [
+    8,
+    9
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 122,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 169,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 379,
+     "history_reaches": false,
+     "warnings": [
+      "shallow"
+     ]
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 1,
+     "shared": 10,
+     "same_first": true
+    },
+    "25": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "pydantic": {
+   "type": "library",
+   "commit": "df05e69a8a3fb37628a0e3a33518ca0425334bc9",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 758,
+   "files_scanned": 108,
+   "ranked": 100,
+   "dormant": 5,
+   "counts": {
+    "compared": 108,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "pydantic/_internal/_generate_schema.py",
+     93,
+     387
+    ],
+    [
+     "pydantic/json_schema.py",
+     54,
+     353
+    ],
+    [
+     "pydantic/main.py",
+     62,
+     168
+    ],
+    [
+     "pydantic/fields.py",
+     37,
+     144
+    ],
+    [
+     "pydantic/_internal/_model_construction.py",
+     35,
+     116
+    ],
+    [
+     "pydantic/types.py",
+     32,
+     110
+    ],
+    [
+     "pydantic/mypy.py",
+     14,
+     232
+    ],
+    [
+     "pydantic/_internal/_typing_extra.py",
+     31,
+     104
+    ],
+    [
+     "pydantic/_internal/_fields.py",
+     21,
+     76
+    ],
+    [
+     "pydantic/_internal/_core_utils.py",
+     13,
+     100
+    ]
+   ],
+   "shared_complexity": [
+    5,
+    5
+   ],
+   "shared_changes": [
+    7,
+    7
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 321,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 642,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 1861,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 11,
+     "shared": 10,
+     "same_first": true
+    },
+    "25": {
+     "commits": 1,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "fastapi": {
+   "type": "library",
+   "commit": "628c34e0cae200564d191c95d7edea78c88c4b5e",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 753,
+   "files_scanned": 747,
+   "ranked": 194,
+   "dormant": 179,
+   "counts": {
+    "compared": 747,
+    "different": [
+     {
+      "path": "docs_src/header_param_models/tutorial003.py",
+      "product": 1,
+      "follow": 2,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "docs_src/header_param_models/tutorial003_an.py",
+      "product": 1,
+      "follow": 2,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "docs_src/header_param_models/tutorial003_an_py310.py",
+      "product": 1,
+      "follow": 2,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "docs_src/header_param_models/tutorial003_an_py39.py",
+      "product": 1,
+      "follow": 2,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "docs_src/header_param_models/tutorial003_py310.py",
+      "product": 1,
+      "follow": 2,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "docs_src/header_param_models/tutorial003_py39.py",
+      "product": 1,
+      "follow": 2,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "docs_src/request_form_models/tutorial002.py",
+      "product": 1,
+      "follow": 4,
+      "reason": "copy",
+      "commits": {
+       "copy": 3
+      },
+      "in_top": false
+     },
+     {
+      "path": "docs_src/request_form_models/tutorial002_an.py",
+      "product": 1,
+      "follow": 4,
+      "reason": "copy",
+      "commits": {
+       "copy": 3
+      },
+      "in_top": false
+     },
+     {
+      "path": "docs_src/request_form_models/tutorial002_an_py39.py",
+      "product": 1,
+      "follow": 4,
+      "reason": "copy",
+      "commits": {
+       "copy": 3
+      },
+      "in_top": false
+     },
+     {
+      "path": "docs_src/request_form_models/tutorial002_pv1.py",
+      "product": 1,
+      "follow": 4,
+      "reason": "copy",
+      "commits": {
+       "copy": 3
+      },
+      "in_top": false
+     },
+     {
+      "path": "docs_src/request_form_models/tutorial002_pv1_an.py",
+      "product": 1,
+      "follow": 4,
+      "reason": "copy",
+      "commits": {
+       "copy": 3
+      },
+      "in_top": false
+     },
+     {
+      "path": "docs_src/request_form_models/tutorial002_pv1_an_py39.py",
+      "product": 1,
+      "follow": 4,
+      "reason": "copy",
+      "commits": {
+       "copy": 3
+      },
+      "in_top": false
+     },
+     {
+      "path": "scripts/playwright/cookie_param_models/image01.py",
+      "product": 1,
+      "follow": 5,
+      "reason": "copy",
+      "commits": {
+       "copy": 4
+      },
+      "in_top": false
+     },
+     {
+      "path": "scripts/playwright/header_param_models/image01.py",
+      "product": 1,
+      "follow": 5,
+      "reason": "copy",
+      "commits": {
+       "copy": 4
+      },
+      "in_top": false
+     },
+     {
+      "path": "scripts/playwright/query_param_models/image01.py",
+      "product": 1,
+      "follow": 5,
+      "reason": "copy",
+      "commits": {
+       "copy": 4
+      },
+      "in_top": false
+     },
+     {
+      "path": "scripts/playwright/sql_databases/image01.py",
+      "product": 1,
+      "follow": 5,
+      "reason": "copy",
+      "commits": {
+       "copy": 4
+      },
+      "in_top": false
+     },
+     {
+      "path": "scripts/playwright/sql_databases/image02.py",
+      "product": 1,
+      "follow": 5,
+      "reason": "copy",
+      "commits": {
+       "copy": 4
+      },
+      "in_top": false
+     }
+    ],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "fastapi/dependencies/utils.py",
+     23,
+     164
+    ],
+    [
+     "fastapi/routing.py",
+     8,
+     104
+    ],
+    [
+     "fastapi/_compat.py",
+     6,
+     87
+    ],
+    [
+     "fastapi/openapi/utils.py",
+     4,
+     96
+    ],
+    [
+     "scripts/docs.py",
+     7,
+     36
+    ],
+    [
+     "scripts/notify_translations.py",
+     4,
+     33
+    ],
+    [
+     "fastapi/params.py",
+     5,
+     23
+    ],
+    [
+     "fastapi/encoders.py",
+     3,
+     38
+    ],
+    [
+     "scripts/deploy_docs_status.py",
+     5,
+     22
+    ],
+    [
+     "fastapi/security/http.py",
+     4,
+     27
+    ]
+   ],
+   "shared_complexity": [
+    8,
+    8
+   ],
+   "shared_changes": [
+    6,
+    8
+   ],
+   "test_files": 0,
+   "test_files_scanned": 10,
+   "windows": {
+    "180": {
+     "shared": 7,
+     "same_first": true,
+     "size": 10,
+     "commits": 922,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 1799,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 7,
+     "same_first": true,
+     "size": 10,
+     "commits": 2912,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "25": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "attrs": {
+   "type": "library",
+   "commit": "fbff14eeaf817e4b34e9c5727c8d546dc118a346",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 754,
+   "files_scanned": 22,
+   "ranked": 15,
+   "dormant": 1,
+   "counts": {
+    "compared": 22,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "src/attr/_make.py",
+     38,
+     387
+    ],
+    [
+     "src/attr/_funcs.py",
+     7,
+     49
+    ],
+    [
+     "src/attr/validators.py",
+     10,
+     33
+    ],
+    [
+     "src/attr/converters.py",
+     7,
+     19
+    ],
+    [
+     "src/attr/_next_gen.py",
+     10,
+     9
+    ],
+    [
+     "src/attr/_compat.py",
+     5,
+     9
+    ],
+    [
+     "src/attr/_cmp.py",
+     3,
+     12
+    ],
+    [
+     "src/attr/filters.py",
+     2,
+     11
+    ],
+    [
+     "src/attr/setters.py",
+     3,
+     6
+    ],
+    [
+     "src/attr/__init__.py",
+     6,
+     3
+    ]
+   ],
+   "shared_complexity": [
+    8,
+    8
+   ],
+   "shared_changes": [
+    7,
+    8
+   ],
+   "test_files": 0,
+   "test_files_scanned": 2,
+   "windows": {
+    "180": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 102,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 201,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 372,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 11,
+     "shared": 8,
+     "same_first": true
+    },
+    "25": {
+     "commits": 3,
+     "shared": 9,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "click": {
+   "type": "library",
+   "commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 752,
+   "files_scanned": 41,
+   "ranked": 14,
+   "dormant": 13,
+   "counts": {
+    "compared": 41,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "src/click/core.py",
+     8,
+     389
+    ],
+    [
+     "src/click/types.py",
+     3,
+     115
+    ],
+    [
+     "src/click/_termui_impl.py",
+     2,
+     130
+    ],
+    [
+     "src/click/utils.py",
+     4,
+     63
+    ],
+    [
+     "src/click/parser.py",
+     2,
+     74
+    ],
+    [
+     "src/click/decorators.py",
+     3,
+     43
+    ],
+    [
+     "src/click/testing.py",
+     3,
+     40
+    ],
+    [
+     "src/click/exceptions.py",
+     3,
+     31
+    ],
+    [
+     "src/click/_compat.py",
+     1,
+     80
+    ],
+    [
+     "src/click/termui.py",
+     1,
+     76
+    ]
+   ],
+   "shared_complexity": [
+    9,
+    9
+   ],
+   "shared_changes": [
+    8,
+    8
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 8,
+     "same_first": true,
+     "size": 10,
+     "commits": 31,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 48,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 133,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 1,
+     "shared": 8,
+     "same_first": true
+    },
+    "25": {
+     "commits": 1,
+     "shared": 8,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "flask": {
+   "type": "library",
+   "commit": "ab8149664182b662453a563161aa89013c806dc9",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 756,
+   "files_scanned": 35,
+   "ranked": 26,
+   "dormant": 4,
+   "counts": {
+    "compared": 35,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "src/flask/app.py",
+     13,
+     114
+    ],
+    [
+     "src/flask/cli.py",
+     6,
+     129
+    ],
+    [
+     "src/flask/helpers.py",
+     12,
+     26
+    ],
+    [
+     "src/flask/sansio/app.py",
+     6,
+     47
+    ],
+    [
+     "src/flask/sessions.py",
+     8,
+     15
+    ],
+    [
+     "src/flask/sansio/scaffold.py",
+     4,
+     28
+    ],
+    [
+     "src/flask/config.py",
+     3,
+     30
+    ],
+    [
+     "src/flask/wrappers.py",
+     4,
+     20
+    ],
+    [
+     "src/flask/json/provider.py",
+     4,
+     16
+    ],
+    [
+     "src/flask/json/tag.py",
+     3,
+     19
+    ]
+   ],
+   "shared_complexity": [
+    6,
+    6
+   ],
+   "shared_changes": [
+    8,
+    9
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 55,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 109,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 8,
+     "same_first": true,
+     "size": 10,
+     "commits": 297,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 6,
+     "shared": 9,
+     "same_first": true
+    },
+    "25": {
+     "commits": 2,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 1,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "sqlalchemy": {
+   "type": "library",
+   "commit": "23f5f3350974d9452f3b844617c31eb5b41474ae",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 759,
+   "files_scanned": 688,
+   "ranked": 380,
+   "dormant": 183,
+   "counts": {
+    "compared": 688,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "lib/sqlalchemy/sql/compiler.py",
+     11,
+     970
+    ],
+    [
+     "lib/sqlalchemy/sql/selectable.py",
+     18,
+     307
+    ],
+    [
+     "lib/sqlalchemy/sql/elements.py",
+     17,
+     312
+    ],
+    [
+     "lib/sqlalchemy/sql/schema.py",
+     11,
+     456
+    ],
+    [
+     "lib/sqlalchemy/dialects/oracle/base.py",
+     14,
+     327
+    ],
+    [
+     "test/orm/declarative/test_tm_future_annotations_sync.py",
+     13,
+     249
+    ],
+    [
+     "test/orm/declarative/test_typed_mapping.py",
+     13,
+     249
+    ],
+    [
+     "lib/sqlalchemy/dialects/mysql/base.py",
+     10,
+     323
+    ],
+    [
+     "lib/sqlalchemy/dialects/postgresql/base.py",
+     9,
+     348
+    ],
+    [
+     "lib/sqlalchemy/orm/session.py",
+     8,
+     390
+    ]
+   ],
+   "shared_complexity": [
+    5,
+    5
+   ],
+   "shared_changes": [
+    5,
+    7
+   ],
+   "test_files": 2,
+   "test_files_scanned": 366,
+   "windows": {
+    "180": {
+     "shared": 8,
+     "same_first": false,
+     "size": 10,
+     "commits": 149,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 332,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 8,
+     "same_first": true,
+     "size": 10,
+     "commits": 927,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 2,
+     "shared": 8,
+     "same_first": true
+    },
+    "25": {
+     "commits": 1,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "pandas": {
+   "type": "library",
+   "commit": "0691c5cf90477d3503834d983f69350f250a6ff7",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 759,
+   "files_scanned": 385,
+   "ranked": 223,
+   "dormant": 107,
+   "counts": {
+    "compared": 385,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "pandas/core/generic.py",
+     51,
+     849
+    ],
+    [
+     "pandas/core/frame.py",
+     45,
+     777
+    ],
+    [
+     "pandas/core/indexes/base.py",
+     38,
+     810
+    ],
+    [
+     "pandas/core/arrays/arrow/array.py",
+     39,
+     394
+    ],
+    [
+     "pandas/core/series.py",
+     41,
+     300
+    ],
+    [
+     "pandas/plotting/_matplotlib/core.py",
+     23,
+     353
+    ],
+    [
+     "pandas/core/reshape/merge.py",
+     18,
+     403
+    ],
+    [
+     "pandas/core/arrays/datetimes.py",
+     32,
+     200
+    ],
+    [
+     "pandas/core/groupby/groupby.py",
+     17,
+     327
+    ],
+    [
+     "pandas/core/arrays/datetimelike.py",
+     20,
+     276
+    ]
+   ],
+   "shared_complexity": [
+    5,
+    5
+   ],
+   "shared_changes": [
+    7,
+    7
+   ],
+   "test_files": 0,
+   "test_files_scanned": 1,
+   "windows": {
+    "180": {
+     "shared": 4,
+     "same_first": true,
+     "size": 10,
+     "commits": 48,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 881,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 7,
+     "same_first": true,
+     "size": 10,
+     "commits": 4040,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "25": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "black": {
+   "type": "cli",
+   "commit": "8a737e727ac5ab2f1d4cf5876720ed276dc8dc4b",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 759,
+   "files_scanned": 60,
+   "ranked": 38,
+   "dormant": 7,
+   "counts": {
+    "compared": 60,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "src/black/linegen.py",
+     21,
+     388
+    ],
+    [
+     "src/black/__init__.py",
+     13,
+     247
+    ],
+    [
+     "src/black/trans.py",
+     8,
+     354
+    ],
+    [
+     "src/black/nodes.py",
+     9,
+     269
+    ],
+    [
+     "src/black/lines.py",
+     6,
+     290
+    ],
+    [
+     "src/blib2to3/pgen2/tokenize.py",
+     10,
+     166
+    ],
+    [
+     "src/black/files.py",
+     8,
+     74
+    ],
+    [
+     "src/blib2to3/pytree.py",
+     3,
+     123
+    ],
+    [
+     "src/black/comments.py",
+     4,
+     85
+    ],
+    [
+     "src/black/strings.py",
+     5,
+     57
+    ]
+   ],
+   "shared_complexity": [
+    8,
+    8
+   ],
+   "shared_changes": [
+    7,
+    8
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 66,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 152,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 449,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 4,
+     "shared": 8,
+     "same_first": true
+    },
+    "25": {
+     "commits": 2,
+     "shared": 9,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "mypy": {
+   "type": "cli",
+   "commit": "9397454fb5aead107461b089e7cf190bf538d20a",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 757,
+   "files_scanned": 393,
+   "ranked": 213,
+   "dormant": 98,
+   "counts": {
+    "compared": 393,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "mypy/checker.py",
+     68,
+     1930
+    ],
+    [
+     "mypy/semanal.py",
+     54,
+     1770
+    ],
+    [
+     "mypy/checkexpr.py",
+     45,
+     1302
+    ],
+    [
+     "mypy/typeanal.py",
+     36,
+     505
+    ],
+    [
+     "mypy/types.py",
+     33,
+     466
+    ],
+    [
+     "mypy/messages.py",
+     21,
+     561
+    ],
+    [
+     "mypy/subtypes.py",
+     19,
+     508
+    ],
+    [
+     "mypy/build.py",
+     18,
+     513
+    ],
+    [
+     "mypy/fastparse.py",
+     21,
+     368
+    ],
+    [
+     "mypyc/irbuild/ll_builder.py",
+     17,
+     438
+    ]
+   ],
+   "shared_complexity": [
+    9,
+    9
+   ],
+   "shared_changes": [
+    8,
+    8
+   ],
+   "test_files": 0,
+   "test_files_scanned": 77,
+   "windows": {
+    "180": {
+     "shared": 8,
+     "same_first": true,
+     "size": 10,
+     "commits": 344,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 580,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 8,
+     "same_first": true,
+     "size": 10,
+     "commits": 1337,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 2,
+     "shared": 9,
+     "same_first": true
+    },
+    "25": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "httpie": {
+   "type": "cli",
+   "commit": "2105caa49bae87c5809c274e407619a0de2639d1",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 5,
+   "skipped": [],
+   "history_days": 667,
+   "files_scanned": 89,
+   "ranked": 4,
+   "dormant": 63,
+   "counts": {
+    "compared": 89,
+    "different": [],
+    "shared_with_follow": 4
+   },
+   "top": [
+    [
+     "httpie/ssl_.py",
+     3,
+     8
+    ],
+    [
+     "httpie/compat.py",
+     1,
+     13
+    ],
+    [
+     "setup.py",
+     3,
+     1
+    ],
+    [
+     "httpie/__init__.py",
+     2,
+     1
+    ]
+   ],
+   "shared_complexity": [
+    0,
+    0
+   ],
+   "shared_changes": [
+    4,
+    4
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 3,
+     "same_first": true,
+     "size": 3,
+     "commits": 11,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 4,
+     "same_first": true,
+     "size": 4,
+     "commits": 21,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 2,
+     "same_first": false,
+     "size": 10,
+     "commits": 56,
+     "history_reaches": false,
+     "warnings": [
+      "shallow"
+     ]
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 0,
+     "shared": 4,
+     "same_first": true
+    },
+    "25": {
+     "commits": 0,
+     "shared": 4,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 4,
+     "same_first": true
+    }
+   }
+  },
+  "yt-dlp": {
+   "type": "cli",
+   "commit": "3a08beaf031ab68f966401ead017ac81fe8486cf",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 757,
+   "files_scanned": 1128,
+   "ranked": 329,
+   "dormant": 665,
+   "counts": {
+    "compared": 1128,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "yt_dlp/extractor/youtube/_video.py",
+     62,
+     721
+    ],
+    [
+     "yt_dlp/utils/_utils.py",
+     27,
+     989
+    ],
+    [
+     "yt_dlp/YoutubeDL.py",
+     20,
+     1173
+    ],
+    [
+     "yt_dlp/extractor/common.py",
+     13,
+     819
+    ],
+    [
+     "yt_dlp/extractor/youtube/_base.py",
+     31,
+     142
+    ],
+    [
+     "yt_dlp/extractor/youtube/_tab.py",
+     11,
+     292
+    ],
+    [
+     "yt_dlp/__init__.py",
+     8,
+     268
+    ],
+    [
+     "yt_dlp/extractor/tiktok.py",
+     11,
+     193
+    ],
+    [
+     "yt_dlp/cookies.py",
+     7,
+     210
+    ],
+    [
+     "devscripts/update_requirements.py",
+     9,
+     159
+    ]
+   ],
+   "shared_complexity": [
+    6,
+    6
+   ],
+   "shared_changes": [
+    5,
+    6
+   ],
+   "test_files": 0,
+   "test_files_scanned": 56,
+   "windows": {
+    "180": {
+     "shared": 8,
+     "same_first": false,
+     "size": 10,
+     "commits": 220,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 554,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 7,
+     "same_first": true,
+     "size": 10,
+     "commits": 1291,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "25": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "awscli": {
+   "type": "cli",
+   "commit": "09233359a65586adf3d78d2d50d8b93092ba1c9b",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 757,
+   "files_scanned": 449,
+   "ranked": 180,
+   "dormant": 191,
+   "counts": {
+    "compared": 449,
+    "different": [
+     {
+      "path": "awscli/autoprompt/exceptions.py",
+      "product": 1,
+      "follow": 2,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "awscli/customizations/configure/sso_commands.py",
+      "product": 3,
+      "follow": 4,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "awscli/customizations/ecs/serviceviewcollector.py",
+      "product": 1,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 2
+      },
+      "in_top": false
+     },
+     {
+      "path": "awscli/customizations/logs/ui.py",
+      "product": 1,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 2
+      },
+      "in_top": false
+     }
+    ],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "awscli/botocore/utils.py",
+     11,
+     457
+    ],
+    [
+     "awscli/__init__.py",
+     251,
+     7
+    ],
+    [
+     "awscli/botocore/credentials.py",
+     7,
+     200
+    ],
+    [
+     "awscli/customizations/s3/subcommands.py",
+     9,
+     129
+    ],
+    [
+     "awscli/botocore/regions.py",
+     6,
+     128
+    ],
+    [
+     "awscli/botocore/handlers.py",
+     4,
+     168
+    ],
+    [
+     "awscli/botocore/useragent.py",
+     11,
+     50
+    ],
+    [
+     "awscli/clidriver.py",
+     8,
+     68
+    ],
+    [
+     "awscli/customizations/emr/createcluster.py",
+     5,
+     102
+    ],
+    [
+     "awscli/customizations/cloudtrail/validation.py",
+     5,
+     99
+    ]
+   ],
+   "shared_complexity": [
+    6,
+    6
+   ],
+   "shared_changes": [
+    5,
+    6
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 7,
+     "same_first": true,
+     "size": 10,
+     "commits": 443,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 929,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 7,
+     "same_first": true,
+     "size": 10,
+     "commits": 1941,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "25": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "pipx": {
+   "type": "cli",
+   "commit": "7248f7651d692b0f9e36db5f444e11cf382b82da",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 757,
+   "files_scanned": 72,
+   "ranked": 68,
+   "dormant": 2,
+   "counts": {
+    "compared": 72,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "src/pipx/main.py",
+     68,
+     117
+    ],
+    [
+     "src/pipx/commands/common.py",
+     21,
+     144
+    ],
+    [
+     "src/pipx/venv.py",
+     29,
+     97
+    ],
+    [
+     "src/pipx/commands/install.py",
+     24,
+     104
+    ],
+    [
+     "src/pipx/commands/run.py",
+     23,
+     78
+    ],
+    [
+     "src/pipx/util.py",
+     17,
+     101
+    ],
+    [
+     "src/pipx/commands/upgrade.py",
+     21,
+     74
+    ],
+    [
+     "src/pipx/standalone_python.py",
+     14,
+     70
+    ],
+    [
+     "src/pipx/venv_inspect.py",
+     9,
+     108
+    ],
+    [
+     "src/pipx/pipx_metadata_file.py",
+     15,
+     53
+    ]
+   ],
+   "shared_complexity": [
+    9,
+    9
+   ],
+   "shared_changes": [
+    7,
+    8
+   ],
+   "test_files": 0,
+   "test_files_scanned": 1,
+   "windows": {
+    "180": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 246,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 307,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 327,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 14,
+     "shared": 9,
+     "same_first": true
+    },
+    "25": {
+     "commits": 4,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 1,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "healthchecks": {
+   "type": "web_app",
+   "commit": "49924faadf0f24a846abc3acf3014b396fdc1f29",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 753,
+   "files_scanned": 227,
+   "ranked": 190,
+   "dormant": 10,
+   "counts": {
+    "compared": 227,
+    "different": [
+     {
+      "path": "hc/integrations/gotify/forms.py",
+      "product": 8,
+      "follow": 9,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "hc/integrations/pagertree/transport.py",
+      "product": 3,
+      "follow": 4,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "hc/integrations/pd/forms.py",
+      "product": 1,
+      "follow": 2,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "hc/integrations/shell/forms.py",
+      "product": 1,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 2
+      },
+      "in_top": false
+     },
+     {
+      "path": "hc/integrations/sms/transport.py",
+      "product": 3,
+      "follow": 4,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     }
+    ],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "hc/front/views.py",
+     64,
+     170
+    ],
+    [
+     "hc/api/models.py",
+     67,
+     158
+    ],
+    [
+     "hc/api/views.py",
+     20,
+     165
+    ],
+    [
+     "hc/accounts/models.py",
+     26,
+     69
+    ],
+    [
+     "hc/accounts/views.py",
+     10,
+     145
+    ],
+    [
+     "hc/api/transports.py",
+     41,
+     19
+    ],
+    [
+     "hc/front/forms.py",
+     20,
+     13
+    ],
+    [
+     "hc/settings.py",
+     13,
+     19
+    ],
+    [
+     "hc/api/management/commands/sendalerts.py",
+     8,
+     23
+    ],
+    [
+     "hc/accounts/admin.py",
+     8,
+     19
+    ]
+   ],
+   "shared_complexity": [
+    6,
+    6
+   ],
+   "shared_changes": [
+    7,
+    7
+   ],
+   "test_files": 0,
+   "test_files_scanned": 1,
+   "windows": {
+    "180": {
+     "shared": 8,
+     "same_first": true,
+     "size": 10,
+     "commits": 244,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 518,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 847,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 2,
+     "shared": 10,
+     "same_first": true
+    },
+    "25": {
+     "commits": 2,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "netbox": {
+   "type": "web_app",
+   "commit": "abccf4e03650fecd366e676b392729320258c49e",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 757,
+   "files_scanned": 785,
+   "ranked": 626,
+   "dormant": 34,
+   "counts": {
+    "compared": 785,
+    "different": [
+     {
+      "path": "netbox/netbox/ui/__init__.py",
+      "product": 2,
+      "follow": 2,
+      "reason": "other_source",
+      "commits": {
+       "other_source": 2
+      },
+      "in_top": false
+     }
+    ],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "netbox/netbox/views/generic/bulk_views.py",
+     41,
+     235
+    ],
+    [
+     "netbox/dcim/models/cables.py",
+     32,
+     275
+    ],
+    [
+     "netbox/dcim/views.py",
+     72,
+     82
+    ],
+    [
+     "netbox/utilities/testing/api.py",
+     23,
+     250
+    ],
+    [
+     "netbox/dcim/models/device_components.py",
+     29,
+     177
+    ],
+    [
+     "netbox/extras/models/customfields.py",
+     24,
+     208
+    ],
+    [
+     "netbox/dcim/models/devices.py",
+     28,
+     175
+    ],
+    [
+     "netbox/netbox/settings.py",
+     45,
+     91
+    ],
+    [
+     "netbox/dcim/forms/bulk_import.py",
+     28,
+     142
+    ],
+    [
+     "netbox/dcim/models/modules.py",
+     29,
+     106
+    ]
+   ],
+   "shared_complexity": [
+    8,
+    8
+   ],
+   "shared_changes": [
+    4,
+    5
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 819,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 1425,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 2414,
+     "history_reaches": false,
+     "warnings": [
+      "shallow"
+     ]
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 3,
+     "shared": 10,
+     "same_first": true
+    },
+    "25": {
+     "commits": 1,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "saleor": {
+   "type": "web_app",
+   "commit": "ce7f6c4dd53d5d9cc236224cc07d6fad9f715076",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 756,
+   "files_scanned": 1166,
+   "ranked": 555,
+   "dormant": 358,
+   "counts": {
+    "compared": 1166,
+    "different": [
+     {
+      "path": "saleor/checkout/delivery_context.py",
+      "product": 4,
+      "follow": 11,
+      "reason": "copy",
+      "commits": {
+       "copy": 7
+      },
+      "in_top": false
+     },
+     {
+      "path": "saleor/checkout/webhooks/exclude_shipping.py",
+      "product": 4,
+      "follow": 6,
+      "reason": "copy",
+      "commits": {
+       "copy": 2
+      },
+      "in_top": false
+     },
+     {
+      "path": "saleor/shipping/webhooks/shared.py",
+      "product": 3,
+      "follow": 7,
+      "reason": "copy",
+      "commits": {
+       "copy": 4
+      },
+      "in_top": false
+     },
+     {
+      "path": "saleor/warehouse/interface.py",
+      "product": 1,
+      "follow": 2,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     }
+    ],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "saleor/plugins/webhook/plugin.py",
+     14,
+     306
+    ],
+    [
+     "saleor/graphql/order/types.py",
+     16,
+     210
+    ],
+    [
+     "saleor/checkout/complete_checkout.py",
+     14,
+     171
+    ],
+    [
+     "saleor/core/utils/random_data.py",
+     11,
+     196
+    ],
+    [
+     "saleor/order/actions.py",
+     13,
+     160
+    ],
+    [
+     "saleor/settings.py",
+     31,
+     51
+    ],
+    [
+     "saleor/payment/utils.py",
+     7,
+     219
+    ],
+    [
+     "saleor/graphql/product/types/products.py",
+     10,
+     152
+    ],
+    [
+     "saleor/checkout/utils.py",
+     11,
+     124
+    ],
+    [
+     "saleor/order/utils.py",
+     8,
+     146
+    ]
+   ],
+   "shared_complexity": [
+    8,
+    8
+   ],
+   "shared_changes": [
+    5,
+    6
+   ],
+   "test_files": 0,
+   "test_files_scanned": 3,
+   "windows": {
+    "180": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 181,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 433,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 1064,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "25": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "redash": {
+   "type": "web_app",
+   "commit": "87af4dc6b39915a70edb14d12b35f2907d4f8b27",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 758,
+   "files_scanned": 170,
+   "ranked": 27,
+   "dormant": 131,
+   "counts": {
+    "compared": 170,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "redash/models/__init__.py",
+     5,
+     102
+    ],
+    [
+     "redash/query_runner/big_query.py",
+     7,
+     51
+    ],
+    [
+     "redash/query_runner/pg.py",
+     3,
+     38
+    ],
+    [
+     "redash/query_runner/trino.py",
+     3,
+     37
+    ],
+    [
+     "redash/query_runner/mysql.py",
+     3,
+     33
+    ],
+    [
+     "redash/handlers/authentication.py",
+     2,
+     42
+    ],
+    [
+     "redash/query_runner/mongodb.py",
+     1,
+     77
+    ],
+    [
+     "redash/query_runner/__init__.py",
+     1,
+     70
+    ],
+    [
+     "redash/__init__.py",
+     13,
+     5
+    ],
+    [
+     "redash/query_runner/clickhouse.py",
+     2,
+     31
+    ]
+   ],
+   "shared_complexity": [
+    4,
+    4
+   ],
+   "shared_changes": [
+    6,
+    8
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 5,
+     "same_first": true,
+     "size": 10,
+     "commits": 56,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 97,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 6,
+     "same_first": true,
+     "size": 10,
+     "commits": 275,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "25": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "mealie": {
+   "type": "web_app",
+   "commit": "84b2677f76069a6fb2bac6e2c633c9dbe7379ce4",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 758,
+   "files_scanned": 463,
+   "ranked": 227,
+   "dormant": 110,
+   "counts": {
+    "compared": 463,
+    "different": [],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "mealie/services/recipe/recipe_service.py",
+     17,
+     89
+    ],
+    [
+     "mealie/routes/recipe/recipe_crud_routes.py",
+     14,
+     93
+    ],
+    [
+     "mealie/services/scraper/scraper_strategies.py",
+     15,
+     62
+    ],
+    [
+     "mealie/services/query_filter/builder.py",
+     6,
+     141
+    ],
+    [
+     "mealie/core/settings/settings.py",
+     14,
+     52
+    ],
+    [
+     "mealie/services/scraper/cleaner.py",
+     5,
+     133
+    ],
+    [
+     "mealie/repos/repository_recipes.py",
+     12,
+     45
+    ],
+    [
+     "mealie/schema/recipe/recipe_ingredient.py",
+     7,
+     72
+    ],
+    [
+     "mealie/services/openai/openai.py",
+     8,
+     57
+    ],
+    [
+     "mealie/routes/auth/auth.py",
+     13,
+     34
+    ]
+   ],
+   "shared_complexity": [
+    7,
+    7
+   ],
+   "shared_changes": [
+    8,
+    9
+   ],
+   "test_files": 0,
+   "test_files_scanned": 1,
+   "windows": {
+    "180": {
+     "shared": 8,
+     "same_first": true,
+     "size": 10,
+     "commits": 709,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 1388,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 8,
+     "same_first": true,
+     "size": 10,
+     "commits": 2421,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "25": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "nanogpt": {
+   "type": "ml_research",
+   "commit": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 669,
+   "files_scanned": 15,
+   "ranked": 1,
+   "dormant": 7,
+   "counts": {
+    "compared": 15,
+    "different": [],
+    "shared_with_follow": 1
+   },
+   "top": [
+    [
+     "train.py",
+     1,
+     56
+    ]
+   ],
+   "shared_complexity": [
+    1,
+    1
+   ],
+   "shared_changes": [
+    1,
+    1
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 0,
+     "same_first": false,
+     "size": 0,
+     "commits": 1,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 1,
+     "same_first": true,
+     "size": 1,
+     "commits": 2,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 1,
+     "same_first": true,
+     "size": 2,
+     "commits": 5,
+     "history_reaches": false,
+     "warnings": [
+      "shallow"
+     ]
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 0,
+     "shared": 1,
+     "same_first": true
+    },
+    "25": {
+     "commits": 0,
+     "shared": 1,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 1,
+     "same_first": true
+    }
+   }
+  },
+  "yolov5": {
+   "type": "ml_research",
+   "commit": "915bbf294bb74c859f0b41f1c23bc395014ea679",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 759,
+   "files_scanned": 53,
+   "ranked": 48,
+   "dormant": 2,
+   "counts": {
+    "compared": 53,
+    "different": [
+     {
+      "path": "segment/predict.py",
+      "product": 11,
+      "follow": 42,
+      "reason": "copy",
+      "commits": {
+       "copy": 31
+      },
+      "in_top": false
+     },
+     {
+      "path": "segment/train.py",
+      "product": 10,
+      "follow": 85,
+      "reason": "copy",
+      "commits": {
+       "copy": 75
+      },
+      "in_top": false
+     },
+     {
+      "path": "segment/val.py",
+      "product": 7,
+      "follow": 58,
+      "reason": "copy",
+      "commits": {
+       "copy": 51
+      },
+      "in_top": false
+     },
+     {
+      "path": "utils/segment/loss.py",
+      "product": 1,
+      "follow": 10,
+      "reason": "copy",
+      "commits": {
+       "copy": 9
+      },
+      "in_top": false
+     }
+    ],
+    "shared_with_follow": 8
+   },
+   "top": [
+    [
+     "utils/general.py",
+     122,
+     215
+    ],
+    [
+     "utils/dataloaders.py",
+     85,
+     234
+    ],
+    [
+     "models/common.py",
+     103,
+     185
+    ],
+    [
+     "export.py",
+     114,
+     98
+    ],
+    [
+     "train.py",
+     84,
+     114
+    ],
+    [
+     "utils/torch_utils.py",
+     42,
+     112
+    ],
+    [
+     "val.py",
+     59,
+     79
+    ],
+    [
+     "utils/loggers/__init__.py",
+     33,
+     118
+    ],
+    [
+     "models/yolo.py",
+     35,
+     93
+    ],
+    [
+     "utils/plots.py",
+     26,
+     99
+    ]
+   ],
+   "shared_complexity": [
+    8,
+    8
+   ],
+   "shared_changes": [
+    9,
+    9
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 446,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 845,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 1736,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 21,
+     "shared": 10,
+     "same_first": true
+    },
+    "25": {
+     "commits": 4,
+     "shared": 10,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 10,
+     "same_first": true
+    }
+   }
+  },
+  "detectron2": {
+   "type": "ml_research",
+   "commit": "d1e04565d3bec8719335b88be9e9b961bf3ec464",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 746,
+   "files_scanned": 368,
+   "ranked": 368,
+   "dormant": 0,
+   "counts": {
+    "compared": 368,
+    "different": [
+     {
+      "path": "configs/COCO-Detection/fcos_R_50_FPN_1x.py",
+      "product": 1,
+      "follow": 4,
+      "reason": "copy",
+      "commits": {
+       "copy": 3
+      },
+      "in_top": false
+     },
+     {
+      "path": "configs/COCO-Detection/retinanet_R_50_FPN_1x.py",
+      "product": 2,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "configs/COCO-InstanceSegmentation/mask_rcnn_R_50_C4_1x.py",
+      "product": 2,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "configs/COCO-Keypoints/keypoint_rcnn_R_50_FPN_1x.py",
+      "product": 2,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "configs/COCO-PanopticSegmentation/panoptic_fpn_R_50_1x.py",
+      "product": 2,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "configs/new_baselines/mask_rcnn_R_101_FPN_100ep_LSJ.py",
+      "product": 1,
+      "follow": 2,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "configs/new_baselines/mask_rcnn_R_101_FPN_200ep_LSJ.py",
+      "product": 2,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "configs/new_baselines/mask_rcnn_R_101_FPN_400ep_LSJ.py",
+      "product": 2,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "configs/new_baselines/mask_rcnn_R_50_FPN_50ep_LSJ.py",
+      "product": 2,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "configs/new_baselines/mask_rcnn_regnetx_4gf_dds_FPN_200ep_LSJ.py",
+      "product": 2,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "configs/new_baselines/mask_rcnn_regnetx_4gf_dds_FPN_400ep_LSJ.py",
+      "product": 2,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "configs/new_baselines/mask_rcnn_regnety_4gf_dds_FPN_200ep_LSJ.py",
+      "product": 2,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "configs/new_baselines/mask_rcnn_regnety_4gf_dds_FPN_400ep_LSJ.py",
+      "product": 2,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "projects/DensePose/densepose/data/samplers/densepose_cse_confidence_based.py",
+      "product": 3,
+      "follow": 6,
+      "reason": "copy",
+      "commits": {
+       "copy": 3
+      },
+      "in_top": false
+     },
+     {
+      "path": "projects/DensePose/densepose/evaluation/__init__.py",
+      "product": 1,
+      "follow": 2,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "projects/DensePose/densepose/modeling/losses/mask_or_segm.py",
+      "product": 2,
+      "follow": 3,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "projects/DensePose/densepose/modeling/predictors/cse_confidence.py",
+      "product": 1,
+      "follow": 4,
+      "reason": "copy",
+      "commits": {
+       "copy": 3
+      },
+      "in_top": false
+     },
+     {
+      "path": "projects/DensePose/densepose/structures/cse_confidence.py",
+      "product": 1,
+      "follow": 6,
+      "reason": "copy",
+      "commits": {
+       "copy": 5
+      },
+      "in_top": false
+     },
+     {
+      "path": "projects/DensePose/densepose/vis/__init__.py",
+      "product": 1,
+      "follow": 2,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "projects/PointRend/point_rend/mask_head.py",
+      "product": 8,
+      "follow": 9,
+      "reason": "copy",
+      "commits": {
+       "copy": 1
+      },
+      "in_top": false
+     },
+     {
+      "path": "projects/PointSup/train_net.py",
+      "product": 3,
+      "follow": 6,
+      "reason": "copy",
+      "commits": {
+       "copy": 3
+      },
+      "in_top": false
+     }
+    ],
+    "shared_with_follow": 10
+   },
+   "top": [
+    [
+     "detectron2/utils/visualizer.py",
+     16,
+     179
+    ],
+    [
+     "projects/DensePose/densepose/evaluation/densepose_coco_evaluation.py",
+     10,
+     248
+    ],
+    [
+     "projects/DensePose/densepose/data/build.py",
+     20,
+     92
+    ],
+    [
+     "detectron2/data/build.py",
+     21,
+     63
+    ],
+    [
+     "detectron2/modeling/roi_heads/roi_heads.py",
+     16,
+     67
+    ],
+    [
+     "detectron2/evaluation/coco_evaluation.py",
+     11,
+     94
+    ],
+    [
+     "detectron2/engine/defaults.py",
+     22,
+     45
+    ],
+    [
+     "detectron2/data/datasets/coco.py",
+     11,
+     72
+    ],
+    [
+     "detectron2/data/detection_utils.py",
+     11,
+     71
+    ],
+    [
+     "detectron2/engine/hooks.py",
+     12,
+     62
+    ]
+   ],
+   "shared_complexity": [
+    7,
+    7
+   ],
+   "shared_changes": [
+    4,
+    5
+   ],
+   "test_files": 0,
+   "test_files_scanned": 2,
+   "windows": {
+    "180": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 158,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 10,
+     "same_first": true,
+     "size": 10,
+     "commits": 532,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 9,
+     "same_first": true,
+     "size": 10,
+     "commits": 1205,
+     "history_reaches": true,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 2,
+     "shared": 9,
+     "same_first": true
+    },
+    "25": {
+     "commits": 1,
+     "shared": 9,
+     "same_first": true
+    },
+    "50": {
+     "commits": 1,
+     "shared": 9,
+     "same_first": true
+    }
+   }
+  },
+  "whisper": {
+   "type": "ml_research",
+   "commit": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 727,
+   "files_scanned": 14,
+   "ranked": 9,
+   "dormant": 3,
+   "counts": {
+    "compared": 14,
+    "different": [],
+    "shared_with_follow": 9
+   },
+   "top": [
+    [
+     "whisper/transcribe.py",
+     3,
+     114
+    ],
+    [
+     "whisper/timing.py",
+     2,
+     62
+    ],
+    [
+     "whisper/utils.py",
+     1,
+     58
+    ],
+    [
+     "whisper/__init__.py",
+     2,
+     19
+    ],
+    [
+     "whisper/model.py",
+     1,
+     25
+    ],
+    [
+     "whisper/audio.py",
+     1,
+     13
+    ],
+    [
+     "whisper/normalizers/basic.py",
+     1,
+     10
+    ],
+    [
+     "whisper/triton_ops.py",
+     1,
+     7
+    ],
+    [
+     "whisper/version.py",
+     3,
+     1
+    ]
+   ],
+   "shared_complexity": [
+    7,
+    7
+   ],
+   "shared_changes": [
+    9,
+    9
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 6,
+     "same_first": false,
+     "size": 6,
+     "commits": 14,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 9,
+     "same_first": true,
+     "size": 9,
+     "commits": 28,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 8,
+     "same_first": true,
+     "size": 10,
+     "commits": 48,
+     "history_reaches": false,
+     "warnings": [
+      "shallow"
+     ]
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 3,
+     "shared": 6,
+     "same_first": true
+    },
+    "25": {
+     "commits": 0,
+     "shared": 9,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 9,
+     "same_first": true
+    }
+   }
+  },
+  "segment-anything": {
+   "type": "ml_research",
+   "commit": "dca509fe793f601edb92606367a655c15ac00fdf",
+   "exit": 0,
+   "problems": [],
+   "python_warnings": 0,
+   "skipped": [],
+   "history_days": 532,
+   "files_scanned": 18,
+   "ranked": 0,
+   "dormant": 12,
+   "counts": {
+    "compared": 18,
+    "different": [],
+    "shared_with_follow": 0
+   },
+   "top": [],
+   "shared_complexity": [
+    0,
+    0
+   ],
+   "shared_changes": [
+    0,
+    0
+   ],
+   "test_files": 0,
+   "test_files_scanned": 0,
+   "windows": {
+    "180": {
+     "shared": 0,
+     "same_first": true,
+     "size": 0,
+     "commits": 3,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "365": {
+     "shared": 0,
+     "same_first": true,
+     "size": 0,
+     "commits": 3,
+     "history_reaches": true,
+     "warnings": []
+    },
+    "730": {
+     "shared": 0,
+     "same_first": false,
+     "size": 10,
+     "commits": 38,
+     "history_reaches": false,
+     "warnings": []
+    }
+   },
+   "bulk": {
+    "10": {
+     "commits": 0,
+     "shared": 0,
+     "same_first": true
+    },
+    "25": {
+     "commits": 0,
+     "shared": 0,
+     "same_first": true
+    },
+    "50": {
+     "commits": 0,
+     "shared": 0,
+     "same_first": true
+    }
+   }
+  }
+ }
+}

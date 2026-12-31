@@ -1,0 +1,109 @@
+{
+  "note": "wall-clock seconds, one project at a time; environment-dependent",
+  "projects": {
+    "requests": {
+      "git": 0.34,
+      "total": 1.3
+    },
+    "httpx": {
+      "git": 0.32,
+      "total": 1.3
+    },
+    "rich": {
+      "git": 0.43,
+      "total": 1.8
+    },
+    "pydantic": {
+      "git": 0.47,
+      "total": 2.0
+    },
+    "fastapi": {
+      "git": 0.55,
+      "total": 2.8
+    },
+    "attrs": {
+      "git": 0.3,
+      "total": 1.3
+    },
+    "click": {
+      "git": 0.3,
+      "total": 1.3
+    },
+    "flask": {
+      "git": 0.32,
+      "total": 1.3
+    },
+    "sqlalchemy": {
+      "git": 0.47,
+      "total": 9.0
+    },
+    "pandas": {
+      "git": 0.61,
+      "total": 4.6
+    },
+    "black": {
+      "git": 0.38,
+      "total": 2.4
+    },
+    "mypy": {
+      "git": 0.61,
+      "total": 4.3
+    },
+    "httpie": {
+      "git": 0.32,
+      "total": 1.4
+    },
+    "yt-dlp": {
+      "git": 0.81,
+      "total": 6.5
+    },
+    "awscli": {
+      "git": 0.96,
+      "total": 4.0
+    },
+    "pipx": {
+      "git": 0.34,
+      "total": 1.5
+    },
+    "healthchecks": {
+      "git": 0.39,
+      "total": 1.8
+    },
+    "netbox": {
+      "git": 0.54,
+      "total": 5.8
+    },
+    "saleor": {
+      "git": 0.48,
+      "total": 5.4
+    },
+    "redash": {
+      "git": 0.44,
+      "total": 1.9
+    },
+    "mealie": {
+      "git": 0.44,
+      "total": 2.5
+    },
+    "nanogpt": {
+      "git": 0.27,
+      "total": 1.2
+    },
+    "yolov5": {
+      "git": 0.34,
+      "total": 1.6
+    },
+    "detectron2": {
+      "git": 0.4,
+      "total": 2.6
+    },
+    "whisper": {
+      "git": 0.3,
+      "total": 1.3
+    },
+    "segment-anything": {
+      "git": 0.35,
+      "total": 1.3
+    }
+  }
+}

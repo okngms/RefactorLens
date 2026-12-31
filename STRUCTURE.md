@@ -306,6 +306,7 @@ tests/
 ├── test_module_size.py     Module size fields: hand values, JSON only, no delta (K23)
 ├── test_hardening_defect_history.py  Bug-fix rule, code-change test, labels on a hand-built git repository (A7)
 ├── test_hardening_defect_measure.py  C, RF, the three checks and the decision rules, by hand (A7)
+├── test_hardening_hotspots_corpus.py  Overlap with ties, bulk commits, difference classes, recorded run (K26)
 ├── test_hardening_module_size.py  Hand-computed values for the K23 candidates
 ├── test_hardening_nested_complexity.py  Hand-computed values for the K22 candidates
 ├── test_hardening_cycle_kinds.py  Import kinds, stricter name resolution, deferred cycles (K21)
@@ -384,6 +385,8 @@ experiments/hardening/
 ├── defect_measure.py       A7 step 4: file metrics at T0, size-matched concordance, risk difference, checks
 ├── defect-label-sample.json  Commits drawn to check the bug-fix label (A7)
 ├── defect-label-verdicts.json  Per-commit verdicts with the reason
+├── hotspots_corpus.py      hotspots on the corpus: checks, git log --follow cross-count, windows, bulk commits (K26)
+├── hotspots-corpus.md      Questions, method, result and open questions (phase D)
 ├── diff_trial.py           rlens diff as a gate on 180 commits of three outside projects; match threshold
 ├── diff-trial.md           Result, labels, limits (phase C)
 ├── diff-trial-labels.json  The commits, the 3.0.1 result and one person's label per red commit
@@ -432,6 +435,7 @@ experiments/hardening/
 ├── results/unreported.json, unreported-tables.md
 ├── results/module-cohesion.json, module-cohesion-tables.md
 ├── results/robustness.json, robustness-tables.md, robustness-timing.json
+├── results/hotspots-corpus.json, hotspots-corpus-tables.md, hotspots-corpus-timing.json
 ├── results/robustness-before-context-fix.json  Record of the run before the budget fix
 ├── results/mutation.json   Per-file counts and every surviving mutant
 ├── results/mutation-before-tests.json  The same run before the survivor tests

@@ -1,4 +1,4 @@
-# STATUS — 2026-12-29
+# STATUS — 2026-12-31
 
 ## Sürüm
 **3.1.0 PyPI'da (2026-12-27; aynı gün doğrulandı).** K24, K25 ve ekip belgesi; scan
@@ -25,6 +25,17 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **`hotspots` korpusta sınandı (2026-12-31). Faz D parça 3; ürün davranışı değişmedi.**
+  - **Kayıt:** `experiments/hardening/hotspots_corpus.py` ve `hotspots-corpus.md`; sonuçlar
+    depodan yeniden üretilebiliyor (`.cache/_history` ister, ağ kullanmaz).
+  - **Sağlamlık:** 26 projede çökme yok, bütün komut en çok 9,0 sn, git payı en çok 0,96 sn.
+  - **Sayım:** 7664 dosyanın 56'sı `git log --follow`'dan farklı; 55'i kopya, 1'i iki boş
+    dosyanın eşleşmesi, açıklanamayan yok.
+  - **Duyarlılık (ilk 10, ortanca ortak dosya):** karmaşıklıkla 8, 180 günle 8,5, 730 günle 9,
+    toplu commit'ler çıkınca 10. Sıralamanın yararı ölçülmedi.
+  - **Bulunan hata, düzeltilmedi:** Python'un `SyntaxWarning`'leri ekrana düşüyor ("Açık
+    kararlar"da).
+  - Dört kontrol yeşil: 3117 paket testi (10 atlandı), 91 fikstür testi.
 - **Parça B: `hotspots` sayımında küçük düzeltmeler (2026-12-30). Yayımlanmadı.**
   - **Silinip yeniden açılan, sonra taşınan dosya** silinmeden önceki sayısını koruyor;
     paralel dal varken sayım eskisi gibi. 30 gerçek geçmişte tek fark pipx'te bir dosya.
@@ -1637,10 +1648,10 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 kopyalarında koştu (`docs/action-denemeleri.md`); gerçek ekip kullanımı Faz E'ye kaldı.
 PyPI'daki son sürüm 3.1.0.
 
-**Sıradaki iş: Faz D, parça 3: korpusta sınama ve kayıt.** Denetçi bulgularının parçaları
-A, A2 ve B bitti (2026-12-30). Parça 1 (`rlens hotspots`)
-ve parça 2 (`advise --by hotspot`) kodlandı (K26). Tanım ve parçalar
-`docs/03-v4-zaman-ve-platform.md` §2.2.1'de. Sonra sürüm kullanıcıya sorulur.
+**Sıradaki iş: yeni sürüm; kullanıcıya sorulur.** Faz D'nin `hotspots` işinin üç parçası da
+bitti (2026-12-31, K26; `docs/03-v4-zaman-ve-platform.md` §2.2.1). 3.1.0'dan sonraki
+`hotspots`, `advise --by hotspot` ve denetçi düzeltmeleri (A, A2, B) yayımlanmadı
+(`CHANGELOG.md` "Unreleased"). Son commit edilen ürün kodu 77aaa2b.
 
 **Kullanıcıya sorulacak:** `god_class` tanımı ne zaman ele alınacak ("Açık kararlar /
 bilinen sorunlar").
@@ -1735,6 +1746,10 @@ Deney protokolü: docs/v2-duzeltme-asama5.md. Metrik sınıfları:
 docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 
 ## Açık kararlar / bilinen sorunlar
+- **Python'un `SyntaxWarning`'leri kullanıcının ekranına düşüyor** (2026-12-31'de görüldü,
+  düzeltilmedi). Taranan dosyada `"\["` gibi geçersiz kaçış varsa `scan`, `arch` ve `hotspots`
+  stderr'e Python'un uyarısını yazıyor (`analysis/parser.py::parse_file`); JSON çıktısı
+  etkilenmiyor. Yeniden üretme: içeriği `X = "\["` olan bir dosya. Korpusta yalnız httpie.
 - **`pkg.py` ve `pkg/__init__.py` aynı adı tanımlıyorsa `verify` ikisinden yalnız birini
   ölçüyor** (2026-12-29'da denendi, düzeltilmedi). Raporda **son** gelen dosyayı tutuyor
   (`verify/diff.py::_index_entities`): iki dosyada da `same` varken `pkg/__init__.py`'deki

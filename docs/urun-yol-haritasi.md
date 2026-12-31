@@ -173,7 +173,8 @@ depodakiyle aynı. README komut tablosunun CLI ile aynılığını
   kararı, 2026-12-20): değişim sıklığı gibi dosya düzeyindedir ve sınıfsız
   dosyada da tanımlıdır. `docs/03` §2.2'deki formülün WMC'si bunun yerine geçmez.
   **Tanım onaylandı, komut (2026-12-28) ve `advise --by hotspot` (2026-12-29) kodlandı
-  (K26), yayımlanmadı.** Kalan parça (korpusta sınama) `docs/03` §2.2.1'de.
+  (K26), korpusta sınandı (2026-12-31, `experiments/hardening/hotspots-corpus.md`);
+  yayımlanmadı.** Üç parça da bitti; sürüm kullanıcıya sorulacak.
 - **Birlikte değişen dosyalar** **(öneri)**: "bu dosya genelde şununla birlikte
   değişir, ama bu değişiklikte yok". `diff`'e ve hotspot'a girer. Fikir
   code-maat ve repowise'dan.

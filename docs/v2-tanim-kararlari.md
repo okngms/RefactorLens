@@ -1543,7 +1543,8 @@ süresi `read_history`'nin tek başına süresidir (aynı makine, üç koşunun 
 **Maliyet.**
 - Sıralama dosya düzeyindedir: büyük dosyanın hangi fonksiyonunun değiştiği görünmez.
 - Bölünen dosyanın yeni parçası geçmişsiz başlar, olduğundan soğuk görünür.
-- Toplu biçimlendirme commit'i de değişikliktir, ayıklanmaz. Etkisi ölçülmedi.
+- Toplu biçimlendirme commit'i de değişikliktir, ayıklanmaz. Korpusta ilk 10'a etkisi küçük,
+  ilk sıraya etkisi yok (korpus eki); dormant listesine etkisi ölçülmedi.
 - Commit alışkanlığı sayıyı değiştirir: işi tek commit'e sıkıştıran ekipte sayılar
   küçülür. Projeler arasında skor karşılaştırılmaz.
 
@@ -1617,6 +1618,27 @@ ayrı tutuldu, birleştirmenin içindeki taşımalar da okundu. Yeniden önerilm
   gerçek ekip akışlarını (PR bölme, squash, cherry-pick) kapsamıyordu.
 - **Süre:** netbox'ta yaklaşık 1,7 kat; 300 dosyalık taşıma ve 20 birleştirmede 1 yerine
   11,8 sn (yönetici ölçümü).
+
+### K26 eki — korpusta sınama (2026-12-31)
+
+Tanım ve ürün değişmedi. 26 projenin sabit commit'leri, depo kökü, varsayılan ayar. Kayıt ve
+yeniden üretme: `experiments/hardening/hotspots-corpus.md`.
+
+- **Sağlamlık:** çökme, `null`, negatif değer ve yanlış rlens uyarısı yok. Komut 1,2-9,0 sn,
+  git payı en çok 0,96 sn.
+- **Sayım:** 7664 dosyanın 7608'inde `git log --follow` ile aynı commit'ler sayıldı. 56
+  farkın 55'i ürünün izlemediği kopya, biri iki boş dosyanın eşleşmesi; açıklanamayan yok.
+- **İlk 10** (dolu olan 22 proje, ortanca ortak dosya): yalnız karmaşıklıkla 8, yalnız
+  değişiklik sayısıyla 7-8, 180 günle 8,5 (en az 4), 730 günle 9 (20 proje, en az 6).
+- **Toplu commit'ler** (dosyaların %10, %25, %50'sinden çoğu) çıkarılınca ortanca hep 10; en az
+  6, 8 ve 9. İlk sıra hiç değişmedi.
+
+Bu ölçüm sıralamanın yararını göstermez.
+
+**Açık sorular** (karar kullanıcınındır): Python'un taranan koda verdiği `SyntaxWarning`'ler
+ekrana düşmeli mi (`scan` ve `arch`'ta da var); varsayılan tarama `test/` dizinini de dışlamalı
+mı; kopyalanarak açılan dosya kaynağın geçmişini almalı mı (yalnız yolov5'te ilk 10'u, 2
+dosyayla, değiştiriyor).
 
 ## Korpustaki etki
 
