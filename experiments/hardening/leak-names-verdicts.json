@@ -1,0 +1,634 @@
+{
+ "pandas:frame:DataFrame.dot:1654:DataFrame:pass": {
+  "verdict": "own",
+  "reason": "class DataFrame at frame.py:509; the protocol class is imported as DataFrameXchg"
+ },
+ "fastapi:routing:APIRoute.get_route_handler:571:Response:pass": {
+  "verdict": "external",
+  "reason": "line 64: from starlette.responses import Response"
+ },
+ "pandas:series:Series.reset_index:1589:DataFrame:missed": {
+  "verdict": "missed",
+  "reason": "line 208, TYPE_CHECKING import from pandas.core.frame"
+ },
+ "pandas:computation.ops:Term.evaluate:104:Term:pass": {
+  "verdict": "own",
+  "reason": "class Term at line 75"
+ },
+ "pandas:reshape.reshape:_Unstacker.get_result:231:DataFrame:missed": {
+  "verdict": "missed",
+  "reason": "line 37 import from pandas.core.frame"
+ },
+ "httpie:plugins.manager:PluginManager.iter_entry_points:59:Path:pass": {
+  "verdict": "external",
+  "reason": "line 8: from pathlib import Path"
+ },
+ "mypy:partially_defined:PossiblyUndefinedVariableVisitor.process_lvalue:371:Lvalue:missed": {
+  "verdict": "missed",
+  "reason": "from mypy.nodes import Lvalue; nodes.py:221 Lvalue = Expression"
+ },
+ "mypy:error_formatter:ErrorFormatter.report_error:15:MypyError:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 8 TYPE_CHECKING import"
+ },
+ "click:types:ParamType.shell_complete:139:CompletionItem:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 21 import"
+ },
+ "sqlalchemy:query:Query.statement:495:FromStatement:pass": {
+  "verdict": "correct",
+  "reason": "line 52: from .context import FromStatement"
+ },
+ "fastapi:applications:FastAPI.add_api_route:1056:Response:pass": {
+  "verdict": "external",
+  "reason": "line 40: from starlette.responses import Response"
+ },
+ "saleor:plugins.manager:PluginsManager.shipping_zone_created:2044:ShippingZone:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 79 TYPE_CHECKING import"
+ },
+ "pandas:computation.pytables:PyTablesExprVisitor.visit_UnaryOp:434:Term:missed": {
+  "verdict": "missed",
+  "reason": "ops.Term with ops = pandas.core.computation.ops; the product picked the local Term"
+ },
+ "rich:console:Console.control:1587:Control:missed": {
+  "verdict": "missed",
+  "reason": "*control: Control, line 53 import"
+ },
+ "mypy:plugins.proper_plugin:ProperTypePlugin.get_function_hook:45:FunctionContext:missed": {
+  "verdict": "missed",
+  "reason": "line 16 import from mypy.plugin"
+ },
+ "httpie:plugins.manager:PluginManager.get_auth_plugins:83:AuthPlugin:pass": {
+  "verdict": "correct",
+  "reason": "from . import AuthPlugin; plugins/__init__.py re-exports it from .base"
+ },
+ "mypy:semanal:SemanticAnalyzer.analyze_lvalue:4206:Lvalue:missed": {
+  "verdict": "missed",
+  "reason": "from mypy.nodes import Lvalue; nodes.py:221 Lvalue = Expression"
+ },
+ "click:core:MultiCommand.resolve_command:1731:Tuple:pass": {
+  "verdict": "external",
+  "reason": "t is typing (line 6), so t.Tuple"
+ },
+ "mypy:partially_defined:Scope.copy:186:Scope:pass": {
+  "verdict": "own",
+  "reason": "class Scope at line 180"
+ },
+ "saleor:core.telemetry.metric:Meter.create_metric:114:Scope:pass": {
+  "verdict": "correct",
+  "reason": "line 12: from .utils import Scope, defined at core/telemetry/utils.py:22"
+ },
+ "saleor:graphql.checkout.mutations.checkout_remove_promo_code:CheckoutRemovePromoCode.remove_promo_code_by_id_or_error:159:Checkout:pass": {
+  "verdict": "other_project",
+  "reason": "models is checkout.models, class at checkout/models.py:110"
+ },
+ "click:parser:OptionParser.add_option:293:CoreOption:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 40: import Option as CoreOption"
+ },
+ "httpie:config:Config.plugins_dir:158:Path:pass": {
+  "verdict": "external",
+  "reason": "line 3: from pathlib import Path"
+ },
+ "mypy:options:Options.compile_glob:577:Pattern:pass": {
+  "verdict": "external",
+  "reason": "line 8: from re import Pattern"
+ },
+ "mypy:types:Type.str_with_options:275:Options:pass": {
+  "verdict": "other_project",
+  "reason": "line 34: from mypy.options import Options"
+ },
+ "saleor:graphql.checkout.dataloaders.calculations:CheckoutPriceCalculationByCheckoutIdAndWebhookSyncAndForceStatusUpdateLoader.batch_load:25:UUID:pass": {
+  "verdict": "external",
+  "reason": "line 2: from uuid import UUID"
+ },
+ "pandas:indexes.interval:IntervalIndex.get_indexer_non_unique:715:Index:pass": {
+  "verdict": "correct",
+  "reason": "line 70: from pandas.core.indexes.base import Index"
+ },
+ "netbox:ipam.graphql.types:PrefixType.scope:241:SiteGroupType:missed": {
+  "verdict": "missed",
+  "reason": "quoted in Annotated, line 26 TYPE_CHECKING import from dcim.graphql.types"
+ },
+ "pydantic:_internal._model_construction:ModelMetaclass.model_fields:303:FieldInfo:pass": {
+  "verdict": "correct",
+  "reason": "line 42, TYPE_CHECKING: from ..fields import FieldInfo"
+ },
+ "saleor:graphql.account.mutations.staff.staff_update:StaffUpdate.clean_groups:90:User:missed": {
+  "verdict": "missed",
+  "reason": "models is account.models; class User at account/models.py:169"
+ },
+ "pandas:indexes.datetimes:DatetimeIndex.isocalendar:309:DataFrame:pass": {
+  "verdict": "other_project",
+  "reason": "line 65: from pandas.core.api import DataFrame, which is core.frame's"
+ },
+ "pydantic:main:BaseModel.parse_raw:1230:DeprecatedParseProtocol:missed": {
+  "verdict": "missed",
+  "reason": "line 65: import Protocol as DeprecatedParseProtocol"
+ },
+ "sqlalchemy:events:AttributeEvents.append:2595:Event:missed": {
+  "verdict": "missed",
+  "reason": "line 56 import; attributes.py:815 Event = AttributeEventToken"
+ },
+ "mypy:plugin:Plugin.get_function_hook:621:FunctionContext:pass": {
+  "verdict": "own",
+  "reason": "class FunctionContext at line 444"
+ },
+ "flask:json.provider:JSONProvider.response:89:Response:pass": {
+  "verdict": "external",
+  "reason": "line 14: from werkzeug.sansio.response import Response"
+ },
+ "saleor:graphql.translations.types:AttributeTranslation.resolve_translatable_content:149:AttributeTranslation:missed": {
+  "verdict": "missed",
+  "reason": "attribute_models is attribute.models, which re-exports it from .base"
+ },
+ "pipx:venv:Venv.backend:207:Backend:pass": {
+  "verdict": "correct",
+  "reason": "pipx.backends re-exports Backend from backends._base"
+ },
+ "mealie:repos.repository_shopping_list:RepositoryShoppingList.update:10:ShoppingListOut:missed": {
+  "verdict": "missed",
+  "reason": "line 4 import from schema.household.group_shopping_list"
+ },
+ "saleor:plugins.webhook.plugin:WebhookPlugin.page_type_created:2267:PageType:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 141 TYPE_CHECKING import"
+ },
+ "detectron2:modeling.proposal_generator.rpn:RPN.label_and_sample_anchors:307:Instances:pass": {
+  "verdict": "correct",
+  "reason": "detectron2.structures re-exports Instances from .instances"
+ },
+ "saleor:plugins.base_plugin:BasePlugin.get_plugin_configuration:1871:PluginConfigurationType:pass": {
+  "verdict": "not_a_class",
+  "reason": "line 69: PluginConfigurationType = list[dict]"
+ },
+ "saleor:graphql.attribute.mutations.mixins:AttributeMixin.check_values_are_unique:140:Attribute:pass": {
+  "verdict": "other_project",
+  "reason": "models is attribute.models, class in attribute/models/base.py:135"
+ },
+ "pandas:series:Series.reset_index:1589:DataFrame:pass": {
+  "verdict": "other_project",
+  "reason": "line 208, TYPE_CHECKING: from pandas.core.frame import DataFrame"
+ },
+ "netbox:virtualization.graphql.types:ClusterType.scope:76:SiteType:missed": {
+  "verdict": "missed",
+  "reason": "quoted in Annotated, line 18 TYPE_CHECKING import from dcim.graphql.types"
+ },
+ "mypy:suggestions:SuggestionPlugin.get_function_hook:112:FunctionContext:missed": {
+  "verdict": "missed",
+  "reason": "line 58 import from mypy.plugin"
+ },
+ "saleor:plugins.user_email.plugin:UserEmailPlugin.resolve_plugin_configuration:359:PluginConfigurationType:pass": {
+  "verdict": "not_a_class",
+  "reason": "imported from ..base_plugin, where it is list[dict]"
+ },
+ "saleor:plugins.admin_email.plugin:AdminEmailPlugin.resolve_plugin_configuration:206:PluginConfigurationType:pass": {
+  "verdict": "not_a_class",
+  "reason": "imported from ..base_plugin, where it is list[dict]"
+ },
+ "mealie:routes.households.controller_shopping_lists:ShoppingListController.mixins:173:ShoppingListOut:pass": {
+  "verdict": "other_project",
+  "reason": "line 10: from mealie.schema.household.group_shopping_list import ShoppingListOut"
+ },
+ "mealie:routes.organizers.controller_categories:RecipeCategoryController.merge_categories:78:CategoryMerge:pass": {
+  "verdict": "correct",
+  "reason": "line 12: from mealie.schema.recipe.recipe_category import CategoryMerge"
+ },
+ "rich:containers:Lines.append:102:Text:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 22 TYPE_CHECKING import"
+ },
+ "sqlalchemy:interfaces:_IntrospectsAnnotations.declarative_scan:165:RegistryType:missed": {
+  "verdict": "missed",
+  "reason": "line 87 import; decl_api.py:1862 RegistryType = registry"
+ },
+ "detectron2:config.compat:_RenameConverter.upgrade:154:CN:missed": {
+  "verdict": "missed",
+  "reason": "line 27: import CfgNode as CN"
+ },
+ "yt-dlp:extractor.youtube.jsc._builtin.ejs:EJSBaseJCP.runtime_info:310:JsRuntimeInfo:pass": {
+  "verdict": "correct",
+  "reason": "line 25: from yt_dlp.utils._jsruntime import JsRuntimeInfo"
+ },
+ "pandas:arrays.masked:BaseMaskedArray.value_counts:1067:Series:pass": {
+  "verdict": "correct",
+  "reason": "line 96: from pandas import Series; pandas/__init__.py (outside the scan) re-exports core.series"
+ },
+ "rich:measure:Measurement.get:79:ConsoleOptions:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 8 TYPE_CHECKING import"
+ },
+ "mypy:renaming:VariableRenameVisitor.analyze_lvalue:200:Lvalue:missed": {
+  "verdict": "missed",
+  "reason": "from mypy.nodes import Lvalue; nodes.py:221 Lvalue = Expression"
+ },
+ "mealie:services.household_services.shopping_lists:ShoppingListService.add_recipe_ingredients_to_list:424:ShoppingListOut:pass": {
+  "verdict": "other_project",
+  "reason": "line 8: from mealie.schema.household.group_shopping_list import ShoppingListOut"
+ },
+ "saleor:graphql.warehouse.dataloaders:AvailableQuantityByProductVariantIdCountryCodeAndChannelSlugLoader.prepare_warehouse_ids_by_shipping_zone_and_variant_map:254:StockWithAvailableQuantity:missed": {
+  "verdict": "missed",
+  "reason": "line 43, else branch: StockWithAvailableQuantity = Stock"
+ },
+ "mealie:routes.households.controller_shopping_lists:ShoppingListController.mixins:173:ShoppingListOut:missed": {
+  "verdict": "missed",
+  "reason": "line 10 import from schema.household.group_shopping_list"
+ },
+ "sqlalchemy:relationships:RelationshipProperty.declarative_scan:1749:_RegistryType:missed": {
+  "verdict": "missed",
+  "reason": "line 105 import from ._typing, an alias of decl_api.registry"
+ },
+ "mypy:plugins.default:DefaultPlugin.get_function_hook:43:FunctionContext:pass": {
+  "verdict": "other_project",
+  "reason": "line 9: from mypy.plugin import FunctionContext"
+ },
+ "mypy:options:Options.apply_changes:453:Options:pass": {
+  "verdict": "own",
+  "reason": "class Options at line 86"
+ },
+ "httpie:plugins.manager:PluginManager.register:49:BasePlugin:missed": {
+  "verdict": "missed",
+  "reason": "*plugins: Type[BasePlugin], line 15 import"
+ },
+ "mealie:repos.repository_shopping_list:RepositoryShoppingList.update:10:ShoppingListOut:pass": {
+  "verdict": "other_project",
+  "reason": "line 4: from mealie.schema.household.group_shopping_list import ShoppingListOut"
+ },
+ "saleor:plugins.webhook.plugin:WebhookPlugin.warehouse_created:2587:Warehouse:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 153 TYPE_CHECKING import"
+ },
+ "netbox:virtualization.graphql.types:ClusterType.scope:76:RegionType:missed": {
+  "verdict": "missed",
+  "reason": "quoted in Annotated, line 18 import from dcim.graphql.types"
+ },
+ "pandas:groupby.groupby:BaseGroupBy.get_group:1023:DataFrame:pass": {
+  "verdict": "other_project",
+  "reason": "DataFrame is core.frame's: line 122 import"
+ },
+ "pandas:indexes.multi:MultiIndex.from_frame:688:DataFrame:pass": {
+  "verdict": "other_project",
+  "reason": "DataFrame is core.frame's: line 116 from pandas import DataFrame"
+ },
+ "saleor:graphql.csv.types:ExportEvent.resolve_user:55:ExportEvent:missed": {
+  "verdict": "missed",
+  "reason": "models is saleor.csv.models; the product picked the local graphql type"
+ },
+ "mypy:errors:Errors.set_file:338:Options:pass": {
+  "verdict": "other_project",
+  "reason": "line 15: from mypy.options import Options"
+ },
+ "saleor:graphql.order.mutations.order_grant_refund_create:OrderGrantRefundCreate.calculate_amount:161:Decimal:pass": {
+  "verdict": "external",
+  "reason": "decimal.Decimal, import decimal at line 1"
+ },
+ "segment-anything:automatic_mask_generator:SamAutomaticMaskGenerator.postprocess_small_regions:324:MaskData:pass": {
+  "verdict": "correct",
+  "reason": "line 15: from .utils.amg import MaskData"
+ },
+ "saleor:discount.models:Voucher.get_discount:144:Channel:pass": {
+  "verdict": "other_project",
+  "reason": "line 16: from ..channel.models import Channel"
+ },
+ "mypy:semanal_pass1:SemanticAnalyzerPreAnalysis.visit_file:58:Options:missed": {
+  "verdict": "missed",
+  "reason": "line 21 import from mypy.options"
+ },
+ "sqlalchemy:descriptor_props:CompositeProperty.declarative_scan:347:_RegistryType:missed": {
+  "verdict": "missed",
+  "reason": "line 63 import, alias of decl_api.registry"
+ },
+ "click:parser:OptionParser.parse_args:328:Tuple:pass": {
+  "verdict": "external",
+  "reason": "t is typing (line 25)"
+ },
+ "mypy:report:Reports.file:84:Options:missed": {
+  "verdict": "missed",
+  "reason": "line 23 import from mypy.options"
+ },
+ "click:testing:CliRunner.isolation:208:Tuple:pass": {
+  "verdict": "external",
+  "reason": "t is typing (line 8)"
+ },
+ "yt-dlp:extractor.youtube._video:YoutubeIE.fetch_po_token:2750:_PoTokenContext:pass": {
+  "verdict": "correct",
+  "reason": "line 15: from ._base import _PoTokenContext"
+ },
+ "saleor:graphql.checkout.mutations.checkout_create:CheckoutCreate.clean_input:349:Checkout:missed": {
+  "verdict": "missed",
+  "reason": "models is saleor.checkout.models"
+ },
+ "mypy:nodes:Node.str_with_options:179:Options:pass": {
+  "verdict": "other_project",
+  "reason": "line 16: from mypy.options import Options"
+ },
+ "mealie:routes.explore.controller_public_recipes:PublicRecipesController.suggest_recipes:93:RecipeSuggestionQuery:pass": {
+  "verdict": "correct",
+  "reason": "line 14: from mealie.schema.recipe.recipe_suggestion import RecipeSuggestionQuery"
+ },
+ "pandas:dtypes.dtypes:PeriodDtype.index_class:1158:PeriodIndex:pass": {
+  "verdict": "correct",
+  "reason": "imported from pandas (line 86), whose __init__ (outside the scan) re-exports it from pandas.core"
+ },
+ "saleor:graphql.discount.mutations.promotion.promotion_rule_update:PromotionRuleUpdate.clean_input:121:PromotionRule:pass": {
+  "verdict": "other_project",
+  "reason": "models is saleor.discount.models (line 7)"
+ },
+ "pandas:arrays.sparse.accessor:SparseAccessor.from_coo:69:Series:pass": {
+  "verdict": "correct",
+  "reason": "imported from pandas (line 20), whose __init__ (outside the scan) re-exports it from pandas.core"
+ },
+ "rich:table:Table.get_row_style:311:Console:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 28 import"
+ },
+ "saleor:graphql.payment.mutations.transaction.transaction_process:TransactionProcess.clean_payment_app:149:App:missed": {
+  "verdict": "missed",
+  "reason": "line 8 import from app.models"
+ },
+ "pandas:dtypes.dtypes:DatetimeTZDtype.index_class:939:DatetimeIndex:pass": {
+  "verdict": "correct",
+  "reason": "imported from pandas (line 86), whose __init__ (outside the scan) re-exports it from pandas.core"
+ },
+ "click:testing:CliRunner.get_default_prog_name:191:BaseCommand:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 18 import"
+ },
+ "click:types:ParamType.get_metavar:86:Parameter:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 20 import"
+ },
+ "httpie:cli.requestitems:RequestItems.from_args:37:RequestType:pass": {
+  "verdict": "correct",
+  "reason": "from .constants import RequestType"
+ },
+ "pydantic:main:BaseModel.model_json_schema:493:GenerateJsonSchema:pass": {
+  "verdict": "correct",
+  "reason": "line 53: from .json_schema import GenerateJsonSchema"
+ },
+ "healthchecks:integrations.po.transport:Pushover.notify:48:Flip:pass": {
+  "verdict": "correct",
+  "reason": "line 9: from hc.api.models import Flip"
+ },
+ "saleor:graphql.warehouse.dataloaders:WarehouseByIdLoader.batch_load:802:UUID:pass": {
+  "verdict": "external",
+  "reason": "line 5: from uuid import UUID"
+ },
+ "mypy:errors:Errors.set_file:338:Options:missed": {
+  "verdict": "missed",
+  "reason": "line 15 import from mypy.options"
+ },
+ "saleor:graphql.checkout.mutations.checkout_delivery_method_update:CheckoutDeliveryMethodUpdate.get_checkout_delivery:146:App:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 38 import"
+ },
+ "saleor:graphql.core.mutations:BaseMutation.check_channel_permissions:584:UUID:pass": {
+  "verdict": "external",
+  "reason": "line 7: from uuid import UUID"
+ },
+ "saleor:plugins.avatax.plugin:DeprecatedAvataxPlugin.get_checkout_line_tax_rate:681:Decimal:pass": {
+  "verdict": "external",
+  "reason": "line 4: from decimal import Decimal"
+ },
+ "mypy:plugins.proper_plugin:ProperTypePlugin.get_function_hook:45:FunctionContext:pass": {
+  "verdict": "other_project",
+  "reason": "line 16: from mypy.plugin import FunctionContext"
+ },
+ "pandas:window.expanding:Expanding.cov:847:Series:pass": {
+  "verdict": "correct",
+  "reason": "imported from pandas (line 44), whose __init__ (outside the scan) re-exports it from pandas.core"
+ },
+ "pandas:arrays.datetimelike:TimelikeOps.interpolate:2358:Index:pass": {
+  "verdict": "correct",
+  "reason": "imported from pandas (line 154), whose __init__ (outside the scan) re-exports it from pandas.core"
+ },
+ "saleor:plugins.webhook.plugin:WebhookPlugin.payment_gateway_initialize_session:3187:Decimal:pass": {
+  "verdict": "external",
+  "reason": "line 5: from decimal import Decimal"
+ },
+ "sqlalchemy:scoping:scoped_session.get:940:ORMOption:pass": {
+  "verdict": "correct",
+  "reason": "line 41: from .interfaces import ORMOption"
+ },
+ "detectron2:modeling.meta_arch.rcnn:GeneralizedRCNN.inference:174:Instances:pass": {
+  "verdict": "correct",
+  "reason": "line 10: from detectron2.structures, which re-exports .instances"
+ },
+ "pipx:venv:Venv.package_metadata:281:PackageInfo:pass": {
+  "verdict": "correct",
+  "reason": "line 41: from pipx.pipx_metadata_file import PackageInfo"
+ },
+ "click:formatting:HelpFormatter.write_dl:210:Tuple:pass": {
+  "verdict": "external",
+  "reason": "t is typing (line 1)"
+ },
+ "pandas:reshape.reshape:_Unstacker.get_result:231:DataFrame:pass": {
+  "verdict": "other_project",
+  "reason": "DataFrame is core.frame's: line 37 import"
+ },
+ "pandas:arrays.arrow.array:ArrowExtensionArray.value_counts:1470:Series:pass": {
+  "verdict": "correct",
+  "reason": "imported from pandas (line 200), whose __init__ (outside the scan) re-exports it from pandas.core"
+ },
+ "saleor:graphql.order.bulk_mutations.order_bulk_cancel:OrderBulkCancel.get_channel_ids:56:UUID:pass": {
+  "verdict": "external",
+  "reason": "line 2: from uuid import UUID"
+ },
+ "netbox:wireless.graphql.types:WirelessLANType.scope:63:LocationType:missed": {
+  "verdict": "missed",
+  "reason": "quoted in Annotated, line 14 import"
+ },
+ "rich:logging:RichHandler.render_message:182:ConsoleRenderable:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 12 import"
+ },
+ "mypy:fastparse:ASTConverter.visit_Attribute:1651:Attribute:pass": {
+  "verdict": "external",
+  "reason": "line 134: from ast import Attribute"
+ },
+ "pandas:base:IndexOpsMixin.value_counts:924:Series:pass": {
+  "verdict": "correct",
+  "reason": "imported from pandas (line 84), whose __init__ (outside the scan) re-exports it from pandas.core"
+ },
+ "click:shell_completion:ShellComplete.get_completion_args:256:Tuple:pass": {
+  "verdict": "external",
+  "reason": "t is typing (line 3)"
+ },
+ "mypy:nodes:Node.str_with_options:179:Options:missed": {
+  "verdict": "missed",
+  "reason": "line 16 import from mypy.options"
+ },
+ "pandas:groupby.ops:BaseGrouper.apply_groupwise:898:DataFrame:missed": {
+  "verdict": "missed",
+  "reason": "line 52 import from core.frame"
+ },
+ "pandas:groupby.ops:BaseGrouper.apply_groupwise:898:DataFrame:pass": {
+  "verdict": "other_project",
+  "reason": "DataFrame is core.frame's: line 52 import"
+ },
+ "rich:prompt:PromptBase.ask:80:Console:pass": {
+  "verdict": "correct",
+  "reason": "line 4: from .console import Console"
+ },
+ "pandas:dtypes.base:ExtensionDtype.construct_array_type:211:ExtensionArray:pass": {
+  "verdict": "correct",
+  "reason": "line 37: from pandas.core.arrays, which re-exports .base"
+ },
+ "mypy:join:TypeJoinVisitor.visit_partial_type:657:PartialType:pass": {
+  "verdict": "correct",
+  "reason": "line 21: from mypy.types import PartialType"
+ },
+ "netbox:extras.graphql.mixins:ImageAttachmentsMixin.image_attachments:75:ImageAttachmentType:missed": {
+  "verdict": "missed",
+  "reason": "quoted in Annotated, line 22 import"
+ },
+ "click:types:ParamType.convert:96:Context:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 19 import"
+ },
+ "pandas:arrays.base:ExtensionArray.interpolate:924:Index:pass": {
+  "verdict": "correct",
+  "reason": "imported from pandas (line 105), whose __init__ (outside the scan) re-exports it from pandas.core"
+ },
+ "mypy:fastparse:ASTConverter.visit_ImportFrom:1382:ImportFrom:pass": {
+  "verdict": "external",
+  "reason": "ast3 is ast (line 131)"
+ },
+ "saleor:graphql.order.mutations.order_lines_create:OrderLinesCreate.add_lines_to_order:150:App:pass": {
+  "verdict": "other_project",
+  "reason": "line 7: from ....app.models import App"
+ },
+ "mypy:semanal:SemanticAnalyzer.refresh_partial:628:Options:missed": {
+  "verdict": "missed",
+  "reason": "line 189 import from mypy.options"
+ },
+ "sqlalchemy:properties:ColumnProperty.declarative_scan:199:_RegistryType:missed": {
+  "verdict": "missed",
+  "reason": "line 68 import, alias of decl_api.registry"
+ },
+ "mypy:checker:TypeChecker.check_assignment:3067:Lvalue:missed": {
+  "verdict": "missed",
+  "reason": "Lvalue = Expression in nodes.py:221"
+ },
+ "saleor:plugins.webhook.plugin:WebhookPlugin.shop_metadata_updated:2726:SiteSettings:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 151 import"
+ },
+ "saleor:graphql.payment.mutations.transaction.transaction_process:TransactionProcess.get_already_processed_event:139:TransactionEvent:pass": {
+  "verdict": "other_project",
+  "reason": "line 28: from ...types import TransactionEvent, the graphql type"
+ },
+ "sqlalchemy:decl_base:_MapperConfig.setup_mapping:299:_RegistryType:missed": {
+  "verdict": "missed",
+  "reason": "line 76 import, alias of decl_api.registry"
+ },
+ "rich:box:Box.substitute:73:ConsoleOptions:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 13 import"
+ },
+ "pandas:arrays.timedeltas:TimedeltaArray.components:943:DataFrame:pass": {
+  "verdict": "other_project",
+  "reason": "DataFrame is core.frame's: line 76 from pandas import DataFrame"
+ },
+ "pandas:computation.expr:BaseExprVisitor.visit_Name:540:Term:pass": {
+  "verdict": "other_project",
+  "reason": "line 24: from pandas.core.computation.ops import Term"
+ },
+ "click:parser:OptionParser.parse_args:328:CoreParameter:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 41: import Parameter as CoreParameter"
+ },
+ "pandas:interchange.column:PandasColumn.metadata:238:Index:pass": {
+  "verdict": "correct",
+  "reason": "pd.Index, import pandas as pd at line 17"
+ },
+ "pandas:arrays.arrow.accessors:StructAccessor.explode:435:DataFrame:pass": {
+  "verdict": "other_project",
+  "reason": "DataFrame is core.frame's: line 30 from pandas import DataFrame"
+ },
+ "saleor:graphql.webhook.subscription_types:ProductVariantDiscountedPriceUpdated.resolve_previous_price:1127:Money:pass": {
+  "verdict": "external",
+  "reason": "line 6: from prices import Money"
+ },
+ "saleor:plugins.openid_connect.plugin:OpenIDConnectPlugin.get_and_update_user_permissions:480:User:pass": {
+  "verdict": "other_project",
+  "reason": "line 11: from ...account.models import User"
+ },
+ "rich:color:Color.get_truecolor:349:TerminalTheme:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 14 import"
+ },
+ "pandas:groupby.groupby:BaseGroupBy.get_group:1023:DataFrame:missed": {
+  "verdict": "missed",
+  "reason": "line 122 import from core.frame"
+ },
+ "saleor:graphql.order.mutations.order_mark_as_paid:OrderMarkAsPaid.handle_mark_as_paid_for_payment:61:User:missed": {
+  "verdict": "missed",
+  "reason": "line 6 import from account.models"
+ },
+ "black:cache:Cache.read:62:Mode:pass": {
+  "verdict": "correct",
+  "reason": "line 16: from black.mode import Mode"
+ },
+ "mypy:semanal:SemanticAnalyzer.refresh_partial:628:Options:pass": {
+  "verdict": "other_project",
+  "reason": "line 189: from mypy.options import Options"
+ },
+ "pandas:indexes.datetimes:DatetimeIndex.isocalendar:309:DataFrame:missed": {
+  "verdict": "missed",
+  "reason": "line 65 import from core.api, which re-exports core.frame"
+ },
+ "saleor:graphql.account.mutations.authentication.password_change:PasswordChange.perform_mutation:49:ResolveInfo:pass": {
+  "verdict": "correct",
+  "reason": "line 12: from ....core import ResolveInfo"
+ },
+ "saleor:graphql.tax.mutations.tax_configuration_update:TaxConfigurationUpdate.clean_use_weighted_tax_for_shipping:199:TaxConfiguration:missed": {
+  "verdict": "missed",
+  "reason": "line 19: from ..types import TaxConfiguration, the graphql type"
+ },
+ "pandas:groupby.generic:SeriesGroupBy.nunique:635:DataFrame:pass": {
+  "verdict": "other_project",
+  "reason": "DataFrame is core.frame's: line 68 import"
+ },
+ "saleor:plugins.manager:PluginsManager.calculate_checkout_total:262:TaxedMoney:pass": {
+  "verdict": "external",
+  "reason": "line 9: from prices import TaxedMoney"
+ },
+ "pandas:internals.managers:SingleBlockManager.array_values:2008:ExtensionArray:pass": {
+  "verdict": "correct",
+  "reason": "line 105: pandas.api.extensions (outside the scan) re-exports core.arrays' ExtensionArray"
+ },
+ "pandas:apply:Apply.apply:157:DataFrame:pass": {
+  "verdict": "other_project",
+  "reason": "DataFrame is core.frame's: line 69 from pandas import DataFrame"
+ },
+ "pandas:groupby.generic:SeriesGroupBy.nunique:635:DataFrame:missed": {
+  "verdict": "missed",
+  "reason": "line 68 import from core.frame"
+ },
+ "yolov5:utils.loggers.wandb.wandb_utils:WandbLogger.create_dataset_table:403:LoadImagesAndLabels:pass": {
+  "verdict": "correct",
+  "reason": "line 18: from utils.dataloaders import LoadImagesAndLabels"
+ },
+ "mypy:build:BuildManager.parse_file:830:Options:pass": {
+  "verdict": "other_project",
+  "reason": "line 86: from mypy.options import Options"
+ },
+ "saleor:graphql.webhook.subscription_types:ProductVariantDiscountedPriceUpdated.resolve_product_variant:1104:VariantDiscountedPriceChange:missed": {
+  "verdict": "missed",
+  "reason": "quoted, line 93 import"
+ },
+ "pandas:strings.accessor:StringMethods.cat:479:Index:pass": {
+  "verdict": "correct",
+  "reason": "imported from pandas (line 57), whose __init__ (outside the scan) re-exports it from pandas.core"
+ },
+ "mealie:services.household_services.shopping_lists:ShoppingListService.add_recipe_ingredients_to_list:424:ShoppingListOut:missed": {
+  "verdict": "missed",
+  "reason": "line 8 import from schema.household.group_shopping_list"
+ },
+ "saleor:graphql.payment.mutations.transaction.transaction_request_action:TransactionRequestAction.handle_transaction_action:88:Decimal:pass": {
+  "verdict": "external",
+  "reason": "line 1: from decimal import Decimal"
+ }
+}

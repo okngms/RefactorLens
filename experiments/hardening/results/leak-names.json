@@ -1,0 +1,3505 @@
+{
+ "total": {
+  "passes": {
+   "events": {
+    "all": 8611,
+    "correct": 7964,
+    "own": 100,
+    "other_project": 262,
+    "external": 121,
+    "not_a_class": 5,
+    "unresolved": 159
+   },
+   "unique": {
+    "all": 3140,
+    "correct": 2938,
+    "own": 5,
+    "other_project": 99,
+    "external": 46,
+    "not_a_class": 3,
+    "unresolved": 53
+   }
+  },
+  "missed": {
+   "events": {
+    "all": 1308,
+    "star_args": 2,
+    "quoted": 792,
+    "alias": 42,
+    "conditional_class": 0,
+    "wrong_class": 472
+   },
+   "unique": {
+    "all": 425,
+    "star_args": 2,
+    "quoted": 279,
+    "alias": 13,
+    "conditional_class": 0,
+    "wrong_class": 133
+   }
+  },
+  "false_share": {
+   "events": 0.057,
+   "unique": 0.049
+  },
+  "options": {
+   "A": {
+    "events": 8611,
+    "correct": 7964,
+    "false": 488,
+    "unresolved": 159,
+    "added": 0
+   },
+   "B_drop": {
+    "events": 8478,
+    "correct": 7964,
+    "false": 0,
+    "unresolved": 0,
+    "added": 514
+   },
+   "B_keep": {
+    "events": 8637,
+    "correct": 7964,
+    "false": 0,
+    "unresolved": 159,
+    "added": 514
+   },
+   "C_drop": {
+    "events": 9270,
+    "correct": 7964,
+    "false": 0,
+    "unresolved": 0,
+    "added": 1306
+   },
+   "D": {
+    "events": 7970,
+    "correct": 7788,
+    "false": 178,
+    "unresolved": 4,
+    "added": 0
+   }
+  }
+ },
+ "median_false_share": {
+  "events": 0.0,
+  "unique": 0.0
+ },
+ "projects_with_passes": 19,
+ "median_false_share_50_or_more_passes": 0.008,
+ "projects_with_50_or_more_passes": 9,
+ "projects": {
+  "requests": {
+   "modules": 18,
+   "passes": {
+    "events": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": null,
+    "unique": null
+   }
+  },
+  "httpx": {
+   "modules": 23,
+   "passes": {
+    "events": {
+     "all": 90,
+     "correct": 90,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 23,
+     "correct": 23,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 90,
+     "correct": 90,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 90,
+     "correct": 90,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 90,
+     "correct": 90,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 90,
+     "correct": 90,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 90,
+     "correct": 90,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.0,
+    "unique": 0.0
+   }
+  },
+  "rich": {
+   "modules": 78,
+   "passes": {
+    "events": {
+     "all": 106,
+     "correct": 106,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 38,
+     "correct": 38,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 25,
+     "star_args": 1,
+     "quoted": 24,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 19,
+     "star_args": 1,
+     "quoted": 18,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 106,
+     "correct": 106,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 106,
+     "correct": 106,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 106,
+     "correct": 106,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 130,
+     "correct": 106,
+     "false": 0,
+     "unresolved": 0,
+     "added": 24
+    },
+    "D": {
+     "events": 106,
+     "correct": 106,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.0,
+    "unique": 0.0
+   }
+  },
+  "pydantic": {
+   "modules": 77,
+   "passes": {
+    "events": {
+     "all": 8,
+     "correct": 8,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 6,
+     "correct": 6,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 2,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 2,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 1,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 1,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 8,
+     "correct": 8,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 10,
+     "correct": 8,
+     "false": 0,
+     "unresolved": 0,
+     "added": 2
+    },
+    "B_keep": {
+     "events": 10,
+     "correct": 8,
+     "false": 0,
+     "unresolved": 0,
+     "added": 2
+    },
+    "C_drop": {
+     "events": 10,
+     "correct": 8,
+     "false": 0,
+     "unresolved": 0,
+     "added": 2
+    },
+    "D": {
+     "events": 8,
+     "correct": 8,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.0,
+    "unique": 0.0
+   }
+  },
+  "fastapi": {
+   "modules": 44,
+   "passes": {
+    "events": {
+     "all": 64,
+     "correct": 41,
+     "own": 0,
+     "other_project": 0,
+     "external": 23,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 8,
+     "correct": 6,
+     "own": 0,
+     "other_project": 0,
+     "external": 2,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 64,
+     "correct": 41,
+     "false": 23,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 41,
+     "correct": 41,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 41,
+     "correct": 41,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 41,
+     "correct": 41,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 41,
+     "correct": 41,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.359,
+    "unique": 0.25
+   }
+  },
+  "attrs": {
+   "modules": 19,
+   "passes": {
+    "events": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": null,
+    "unique": null
+   }
+  },
+  "click": {
+   "modules": 16,
+   "passes": {
+    "events": {
+     "all": 27,
+     "correct": 14,
+     "own": 0,
+     "other_project": 0,
+     "external": 13,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 9,
+     "correct": 4,
+     "own": 0,
+     "other_project": 0,
+     "external": 5,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 54,
+     "star_args": 0,
+     "quoted": 54,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 8,
+     "star_args": 0,
+     "quoted": 8,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 27,
+     "correct": 14,
+     "false": 13,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 14,
+     "correct": 14,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 14,
+     "correct": 14,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 68,
+     "correct": 14,
+     "false": 0,
+     "unresolved": 0,
+     "added": 54
+    },
+    "D": {
+     "events": 20,
+     "correct": 14,
+     "false": 6,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.481,
+    "unique": 0.556
+   }
+  },
+  "flask": {
+   "modules": 24,
+   "passes": {
+    "events": {
+     "all": 48,
+     "correct": 46,
+     "own": 0,
+     "other_project": 0,
+     "external": 2,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 19,
+     "correct": 18,
+     "own": 0,
+     "other_project": 0,
+     "external": 1,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 48,
+     "correct": 46,
+     "false": 2,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 46,
+     "correct": 46,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 46,
+     "correct": 46,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 46,
+     "correct": 46,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 46,
+     "correct": 46,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.042,
+    "unique": 0.053
+   }
+  },
+  "sqlalchemy": {
+   "modules": 38,
+   "passes": {
+    "events": {
+     "all": 438,
+     "correct": 438,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 122,
+     "correct": 122,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 13,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 13,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 6,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 6,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 438,
+     "correct": 438,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 451,
+     "correct": 438,
+     "false": 0,
+     "unresolved": 0,
+     "added": 13
+    },
+    "B_keep": {
+     "events": 451,
+     "correct": 438,
+     "false": 0,
+     "unresolved": 0,
+     "added": 13
+    },
+    "C_drop": {
+     "events": 451,
+     "correct": 438,
+     "false": 0,
+     "unresolved": 0,
+     "added": 13
+    },
+    "D": {
+     "events": 436,
+     "correct": 436,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.0,
+    "unique": 0.0
+   }
+  },
+  "pandas": {
+   "modules": 179,
+   "passes": {
+    "events": {
+     "all": 519,
+     "correct": 231,
+     "own": 95,
+     "other_project": 34,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 159
+    },
+    "unique": {
+     "all": 150,
+     "correct": 88,
+     "own": 2,
+     "other_project": 7,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 53
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 36,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 36
+    },
+    "unique": {
+     "all": 8,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 8
+    }
+   },
+   "options": {
+    "A": {
+     "events": 519,
+     "correct": 231,
+     "false": 129,
+     "unresolved": 159,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 267,
+     "correct": 231,
+     "false": 0,
+     "unresolved": 0,
+     "added": 36
+    },
+    "B_keep": {
+     "events": 426,
+     "correct": 231,
+     "false": 0,
+     "unresolved": 159,
+     "added": 36
+    },
+    "C_drop": {
+     "events": 267,
+     "correct": 231,
+     "false": 0,
+     "unresolved": 0,
+     "added": 36
+    },
+    "D": {
+     "events": 266,
+     "correct": 168,
+     "false": 94,
+     "unresolved": 4,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.249,
+    "unique": 0.06
+   }
+  },
+  "black": {
+   "modules": 25,
+   "passes": {
+    "events": {
+     "all": 44,
+     "correct": 44,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 3,
+     "correct": 3,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 44,
+     "correct": 44,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 44,
+     "correct": 44,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 44,
+     "correct": 44,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 44,
+     "correct": 44,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 44,
+     "correct": 44,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.0,
+    "unique": 0.0
+   }
+  },
+  "mypy": {
+   "modules": 132,
+   "passes": {
+    "events": {
+     "all": 4233,
+     "correct": 4198,
+     "own": 5,
+     "other_project": 24,
+     "external": 6,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 1601,
+     "correct": 1585,
+     "own": 3,
+     "other_project": 10,
+     "external": 5,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 48,
+     "star_args": 0,
+     "quoted": 2,
+     "alias": 22,
+     "conditional_class": 0,
+     "wrong_class": 24
+    },
+    "unique": {
+     "all": 15,
+     "star_args": 0,
+     "quoted": 1,
+     "alias": 4,
+     "conditional_class": 0,
+     "wrong_class": 10
+    }
+   },
+   "options": {
+    "A": {
+     "events": 4233,
+     "correct": 4198,
+     "false": 35,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 4244,
+     "correct": 4198,
+     "false": 0,
+     "unresolved": 0,
+     "added": 46
+    },
+    "B_keep": {
+     "events": 4244,
+     "correct": 4198,
+     "false": 0,
+     "unresolved": 0,
+     "added": 46
+    },
+    "C_drop": {
+     "events": 4246,
+     "correct": 4198,
+     "false": 0,
+     "unresolved": 0,
+     "added": 48
+    },
+    "D": {
+     "events": 4201,
+     "correct": 4198,
+     "false": 3,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.008,
+    "unique": 0.011
+   }
+  },
+  "httpie": {
+   "modules": 78,
+   "passes": {
+    "events": {
+     "all": 27,
+     "correct": 23,
+     "own": 0,
+     "other_project": 0,
+     "external": 4,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 16,
+     "correct": 14,
+     "own": 0,
+     "other_project": 0,
+     "external": 2,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 1,
+     "star_args": 1,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 1,
+     "star_args": 1,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 27,
+     "correct": 23,
+     "false": 4,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 23,
+     "correct": 23,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 23,
+     "correct": 23,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 23,
+     "correct": 23,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 22,
+     "correct": 22,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.148,
+    "unique": 0.125
+   }
+  },
+  "yt-dlp": {
+   "modules": 1045,
+   "passes": {
+    "events": {
+     "all": 19,
+     "correct": 19,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 15,
+     "correct": 15,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 19,
+     "correct": 19,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 19,
+     "correct": 19,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 19,
+     "correct": 19,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 19,
+     "correct": 19,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 19,
+     "correct": 19,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.0,
+    "unique": 0.0
+   }
+  },
+  "awscli": {
+   "modules": 426,
+   "passes": {
+    "events": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": null,
+    "unique": null
+   }
+  },
+  "pipx": {
+   "modules": 49,
+   "passes": {
+    "events": {
+     "all": 7,
+     "correct": 7,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 7,
+     "correct": 7,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 7,
+     "correct": 7,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 7,
+     "correct": 7,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 7,
+     "correct": 7,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 7,
+     "correct": 7,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 5,
+     "correct": 5,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.0,
+    "unique": 0.0
+   }
+  },
+  "healthchecks": {
+   "modules": 225,
+   "passes": {
+    "events": {
+     "all": 147,
+     "correct": 147,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 84,
+     "correct": 84,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 147,
+     "correct": 147,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 147,
+     "correct": 147,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 147,
+     "correct": 147,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 147,
+     "correct": 147,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 147,
+     "correct": 147,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.0,
+    "unique": 0.0
+   }
+  },
+  "netbox": {
+   "modules": 777,
+   "passes": {
+    "events": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 48,
+     "star_args": 0,
+     "quoted": 48,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 33,
+     "star_args": 0,
+     "quoted": 33,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 48,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 48
+    },
+    "D": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": null,
+    "unique": null
+   }
+  },
+  "saleor": {
+   "modules": 1164,
+   "passes": {
+    "events": {
+     "all": 2265,
+     "correct": 1987,
+     "own": 0,
+     "other_project": 200,
+     "external": 73,
+     "not_a_class": 5,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 666,
+     "correct": 555,
+     "own": 0,
+     "other_project": 79,
+     "external": 31,
+     "not_a_class": 3,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 1073,
+     "star_args": 0,
+     "quoted": 664,
+     "alias": 1,
+     "conditional_class": 0,
+     "wrong_class": 408
+    },
+    "unique": {
+     "all": 330,
+     "star_args": 0,
+     "quoted": 219,
+     "alias": 1,
+     "conditional_class": 0,
+     "wrong_class": 112
+    }
+   },
+   "options": {
+    "A": {
+     "events": 2265,
+     "correct": 1987,
+     "false": 278,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 2396,
+     "correct": 1987,
+     "false": 0,
+     "unresolved": 0,
+     "added": 409
+    },
+    "B_keep": {
+     "events": 2396,
+     "correct": 1987,
+     "false": 0,
+     "unresolved": 0,
+     "added": 409
+    },
+    "C_drop": {
+     "events": 3060,
+     "correct": 1987,
+     "false": 0,
+     "unresolved": 0,
+     "added": 1073
+    },
+    "D": {
+     "events": 2027,
+     "correct": 1952,
+     "false": 75,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.123,
+    "unique": 0.17
+   }
+  },
+  "redash": {
+   "modules": 167,
+   "passes": {
+    "events": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": null,
+    "unique": null
+   }
+  },
+  "mealie": {
+   "modules": 395,
+   "passes": {
+    "events": {
+     "all": 518,
+     "correct": 514,
+     "own": 0,
+     "other_project": 4,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 347,
+     "correct": 344,
+     "own": 0,
+     "other_project": 3,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 4,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 4
+    },
+    "unique": {
+     "all": 3,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 3
+    }
+   },
+   "options": {
+    "A": {
+     "events": 518,
+     "correct": 514,
+     "false": 4,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 518,
+     "correct": 514,
+     "false": 0,
+     "unresolved": 0,
+     "added": 4
+    },
+    "B_keep": {
+     "events": 518,
+     "correct": 514,
+     "false": 0,
+     "unresolved": 0,
+     "added": 4
+    },
+    "C_drop": {
+     "events": 518,
+     "correct": 514,
+     "false": 0,
+     "unresolved": 0,
+     "added": 4
+    },
+    "D": {
+     "events": 487,
+     "correct": 487,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.008,
+    "unique": 0.009
+   }
+  },
+  "nanogpt": {
+   "modules": 15,
+   "passes": {
+    "events": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": null,
+    "unique": null
+   }
+  },
+  "yolov5": {
+   "modules": 53,
+   "passes": {
+    "events": {
+     "all": 1,
+     "correct": 1,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 1,
+     "correct": 1,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 1,
+     "correct": 1,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 1,
+     "correct": 1,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 1,
+     "correct": 1,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 1,
+     "correct": 1,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 1,
+     "correct": 1,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.0,
+    "unique": 0.0
+   }
+  },
+  "detectron2": {
+   "modules": 141,
+   "passes": {
+    "events": {
+     "all": 48,
+     "correct": 48,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 24,
+     "correct": 24,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 4,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 4,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 1,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 1,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 48,
+     "correct": 48,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 52,
+     "correct": 48,
+     "false": 0,
+     "unresolved": 0,
+     "added": 4
+    },
+    "B_keep": {
+     "events": 52,
+     "correct": 48,
+     "false": 0,
+     "unresolved": 0,
+     "added": 4
+    },
+    "C_drop": {
+     "events": 52,
+     "correct": 48,
+     "false": 0,
+     "unresolved": 0,
+     "added": 4
+    },
+    "D": {
+     "events": 2,
+     "correct": 2,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.0,
+    "unique": 0.0
+   }
+  },
+  "whisper": {
+   "modules": 14,
+   "passes": {
+    "events": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": null,
+    "unique": null
+   }
+  },
+  "segment-anything": {
+   "modules": 15,
+   "passes": {
+    "events": {
+     "all": 2,
+     "correct": 2,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 1,
+     "correct": 1,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 2,
+     "correct": 2,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 2,
+     "correct": 2,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 2,
+     "correct": 2,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 2,
+     "correct": 2,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 2,
+     "correct": 2,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false_share": {
+    "events": 0.0,
+    "unique": 0.0
+   }
+  }
+ },
+ "unresolved_reasons": {
+  "not scanned": 159
+ },
+ "layers": {
+  "redash": {
+   "modules": 167,
+   "modules_with_layer": 137,
+   "violations": {
+    "events": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false": [],
+   "unresolved": [],
+   "correct": [],
+   "added": []
+  },
+  "mealie": {
+   "modules": 395,
+   "modules_with_layer": 343,
+   "violations": {
+    "events": {
+     "all": 18,
+     "correct": 18,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 15,
+     "correct": 15,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 18,
+     "correct": 18,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 18,
+     "correct": 18,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 18,
+     "correct": 18,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 18,
+     "correct": 18,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 17,
+     "correct": 17,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false": [],
+   "unresolved": [],
+   "correct": [
+    [
+     "routes/_base/base_controllers.py:71",
+     "NotSet",
+     "repos._utils:NotSet",
+     "correct",
+     "class:repos._utils:NotSet",
+     3
+    ],
+    [
+     "routes/households/controller_mealplan.py:33",
+     "RepositoryMeals",
+     "repos.repository_meals:RepositoryMeals",
+     "correct",
+     "class:repos.repository_meals:RepositoryMeals",
+     1
+    ],
+    [
+     "routes/recipe/_base.py:47",
+     "CookBook",
+     "db.models.household.cookbook:CookBook",
+     "correct",
+     "class:db.models.household.cookbook:CookBook",
+     1
+    ],
+    [
+     "routes/recipe/_base.py:47",
+     "RepositoryGeneric",
+     "repos.repository_generic:RepositoryGeneric",
+     "correct",
+     "class:repos.repository_generic:RepositoryGeneric",
+     1
+    ],
+    [
+     "routes/recipe/_base.py:39",
+     "RepositoryRecipes",
+     "repos.repository_recipes:RepositoryRecipes",
+     "correct",
+     "class:repos.repository_recipes:RepositoryRecipes",
+     2
+    ],
+    [
+     "schema/_mealie/mealie_model.py:139",
+     "SqlAlchemyBase",
+     "db.models._model_base:SqlAlchemyBase",
+     "correct",
+     "class:db.models._model_base:SqlAlchemyBase",
+     1
+    ],
+    [
+     "schema/cookbook/cookbook.py:84",
+     "QueryFilterJSON",
+     "services.query_filter.builder:QueryFilterJSON",
+     "correct",
+     "class:services.query_filter.builder:QueryFilterJSON",
+     1
+    ],
+    [
+     "schema/meal_plan/plan_rules.py:83",
+     "QueryFilterJSON",
+     "services.query_filter.builder:QueryFilterJSON",
+     "correct",
+     "class:services.query_filter.builder:QueryFilterJSON",
+     1
+    ],
+    [
+     "schema/response/query_search.py:66",
+     "SqlAlchemyBase",
+     "db.models._model_base:SqlAlchemyBase",
+     "correct",
+     "class:db.models._model_base:SqlAlchemyBase",
+     1
+    ],
+    [
+     "services/event_bus_service/event_bus_listeners.py:64",
+     "AllRepositories",
+     "repos.repository_factory:AllRepositories",
+     "correct",
+     "class:repos.repository_factory:AllRepositories",
+     1
+    ],
+    [
+     "services/exporter/exporter.py:24",
+     "AllRepositories",
+     "repos.repository_factory:AllRepositories",
+     "correct",
+     "class:repos.repository_factory:AllRepositories",
+     1
+    ],
+    [
+     "services/group_services/group_service.py:25",
+     "AllRepositories",
+     "repos.repository_factory:AllRepositories",
+     "correct",
+     "class:repos.repository_factory:AllRepositories",
+     1
+    ],
+    [
+     "services/household_services/household_service.py:37",
+     "AllRepositories",
+     "repos.repository_factory:AllRepositories",
+     "correct",
+     "class:repos.repository_factory:AllRepositories",
+     1
+    ],
+    [
+     "services/parser_services/_base.py:144",
+     "AllRepositories",
+     "repos.repository_factory:AllRepositories",
+     "correct",
+     "class:repos.repository_factory:AllRepositories",
+     1
+    ],
+    [
+     "services/query_filter/builder.py:255",
+     "SqlAlchemyBase",
+     "db.models._model_base:SqlAlchemyBase",
+     "correct",
+     "class:db.models._model_base:SqlAlchemyBase",
+     1
+    ]
+   ],
+   "added": []
+  },
+  "saleor": {
+   "modules": 1164,
+   "modules_with_layer": 1020,
+   "violations": {
+    "events": {
+     "all": 123,
+     "correct": 22,
+     "own": 0,
+     "other_project": 49,
+     "external": 47,
+     "not_a_class": 5,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 38,
+     "correct": 7,
+     "own": 0,
+     "other_project": 14,
+     "external": 14,
+     "not_a_class": 3,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 13,
+     "star_args": 0,
+     "quoted": 9,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 4
+    },
+    "unique": {
+     "all": 8,
+     "star_args": 0,
+     "quoted": 7,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 1
+    }
+   },
+   "options": {
+    "A": {
+     "events": 123,
+     "correct": 22,
+     "false": 101,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 26,
+     "correct": 22,
+     "false": 0,
+     "unresolved": 0,
+     "added": 4
+    },
+    "B_keep": {
+     "events": 26,
+     "correct": 22,
+     "false": 0,
+     "unresolved": 0,
+     "added": 4
+    },
+    "C_drop": {
+     "events": 35,
+     "correct": 22,
+     "false": 0,
+     "unresolved": 0,
+     "added": 13
+    },
+    "D": {
+     "events": 6,
+     "correct": 6,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false": [
+    [
+     "checkout/delivery_context.py:50",
+     "UUID",
+     "graphql.core.scalars:UUID",
+     "external",
+     "external:uuid.UUID",
+     1
+    ],
+    [
+     "checkout/fetch.py:108",
+     "Decimal",
+     "graphql.core.scalars:Decimal",
+     "external",
+     "external:decimal.Decimal",
+     1
+    ],
+    [
+     "checkout/fetch.py:66",
+     "Money",
+     "graphql.core.types.money:Money",
+     "external",
+     "external:prices.Money",
+     2
+    ],
+    [
+     "checkout/models.py:388",
+     "Money",
+     "graphql.core.types.money:Money",
+     "external",
+     "external:prices.Money",
+     1
+    ],
+    [
+     "discount/models.py:144",
+     "Channel",
+     "graphql.channel.types:Channel",
+     "other_project",
+     "class:channel.models:Channel",
+     3
+    ],
+    [
+     "discount/models.py:171",
+     "Money",
+     "graphql.core.types.money:Money",
+     "external",
+     "external:prices.Money",
+     3
+    ],
+    [
+     "graphql/app/types.py:389",
+     "App",
+     "webhook.observability.payload_schema:App",
+     "other_project",
+     "class:app.models:App",
+     15
+    ],
+    [
+     "graphql/order/mutations/order_lines_create.py:150",
+     "App",
+     "webhook.observability.payload_schema:App",
+     "other_project",
+     "class:app.models:App",
+     1
+    ],
+    [
+     "graphql/payment/mutations/transaction/transaction_event_report.py:196",
+     "App",
+     "webhook.observability.payload_schema:App",
+     "other_project",
+     "class:app.models:App",
+     1
+    ],
+    [
+     "graphql/payment/mutations/transaction/transaction_initialize.py:117",
+     "App",
+     "webhook.observability.payload_schema:App",
+     "other_project",
+     "class:app.models:App",
+     1
+    ],
+    [
+     "graphql/payment/mutations/transaction/transaction_process.py:149",
+     "App",
+     "webhook.observability.payload_schema:App",
+     "other_project",
+     "class:app.models:App",
+     1
+    ],
+    [
+     "graphql/payment/mutations/transaction/transaction_request_action.py:88",
+     "App",
+     "webhook.observability.payload_schema:App",
+     "other_project",
+     "class:app.models:App",
+     1
+    ],
+    [
+     "graphql/webhook/types.py:133",
+     "EventDelivery",
+     "webhook.observability.payload_schema:EventDelivery",
+     "other_project",
+     "class:core.models:EventDelivery",
+     2
+    ],
+    [
+     "graphql/webhook/types.py:214",
+     "Webhook",
+     "webhook.observability.payload_schema:Webhook",
+     "other_project",
+     "class:webhook.models:Webhook",
+     4
+    ],
+    [
+     "plugins/admin_email/plugin.py:206",
+     "PluginConfigurationType",
+     "graphql.plugins.enums:PluginConfigurationType",
+     "not_a_class",
+     "other:Assign",
+     1
+    ],
+    [
+     "plugins/avatax/plugin.py:681",
+     "Decimal",
+     "graphql.core.scalars:Decimal",
+     "external",
+     "external:decimal.Decimal",
+     6
+    ],
+    [
+     "plugins/avatax/plugin.py:673",
+     "TaxType",
+     "graphql.core.types.common:TaxType",
+     "other_project",
+     "class:core.taxes:TaxType",
+     2
+    ],
+    [
+     "plugins/avatax/plugin.py:211",
+     "TaxedMoney",
+     "graphql.core.types.money:TaxedMoney",
+     "external",
+     "external:prices.TaxedMoney",
+     12
+    ],
+    [
+     "plugins/base_plugin.py:1871",
+     "PluginConfigurationType",
+     "graphql.plugins.enums:PluginConfigurationType",
+     "not_a_class",
+     "other:Assign",
+     3
+    ],
+    [
+     "plugins/manager.py:576",
+     "Decimal",
+     "graphql.core.scalars:Decimal",
+     "external",
+     "external:decimal.Decimal",
+     3
+    ],
+    [
+     "plugins/manager.py:620",
+     "TaxType",
+     "graphql.core.types.common:TaxType",
+     "other_project",
+     "class:core.taxes:TaxType",
+     2
+    ],
+    [
+     "plugins/manager.py:262",
+     "TaxedMoney",
+     "graphql.core.types.money:TaxedMoney",
+     "external",
+     "external:prices.TaxedMoney",
+     11
+    ],
+    [
+     "plugins/openid_connect/plugin.py:480",
+     "User",
+     "graphql.account.types:User",
+     "other_project",
+     "class:account.models:User",
+     3
+    ],
+    [
+     "plugins/user_email/plugin.py:359",
+     "PluginConfigurationType",
+     "graphql.plugins.enums:PluginConfigurationType",
+     "not_a_class",
+     "other:Assign",
+     1
+    ],
+    [
+     "plugins/webhook/plugin.py:3187",
+     "Decimal",
+     "graphql.core.scalars:Decimal",
+     "external",
+     "external:decimal.Decimal",
+     1
+    ],
+    [
+     "product/managers.py:31",
+     "Channel",
+     "graphql.channel.types:Channel",
+     "other_project",
+     "class:channel.models:Channel",
+     10
+    ],
+    [
+     "product/models.py:437",
+     "Decimal",
+     "graphql.core.scalars:Decimal",
+     "external",
+     "external:decimal.Decimal",
+     1
+    ],
+    [
+     "shipping/models.py:140",
+     "Money",
+     "graphql.core.types.money:Money",
+     "external",
+     "external:prices.Money",
+     2
+    ],
+    [
+     "warehouse/models.py:116",
+     "CheckoutLine",
+     "graphql.checkout.types:CheckoutLine",
+     "other_project",
+     "class:checkout.models:CheckoutLine",
+     3
+    ],
+    [
+     "webhook/response_schemas/shipping.py:82",
+     "Money",
+     "graphql.core.types.money:Money",
+     "external",
+     "external:prices.Money",
+     1
+    ],
+    [
+     "webhook/response_schemas/transaction.py:203",
+     "Decimal",
+     "graphql.core.scalars:Decimal",
+     "external",
+     "external:decimal.Decimal",
+     2
+    ]
+   ],
+   "unresolved": [],
+   "correct": [
+    [
+     "graphql/order/mutations/order_lines_create.py:150",
+     "PluginsManager",
+     "plugins.manager:PluginsManager",
+     "correct",
+     "class:plugins.manager:PluginsManager",
+     1
+    ],
+    [
+     "graphql/webhook/types.py:39",
+     "WebhookEvent",
+     "webhook.models:WebhookEvent",
+     "correct",
+     "class:webhook.models:WebhookEvent",
+     3
+    ],
+    [
+     "order/fetch.py:90",
+     "Money",
+     "graphql.core.types.money:Money",
+     "correct",
+     "class:graphql.core.types.money:Money",
+     1
+    ],
+    [
+     "payment/gateways/stripe/plugin.py:131",
+     "SaleorContext",
+     "graphql.core.context:SaleorContext",
+     "correct",
+     "class:graphql.core.context:SaleorContext",
+     1
+    ],
+    [
+     "plugins/manager.py:2700",
+     "SaleorContext",
+     "graphql.core.context:SaleorContext",
+     "correct",
+     "class:graphql.core.context:SaleorContext",
+     8
+    ],
+    [
+     "plugins/openid_connect/plugin.py:284",
+     "SaleorContext",
+     "graphql.core.context:SaleorContext",
+     "correct",
+     "class:graphql.core.context:SaleorContext",
+     6
+    ],
+    [
+     "webhook/circuit_breaker/storage.py:14",
+     "CircuitBreakerState",
+     "graphql.app.enums:CircuitBreakerState",
+     "correct",
+     "class:graphql.app.enums:CircuitBreakerState",
+     2
+    ]
+   ],
+   "added": [
+    [
+     "graphql/discount/mutations/promotion/promotion_create.py:299",
+     "PluginsManager",
+     "plugins.manager:PluginsManager",
+     "quoted",
+     null,
+     1
+    ],
+    [
+     "graphql/discount/mutations/promotion/promotion_update.py:152",
+     "PluginsManager",
+     "plugins.manager:PluginsManager",
+     "quoted",
+     null,
+     1
+    ],
+    [
+     "graphql/order/mutations/order_mark_as_paid.py:61",
+     "PluginsManager",
+     "plugins.manager:PluginsManager",
+     "quoted",
+     null,
+     2
+    ],
+    [
+     "graphql/payment/mutations/base.py:27",
+     "PluginsManager",
+     "plugins.manager:PluginsManager",
+     "quoted",
+     null,
+     1
+    ],
+    [
+     "graphql/payment/mutations/transaction/transaction_event_report.py:196",
+     "PluginsManager",
+     "plugins.manager:PluginsManager",
+     "quoted",
+     null,
+     1
+    ],
+    [
+     "graphql/plugins/types.py:42",
+     "BasePlugin",
+     "plugins.base_plugin:BasePlugin",
+     "quoted",
+     null,
+     1
+    ],
+    [
+     "graphql/webhook/types.py:214",
+     "Webhook",
+     "webhook.models:Webhook",
+     "wrong_class",
+     null,
+     4
+    ],
+    [
+     "payment/gateways/stripe/plugin.py:496",
+     "PluginConfiguration",
+     "plugins.models:PluginConfiguration",
+     "quoted",
+     null,
+     2
+    ]
+   ]
+  },
+  "netbox": {
+   "modules": 777,
+   "modules_with_layer": 493,
+   "violations": {
+    "events": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false": [],
+   "unresolved": [],
+   "correct": [],
+   "added": []
+  },
+  "examples/layered_project": {
+   "modules": 10,
+   "modules_with_layer": 8,
+   "violations": {
+    "events": {
+     "all": 1,
+     "correct": 1,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 1,
+     "correct": 1,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 1,
+     "correct": 1,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 1,
+     "correct": 1,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 1,
+     "correct": 1,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 1,
+     "correct": 1,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 1,
+     "correct": 1,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false": [],
+   "unresolved": [],
+   "correct": [
+    [
+     "src/api/order_controller.py:26",
+     "OrderRepository",
+     "src.infra.order_repository:OrderRepository",
+     "correct",
+     "class:src.infra.order_repository:OrderRepository",
+     1
+    ]
+   ],
+   "added": []
+  },
+  "this repository": {
+   "modules": 81,
+   "modules_with_layer": 54,
+   "violations": {
+    "events": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    },
+    "unique": {
+     "all": 0,
+     "correct": 0,
+     "own": 0,
+     "other_project": 0,
+     "external": 0,
+     "not_a_class": 0,
+     "unresolved": 0
+    }
+   },
+   "missed": {
+    "events": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    },
+    "unique": {
+     "all": 0,
+     "star_args": 0,
+     "quoted": 0,
+     "alias": 0,
+     "conditional_class": 0,
+     "wrong_class": 0
+    }
+   },
+   "options": {
+    "A": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "B_keep": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "C_drop": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    },
+    "D": {
+     "events": 0,
+     "correct": 0,
+     "false": 0,
+     "unresolved": 0,
+     "added": 0
+    }
+   },
+   "false": [],
+   "unresolved": [],
+   "correct": [],
+   "added": []
+  }
+ },
+ "examples": {
+  "fastapi": [
+   [
+    "routing.py:571",
+    "Response",
+    "openapi.models:Response",
+    "external",
+    "external:starlette.responses.Response",
+    12
+   ],
+   [
+    "applications.py:1056",
+    "Response",
+    "openapi.models:Response",
+    "external",
+    "external:starlette.responses.Response",
+    11
+   ]
+  ],
+  "click": [
+   [
+    "core.py:1731",
+    "Tuple",
+    "types:Tuple",
+    "external",
+    "external:typing.Tuple",
+    6
+   ],
+   [
+    "shell_completion.py:256",
+    "Tuple",
+    "types:Tuple",
+    "external",
+    "external:typing.Tuple",
+    4
+   ],
+   [
+    "formatting.py:210",
+    "Tuple",
+    "types:Tuple",
+    "external",
+    "external:typing.Tuple",
+    1
+   ]
+  ],
+  "flask": [
+   [
+    "json/provider.py:89",
+    "Response",
+    "wrappers:Response",
+    "external",
+    "external:werkzeug.sansio.response.Response",
+    2
+   ]
+  ],
+  "pandas": [
+   [
+    "frame.py:1654",
+    "DataFrame",
+    "interchange.dataframe_protocol:DataFrame",
+    "own",
+    "class:frame:DataFrame",
+    94
+   ],
+   [
+    "groupby/generic.py:635",
+    "DataFrame",
+    "interchange.dataframe_protocol:DataFrame",
+    "other_project",
+    "class:frame:DataFrame",
+    14
+   ],
+   [
+    "computation/expr.py:540",
+    "Term",
+    "computation.pytables:Term",
+    "other_project",
+    "class:computation.ops:Term",
+    7
+   ]
+  ],
+  "mypy": [
+   [
+    "report.py:84",
+    "Options",
+    "stubgen:Options",
+    "other_project",
+    "class:options:Options",
+    11
+   ],
+   [
+    "build.py:830",
+    "Options",
+    "stubgen:Options",
+    "other_project",
+    "class:options:Options",
+    2
+   ],
+   [
+    "fastparse.py:1651",
+    "Attribute",
+    "plugins.attrs:Attribute",
+    "external",
+    "external:ast.Attribute",
+    2
+   ]
+  ],
+  "httpie": [
+   [
+    "config.py:158",
+    "Path",
+    "cli.nested_json.tokens:Path",
+    "external",
+    "external:pathlib.Path",
+    2
+   ],
+   [
+    "plugins/manager.py:59",
+    "Path",
+    "cli.nested_json.tokens:Path",
+    "external",
+    "external:pathlib.Path",
+    2
+   ]
+  ],
+  "saleor": [
+   [
+    "graphql/app/types.py:389",
+    "App",
+    "webhook.observability.payload_schema:App",
+    "other_project",
+    "class:app.models:App",
+    15
+   ],
+   [
+    "plugins/avatax/plugin.py:211",
+    "TaxedMoney",
+    "graphql.core.types.money:TaxedMoney",
+    "external",
+    "external:prices.TaxedMoney",
+    12
+   ],
+   [
+    "plugins/manager.py:262",
+    "TaxedMoney",
+    "graphql.core.types.money:TaxedMoney",
+    "external",
+    "external:prices.TaxedMoney",
+    11
+   ]
+  ],
+  "mealie": [
+   [
+    "services/household_services/shopping_lists.py:424",
+    "ShoppingListOut",
+    "schema.meal_plan.shopping_list:ShoppingListOut",
+    "other_project",
+    "class:schema.household.group_shopping_list:ShoppingListOut",
+    2
+   ],
+   [
+    "repos/repository_shopping_list.py:10",
+    "ShoppingListOut",
+    "schema.meal_plan.shopping_list:ShoppingListOut",
+    "other_project",
+    "class:schema.household.group_shopping_list:ShoppingListOut",
+    1
+   ],
+   [
+    "routes/households/controller_shopping_lists.py:173",
+    "ShoppingListOut",
+    "schema.meal_plan.shopping_list:ShoppingListOut",
+    "other_project",
+    "class:schema.household.group_shopping_list:ShoppingListOut",
+    1
+   ]
+  ]
+ },
+ "hand_labels": [
+  {
+   "seed": 20270101,
+   "before_fix": {
+    "labelled": 64,
+    "agree": 63,
+    "differs": [
+     [
+      "pandas:arrays.masked:BaseMaskedArray.value_counts:1067:Series:pass",
+      "external",
+      "correct"
+     ]
+    ]
+   },
+   "labelled": 64,
+   "decided": 63,
+   "agree": 63,
+   "unresolved_labelled_as": {
+    "correct": 1
+   },
+   "per_stratum": {
+    "correct": [
+     9,
+     9
+    ],
+    "external": [
+     8,
+     8
+    ],
+    "missed_alias": [
+     9,
+     9
+    ],
+    "missed_quoted": [
+     9,
+     9
+    ],
+    "missed_star_args": [
+     2,
+     2
+    ],
+    "missed_wrong_class": [
+     9,
+     9
+    ],
+    "not_a_class": [
+     3,
+     3
+    ],
+    "other_project": [
+     9,
+     9
+    ],
+    "own": [
+     5,
+     5
+    ]
+   },
+   "differs": []
+  },
+  {
+   "seed": 20270102,
+   "before_fix": null,
+   "labelled": 94,
+   "decided": 79,
+   "agree": 79,
+   "unresolved_labelled_as": {
+    "correct": 11,
+    "other_project": 4
+   },
+   "per_stratum": {
+    "correct": [
+     15,
+     15
+    ],
+    "external": [
+     15,
+     15
+    ],
+    "missed_alias": [
+     4,
+     4
+    ],
+    "missed_quoted": [
+     15,
+     15
+    ],
+    "missed_wrong_class": [
+     15,
+     15
+    ],
+    "other_project": [
+     15,
+     15
+    ]
+   },
+   "differs": []
+  }
+ ]
+}
