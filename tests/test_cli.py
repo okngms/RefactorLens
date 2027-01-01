@@ -308,13 +308,15 @@ class TestVerifyCommand:
         result = runner.invoke(app, ["verify", str(project), "--no-report"])
         assert "No metric changed" in result.output
 
-    def test_prediction_check_runs_with_advice(self, project, tmp_path):
+    @pytest.mark.parametrize("version", [1, 2, 3])
+    def test_prediction_check_runs_with_advice(self, project, tmp_path, version):
         runner.invoke(app, ["scan", str(project)])
         self.improve(project)
         advice_file = tmp_path / "advice.json"
         advice_file.write_text(
             json.dumps(
                 {
+                    "schema_version": version,
                     "advices": [
                         {
                             "target": "m:C",
@@ -325,7 +327,7 @@ class TestVerifyCommand:
                                 }
                             ],
                         }
-                    ]
+                    ],
                 }
             ),
             encoding="utf-8",

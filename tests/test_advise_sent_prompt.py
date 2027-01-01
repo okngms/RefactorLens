@@ -423,7 +423,12 @@ class TestLayerRulesAreChecked:
         assert suggestion["status"] == "rejected"
         assert suggestion["constraint_agreement"] is False
         assert "(rejected)" in output
-        assert "breaks the layer rules" in markdown
+        assert "_(rejected)_" in markdown
+        reason = (
+            "moving a responsibility from application to presentation requires "
+            "application → presentation, which the scheme forbids"
+        )
+        assert f"- **Note:** {reason}\n" in markdown
 
     def test_an_allowed_move_is_not(self, layered, send):
         reply = _reply(target_layer_after="domain", constraints_respected=True)
@@ -438,6 +443,110 @@ class TestLayerRulesAreChecked:
         shutil.rmtree(layered.parent / "out")
         suggestion, _, _ = self._suggestion(unlayered, send, reply)
         assert suggestion["status"] == "linked"
+
+
+class TestMoveThatCanFixAnOpenViolation:
+    """`domain` modülü `infrastructure`'ı zaten import ediyor; kod oraya taşınabilir (K27)."""
+
+    REPLY = {"target_layer_after": "infrastructure", "constraints_respected": True}
+
+    @pytest.fixture
+    def breaking(self, tmp_path):
+        root = tmp_path / "breaking"
+        (root / "shop").mkdir(parents=True)
+        (root / "shop" / "db.py").write_text("def save(x):\n    return x\n", encoding="utf-8")
+        (root / "shop" / "order.py").write_text(
+            "import shop.db\n\n\ndef store(a, b, c, d, e, f, g):\n    return shop.db.save(a)\n",
+            encoding="utf-8",
+        )
+        (root / "rlens.yaml").write_text(
+            "arch:\n  layers:\n    domain: [shop/order.py]\n    infrastructure: [shop/db.py]\n",
+            encoding="utf-8",
+        )
+        return root
+
+    def _run(self, project, send, *flags, **fields):
+        out = project.parent / "out"
+        provider, output = send(
+            project, "-o", str(out), *flags, provider=FakeProvider(_reply(**fields))
+        )
+        report = json.loads(next(out.glob("advice-*.json")).read_text(encoding="utf-8"))
+        markdown = next(out.glob("advice-*.md")).read_text(encoding="utf-8")
+        return provider, report, " ".join(output.split()), markdown
+
+    def test_it_is_kept_with_a_note(self, breaking, send):
+        provider, report, output, markdown = self._run(breaking, send, **self.REPLY)
+        assert "LV-DIR (back-call) shop.order → shop.db" in provider.calls[0][1]
+        (suggestion,) = report["advices"][0]["suggestions"]
+        assert report["schema_version"] == 3
+        assert suggestion["status"] == "linked"
+        assert suggestion["constraint_agreement"] is None
+        (note,) = suggestion["notes"]
+        assert "(LV-DIR: `shop.order` → `shop.db`)" in note
+        assert note in output
+        assert "rejected" not in output
+        assert "do not." not in output
+        assert f"- **Note:** {note}\n" in markdown
+        assert "rejected" not in markdown
+
+    def test_same_move_without_the_violation_is_rejected(self, breaking, send):
+        source = breaking / "shop" / "order.py"
+        text = source.read_text(encoding="utf-8").replace("import shop.db\n\n\n", "")
+        source.write_text(text.replace("shop.db.save(a)", "a"), encoding="utf-8")
+        _, report, output, _ = self._run(breaking, send, **self.REPLY)
+        assert report["advices"][0]["suggestions"][0]["status"] == "rejected"
+        assert "1 rejected" in output
+
+    def test_a_class_with_the_same_name_is_not_an_import(self, tmp_path, send):
+        """`LV-LEAK` adı eşler: kendi `Order`'ını döndüren sınıf yasak yönü kullanmıyor."""
+        root = tmp_path / "namesake"
+        files = {
+            "dom/order.py": "from __future__ import annotations\n\n\nclass Order:\n"
+            "    def copy(self, a, b, c, d, e, f, g) -> Order:\n        return self\n",
+            "inf/models.py": "class Order:\n    pass\n",
+            "rlens.yaml": "thresholds:\n  nom: {warn: 1}\narch:\n  layers:\n"
+            "    domain: [dom/]\n    infrastructure: [inf/]\n",
+        }
+        for name, text in files.items():
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_text(text, encoding="utf-8")
+        provider, report, _, _ = self._run(root, send, **self.REPLY)
+        assert "LV-LEAK" in provider.calls[0][1]
+        (suggestion,) = report["advices"][0]["suggestions"]
+        assert suggestion["status"] == "rejected"
+        assert not any("already breaks" in note for note in suggestion["notes"])
+
+    def test_no_arch_context_judges_neither_way(self, breaking, send):
+        """Kurallar gönderilmedi: ne ret ne not."""
+        _, report, _, _ = self._run(breaking, send, "--no-arch-context", **self.REPLY)
+        (suggestion,) = report["advices"][0]["suggestions"]
+        assert (suggestion["status"], suggestion["notes"]) == ("linked", [])
+
+    def test_a_violation_cut_from_the_prompt_still_counts(self, tmp_path, send):
+        """İstem en çok 10 ihlal gösterir; denetim hepsine bakar."""
+        root = tmp_path / "cut"
+        layers = {"a": "dom", "b": "app", "c": "inf"}
+        for name in layers.values():
+            (root / name).mkdir(parents=True)
+        for number in range(11):
+            (root / "app" / f"m{number:02}.py").write_text("X = 1\n", encoding="utf-8")
+        (root / "inf" / "db.py").write_text("X = 1\n", encoding="utf-8")
+        imports = "".join(f"import app.m{number:02}\n" for number in range(11))
+        (root / "dom" / "core.py").write_text(
+            imports + "import inf.db\n\n\ndef wide(a, b, c, d, e, f, g):\n    return a\n",
+            encoding="utf-8",
+        )
+        (root / "rlens.yaml").write_text(
+            "arch:\n  layers:\n    domain: [dom/]\n    application: [app/]\n"
+            "    infrastructure: [inf/]\n",
+            encoding="utf-8",
+        )
+        provider, report, _, _ = self._run(root, send, **self.REPLY)
+        assert "... and 2 more" in provider.calls[0][1]
+        assert "inf.db" not in provider.calls[0][1].split("```")[0]
+        (suggestion,) = report["advices"][0]["suggestions"]
+        assert suggestion["status"] == "linked"
+        assert "(LV-DIR: `dom.core` → `inf.db`)" in suggestion["notes"][0]
 
 
 class TestRepairAsksForTheSameSchema:

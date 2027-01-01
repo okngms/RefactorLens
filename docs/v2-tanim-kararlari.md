@@ -1642,6 +1642,68 @@ düzeltildi.
 mı; kopyalanarak açılan dosya kaynağın geçmişini almalı mı (yalnız yolov5'te ilk 10'u, 2
 dosyayla, değiştiriyor).
 
+## K27 — Açık ihlali giderebilecek taşıma `rejected` olmaz
+
+> **Durum: kullanıcı onayladı, uygulandı (2027-01-01); yayımlanmadı.**
+> `ADVICE_SCHEMA_VERSION` 2 → 3; öteki şemalar aynı.
+
+**Soru.** Hedef `domain`'de, model `target_layer_after: infrastructure` diyor,
+`domain → infrastructure` yasak: öneri her zaman `rejected` oluyordu. Ama hedefin modülü
+`infrastructure`'ı zaten import ediyorsa kodu oraya taşımak ihlali giderebilir. Denetim
+doğru olabilecek öneriyi reddediyordu.
+
+**Karar.** Hedefin `violations` listesinde aynı yönde (`layers == [X, Y]`) bir `LV-DIR` ya da
+`LV-SKIP` kaydı varsa bu kural reddetmez; `status` metrik bağlantısına göre `linked` ya da
+`unlinked` olur ve ihlali adıyla anan bir not düşülür. Kayıt yoksa ret aynen kalır. Şemada
+olmayan katman adı ve modelin `constraints_respected: false` beyanı yine reddeder.
+
+**Ayrıntılar.**
+
+- **`constraint_agreement` `null`'dır.** Liste modül düzeyindedir; ihlali yapan kod başka
+  bir sınıfa ait olabilir. Araç taşımanın ihlali giderdiğini bilemez, not da "can remove"
+  der. Modelin beyanı bu durumda ne doğru ne yanlış sayılır. Beyan `false` ise alan eskisi
+  gibi `true`'dur.
+- **`LV-LEAK` sayılmaz** (denetçi bulgusu). Bu kural annotation'daki adı projedeki sınıflarla
+  yalnız ada göre eşler. Kendi `Order`'ını döndüren bir `domain` sınıfı, `infrastructure`'da da
+  `Order` varsa import olmadan bu kaydı alıyor; yasak taşıma kabul ediliyor, not da modülün o
+  katmanı kullandığını söylüyordu. Modül o katmanı gerçekten import ediyorsa kendi `LV-DIR`
+  ya da `LV-SKIP` kaydı vardır (`allow_skip` kapalıyken). `LV-CYCLE` katman yönü değildir, o da sayılmaz.
+- **`tentative` ihlal de sayılır**, notta yazar. Birden çok kayıtta ilki ve kalanların sayısı
+  gösterilir.
+- **İhlaller istemden değil hedeften okunur:** istemdeki liste 10 kayıtta kesilse de sonuç
+  aynıdır. Katman kuralları hiç gönderilmediyse (`--no-arch-context`) katman denetimi eskisi
+  gibi yapılmaz; ne ret ne not vardır.
+- **Modele giden istemler aynıdır.** Not kullanıcı içindir.
+
+**Seçenekler.**
+
+- *Kuralı olduğu gibi bırakmak:* yanlış ret sürer.
+- *Yön kuralını kaldırmak:* ihlali olmayan modülde yeni ihlal öneren taşıma da geçerdi.
+- *`rejected` bırakıp not düşmek:* okuyan, oranları sayan ve `apply`'ın uyarısı öneriyi yine
+  yanlış sayardı.
+
+**Maliyet.** Modülün ihlali başka bir sınıftaysa, kötü bir taşıma da reddedilmeden geçer;
+notu okuyup karar vermek kullanıcıya kalır. `rejected` oranı şema 2 ile 3 arasında
+karşılaştırılamaz.
+
+**Ölçülmüş etki.** Depodaki kayıtlarda etkisi yok.
+
+- `experiments/v2/runs`: 99 koşu, 134 öneri, 2 `rejected`. İkisi de yön kuralından, aynı
+  yanıttan (`qwen/qwen3.8-27b`, `OrderService`, `application → infrastructure`). Fikstür o
+  günkü haliyle (d33f620) bugünkü kodla tarandı: bu modülün açık ihlali yok. Yeni kuralla da
+  2'si `rejected` kalır.
+- `bench/results`: `rejected` durumlu kayıt yok.
+- `experiments/v2`'de açık katman ihlali olan tek hedefe (`ReportView`, `presentation →
+  infrastructure`) `infrastructure`'a taşıma hiç önerilmedi. Kuralın gerçek modellerde ne
+  sıklıkta işleyeceği bilinmiyor.
+
+FINDINGS-2'deki `rejected` sayıları eski kuralla ölçüldü ve değişmez; yeni kuralla toplanacak
+oranlarla karşılaştırılmaz.
+
+**Aynı parçada, tanım dışı.** `apply` reddedilmiş öneriyi uygulamadan önce uyarır, notları
+gösterir ve raporuna `advice_status` ile `advice_notes` alanlarını yazar (salt yeni alan;
+`APPLY_SCHEMA_VERSION` 1).
+
 ## Korpustaki etki
 
 26 projelik kalibrasyon korpusunda (13 738 sınıf, 39 485 fonksiyon+metot) şema

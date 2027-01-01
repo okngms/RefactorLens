@@ -146,6 +146,12 @@ breaks them is kept and marked `rejected`: it names a layer the project does not
 have, moves work to a layer the target may not import, or says itself that it breaks
 the rules. A reply that cannot be parsed is kept as `unstructured`.
 
+One kind of forbidden move is not rejected. If the target's module already imports the
+destination layer against the rules (`LV-DIR` or `LV-SKIP`), moving that code there can
+remove the violation, so the suggestion gets a note that names the violation instead.
+RefactorLens does not check that the suggestion moves the right code: the violation may
+belong to another class in the same file. An `LV-LEAK` does not count: it matches class names and needs no import.
+
 If one target fails (an empty, unreadable, cut-off or timed-out reply), the
 others are still asked. A rate limit, a quota or a server error stops the run.
 Either way the report is written, says it is partial, and names each target
@@ -343,6 +349,12 @@ What it guarantees:
 The request holds the **whole** target file and every file in
 `apply.allow_files`.
 
+If `advise` marked the suggestion `rejected`, `apply` says so and gives the reason before
+it asks the model, then goes on: the decision is yours. Other notes `advise` left on the
+suggestion are shown too. They go to stderr and are not sent to the model. The report
+keeps them as `advice_status` and `advice_notes`. This `rejected` is about the suggestion;
+the outcome `rejected` below is about the patch.
+
 If the target's name is defined more than once in its file, `apply` stops with
 exit code 1 before asking the model: the name does not say which definition to
 change. Rename one of them. `@overload` stubs do not count.
@@ -433,7 +445,8 @@ when the call budget runs out.
 
 The report gives, per iteration and overall: prediction accuracy, whether the
 tests passed, the suspicious rate, the Brier score of the stated confidences, and
-the number of calls. Each iteration that passes the tests leaves its own branch.
+the number of calls. Each iteration that passes the tests leaves its own branch. An
+iteration that used a suggestion `advise` rejected is named, with the reason.
 
 | Option | Meaning |
 |---|---|

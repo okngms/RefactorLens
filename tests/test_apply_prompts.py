@@ -50,6 +50,13 @@ class TestPatchPrompt:
         for word in ("expected_effect", "LCOM4", "DCC", "direction", "confidence", "0.9"):
             assert word not in prompt
 
+    def test_uses_only_the_title_and_the_sketch(self, prompt):
+        """`advise`'ın durumu ve notları kullanıcı içindir; istem ve önbellek aynı kalır."""
+        bare = {key: SUGGESTION[key] for key in ("title", "sketch")}
+        marked = {**SUGGESTION, "status": "rejected", "notes": ["a"], "target_layer_after": "b"}
+        for suggestion in (bare, marked):
+            assert build_patch_prompt("app.orders:Orders", suggestion, FILES) == prompt
+
     def test_never_carries_thresholds_or_measurements(self, prompt):
         whole = SYSTEM_INSTRUCTION + prompt
         for word in ("threshold", "[WARN]", "[CRITICAL]"):

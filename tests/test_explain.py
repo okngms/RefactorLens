@@ -255,7 +255,7 @@ class TestSchemaVersion:
         # İkisi ayrı sabit; ortak sayı kullanılsaydı öneri şemasındaki her
         # değişiklik ilgisiz yorum raporlarını da eskitirdi.
         assert EXPLAIN_SCHEMA_VERSION == 1
-        assert ADVICE_SCHEMA_VERSION == 2
+        assert ADVICE_SCHEMA_VERSION == 3
 
     def test_the_payload_carries_it(self):
         explanation, _ = parse_explanation('{"summary": "s", "findings": []}')

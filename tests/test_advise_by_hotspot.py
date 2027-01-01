@@ -352,7 +352,7 @@ class TestReport:
     def test_hotspot(self, gold, provider, tmp_path):
         advise(gold, "--by", "hotspot", "-o", tmp_path / "out")
         payload, markdown = advice_report(tmp_path / "out")
-        assert payload["schema_version"] == 2
+        assert payload["schema_version"] == 3
         selection = payload["selection"]
         assert selection["by"] == "hotspot"
         assert selection["window"] == {

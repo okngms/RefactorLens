@@ -5,6 +5,7 @@ deterministiktir. Gerçek sağlayıcıların HTTP davranışı `test_providers.p
 """
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -594,3 +595,151 @@ class TestLayerMatrixConstraint:
             scheme=scheme,
         )
         assert advice.suggestions[0].status == LINKED
+
+
+def _violation(source_layer="domain", target_layer="infrastructure", code="LV-DIR", **fields):
+    return {
+        "code": code,
+        "source": "shop.order",
+        "target": "shop.db",
+        "layers": [source_layer, target_layer],
+        "tentative": False,
+        **fields,
+    }
+
+
+class TestMoveAlongAnOpenViolation:
+    """Modül yasak yönü zaten çiğniyorsa oraya taşıma ihlali giderebilir (K27)."""
+
+    @pytest.fixture
+    def suggest(self, context_and_config):
+        from rlens.advise.selector import AdviceTarget
+
+        _, config = context_and_config
+
+        def run(*violations, **fields):
+            payload = json.loads(json.dumps(VALID_REPLY))
+            payload["suggestions"][0].update({"target_layer_after": "infrastructure", **fields})
+            target = AdviceTarget(
+                kind="class",
+                module="shop.order",
+                name="Order",
+                lineno=1,
+                layer="domain",
+                violations=list(violations),
+            )
+            advice, _ = parse_advice(
+                json.dumps(payload), "t", advice_target=target, scheme=config.arch.scheme
+            )
+            return advice.suggestions[0]
+
+        return run
+
+    def test_note_names_the_recorded_violation(self, suggest):
+        assert suggest(_violation()).notes == [
+            "this module already breaks the layer rules by using infrastructure "
+            "(LV-DIR: `shop.order` → `shop.db`); moving the code that does so to "
+            "infrastructure can remove the violation, but domain must not call it "
+            "directly afterwards"
+        ]
+
+    @pytest.mark.parametrize("claim", [True, None])
+    def test_kept_without_a_verdict(self, suggest, claim):
+        suggestion = suggest(_violation(), constraints_respected=claim)
+        assert suggestion.status == LINKED
+        assert suggestion.constraint_agreement is None
+        assert len(suggestion.notes) == 1
+
+    def test_still_unlinked_without_a_metric(self, suggest):
+        suggestion = suggest(_violation(), rationale_metric_link=[])
+        assert suggestion.status == UNLINKED
+        assert len(suggestion.notes) == 1
+
+    def test_the_models_own_admission_still_rejects(self, suggest):
+        suggestion = suggest(_violation(), constraints_respected=False)
+        assert suggestion.status == REJECTED
+        assert suggestion.constraint_agreement is True
+        assert suggestion.notes[0] == "the model states the suggestion breaks the layer rules"
+        assert "already breaks" in suggestion.notes[1]
+
+    @pytest.mark.parametrize(
+        "violations",
+        [
+            [],
+            [_violation("infrastructure", "domain")],
+            [_violation("domain", "application")],
+            [_violation(code="LV-CYCLE")],
+            [_violation(code="LV-LEAK", source="shop.order:Order.rows", target="shop.db:Table")],
+        ],
+        ids=["none", "opposite direction", "another layer", "only a cycle", "only a leak"],
+    )
+    def test_no_such_violation_is_rejected(self, suggest, violations):
+        suggestion = suggest(*violations, constraints_respected=True)
+        assert suggestion.status == REJECTED
+        assert suggestion.constraint_agreement is False
+        assert "the scheme forbids" in suggestion.notes[0]
+
+    def test_an_unknown_layer_is_still_rejected(self, suggest):
+        suggestion = suggest(_violation("domain", "persistence"), target_layer_after="persistence")
+        assert suggestion.status == REJECTED
+
+    def test_a_skipped_layer_and_a_tentative_record(self, suggest):
+        (note,) = suggest(_violation(code="LV-SKIP", tentative=True)).notes
+        assert "(LV-SKIP, tentative: `shop.order` → `shop.db`); " in note
+
+    def test_a_leak_is_not_counted_next_to_an_import(self, suggest):
+        leak = _violation(code="LV-LEAK", source="shop.order:Order.rows", target="shop.db:Table")
+        assert suggest(leak, _violation(), leak).notes == suggest(_violation()).notes
+
+    @pytest.mark.parametrize(("extra", "more"), [(1, "1 more"), (2, "2 more")])
+    def test_several_violations(self, suggest, extra, more):
+        others = [_violation(target=f"shop.other{n}") for n in range(extra)]
+        (note,) = suggest(_violation(code="LV-CYCLE"), _violation(), *others).notes
+        assert f"(LV-DIR: `shop.order` → `shop.db` and {more}); " in note
+        assert "can remove the violations, but" in note
+
+
+class TestFieldsOfTheWrongType:
+    """Yanlış tipteki alan koşuyu düşürmez; atılan değer uyarıya yazılır."""
+
+    def _parse(self, context, **fields):
+        payload = json.loads(json.dumps(VALID_REPLY))
+        payload["suggestions"][0].update(fields)
+        return parse_advice(json.dumps(payload), "t", advice_target=context.target)
+
+    @pytest.mark.parametrize(
+        ("value", "labels", "warned"),
+        [
+            (None, [], False),
+            ("god_class", ["god_class"], False),
+            (" ", [], False),
+            (7, [], True),
+            ({"god_class": 1}, [], True),
+        ],
+    )
+    def test_addresses_smells(self, context_and_config, value, labels, warned):
+        context, _ = context_and_config
+        target = replace(context.target, smells=[{"label": "god_class"}])
+        context = replace(context, target=target)
+        advice, warnings = self._parse(context, addresses_smells=value)
+        assert advice.suggestions[0].addresses_smells == labels
+        assert advice.suggestions[0].notes == []
+        assert ("addresses_smells must be a list" in warnings) is warned
+
+    @pytest.mark.parametrize("value", [None, 7, "text", {"a": 1}])
+    @pytest.mark.parametrize(
+        "field",
+        ["expected_effect", "rationale_metric_link", "title", "sketch", "target_layer_after"],
+    )
+    def test_other_fields(self, context_and_config, field, value):
+        context, _ = context_and_config
+        advice, _ = self._parse(context, **{field: value})
+        assert len(advice.suggestions) == 1
+
+    @pytest.mark.parametrize("value", [None, 7, "text", {"a": 1}, pytest.param(10**400, id="huge")])
+    def test_confidence(self, context_and_config, value):
+        context, _ = context_and_config
+        effect = {"metric": "WMC", "direction": "down", "confidence": value}
+        advice, warnings = self._parse(context, expected_effect=[effect])
+        assert advice.suggestions[0].expected_effect[0].confidence is None
+        assert any("confidence" in text for text in warnings) is (value is not None)

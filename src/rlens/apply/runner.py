@@ -101,6 +101,9 @@ class ApplyResult:
     """Seviye 2: üretilen, tutulan, atılan testler ve geçme oranı."""
     refactorings: list[dict] | None = None
     """Patch'in yaptığı refactoring türleri (Aşama 4); kapı geçtiyse."""
+    advice_status: str | None = None
+    """Önerinin `advise`'daki durumu. `outcome`'daki `rejected` ise patch'in reddidir."""
+    advice_notes: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return {
@@ -122,10 +125,28 @@ class ApplyResult:
             "goodhart": self.goodhart,
             "chartests": self.chartests,
             "refactorings": self.refactorings,
+            "advice_status": self.advice_status,
+            "advice_notes": list(self.advice_notes),
         }
 
 
-def _suggestion(advice: dict, target: str, index: int) -> dict:
+def advice_verdict(suggestion: dict) -> tuple[str | None, list[str]]:
+    """Önerinin `advise`'daki durumu ve notları.
+
+    Dosya eski ya da elle yazılmış olabilir: alan yoksa ya da tipi bozuksa durum
+    `None`, not yok sayılır.
+    """
+    status = suggestion.get("status")
+    notes = suggestion.get("notes")
+    if isinstance(notes, str):
+        notes = [notes]
+    return (
+        status if isinstance(status, str) else None,
+        [n for n in notes if isinstance(n, str) and n.strip()] if isinstance(notes, list) else [],
+    )
+
+
+def find_suggestion(advice: dict, target: str, index: int) -> dict:
     for entry in advice.get("advices", []):
         if entry.get("target") == target:
             suggestions = entry.get("suggestions", [])
@@ -292,7 +313,7 @@ def generate_chartests(
 
 def preview_prompt(path: Path, advice: dict, target: str, index: int, config: Config) -> str:
     """`--dry-run`: modele gidecek istem, çalışma ağacından; çağrı ve worktree yok."""
-    suggestion = _suggestion(advice, target, index)
+    suggestion = find_suggestion(advice, target, index)
     root = repository_root(path)
     scan_prefix = Path(path).resolve().relative_to(root)
     report = scan_project(Path(path), config).to_dict()
@@ -317,17 +338,20 @@ def run_apply(
 ) -> ApplyResult:
     """Bir öneriyi izole bir branch'te uygular ve sonucu ölçer."""
     level1, level2 = _gate_mode(config)
-    suggestion = _suggestion(advice, target, index)
+    suggestion = find_suggestion(advice, target, index)
     root = repository_root(path)
     scan_prefix = Path(path).resolve().relative_to(root)
     ensure_clean(root, ignore=_own_output(config, scan_prefix))
 
     run_id = run_id or f"{datetime.now(UTC):%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:4]}"
+    advice_status, advice_notes = advice_verdict(suggestion)
     result = ApplyResult(
         target=target,
         suggestion_index=index,
         title=str(suggestion.get("title") or "(untitled)"),
         run_id=run_id,
+        advice_status=advice_status,
+        advice_notes=advice_notes,
     )
     work = create_worktree(root, run_id, target)
     try:

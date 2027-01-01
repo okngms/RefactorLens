@@ -70,7 +70,11 @@ ARCH_SCHEMA_VERSION = 3
 #: `experiments/v2/` altındaki ham advise raporları 1 taşır: veri, sürüm
 #: artırılmadan önce toplandı. Format v2'nin formatıdır; etiket geçmişe dönük
 #: düzeltilmez, çünkü ham deney verisi yeniden yazılmaz.
-ADVICE_SCHEMA_VERSION = 2
+#:
+#: v3 (K27): alan yapısı aynı, `status: rejected`'ın anlamı daraldı. Hedefin modülü
+#: yasak yönde zaten import ediyorsa oraya taşıma reddedilmez, nota düşer. Eski dosyalar
+#: okunur; `rejected` oranı 2 ile 3 arasında karşılaştırılmaz.
+ADVICE_SCHEMA_VERSION = 3
 
 #: Yorum (`explain`) raporu formatı sürümü.
 #:

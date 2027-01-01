@@ -35,9 +35,12 @@ from rlens.loop.runner import (
     ALL_HELD,
     BUDGET,
     MAX_ITER,
+    Iteration,
+    LoopResult,
     iteration_calibration,
     run_loop,
 )
+from rlens.report.loop import loop_markdown
 
 pytestmark = pytest.mark.skipif(shutil.which("git") is None, reason="git is not installed")
 
@@ -202,6 +205,35 @@ class TestReport:
         assert "stopped: every prediction held" in output
         assert json.loads(next(out.glob("loop-*.json")).read_text("utf-8"))["iterations"]
         assert list(out.glob("loop-*.md"))
+
+
+class TestRejectedAdvice:
+    def test_the_reader_sees_that_it_was_tried(self, repo, monkeypatch):
+        refused = json.loads(advice_reply("up"))
+        refused["suggestions"][0]["constraints_respected"] = False
+        provider = FakeProvider(json.dumps(refused), PATCH, advice_reply("down"), PATCH)
+        monkeypatch.setattr("rlens.cli.get_provider", lambda config: provider)
+        out = repo.parent / "out"
+        result = CliRunner().invoke(
+            app, ["loop", str(repo), "--target", TARGET, "-o", str(out), "--no-cache"]
+        )
+        assert result.exit_code == 0, result.output
+        reason = "the model states the suggestion breaks the layer rules"
+        line = f"Iteration 1 used a suggestion that `advise` rejected: {reason}"
+        assert f"! {line}" in " ".join(result.output.split())
+        assert line in next(out.glob("loop-*.md")).read_text("utf-8")
+        assert "Iteration 2 used" not in result.output
+        # Red nedeni modele gitmez; döngünün istemleri aynı kalır.
+        assert not any(reason in prompt for prompt in provider.prompts)
+
+    def test_a_reason_with_line_breaks_stays_on_one_line(self):
+        item = Iteration(
+            number=1, advice_status="rejected", apply={"advice_notes": ["no `data\n\n# Hacked`"]}
+        )
+        result = LoopResult(target="m:C", max_iter=1, iterations=[item])
+        lines = loop_markdown(result, root="/tmp", generated_at="now").splitlines()
+        line = "Iteration 1 used a suggestion that `advise` rejected: no `data # Hacked`"
+        assert line in lines
 
 
 class TestProviderLimit:

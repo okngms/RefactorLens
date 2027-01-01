@@ -11,6 +11,7 @@ from rich.console import Console
 from rich.markup import escape
 
 from rlens import __version__
+from rlens.advise.advisor import REJECTED as ADVICE_REJECTED
 from rlens.apply.runner import BROKEN, NO_GATE, REJECTED, ApplyResult
 
 #: Terminalde gösterilen test çıktısı satırı; tamamı raporda.
@@ -63,6 +64,32 @@ def refactoring_lines(refactorings: list[dict] | None) -> list[str]:
     return lines
 
 
+def one_line(text: str) -> str:
+    """Dosyadan gelen metin satır sonu taşıyabilir; liste öğesi bölünmesin."""
+    return " ".join(text.split())
+
+
+def render_advice_verdict(
+    target: str, index: int, status: str | None, notes: list[str], console: Console
+) -> None:
+    """`advise`'ın bu öneri için söyledikleri; patch istenmeden önce gösterilir.
+
+    `rejected` öneri durdurulmaz, karar kullanıcınındır; ama bilmeden de uygulanmaz.
+    """
+    name = f"suggestion {index} of {escape(target)}"
+    if status == ADVICE_REJECTED:
+        reason = "Reason:" if notes else "The advice file gives no reason."
+        console.print(
+            f"[yellow]Warning:[/] `rlens advise` rejected {name}; "
+            f"`rlens apply` uses it anyway. {reason}",
+            emoji=False,
+        )
+    elif notes:
+        console.print(f"[yellow]Notes[/] from `rlens advise` on {name}:", emoji=False)
+    for note in notes:
+        console.print(f"  - {escape(one_line(note))}", emoji=False)
+
+
 def render_apply(result: ApplyResult, console: Console) -> None:
     console.print(
         f"[bold]apply[/bold] {escape(result.target)}  suggestion {result.suggestion_index}: "
@@ -112,6 +139,7 @@ def render_apply(result: ApplyResult, console: Console) -> None:
 
 
 def apply_markdown(result: ApplyResult, *, root: str, generated_at: str) -> str:
+    status = result.advice_status
     lines = [
         "# RefactorLens apply",
         "",
@@ -122,10 +150,14 @@ def apply_markdown(result: ApplyResult, *, root: str, generated_at: str) -> str:
         f"- Outcome: **{result.outcome}**",
         f"- Branch: `{result.branch}`" if result.branch else "- Branch: none kept",
         f"- Attempts: {result.attempts}",
+        *([f"- Status in the advice: {one_line(status)}"] if status else []),
         "",
         "> RefactorLens never merges. Review the branch and merge it yourself, or delete it.",
         "",
     ]
+    if result.advice_notes:
+        lines += ["## Notes from advise", ""]
+        lines += [*(f"- {one_line(note)}" for note in result.advice_notes), ""]
     if result.chartests is not None:
         chartests = result.chartests
         lines += [

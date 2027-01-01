@@ -91,7 +91,8 @@ def render_advice(document: AdviceDocument, console: Console) -> None:
             if suggestion.addresses_smells:
                 console.print(f"     addresses: {_safe(', '.join(suggestion.addresses_smells))}")
             for note in suggestion.notes:
-                console.print(f"     [yellow]![/] {_safe(note)}")
+                # Not kod adı taşıyabilir; `:key:` emojiye dönmesin.
+                console.print(f"     [yellow]![/] {_safe(note)}", emoji=False)
             if suggestion.sketch:
                 console.print(f"     [dim]{_safe(suggestion.sketch)}[/dim]")
 
@@ -151,7 +152,7 @@ def _advice_markdown(advice: Advice) -> list[str]:
 
     for index, suggestion in enumerate(advice.suggestions, start=1):
         if suggestion.is_rejected:
-            flag = "  _(rejected: breaks the layer rules)_"
+            flag = "  _(rejected)_"
         elif not suggestion.is_linked:
             flag = "  _(not linked to any metric)_"
         else:
@@ -169,6 +170,8 @@ def _advice_markdown(advice: Advice) -> list[str]:
             for effect in suggestion.expected_effect
         )
         lines.append(f"- **Predicted effect:** {predictions or 'none stated'}")
+        # Reddin nedeni ve denetimin notları; başlıkta yalnız "rejected" yazar.
+        lines += [f"- **Note:** {' '.join(note.split())}" for note in suggestion.notes]
         lines.append("")
         if suggestion.sketch:
             lines += [suggestion.sketch, ""]

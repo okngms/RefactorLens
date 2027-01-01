@@ -6,6 +6,24 @@ regenerate any `before` report with the new version.
 
 ## Unreleased
 
+**The advice schema is now 3; the other schemas are unchanged.** The fields are the same and
+`verify --advice` and `apply --advice` still read older advice files. Prompts are unchanged,
+so cached replies are still used.
+
+- **Fixed: `advise` no longer rejects a move that can remove an open layer violation.** When
+  a `domain` module already imports `infrastructure`, moving that code to `infrastructure`
+  was marked `rejected`. It is now kept with a note that names the violation. Without such an
+  import violation (`LV-DIR` or `LV-SKIP`) the move is still rejected. The share of
+  `rejected` suggestions is therefore not comparable with reports of schema 2.
+- **Fixed: `advise` no longer crashes when a reply has `addresses_smells` as `null` or a
+  number,** or an absurdly large `confidence`. A single label written as plain text counts as
+  one label; it used to be split into letters.
+- **Changed: `apply` warns before it uses a suggestion that `advise` rejected,** and shows the
+  reason and any other notes. It still goes on. They are also in its report, as
+  `advice_status` and `advice_notes`. `loop` names the iterations that used a rejected
+  suggestion.
+- **Changed: the Markdown advice report shows the notes of each suggestion,** including why
+  it was rejected. The heading now only says `rejected`.
 - **Fixed: the sample output in the README lines up on PyPI.** The tables were drawn with
   box characters, and on the PyPI page their columns did not line up. They are Markdown
   tables now. Documentation only; the terminal output is unchanged.

@@ -31,6 +31,20 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **Açık ihlali giderebilecek taşıma artık `rejected` değil (2027-01-01, K27). Yayımlanmadı.**
+  - **Kural:** hedefin modülünde o yasak yönde `LV-DIR` ya da `LV-SKIP` varsa öneri
+    reddedilmiyor, ihlali adıyla anan bir not alıyor; `constraint_agreement` `null`. Advice şeması 3; 1 ve 2 okunuyor.
+  - **`apply`** reddedilmiş öneriyi istekten önce söylüyor (stderr) ve yine uyguluyor; rapora
+    `advice_status` ve `advice_notes` eklendi. `loop` böyle iterasyonları adıyla gösteriyor.
+  - **`advise`'ın Markdown raporu** notları ve ret nedenini hiç göstermiyordu; gösteriyor.
+  - **Yanlış tipte alan:** `addresses_smells` `null` ya da sayı, `confidence` aşırı büyük
+    sayı olunca `advise` çöküyordu; düzeltildi. Tek dizge artık tek etiket.
+  - **Denetçi: 1 orta, 2 küçük bulgu doğrulandı.** Orta (sahte `LV-LEAK` yasak taşımayı
+    geçiriyordu) ve bir küçük (`loop` raporunda satır sonu) düzeltildi; `allow_skip` açık.
+  - **İstemler aynı:** yerel sahte sunucuyla eski ve yeni kodun `advise`, `apply` ve `loop`
+    istekleri birebir aynı.
+  - **Etki:** kayıtlı deney verisinde değişen öneri yok (2 `rejected`, ikisi de kalıyor).
+  - Dört kontrol yeşil: 3263 paket testi (10 atlandı), 91 fikstür testi.
 - **README tabloları PyPI için düzeltildi, depo yayımlanan 3.2.0'a geçti (2027-01-01).**
   Ürün davranışı değişmedi; README düzeltmesi PyPI'a bir sonraki yayınla gider.
   - **Gözlem (kullanıcı):** PyPI sayfasında kutu çizgileri metin satırlarından kısa kalıyor,
@@ -1701,15 +1715,11 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 kopyalarında koştu (`docs/action-denemeleri.md`); gerçek ekip kullanımı Faz E'ye kaldı.
 PyPI'daki son sürüm 3.2.0.
 
-**Sıradaki iş: katman ihlalini gideren taşıma `rejected` olmasın (kullanıcı onayladı,
-başlamadı).** `advise/advisor.py::validate_constraints` mevcut bir katman ihlalini gideren
-taşımayı reddetmeyecek, notla gösterecek. `apply --advice`'ın `rejected` öneriyi not
-düşmeden kullanması da aynı parçada ele alınacak. Parçada `denetci` çalışacak. Ayrıntı:
-"Açık kararlar / bilinen sorunlar", ilk madde. Faz D'nin `hotspots` işi bitti; Faz D'de
-sonra yol haritasına göre `history` var.
+**Sıradaki iş: Faz D'de yol haritasına göre `history`. Başlamadan kullanıcıya sorulacak:**
+AGENTS.md'deki kilitli "No `history` command" kararıyla çelişiyor.
 
-**Kullanıcıya sorulacak:** `god_class` tanımı ne zaman ele alınacak ("Açık kararlar /
-bilinen sorunlar").
+**Kullanıcıya sorulacak** ("Açık kararlar / bilinen sorunlar"): `god_class` tanımı ne zaman
+ele alınacak; `LV-LEAK` import'a da bakmalı mı.
 
 Bu deponun iş akışı 3.2.0'a geçti, GitHub'da ilk koşusu bir sonraki PR'da olacak.
 Her yayında iş akışı ve AGENTS.md'nin sürüm satırları yayından **sonra** yükseltilir;
@@ -1801,13 +1811,28 @@ Deney protokolü: docs/v2-duzeltme-asama5.md. Metrik sınıfları:
 docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 
 ## Açık kararlar / bilinen sorunlar
-- **Katman ihlalini gideren öneri `rejected` olabiliyor** (2027-01-01'de denetçi buldu,
-  yönetici yeniden üretti; düzeltilmedi, sıradaki iş). `domain` modülü `infrastructure`'ı import ederken
-  model kodu oraya taşımayı önerip `target_layer_after: infrastructure` derse denetim
-  "domain → infrastructure, which the scheme forbids" diyor
-  (`advise/advisor.py::validate_constraints`). `advise`'da ilk kez 3.2.0'da görünür. Kural
-  değişikliğini kullanıcı onayladı: böyle bir taşıma reddedilmeyecek, notla gösterilecek.
-  `apply --advice` de `rejected` öneriyi not düşmeden kullanıyor.
+- **`LV-LEAK` import'a bakmadan sahte ihlal üretebiliyor; tanım kararı, kullanıcıya
+  sorulacak** (2027-01-01'de denendi, düzeltilmedi). `architecture.py::detect_interface_leaks`
+  annotation'daki adı projedeki sınıflarla yalnız ada göre eşliyor. Hiç import yokken
+  `dom/order.py`'de `def copy(self) -> Order` (kendi sınıfı) ile `inf/models.py`'deki `Order`
+  kesin (`tentative` olmayan) ihlal veriyor; `from requests import Session` ile
+  `infrastructure`'daki ilgisiz `Session` da. `arch`'ta ve modele giden ihlal listesinde
+  görünür. K27 bu kaydı saymıyor. Korpusta ne sıklıkta olduğu ölçülmedi.
+- **`arch.scheme.allow_skip: true` iken gevşek ayar daha katı** (2027-01-01'de denendi,
+  düzeltilmedi). `presentation` modülü `infrastructure`'ı import ederken `arch` ihlal saymıyor,
+  `advise` oraya taşımayı reddediyor; `allow_skip` kapalıyken aynı import `LV-SKIP` olduğu için
+  öneri notla kabul ediliyor. İstem de aynı sorunu taşıyor: iki ayarda da "presentation must
+  NOT import: infrastructure" yazıyor. İkisi de yalnız `allowed`'a bakıyor
+  (`SchemeConfig.may_import`, `advise/prompts.py::format_architecture`). import-linter
+  sözleşmesi `allow_skip`'i açıyor; orada sonuç denenmedi.
+- **Bozuk advice dosyasında `apply` traceback veriyor** (2027-01-01'de denendi, düzeltilmedi;
+  3.2.0'da da var): `suggestions` `["x"]` ise `AttributeError`, `null` ise `TypeError`.
+- **`pkg.py` ve `pkg/__init__.py` birlikteyken birinin ihlali ötekinin hedefine de yazılıyor**
+  (2027-01-01'de denendi, düzeltilmedi). Yalnız `pkg.py` `infrastructure`'ı import ederken
+  `pkg/__init__.py`'deki fonksiyonun oraya taşınması da reddedilmiyor ve notu alıyor: ihlaller
+  modül adıyla eşleniyor (`advise/selector.py::_violations_by_module`).
+- **Modelin `null` verdiği `title` ve `sketch` raporda "None" yazıyor** (2027-01-01'de
+  denendi, düzeltilmedi; `advisor.py::parse_advice`). `sketch`'inki `apply` istemine de girer.
 - **Aynı dosyada iki kez tanımlanan hedefler `advise` çıktısında ve raporun `selection`
   alanında aynı adla yineleniyor** (2027-01-01, düzeltilmedi). Satır numarası yazılmadığı
   için hangisinin hangisi olduğu görünmüyor.

@@ -29,6 +29,7 @@
 | scan | 5 | 2026-12-27 (yayın: 3.1.0) | alan yapısı aynı; `from paket import altmodül` pakete bağımlılık sayılmaz: `ca`, `ce`, `instability`, `LV-CYCLE`, `deferred_cycles` değişir; pakete giden `LV-DIR`/`LV-SKIP` kalkar | K25 |
 | arch | 3 | 2026-12-27 (yayın: 3.1.0) | aynı kural; kenarlar, `depth` ve `in_cycle` de değişir | K25 |
 | hotspots | 1 | 2026-12-28 (yayın: 3.2.0) | yeni rapor, yalnızca stdout'ta (`HOTSPOTS_SCHEMA_VERSION`); `hotspots` ve `dormant` listeleri `--top`'tan bağımsız olarak tamdır | K26 |
+| advice | 3 | 2027-01-01 (yayımlanmadı) | alan yapısı aynı; `status: rejected` daraldı: hedefin modülünde o yasak yönde zaten `LV-DIR` ya da `LV-SKIP` varsa oraya taşıma reddedilmez, `notes`'a yazılır ve `constraint_agreement` `null` olur. Sürüm 1 ve 2 dosyaları okunmaya devam eder | K27 |
 
 **advice'a eklenen alan (sürüm 2'de kaldı; 2026-12-29, yayın: 3.2.0, K26):** `selection`.
 `by` (`severity` | `hotspot`), `window` (`days`, `head_commit`, `history_complete`,
@@ -146,8 +147,8 @@ Varsayılan izin: presentation→{application, domain}; application→{domain}; 
 - `direction ∈ {up, down, same}`; `confidence` v3+ zorunlu (v2'de opsiyonel).
 - `status ∈ {linked, unlinked, rejected}`; hiçbir öneri silinmez, oranlar raporlanır.
 - `rejected` dar bir kuraldır (D3): hedef katman adı şemada yok, hedef katmandan
-  oraya taşıma izin matrisine aykırı, ya da model kuralı çiğnediğini kendisi
-  beyan ediyor. Import düzeyinde uyum v2'de ölçülmez; v3'te `apply` diff'inden
+  oraya taşıma izin matrisine aykırı (sürüm 3'ten beri: hedefin modülünde o
+  yönde açık `LV-DIR` ya da `LV-SKIP` yoksa, K27), ya da model kuralı çiğnediğini kendisi beyan ediyor. Import düzeyinde uyum v2'de ölçülmez; v3'te `apply` diff'inden
   ölçülür. Gerekçe: `docs/docs-v2-duzeltme-asama5.md`.
 
 ## 7. Rapor şemaları (özet)

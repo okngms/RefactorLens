@@ -7,7 +7,9 @@ from rich.markup import escape
 from rich.table import Table
 
 from rlens import __version__
+from rlens.advise.advisor import REJECTED
 from rlens.loop.runner import STOP_TEXT, LoopResult
+from rlens.report.apply import one_line
 
 
 def _fmt(value, pattern="{:.0%}") -> str:
@@ -16,6 +18,20 @@ def _fmt(value, pattern="{:.0%}") -> str:
 
 def _gate(value) -> str:
     return "—" if value is None else ("passed" if value else "failed")
+
+
+def _rejected_advice(result: LoopResult) -> list[str]:
+    """`advise`'ın reddettiği öneriyi deneyen iterasyonlar; tablodaki sonuç patch'indir."""
+    lines = []
+    for item in result.iterations:
+        if item.advice_status != REJECTED:
+            continue
+        reason = next(iter((item.apply or {}).get("advice_notes", [])), None)
+        lines.append(
+            f"Iteration {item.number} used a suggestion that `advise` rejected"
+            + (f": {one_line(reason)}" if reason else "")
+        )
+    return lines
 
 
 def render_loop(result: LoopResult, console: Console) -> None:
@@ -39,6 +55,8 @@ def render_loop(result: LoopResult, console: Console) -> None:
             str(item.calls),
         )
     console.print(table)
+    for line in _rejected_advice(result):
+        console.print(f"[yellow]![/] {escape(line)}", emoji=False)
     overall = payload["overall"]
     console.print(
         f"stopped: {STOP_TEXT[result.stop_reason]}. Overall prediction accuracy "
@@ -84,6 +102,8 @@ def loop_markdown(result: LoopResult, *, root: str, generated_at: str) -> str:
         f"Brier {_fmt(overall['brier'], '{:.3f}')}, ECE {_fmt(overall['ece'], '{:.3f}')}.",
         "",
     ]
+    for line in _rejected_advice(result):
+        lines += [line, ""]
     for item in result.iterations:
         if item.feedback:
             lines += [

@@ -34,7 +34,14 @@ from rlens.analysis.architecture import analyse_project
 from rlens.analysis.model import SCHEMA_VERSION
 from rlens.analysis.scanner import scan_project, scan_project_with_sources
 from rlens.apply.prompts import SYSTEM_INSTRUCTION as APPLY_SYSTEM_INSTRUCTION
-from rlens.apply.runner import preview_chartests, preview_prompt, run_apply, run_chartests_only
+from rlens.apply.runner import (
+    advice_verdict,
+    find_suggestion,
+    preview_chartests,
+    preview_prompt,
+    run_apply,
+    run_chartests_only,
+)
 from rlens.apply.worktree import ApplyError
 from rlens.bench.report import load_results, report_markdown
 from rlens.bench.runner import (
@@ -85,7 +92,7 @@ from rlens.providers.base import (
     ProviderTruncated,
 )
 from rlens.report.advice import render_advice
-from rlens.report.apply import chartests_line, render_apply
+from rlens.report.apply import chartests_line, render_advice_verdict, render_apply
 from rlens.report.architecture import render_architecture
 from rlens.report.empty import render_empty_scan, render_unmeasured
 from rlens.report.explain import render_explanation, render_template
@@ -1140,6 +1147,9 @@ def apply(
         target = targets[0]
 
     try:
+        # İstekten önce ve stderr'e: `--dry-run`'ın stdout'u yalnız istemi taşır.
+        status, notes = advice_verdict(find_suggestion(document, target, suggestion))
+        render_advice_verdict(target, suggestion, status, notes, err_console)
         if dry_run:
             console.print("[dim]--- system ---[/dim]")
             _echo_prompt(APPLY_SYSTEM_INSTRUCTION)

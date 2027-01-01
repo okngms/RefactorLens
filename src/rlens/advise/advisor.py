@@ -37,6 +37,7 @@ from rlens.advise.prompts import (
     format_architecture,
 )
 from rlens.advise.selector import AdviceTarget
+from rlens.analysis.architecture import LV_DIR, LV_SKIP
 from rlens.analysis.model import ADVICE_SCHEMA_VERSION
 from rlens.config import Config
 from rlens.hotspots.churn import History
@@ -48,6 +49,10 @@ from rlens.providers.base import PROVIDER_SIDE_ERRORS, Provider, ProviderError
 LINKED = "linked"
 UNLINKED = "unlinked"
 REJECTED = "rejected"
+
+#: Yasak yöndeki gerçek bir import'u gösteren ihlaller. `LV-LEAK` girmez: annotation'daki
+#: adı projedeki sınıflarla yalnız ada göre eşler, import olmadan da doğabilir (K27).
+IMPORT_VIOLATIONS = (LV_DIR, LV_SKIP)
 
 #: Hiç ayrıştırılamayan yanıtlar bu etiketi alır.
 UNSTRUCTURED = "unstructured"
@@ -222,7 +227,7 @@ class AdviceDocument:
 
     @property
     def rejected_count(self) -> int:
-        """Katman kurallarını çiğnediği için reddedilen öneri sayısı."""
+        """Katman denetiminin reddettiği öneri sayısı (`validate_constraints`)."""
         return sum(
             1
             for advice in self.advices
@@ -342,7 +347,7 @@ def _validate_effects(raw: Any, errors: list[str], kind: str | None = None) -> l
         if confidence is not None:
             try:
                 confidence = float(confidence)
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, OverflowError):
                 errors.append(f"non-numeric confidence for {metric}")
                 confidence = None
             else:
@@ -361,6 +366,48 @@ def _validate_links(raw: Any) -> list[str]:
     return [str(item).strip().upper() for item in raw if str(item).strip().upper() in VALID_METRICS]
 
 
+def _smell_labels(raw: Any, errors: list[str] | None = None) -> list[str]:
+    """`addresses_smells`: liste beklenir, tek dizge tek etikettir, `null` boştur.
+
+    Başka tip atılır; `errors` verilirse nedeni eklenir.
+    """
+    if raw is None:
+        return []
+    if isinstance(raw, str):
+        raw = [raw.strip()]
+    if not isinstance(raw, list):
+        if errors is not None:
+            errors.append("addresses_smells must be a list")
+        return []
+    return [str(item) for item in raw if str(item)]
+
+
+def _open_violation_note(advice_target, current: str, destination: str) -> str | None:
+    """Hedefin modülü `current → destination` yönünü zaten çiğniyorsa bunu söyleyen not.
+
+    Kesin konuşmaz: ihlal listesi modül düzeyindedir, ihlali yapan kod önerinin
+    taşıdığı kod olmayabilir. Yalnız import ihlalleri sayılır (`IMPORT_VIOLATIONS`).
+    """
+    found = [
+        violation
+        for violation in getattr(advice_target, "violations", ())
+        if violation.get("code") in IMPORT_VIOLATIONS
+        and list(violation.get("layers") or ()) == [current, destination]
+    ]
+    if not found:
+        return None
+    first = found[0]
+    tentative = ", tentative" if first.get("tentative") else ""
+    more = f" and {len(found) - 1} more" if len(found) > 1 else ""
+    violations = "violations" if more else "violation"
+    return (
+        f"this module already breaks the layer rules by using {destination} "
+        f"({first['code']}{tentative}: `{first['source']}` → `{first['target']}`{more}); "
+        f"moving the code that does so to {destination} can remove the {violations}, but "
+        f"{current} must not call it directly afterwards"
+    )
+
+
 def validate_constraints(
     raw: dict, advice_target, scheme
 ) -> tuple[str | None, bool | None, list[str]]:
@@ -377,6 +424,11 @@ def validate_constraints(
     1. `target_layer_after` şemada var olan bir katman mı?
     2. Hedef katmandan oraya taşımak izin matrisine uyuyor mu?
     3. Model kendisi "kuralları çiğniyorum" mu diyor?
+
+    İkinci maddenin istisnası (K27): hedefin modülü o yönde **zaten** import ediyorsa
+    taşıma ihlali giderebilir. Öneri reddedilmez, not düşülür; giderip
+    gidermediği buradan bilinemediği için uyuşma da hesaplanmaz. İhlaller
+    hedeften okunur: istemdeki liste kesilmiş olsa da sonuç aynıdır.
 
     Yön ve import düzeyinde uyum v2'de **ölçülmez**; v3'te `apply` diff'inden
     ölçülecek. FINDINGS-2 `rejected` oranını bu daralmayla birlikte sunmalıdır.
@@ -406,11 +458,14 @@ def validate_constraints(
             # Matrisin **doğrulanabilir** kısmı: sorumluluğu X'ten Y'ye taşımak
             # X'in Y'yi kullanabilmesini gerektirir. Taslak metninden import
             # çıkarmak güvenilir değildir; bu kontrol ise metne bakmaz.
-            tool_verdict = False
-            reason = (
-                f"moving a responsibility from {current} to {destination} "
-                f"requires {current} → {destination}, which the scheme forbids"
-            )
+            if note := _open_violation_note(advice_target, current, destination):
+                notes.append(note)
+            else:
+                tool_verdict = False
+                reason = (
+                    f"moving a responsibility from {current} to {destination} "
+                    f"requires {current} → {destination}, which the scheme forbids"
+                )
         else:
             tool_verdict = True
 
@@ -424,7 +479,7 @@ def validate_constraints(
 
     if advice_target is not None:
         known = set(advice_target.smell_labels)
-        claimed = [str(s) for s in raw.get("addresses_smells", []) if str(s)]
+        claimed = _smell_labels(raw.get("addresses_smells"))
         unknown = [s for s in claimed if s not in known]
         if unknown:
             notes.append(
@@ -490,7 +545,7 @@ def parse_advice(
                 expected_effect=effects,
                 sketch=str(item.get("sketch", "")).strip(),
                 status=status,
-                addresses_smells=[str(s) for s in item.get("addresses_smells", []) if str(s)],
+                addresses_smells=_smell_labels(item.get("addresses_smells"), warnings),
                 target_layer_after=(
                     str(item["target_layer_after"]).strip()
                     if item.get("target_layer_after")
