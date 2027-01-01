@@ -116,7 +116,7 @@ def build_class_table(report: ProjectReport, config: Config) -> Table:
     rows.sort(key=lambda row: (-row[0], -row[1], row[2].qualified_name))
 
     for _, _, cls, levels in rows:
-        cells = [_shorten(cls.qualified_name, prefix)]
+        cells = [escape(_shorten(cls.qualified_name, prefix))]
         if report.arch_enabled:
             cells.append(cls.layer or "—")
         cells += [
@@ -156,7 +156,7 @@ def build_module_table(report: ProjectReport) -> Table | None:
     prefix = _prefix_for(report)
     for module in sorted(report.modules, key=lambda m: (-(m.ca or 0), m.module)):
         table.add_row(
-            _shorten(module.module, prefix),
+            escape(_shorten(module.module, prefix)),
             module.layer or "—",
             _format(module.ca),
             _format(module.ce),
@@ -224,7 +224,7 @@ def build_function_table(report: ProjectReport, config: Config) -> Table | None:
     for _, fn, owner, levels in rows:
         table.add_row(
             # `[cli]` rich için stil etiketi olur ve yutulur; kaçırılmalı.
-            f"{owner}.{fn.name}" + (escape(f" [{fn.entry_point}]") if fn.entry_point else ""),
+            escape(f"{owner}.{fn.name}" + (f" [{fn.entry_point}]" if fn.entry_point else "")),
             _styled(fn.cyclomatic_complexity, levels.get("cyclomatic_complexity")),
             _styled(fn.param_count, levels.get("param_count")),
             _styled(fn.max_nesting, levels.get("max_nesting")),

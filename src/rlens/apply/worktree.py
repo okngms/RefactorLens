@@ -68,8 +68,9 @@ def repository_root(path: Path) -> Path:
     done = git(["rev-parse", "--show-toplevel"], Path(path), check=False)
     if done.returncode != 0:
         raise ApplyError(
-            f"{path} is not inside a git repository. `apply` works only on git "
-            "repositories, so every change lands on a branch you can review or delete."
+            f"{path} is not inside a git repository. This command needs a git repository "
+            "with at least one commit. Run it in your project's clone, or create one with "
+            "`git init` and a first commit."
         )
     return Path(done.stdout.strip()).resolve()
 

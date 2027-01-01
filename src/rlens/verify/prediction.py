@@ -22,6 +22,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from rlens.analysis.target_names import MAX_NAMES, name_hint
 from rlens.verify.diff import (
     CLASS_METRIC_FIELDS,
     FUNCTION_METRIC_FIELDS,
@@ -279,6 +280,45 @@ def check_predictions(
             report.scores.append(score)
 
     return report
+
+
+def check_applied(advice_document: dict, applied: dict[str, list[int]]) -> None:
+    """`--applied`'ın her girdisi öneri dosyasında var mı; yoksa tahmin denetimi boş kalır.
+
+    Yalnız dosyaya bakılır: önerisi olan ama silinmiş ya da yeniden adlandırılmış kod
+    hata değildir, tahmini "unverifiable" olur. Aynı ad dosyada yineleniyorsa
+    (bir adın iki tanımı) sıra, girdilerden birinde varsa geçerlidir.
+
+    Raises:
+        ValueError: Hedef ya da öneri sırası dosyada yoksa.
+    """
+    counts: dict[str, int] = {}
+    for advice in advice_document.get("advices", []):
+        target = advice.get("target", "")
+        counts[target] = max(counts.get(target, 0), len(advice.get("suggestions", [])))
+
+    for target, indices in applied.items():
+        if target not in counts:
+            names = list(counts)
+            listed = ", ".join(names[:MAX_NAMES]) or "none"
+            if len(names) > MAX_NAMES:
+                listed += f" and {len(names) - MAX_NAMES} more"
+            raise ValueError(
+                f"--applied names {target}, but the advice file has no advice for it. "
+                f"Its targets: {listed}. {name_hint(target, names)}"
+            )
+        missing = [index for index in indices if index > counts[target]]
+        if missing:
+            count = counts[target]
+            raise ValueError(
+                f"--applied names suggestion {missing[0]} of {target}, but the advice file has "
+                f"{count} {'suggestion' if count == 1 else 'suggestions'} for it. "
+                + (
+                    f"Use a number from 1 to {count}."
+                    if count
+                    else "There is no prediction to score; leave it out."
+                )
+            )
 
 
 def parse_applied(values: list[str]) -> dict[str, list[int]]:

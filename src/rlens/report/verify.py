@@ -72,7 +72,7 @@ def build_delta_table(delta: ProjectDelta) -> Table | None:
         verdict = entity.summarise()
         style = _VERDICT_STYLES.get(verdict)
         shown = f"[{style}]{verdict}[/{style}]" if style else verdict
-        table.add_row(entity.qualified_name, shown, _changed_summary(entity))
+        table.add_row(escape(entity.qualified_name), shown, _changed_summary(entity))
     return table
 
 
@@ -127,7 +127,7 @@ def build_set_table(delta: ProjectDelta) -> Table | None:
     table.add_column("Item", overflow="fold")
     for kind, change, item in rows:
         style = _SET_STYLES[change]
-        table.add_row(kind, f"[{style}]{change}[/{style}]", item)
+        table.add_row(kind, f"[{style}]{change}[/{style}]", escape(item))
     return table
 
 
@@ -259,9 +259,9 @@ def render_verify(
     added = delta.with_status(ADDED)
     removed = delta.with_status(REMOVED)
     if added:
-        console.print(f"[cyan]new:[/] {', '.join(e.qualified_name for e in added)}")
+        console.print(f"[cyan]new:[/] {escape(', '.join(e.qualified_name for e in added))}")
     if removed:
-        console.print(f"[magenta]gone:[/] {', '.join(e.qualified_name for e in removed)}")
+        console.print(f"[magenta]gone:[/] {escape(', '.join(e.qualified_name for e in removed))}")
 
     sets = build_set_table(delta)
     if sets is not None:

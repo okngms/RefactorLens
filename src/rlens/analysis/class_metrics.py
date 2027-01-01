@@ -31,6 +31,7 @@ from rlens.analysis.func_metrics import (
     parameter_slots,
 )
 from rlens.analysis.model import ClassReport
+from rlens.analysis.parser import parse_source
 
 
 def is_dunder(name: str) -> bool:
@@ -450,7 +451,7 @@ def _names_in_string_annotations(node: ast.ClassDef) -> set[str]:
             if not (isinstance(part, ast.Constant) and isinstance(part.value, str)):
                 continue
             try:
-                parsed = ast.parse(part.value.strip(), mode="eval")
+                parsed = parse_source(part.value.strip(), mode="eval")
             except SyntaxError:
                 continue
             for inner in ast.walk(parsed):

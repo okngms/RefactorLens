@@ -126,7 +126,8 @@ def render_advice(document: AdviceDocument, console: Console) -> None:
         )
     for failure in document.failed:
         console.print(
-            f"[yellow]no suggestions for {_safe(failure['target'])}:[/] {_safe(failure['reason'])}"
+            f"[yellow]no suggestions for {_safe(failure['target'])}:[/] {_safe(failure['reason'])}",
+            emoji=False,
         )
 
 

@@ -314,6 +314,83 @@ class TestArchitecturalContext:
         block = format_architecture(target, config.arch.scheme)
         assert "LV-DIR (back-call)" in block
 
+    @pytest.mark.parametrize("count", [1, 10, 11, 60])
+    @pytest.mark.parametrize("kind", ["violations", "smells"])
+    def test_long_lists_are_cut_with_a_count(self, kind, count):
+        """Blok bütçe hesabına girmez; sınırsız liste istemi büyütürdü. 10'a kadar
+        liste olduğu gibi kalır, sıra değişmez, eşik sayısı hiç görünmez."""
+        from rlens.advise.selector import AdviceTarget
+
+        violations = [
+            {"code": "LV-DIR", "alias": "back-call", "source": "m", "target": f"inf.m{n}"}
+            for n in range(count)
+        ]
+        smells = [
+            {
+                "label": "feature_envy_candidate",
+                "evidence": {"envied": f"C{n}", "thresholds": {"ratio": 7919}},
+                "note": "name-based",
+            }
+            for n in range(count)
+        ]
+        lines = {
+            "violations": [f"  - LV-DIR (back-call) m → inf.m{n}" for n in range(count)],
+            "smells": [
+                f"  - feature_envy_candidate (envied=C{n})\n    note: name-based"
+                for n in range(count)
+            ],
+        }[kind]
+        target = AdviceTarget(
+            kind="class",
+            module="m",
+            name="C",
+            lineno=1,
+            layer="domain",
+            layer_confidence=1.0,
+            **{kind: violations if kind == "violations" else smells},
+        )
+        block = format_architecture(target, load_config(search_from=LAYERED).arch.scheme)
+
+        expected = lines[:10] + ([f"  - ... and {count - 10} more"] if count > 10 else [])
+        heading = {
+            "violations": "Open violations involving this module:",
+            "smells": "Smell labels:",
+        }[kind]
+        assert block.split(heading + "\n")[1] == "\n".join(expected)
+        assert "7919" not in block
+
+    @pytest.mark.parametrize("methods", [9, 12])
+    def test_the_class_keeps_its_own_smells_when_the_list_is_cut(self, methods):
+        """Ölçüm `layer_misfit`'i en sona yazar; kesilen o olmamalı. Kesilmeyen liste
+        olduğu gibi kalır, kesilende iki grup da kendi sırasını korur."""
+        from rlens.advise.selector import AdviceTarget
+
+        def smell(label, owner):
+            return {"label": label, "target": owner, "evidence": {"envied": owner}, "note": ""}
+
+        target = AdviceTarget(
+            kind="class",
+            module="m",
+            name="C",
+            lineno=1,
+            layer="domain",
+            layer_confidence=1.0,
+            smells=[
+                *[smell("long_method", f"m:C.m{n}") for n in range(methods)],
+                smell("god_class", "m:C"),
+                smell("layer_misfit", "m:C"),
+            ][0 if methods > 9 else 1 :],
+        )
+        block = format_architecture(target, load_config(search_from=LAYERED).arch.scheme)
+        shown = re.findall(r"  - (\w+) \(envied=m:C\.?(\w*)\)", block)
+        names = [(label, int(n[1:]) if n else None) for label, n in shown]
+        own = [("god_class", None), ("layer_misfit", None)]
+        if methods > 9:
+            assert names == own + [("long_method", n) for n in range(8)]
+            assert block.endswith("  - ... and 4 more")
+        else:
+            assert names == [("long_method", n) for n in range(1, 9)] + own
+
 
 def _flat(text: str) -> str:
     """Satır sonlarını boşluğa çevirir: kural metni sarmalı olabilir."""

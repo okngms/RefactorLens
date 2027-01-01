@@ -111,7 +111,7 @@ from rlens.report.verify import render_verify, verify_markdown
 from rlens.verify import goodhart as goodhart_module
 from rlens.verify.calibration import collect_points
 from rlens.verify.diff import NESTED_NOTE, REGRESSED, diff_reports
-from rlens.verify.prediction import check_predictions, parse_applied
+from rlens.verify.prediction import check_applied, check_predictions, parse_applied
 
 app = typer.Typer(
     name="rlens",
@@ -181,8 +181,17 @@ def _schema_mismatch(baseline_path: Path, version: int) -> str:
     )
 
 
+def _print_about(name: str, heading: str, message: str) -> None:
+    """Hedefin adını taşıyan satırı stderr'e yazar; ad olduğu gibi kalır.
+
+    `emoji=False`: rich, `app:key:` içindeki `:key:`'i emojiye çevirir. `escape`:
+    dosya adında köşeli parantez olabilir (`[id].py`), rich onu stil etiketi sanır.
+    """
+    err_console.print(f"{heading.format(escape(name))} {escape(message)}", emoji=False)
+
+
 def _fail(message: str) -> typer.Exit:
-    err_console.print(f"[bold red]Error:[/] {escape(message)}")
+    err_console.print(f"[bold red]Error:[/] {escape(message)}", emoji=False)
     return typer.Exit(code=1)
 
 
@@ -586,7 +595,7 @@ def advise(
                 build_context(target, result.modules, result.project_classes, context_budget(cfg))
             )
         except LookupError as exc:
-            err_console.print(f"[yellow]Skipping {target.qualified_name}:[/] {escape(str(exc))}")
+            _print_about(target.qualified_name, "[yellow]Skipping {}:[/]", str(exc))
 
     if not contexts:
         raise _fail("None of the selected targets could be located in the source.")
@@ -605,7 +614,7 @@ def advise(
     if dry_run:
         _render_dry_run_summary(contexts, cfg, cache, budget, prompt_options)
         for context in contexts:
-            console.print(f"\n[bold cyan]{context.target.qualified_name}[/bold cyan]")
+            console.print(f"\n[bold cyan]{escape(context.target.qualified_name)}[/bold cyan]")
             console.print(f"[dim]~{context.estimated_tokens} tokens[/dim]\n")
             console.print("[dim]--- system ---[/dim]")
             _echo_prompt(SYSTEM_INSTRUCTION)
@@ -636,15 +645,16 @@ def advise(
     for context in contexts:
         name = context.target.qualified_name
         if not budget.fits(context.estimated_tokens):
-            err_console.print(
-                f"[yellow]Skipping {name}:[/] the prompt is about "
-                f"{context.estimated_tokens} tokens, over "
-                f"`budget.max_tokens_per_call` ({cfg.budget.max_tokens_per_call})."
+            _print_about(
+                name,
+                "[yellow]Skipping {}:[/]",
+                f"the prompt is about {context.estimated_tokens} tokens, over "
+                f"`budget.max_tokens_per_call` ({cfg.budget.max_tokens_per_call}).",
             )
             budget.skipped.append(name)
             continue
 
-        console.print(f"[dim]asking about {name}…[/dim]")
+        console.print(f"[dim]asking about {escape(name)}…[/dim]")
         rest = [c.target.qualified_name for c in contexts[contexts.index(context) + 1 :]]
         try:
             advice, warnings = request_advice(
@@ -658,7 +668,7 @@ def advise(
         except TARGET_ERRORS as exc:
             # Bu hedefe özgü: istek fazla büyük, yanıt kesik, boş, okunamaz ya da
             # zaman aşımı. Hedef atlanır, diğerleri sorulur; rapor kısmi olur.
-            err_console.print(f"[yellow]Skipping {name}:[/] {escape(str(exc))}")
+            _print_about(name, "[yellow]Skipping {}:[/]", str(exc))
             document.failed.append({"target": name, "reason": str(exc)})
             continue
         except ProviderConfigError as exc:
@@ -666,7 +676,7 @@ def advise(
         except ProviderError as exc:
             # Kota, sunucu ya da yetki: sıradakiler de aynı hatayı alır. Biten
             # hedefler kaybolmaz; rapor yazılır ve çıkış kodu 1 olur.
-            err_console.print(f"[red]Stopped at {name}:[/] {escape(str(exc))}")
+            _print_about(name, "[red]Stopped at {}:[/]", str(exc))
             document.failed.append({"target": name, "reason": str(exc)})
             document.failed.extend(
                 {"target": other, "reason": "not asked: the run stopped at an earlier error"}
@@ -951,6 +961,12 @@ def verify(
 ) -> None:
     """Re-measure after a change and check whether the model's predictions held."""
     _check_format(output_format, ("table", "json", "markdown"), "verify")
+    if applied and advice is None:
+        raise _fail(
+            "--applied needs --advice: it says which suggestions of an advice file you "
+            "followed. Add --advice with the JSON report `rlens advise` wrote, or leave "
+            "--applied out."
+        )
     try:
         cfg = load_config(config, search_from=path)
     except ConfigError as exc:
@@ -977,6 +993,20 @@ def verify(
     if baseline["schema_version"] != SCHEMA_VERSION:
         raise _fail(_schema_mismatch(baseline_path, baseline["schema_version"]))
 
+    applied_map = None
+    advice_document = None
+    if advice is not None:
+        try:
+            advice_document = json.loads(Path(advice).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise _fail(f"Could not read the advice file: {exc}") from exc
+        try:
+            if applied:
+                applied_map = parse_applied(applied)
+                check_applied(advice_document, applied_map)
+        except ValueError as exc:
+            raise _fail(str(exc)) from exc
+
     measured = scan_project(path, cfg)
     if not measured.modules:
         # Aşağıdaki "removed" satırları silinen kodu değil ölçülemeyen projeyi
@@ -989,15 +1019,7 @@ def verify(
 
     predictions = None
     calibration = None
-    if advice is not None:
-        try:
-            advice_document = json.loads(Path(advice).read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
-            raise _fail(f"Could not read the advice file: {exc}") from exc
-        try:
-            applied_map = parse_applied(applied) if applied else None
-        except ValueError as exc:
-            raise _fail(str(exc)) from exc
+    if advice_document is not None:
         predictions = check_predictions(advice_document, delta, applied_map)
         calibration = collect_points(predictions)
 

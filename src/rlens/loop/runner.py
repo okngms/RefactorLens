@@ -22,8 +22,9 @@ from pathlib import Path
 
 from rlens.advise.advisor import request_advice
 from rlens.advise.context import build_context, context_budget
-from rlens.advise.selector import target_for
+from rlens.advise.selector import available_targets, target_for
 from rlens.analysis.scanner import scan_project_with_sources
+from rlens.analysis.target_names import name_hint
 from rlens.apply.runner import NO_GATE, SUSPICIOUS, require_single_definition, run_apply
 from rlens.apply.worktree import ApplyError
 from rlens.config import Config
@@ -185,7 +186,8 @@ def _context(path: Path, target: str, config: Config):
     result = scan_project_with_sources(Path(path), config)
     advice_target = target_for(result.report, config, target)
     if advice_target is None:
-        raise ApplyError(f"{target} is not in the scanned project.")
+        known = available_targets(result.report)
+        raise ApplyError(f"{target} is not in the scanned project. {name_hint(target, known)}")
     # Belirsiz hedefi `apply` reddeder; öneri çağrısı harcanmadan önce anlaşılsın.
     require_single_definition(result.report.to_dict(), target)
     return build_context(

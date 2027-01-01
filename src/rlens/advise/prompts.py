@@ -146,6 +146,29 @@ def format_evidence_fields(evidence: dict) -> str:
     return ", ".join(parts)
 
 
+#: Mimari blokta gösterilen en çok ihlal ve en çok koku. Blok
+#: `budget.max_tokens_per_call` hesabına girmez; sınırsız liste istemi büyütürdü.
+MAX_LISTED = 10
+
+
+def _capped(items: list[dict]) -> tuple[list[dict], list[str]]:
+    """(gösterilecekler, kalanların sayısını söyleyen satır); sıra değişmez."""
+    hidden = len(items) - MAX_LISTED
+    return items[:MAX_LISTED], [f"  - ... and {hidden} more"] if hidden > 0 else []
+
+
+def _own_first(target) -> list[dict]:
+    """Kesilecek koku listesinde hedefin kendi kokuları metotlarınkinden önce gelir.
+
+    `layer_misfit` ölçümde en son eklenir; sıra korunsaydı çok metotlu sınıfta
+    düşen o olurdu. Kesilmeyen listenin sırası değişmez.
+    """
+    if len(target.smells) <= MAX_LISTED:
+        return target.smells
+    own = target.qualified_name
+    return sorted(target.smells, key=lambda smell: smell.get("target", own) != own)
+
+
 def format_architecture(target, scheme) -> str:
     """Mimari bağlam bloğu.
 
@@ -170,21 +193,25 @@ def format_architecture(target, scheme) -> str:
 
     if target.violations:
         lines.append("Open violations involving this module:")
-        for violation in target.violations:
+        shown, rest = _capped(target.violations)
+        for violation in shown:
             alias = violation.get("alias", "")
             tentative = " (tentative)" if violation.get("tentative") else ""
             lines.append(
                 f"  - {violation['code']} ({alias}) "
                 f"{violation['source']} → {violation['target']}{tentative}"
             )
+        lines += rest
 
     if target.smells:
         lines.append("Smell labels:")
-        for smell in target.smells:
+        shown, rest = _capped(_own_first(target))
+        for smell in shown:
             evidence = format_evidence_fields(smell.get("evidence", {}))
             lines.append(f"  - {smell['label']} ({evidence})")
             if smell.get("note"):
                 lines.append(f"    note: {smell['note']}")
+        lines += rest
 
     return "\n".join(lines)
 

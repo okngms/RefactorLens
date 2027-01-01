@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import ast
 import io
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -166,6 +167,19 @@ def source_lines(source: str, *, keepends: bool = False) -> list[str]:
     return lines if keepends else [line.rstrip("\r\n") for line in lines]
 
 
+def parse_source(source: str, *, filename: str = "<unknown>", mode: str = "exec") -> ast.mod:
+    """`ast.parse`, Python'un ayrıştırılan kod hakkındaki uyarıları olmadan.
+
+    `"\\["` gibi bir kaçış ya da `1or 2` için Python uyarı üretir (3.12'den önce
+    `DeprecationWarning`, sonra `SyntaxWarning`). Uyarı kullanıcının ekranına düşer;
+    `-W error` altında da `SyntaxError`'a döner ve geçerli dosya atlanır. Süzgeç
+    yalnızca bu çağrıyı sarar: öteki uyarılar kullanıcının ayarına uyar.
+    """
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return ast.parse(source, filename=filename, mode=mode)
+
+
 def parse_file(path: Path, root: Path) -> ParsedModule | SkippedFile:
     """Tek bir dosyayı ayrıştırır. Başarısızlık istisna değil, dönüş değeridir.
 
@@ -182,7 +196,7 @@ def parse_file(path: Path, root: Path) -> ParsedModule | SkippedFile:
         return SkippedFile(relative, f"unreadable: {exc.strerror or exc}")
 
     try:
-        tree = ast.parse(source, filename=str(path))
+        tree = parse_source(source, filename=str(path))
     except SyntaxError as exc:
         line = exc.lineno or "?"
         return SkippedFile(relative, f"syntax error (line {line}): {exc.msg}")

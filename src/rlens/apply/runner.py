@@ -27,6 +27,7 @@ from pathlib import Path
 from rlens.advise.advisor import _generate, remember
 from rlens.analysis.refactoring_types import detect as detect_refactorings
 from rlens.analysis.scanner import scan_project
+from rlens.analysis.target_names import name_hint
 from rlens.apply.gate import GateResult, run_gate
 from rlens.apply.patch import apply_patch, touched_paths, validate_paths
 from rlens.apply.prompts import (
@@ -134,7 +135,8 @@ def _suggestion(advice: dict, target: str, index: int) -> dict:
                     f"{target} has {len(suggestions)} {noun}; there is no suggestion {index}."
                 )
             return suggestions[index - 1]
-    raise ApplyError(f"The advice file has no advice for {target}.")
+    known = [entry.get("target", "") for entry in advice.get("advices", [])]
+    raise ApplyError(f"The advice file has no advice for {target}. {name_hint(target, known)}")
 
 
 def target_path(report: dict, target: str) -> str:
@@ -153,7 +155,15 @@ def target_path(report: dict, target: str) -> str:
             if any(unit["name"] == name for unit in [*entry["classes"], *entry["functions"]])
         ]
     if not found:
-        raise ApplyError(f"{target} is not in the scanned project; was the code changed since?")
+        known = [
+            f"{entry['module']}:{unit['name']}"
+            for entry in report.get("modules", [])
+            for unit in [*entry["classes"], *entry["functions"]]
+        ]
+        raise ApplyError(
+            f"{target} is not in the scanned project; was the code changed since? "
+            f"{name_hint(target, known)}"
+        )
     if len(found) > 1:
         raise ApplyError(
             f"{target} is defined in more than one file: "

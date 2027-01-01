@@ -190,6 +190,44 @@ class TestLoopSendsWhatDryRunShows:
         assert (ARCH_BLOCK in provider.calls[0][1]) is (name == "layered")
 
 
+class TestManyViolations:
+    """Açık ihlaller `budget.max_tokens_per_call` hesabında yoktur; liste sınırlıdır."""
+
+    @pytest.fixture
+    def crowded(self, tmp_path):
+        root = tmp_path / "crowded"
+        (root / "inf").mkdir(parents=True)
+        (root / "dom").mkdir()
+        for number in range(60):
+            (root / "inf" / f"m{number:02}.py").write_text("X = 1\n", encoding="utf-8")
+        imports = "".join(f"import inf.m{number:02}\n" for number in range(60))
+        (root / "dom" / "core.py").write_text(
+            imports + "\n\ndef wide(a, b, c, d, e, f, g):\n    return a\n", encoding="utf-8"
+        )
+        (root / "rlens.yaml").write_text(
+            "arch:\n  layers:\n    domain: [dom/]\n    infrastructure: [inf/]\n", encoding="utf-8"
+        )
+        return root
+
+    @staticmethod
+    def _check(prompt: str) -> None:
+        assert prompt.count("  - LV-DIR") == 10
+        assert "  - ... and 50 more\n" in prompt
+
+    def test_advise(self, crowded, send):
+        provider, _ = send(crowded, "--no-report")
+        self._check(provider.calls[0][1])
+
+    def test_loop(self, crowded, send, monkeypatch):
+        provider = FakeProvider(json.dumps({"diagnosis": "", "suggestions": []}))
+        monkeypatch.setattr(cli, "get_provider", lambda config: provider)
+        runner.invoke(
+            app,
+            ["loop", str(crowded), "--target", "dom.core:wide", "--model", "m", "--no-report"],
+        )
+        self._check(provider.calls[0][1])
+
+
 #: rich'in değiştirdiği her şey: emoji kodu, biçim etiketi, uzun satır, sekme,
 #: form feed, renk kaçışı. `→` ve emoji yerel kodlamada yok.
 AWKWARD = (

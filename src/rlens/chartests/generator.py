@@ -35,7 +35,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from rlens.analysis.parser import source_lines
+from rlens.analysis.parser import parse_source, source_lines
 from rlens.apply.gate import GateResult
 from rlens.apply.worktree import ApplyError
 
@@ -141,7 +141,7 @@ def _without(code: str, names: set[str]) -> str:
     Satır aralığıyla silinir (`ast.unparse` değil): kalan kodun biçimi korunur.
     """
     lines = source_lines(code, keepends=True)
-    doomed = [node for node in _test_functions(ast.parse(code)) if node.name in names]
+    doomed = [node for node in _test_functions(parse_source(code)) if node.name in names]
     for node in sorted(doomed, key=lambda n: n.lineno, reverse=True):
         start = min([node.lineno, *(d.lineno for d in node.decorator_list)]) - 1
         del lines[start : node.end_lineno]
@@ -203,7 +203,7 @@ def validate(code: str, scan_root: Path, *, python: str, timeout: int) -> Charte
     """Testleri değişmemiş kodda koşar, geçmeyenleri atar, kalanları doğrular."""
     result = ChartestsResult()
     try:
-        tree = ast.parse(code)
+        tree = parse_source(code)
     except SyntaxError as exc:
         result.reason = f"The test file does not parse: {exc.msg} (line {exc.lineno})."
         return result
@@ -228,7 +228,7 @@ def validate(code: str, scan_root: Path, *, python: str, timeout: int) -> Charte
             result.runs = run
             if "No module named pytest" in done.stdout + done.stderr:
                 raise ApplyError(f"pytest is not installed for `chartests.python` ({python}).")
-            names = {node.name for node in _test_functions(ast.parse(current))}
+            names = {node.name for node in _test_functions(parse_source(current))}
             passed, _ = _outcomes(junit)
             failing = names - passed
             if not failing:

@@ -339,7 +339,9 @@ class TestVerifyCommand:
     def test_applied_filter_is_parsed(self, project, tmp_path):
         runner.invoke(app, ["scan", str(project)])
         advice_file = tmp_path / "advice.json"
-        advice_file.write_text('{"advices": []}', encoding="utf-8")
+        advice_file.write_text(
+            '{"advices": [{"target": "m:C", "suggestions": [{"title": "t"}]}]}', encoding="utf-8"
+        )
         result = runner.invoke(
             app,
             [

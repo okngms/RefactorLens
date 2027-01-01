@@ -31,6 +31,8 @@ import ast
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 
+from rlens.analysis.parser import parse_source
+
 EXTRACT_METHOD = "extract_method"
 MOVE_METHOD = "move_method"
 EXTRACT_CLASS = "extract_class"
@@ -142,7 +144,7 @@ def _units(sources: dict[str, str]) -> tuple[dict, dict] | None:
     classes: dict[str, str] = {}
     for path, source in sources.items():
         try:
-            tree = ast.parse(source)
+            tree = parse_source(source)
         except SyntaxError:
             return None
         for node in tree.body:

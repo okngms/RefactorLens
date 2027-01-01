@@ -83,7 +83,7 @@ def build_layer_table(result: ArchitectureResult, prefix: str = "") -> Table:
         layer = assignment.layer
         shown = f"[{style}]{layer}[/{style}]" if style else layer
         confidence = "—" if assignment.layer == UNKNOWN else f"{assignment.confidence:.2f}"
-        table.add_row(_shorten(module, prefix), shown, assignment.source, confidence)
+        table.add_row(escape(_shorten(module, prefix)), shown, assignment.source, confidence)
     return table
 
 
@@ -112,7 +112,7 @@ def build_violation_table(result: ArchitectureResult, prefix: str = "") -> Table
         table.add_row(
             code,
             violation.alias,
-            arrow,
+            escape(arrow),
             layers,
             "[dim]tentative[/dim]" if violation.tentative else "firm",
         )
@@ -182,7 +182,7 @@ def build_module_table(result: ArchitectureResult, prefix: str = "") -> Table:
         assignment = result.report.assignments.get(module)
         instability = "—" if metrics.instability is None else f"{metrics.instability:.2f}"
         table.add_row(
-            _shorten(module, prefix),
+            escape(_shorten(module, prefix)),
             assignment.layer if assignment else UNKNOWN,
             str(metrics.ca),
             str(metrics.ce),
