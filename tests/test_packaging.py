@@ -63,6 +63,11 @@ class TestReadmeSurvivesPyPI:
         name = pyproject["project"]["name"]
         assert f"pipx install {name}" in readme
 
+    def test_no_box_drawing_characters(self, readme):
+        # 3.2.0'ın PyPI sayfasında kutu çizgileri metin satırlarından kısa kaldı,
+        # sütunlar kaydı. Tablolar Markdown tablosu olarak yazılır.
+        assert re.findall(r"[\u2500-\u257f]", readme) == []
+
 
 class TestChangelog:
     """Yayınlanan her sürümün CHANGELOG'da bir girdisi var.

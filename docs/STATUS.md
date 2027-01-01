@@ -1,9 +1,12 @@
 # STATUS — 2027-01-01
 
 ## Sürüm
-**3.2.0 hazırlandı (2027-01-01), PyPI'a çıkmadı.** `hotspots`, `advise --by hotspot` ve
+**3.2.0 PyPI'da (2027-01-01; aynı gün doğrulandı).** `hotspots`, `advise --by hotspot` ve
 denetçi düzeltmeleri (A, A2, B); scan şeması 5, arch 3, diff 2, advice aynı, hotspots 1.
-Etiket ve yayın kullanıcıda. PyPI'daki son sürüm 3.1.0.
+`v3.2.0` etiketi bbd081c'yi gösteriyor; main testleri (Python 3.11-3.14, koşu 53126929150)
+ve etiketin test ve yayın koşusu (53127287233) yeşil, PyPI'da wheel ve sdist var. PyPI'dan
+temiz venv'e kurulumda (Windows) `rlens 3.2.0 (report schema v5)`; kurulan paketle yalnız
+`--version` denendi, öteki komutlar denenmedi.
 **3.1.0 PyPI'da (2026-12-27; aynı gün doğrulandı).** K24, K25 ve ekip belgesi; scan
 şeması 5, arch 3, diff 2. `v3.1.0` etiketi 27bfa20'yi gösteriyor; etiketin test
 (Python 3.11-3.14) ve yayın işleri ile main koşusu yeşil, PyPI'da wheel ve sdist var.
@@ -28,6 +31,19 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **README tabloları PyPI için düzeltildi, depo yayımlanan 3.2.0'a geçti (2027-01-01).**
+  Ürün davranışı değişmedi; README düzeltmesi PyPI'a bir sonraki yayınla gider.
+  - **Gözlem (kullanıcı):** PyPI sayfasında kutu çizgileri metin satırlarından kısa kalıyor,
+    sütunlar tutmuyor. Yazı tipi nedeni incelenmedi.
+  - `README.md`: `scan` ve `verify` örnekleri Markdown tablosu. `scan` değerleri bugünkü
+    çıktıyla aynı (`tests/test_docs.py` satırları sırasıyla karşılaştırıyor).
+    `tests/test_packaging.py` README'de kutu çizim karakterine izin vermiyor.
+  - README `readme_renderer` 46.0 ile işlendi, örnek tablolar `<table>` oldu; PyPI
+    sayfasının kendisinde görülmedi.
+  - `.github/workflows/refactorlens.yml`: Action etiketi ve `version` 3.2.0. **Bu haliyle
+    GitHub'da henüz koşmadı;** ilk koşusu bir sonraki PR'da olacak.
+  - `AGENTS.md`: 3.2.0 satırı, son sürüm ve yaklaşık test sayısı.
+  - Dört kontrol yeşil: 3192 paket testi (10 atlandı), 91 fikstür testi.
 - **3.2.0 sürüm hazırlığı (2027-01-01).** Denetçi bulguları dışında ürün davranışı değişmedi.
   - `__version__`, CHANGELOG başlığı ve "Upgrading from 3.1.0", README ve
     `action/README.md`'deki etiket, `publish.yml`'in baş yorumu 3.2.0; belgelerdeki
@@ -1683,18 +1699,19 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 **Faz A bitti (2026-12-22). Faz B bitti: 3.0.0 PyPI'da (2026-12-23).**
 **Faz C bitti (2026-12-28, kullanıcı kararı):** Action bu depoda ve üç dış projenin
 kopyalarında koştu (`docs/action-denemeleri.md`); gerçek ekip kullanımı Faz E'ye kaldı.
-PyPI'daki son sürüm 3.1.0.
+PyPI'daki son sürüm 3.2.0.
 
-**Sıradaki iş: 3.2.0'ı yayımlamak (kullanıcı):** commit ve push, testler yeşilse
-`git tag v3.2.0 && git push origin v3.2.0`. Yayından sonra ayrı iş: PyPI'dan temiz kurulumla
-doğrulama; `.github/workflows/refactorlens.yml` (etiket ve `version`) ve AGENTS.md'nin
-sürüm satırları 3.2.0'a geçer; bu dosyanın "Sürüm" bölümü güncellenir. Faz D'nin
-`hotspots` işi bitti; Faz D'de sırada yol haritasına göre `history` var.
+**Sıradaki iş: katman ihlalini gideren taşıma `rejected` olmasın (kullanıcı onayladı,
+başlamadı).** `advise/advisor.py::validate_constraints` mevcut bir katman ihlalini gideren
+taşımayı reddetmeyecek, notla gösterecek. `apply --advice`'ın `rejected` öneriyi not
+düşmeden kullanması da aynı parçada ele alınacak. Parçada `denetci` çalışacak. Ayrıntı:
+"Açık kararlar / bilinen sorunlar", ilk madde. Faz D'nin `hotspots` işi bitti; Faz D'de
+sonra yol haritasına göre `history` var.
 
 **Kullanıcıya sorulacak:** `god_class` tanımı ne zaman ele alınacak ("Açık kararlar /
 bilinen sorunlar").
 
-Bu deponun iş akışı 3.1.0'a geçti, GitHub'da ilk koşusu bir sonraki PR'da olacak.
+Bu deponun iş akışı 3.2.0'a geçti, GitHub'da ilk koşusu bir sonraki PR'da olacak.
 Her yayında iş akışı ve AGENTS.md'nin sürüm satırları yayından **sonra** yükseltilir;
 önce yükseltilirse iş akışı kırılır.
 
@@ -1785,12 +1802,12 @@ docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 
 ## Açık kararlar / bilinen sorunlar
 - **Katman ihlalini gideren öneri `rejected` olabiliyor** (2027-01-01'de denetçi buldu,
-  yönetici yeniden üretti; düzeltilmedi). `domain` modülü `infrastructure`'ı import ederken
+  yönetici yeniden üretti; düzeltilmedi, sıradaki iş). `domain` modülü `infrastructure`'ı import ederken
   model kodu oraya taşımayı önerip `target_layer_after: infrastructure` derse denetim
   "domain → infrastructure, which the scheme forbids" diyor
   (`advise/advisor.py::validate_constraints`). `advise`'da ilk kez 3.2.0'da görünür. Kural
-  değişikliği kullanıcıya sorulacak. `apply --advice` de `rejected` öneriyi not düşmeden
-  kullanıyor.
+  değişikliğini kullanıcı onayladı: böyle bir taşıma reddedilmeyecek, notla gösterilecek.
+  `apply --advice` de `rejected` öneriyi not düşmeden kullanıyor.
 - **Aynı dosyada iki kez tanımlanan hedefler `advise` çıktısında ve raporun `selection`
   alanında aynı adla yineleniyor** (2027-01-01, düzeltilmedi). Satır numarası yazılmadığı
   için hangisinin hangisi olduğu görünmüyor.

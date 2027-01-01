@@ -54,12 +54,13 @@ structural effect of their own refactoring suggestions?**
 | 3.0.0 | First stable product release: schema 4, the v2.4 commands, first-run experience (roadmap Phases A-B) | done, released 2026-12-23 |
 | 3.0.1 | GitHub Action fixes | done, released 2026-12-25 |
 | 3.1.0 | Fewer false alarms from the `diff` gate (K24), no false import cycles from submodule imports (K25, scan schema 5) | done, released 2026-12-27 |
+| 3.2.0 | `hotspots` and `advise --by hotspot` (K26); `advise`, `apply` and `loop` work on exactly the code that was measured | done, released 2027-01-01 |
 | product | Product roadmap (`docs/urun-yol-haritasi.md`): schema 4, first-run experience, team use, time axis, then other languages | **active scope**: Phases A-C done, Phase D (time axis) in progress |
 
-Published on PyPI as `refactorlens` (latest release 3.1.0). The commands of
+Published on PyPI as `refactorlens` (latest release 3.2.0). The commands of
 v2.0.0 (`scan`, `arch`, `advise`, `verify`) work end to end against a real
 provider; that statement has not been re-checked for the commands added since.
-~2700 package tests plus the fixture's 91 behaviour tests, ruff clean.
+~3200 package tests plus the fixture's 91 behaviour tests, ruff clean.
 
 The package figure is deliberately approximate: an exact count rots on every
 commit and nobody updates it, so it ends up lying to the next reader. The
@@ -399,7 +400,7 @@ idea that leaves the test suite green — that is also the unit of a commit.
 Before every commit:
 
 ```bash
-pytest tests                        # ~2700
+pytest tests                        # ~3200
 pytest examples/messy_project/tests # 91
 ruff check . && ruff format --check .
 ```

@@ -132,13 +132,19 @@ class TestSampleOutput:
         monkeypatch.setenv("COLUMNS", "100")
         project = ROOT / "examples" / "messy_project"
         output = CliRunner().invoke(app, ["scan", str(project), "--no-report"]).output
-        # Kutu çizgileri terminale göre değişir; hücreler karşılaştırılır.
-        printed = {re.sub(r"\s+", " ", line.replace("┃", "│")) for line in output.splitlines()}
+
+        # Terminal kutu çizer, README Markdown tablosu kullanır; hücreler karşılaştırılır.
+        def cells(line: str) -> list[str]:
+            return [cell.strip(" `") for cell in re.split(r"[│┃|]", line)[1:-1]]
+
+        printed = [cells(line) for line in output.splitlines() if line.startswith(("│", "┃"))]
         sample = section(read("README.md"), "## Reading the output")
-        rows = [line for line in sample.splitlines() if line.startswith("│")]
+        tables, found, _ = sample.partition("8 items over threshold.")
+        rows = [cells(line) for line in tables.splitlines() if re.match(r"\| ", line)]
         assert len(rows) == 15
-        assert [row for row in rows if re.sub(r"\s+", " ", row) not in printed] == []
-        assert "8 items over threshold." in sample and "8 items over threshold." in output
+        # Modül tablosu README'de yok; kalanı aynı sırada ve eksiksiz.
+        assert rows == printed[:15]
+        assert found and found in output
 
 
 def anchors(text: str) -> set[str]:

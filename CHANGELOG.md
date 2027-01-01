@@ -4,6 +4,12 @@ Scan, advice and explain reports carry their own `schema_version`; `verify`
 refuses to compare scan reports whose schema versions differ. After upgrading,
 regenerate any `before` report with the new version.
 
+## Unreleased
+
+- **Fixed: the sample output in the README lines up on PyPI.** The tables were drawn with
+  box characters, and on the PyPI page their columns did not line up. They are Markdown
+  tables now. Documentation only; the terminal output is unchanged.
+
 ## 3.2.0 — 2027-01-01
 
 A new command, `rlens hotspots`, ranks files by how often they change times how complex

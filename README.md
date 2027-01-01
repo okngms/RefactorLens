@@ -50,34 +50,32 @@ You may want to add `reports/` and `.rlens-cache/` to your `.gitignore`.
 This is real output for
 [`examples/messy_project`](https://github.com/okngms/RefactorLens/tree/main/examples/messy_project),
 a small project that is badly designed on purpose. The module table and the notes
-below it are left out here.
+below it are left out here. The terminal draws the same tables with box lines.
+
+**Class metrics**
+
+| Class | Layer | NOM | WMC | LCOM4 | DCC | Smells |
+|---|---|---:|---:|---:|---:|---|
+| `god:OrderManager` | — | 25 | 49 | 4 | 8 | envy |
+| `reporting:ReportBuilder` | — | 6 | 7 | 2 | 0 |  |
+| `models:Customer` | — | 6 | 6 | 3 | 0 |  |
+| `services:Order` | — | 4 | 6 | 2 | 2 |  |
+| `models:Product` | — | 4 | 5 | 2 | 0 |  |
+| `models:OrderLine` | — | 3 | 3 | 1 | 1 |  |
+| `services:ShippingCalculator` | — | 1 | 2 | 1 | 0 |  |
+| `services:AuditEntry` | — | 1 | 1 | 1 | 0 |  |
+| `services:EmailNotifier` | — | 1 | 1 | 1 | 0 |  |
+| `services:Invoice` | — | 1 | 1 | 1 | 0 |  |
+
+**Functions over threshold**
+
+| Function | CC | Params | Nesting | LOC |
+|---|---:|---:|---:|---:|
+| `utils.classify_order` | 15 | 7 | 1 | 24 |
+| `utils.deep_transform` | 8 | 1 | 7 | 14 |
+| `utils.build_shipping_label` | 2 | 7 | 0 | 3 |
 
 ```
-Class metrics
-┌─────────────────────────────┬───────┬─────┬─────┬───────┬─────┬────────┐
-│ Class                       │ Layer │ NOM │ WMC │ LCOM4 │ DCC │ Smells │
-├─────────────────────────────┼───────┼─────┼─────┼───────┼─────┼────────┤
-│ god:OrderManager            │ —     │  25 │  49 │     4 │   8 │ envy   │
-│ reporting:ReportBuilder     │ —     │   6 │   7 │     2 │   0 │        │
-│ models:Customer             │ —     │   6 │   6 │     3 │   0 │        │
-│ services:Order              │ —     │   4 │   6 │     2 │   2 │        │
-│ models:Product              │ —     │   4 │   5 │     2 │   0 │        │
-│ models:OrderLine            │ —     │   3 │   3 │     1 │   1 │        │
-│ services:ShippingCalculator │ —     │   1 │   2 │     1 │   0 │        │
-│ services:AuditEntry         │ —     │   1 │   1 │     1 │   0 │        │
-│ services:EmailNotifier      │ —     │   1 │   1 │     1 │   0 │        │
-│ services:Invoice            │ —     │   1 │   1 │     1 │   0 │        │
-└─────────────────────────────┴───────┴─────┴─────┴───────┴─────┴────────┘
-
-Functions over threshold
-┌────────────────────────────┬────┬────────┬─────────┬─────┐
-│ Function                   │ CC │ Params │ Nesting │ LOC │
-├────────────────────────────┼────┼────────┼─────────┼─────┤
-│ utils.classify_order       │ 15 │      7 │       1 │  24 │
-│ utils.deep_transform       │  8 │      1 │       7 │  14 │
-│ utils.build_shipping_label │  2 │      7 │       0 │   3 │
-└────────────────────────────┴────┴────────┴─────────┴─────┘
-
 8 items over threshold.
 ```
 
@@ -151,15 +149,22 @@ rlens verify . --advice reports/<file>.json --applied "god:OrderManager=1"
 This is part of the real output for one such change, suggested by a model in the
 project's first experiment:
 
+**Metric changes**
+
+| Entity | Verdict | Changed metrics |
+|---|---|---|
+| `god:OrderManager` | improved | WMC 49→25, DCC 8→4 |
+
+**Prediction check**
+
+| Suggestion | Metric | Predicted | Actual |  |
+|---|---|---|---|---|
+| 1. Extract the four components into dedicated classes | LCOM4 | down | same | ✗ |
+|  | NOM | down | same | ✗ |
+|  | WMC | down | down | ✓ |
+|  | DCC | up | down | ✗ |
+
 ```
-│ god:OrderManager        │ improved │ WMC 49→25, DCC 8→4 │
-
-│ Suggestion                                            │ Metric │ Predicted │ Actual │   │
-│ 1. Extract the four components into dedicated classes │ LCOM4  │ down      │ same   │ ✗ │
-│                                                       │ NOM    │ down      │ same   │ ✗ │
-│                                                       │ WMC    │ down      │ down   │ ✓ │
-│                                                       │ DCC    │ up        │ down   │ ✗ │
-
 prediction accuracy: 1/4 (25%)
 ```
 
