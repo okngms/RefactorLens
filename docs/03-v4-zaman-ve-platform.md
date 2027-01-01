@@ -59,9 +59,9 @@ Barındırılan (hosted) servis, kullanıcı hesabı, gerçek zamanlı IDE enteg
 
 #### 2.2.1 Geçerli tanım ve plan
 
-**Durum: tanım onaylandı, parça 1 uygulandı (2026-12-28, yayımlanmadı); kararın
+**Durum: tanım onaylandı, parça 1 uygulandı (2026-12-28; yayın: 3.2.0); kararın
 ayrıntısı ve ölçümü K26'da** (`docs/v2-tanim-kararlari.md`). Parça 2 de uygulandı
-(2026-12-29, yayımlanmadı); parça 3, korpusta sınama, bitti (2026-12-31).
+(2026-12-29; yayın: 3.2.0); parça 3, korpusta sınama, bitti (2026-12-31).
 
 **Tanım**
 - **Skor = değişiklik sayısı × `modules[].total_complexity`** (K23). Ham çarpım:
@@ -120,7 +120,7 @@ her projede 0,4 sn'nin altında sürdü.
    dosya son 12 ayda N kez değişti"). Ham eşiğin sızmadığını sınayan test yeni bloğu da
    kapsar. Varsayılan seçim değişmez.
 3. **Korpusta sınama ve kayıt** (bitti; `experiments/hardening/hotspots-corpus.md`, özeti
-   K26'da). Sonra sürüm; kullanıcıya sorulur.
+   K26'da). Sürüm: 3.2.0.
 
 `history`, birlikte değişen dosyalar ve HTML rapor bu plana girmez.
 

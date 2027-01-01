@@ -85,7 +85,8 @@ Tam tablolar: `results/hotspots-corpus-tables.md`. Ham sonuç: `results/hotspots
 - **Yersiz uyarı bulundu, rlens'in değil Python'un:** httpie'de taranan bir dosyadaki
   `"\["` gibi kaçışlar için Python'un 5 `SyntaxWarning`'i kullanıcının ekranına (stderr)
   düşüyor. JSON çıktısı bozulmuyor. `scan` ve `arch` de aynısını yapıyor; hata
-  `hotspots`'un değil, ortak dosya okumanın (`analysis/parser.py::parse_file`). Düzeltilmedi.
+  `hotspots`'un değil, ortak dosya okumanın (`analysis/parser.py::parse_file`).
+  Bu ölçümde düzeltilmemişti; 3.2.0'da düzeltildi, kayıtlı sonuçlar eski davranışındır.
 - **Süre:** bütün komut 1,2-9,0 sn (en uzunu sqlalchemy), git payı 0,27-0,96 sn (awscli).
 
 ### 3.2 Sayım doğruluğu
@@ -157,7 +158,8 @@ dosyaya dokunan commit'i bile "toplu" sayar. Toplu commit'lerin **dormant** list
 
 Karar değildir; hiçbiri uygulanmadı.
 
-1. Python'un `SyntaxWarning`'leri kullanıcıya gösterilmeli mi? Yeniden üretme: git deposunda
+1. (Kapandı: gösterilmiyor, 3.2.0'da düzeltildi.) Python'un `SyntaxWarning`'leri kullanıcıya
+   gösterilmeli mi? Yeniden üretme: git deposunda
    içeriği `X = "\["` olan bir `a.py`; `rlens hotspots .`, `scan .` ya da `arch .`.
 2. Varsayılan tarama `test/` dizinini de dışlamalı mı? Yalnız `hotspots`'u değil bütün
    komutları etkiler.

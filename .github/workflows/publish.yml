@@ -1,6 +1,6 @@
 name: test and publish
 
-# Yayın yolu: `git tag v3.1.0 && git push origin v3.1.0`. `--tags` değil: o,
+# Yayın yolu: `git tag v3.2.0 && git push origin v3.2.0`. `--tags` değil: o,
 # yereldeki bütün etiketleri gönderir.
 #
 # Neden token yok: PyPI Trusted Publishing (OIDC) kullanılıyor. API token'ı bir

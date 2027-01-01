@@ -4,7 +4,33 @@ Scan, advice and explain reports carry their own `schema_version`; `verify`
 refuses to compare scan reports whose schema versions differ. After upgrading,
 regenerate any `before` report with the new version.
 
-## Unreleased
+## 3.2.0 — 2027-01-01
+
+A new command, `rlens hotspots`, ranks files by how often they change times how complex
+they are, and `rlens advise --by hotspot` starts with those files. The fixes make
+`advise`, `apply` and `loop` work on exactly the code that was measured.
+**Scan, arch, diff and advice schemas are unchanged.**
+
+### Upgrading from 3.1.0
+
+- **No need to regenerate `before` reports or update a `.rlens-baseline.json`.** The
+  metrics and the findings of `diff` are computed as before.
+- **`rlens advise` can answer differently on unchanged code, and calls the model again,
+  for some targets:** those with a declared layer, those whose name is defined more than
+  once, those in files that share a module name or contain a form feed or a similar
+  character, and every target with `--metric-rules`. Other targets get the same prompt,
+  so their cached replies are still used.
+- **`rlens loop` sends a shorter prompt for a target with a declared layer and more than
+  10 open violations or smells,** so its cached reply is not used.
+- **`rlens apply` and `rlens loop` refuse some cases they used to accept:** a target
+  defined more than once, a patch that cannot be applied whole, and a reply where the end
+  of the patch is unclear, for example when a line such as `+1/-1 lines changed` follows
+  the closed diff block. The model gets its usual repair attempt for the last two.
+- **`rlens verify --applied` exits 1 when an entry matches nothing** in the advice file,
+  and when `--advice` is missing. It used to exit 0 without scoring that entry, so a
+  script with a wrong name can start to fail.
+
+### Added
 
 - **New command: `rlens hotspots <path>`.** Ranks the files `scan` measures by how often
   they changed times how complex they are: commits in the last 365 days (`--days`) ×
@@ -25,6 +51,9 @@ regenerate any `before` report with the new version.
   without the option.
 - `advice-*.json` has a new field, `selection`: how the targets were ordered and, with
   `--by hotspot`, each file's change count and complexity. The schema version is unchanged.
+
+### Fixed and changed
+
 - **Fixed: `rlens advise` now sends the prompt that `--dry-run` shows.** Since 2.0.0 a
   real run left out two blocks that `--dry-run` printed: the architectural context (the
   target's layer, its import rules, open violations and smells) and, with
@@ -93,6 +122,28 @@ regenerate any `before` report with the new version.
   without `---` and `+++` lines were ignored. The patch is now applied whole or rejected
   with the reason, and the model gets its usual repair attempt. One case is left: a line
   with no diff marker at the end of a hunk is read as a comment and skipped.
+- **Fixed: Python's own warnings about the scanned code no longer reach your terminal.** A
+  string such as `"\["` made `scan`, `arch`, `hotspots` and other commands print a
+  `SyntaxWarning` with the source line. With `PYTHONWARNINGS=error` such a file was skipped
+  as a syntax error; results no longer depend on that setting. With the default setting
+  the reports are the same as before.
+- **The architectural context lists at most 10 violations and 10 smells of a target,** then
+  says how many more there are; the target's own smells come before those of its methods.
+  The list had no limit, and `budget.max_tokens_per_call`
+  does not count it: 60 violations made a prompt far larger than `--dry-run` announced.
+- **Fixed: names are printed as they are.** In messages of `advise`, a function `key` in
+  `app.py` appeared as `app` and a key emoji. In the tables and messages of `scan`,
+  `arch`, `advise`, `verify` and `diff`, a file name with square brackets such as
+  `[id].py` could lose them.
+- **Fixed: `rlens verify --applied` no longer ignores a wrong entry.** A target that is not
+  in the advice file, a suggestion number it does not have, or `--applied` without
+  `--advice` is now an error that says what the file contains. No report is written. Code
+  that was removed or renamed since is still counted as unverifiable, not as an error.
+- **Errors about a wrong target name say how to write it.** `apply`, `chartests` and `loop`
+  name the form `module:Name` and suggest the target when you used the dotted name from
+  the function table of `scan`: "Did you mean `utils:classify_order`?"
+- **Fixed: outside a git repository, `diff`, `chartests` and `loop` no longer talk about
+  `apply`.** They say that the command needs a git repository and how to get one.
 
 ## 3.1.0 — 2026-12-27
 

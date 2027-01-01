@@ -174,12 +174,12 @@ depodakiyle aynı. README komut tablosunun CLI ile aynılığını
   dosyada da tanımlıdır. `docs/03` §2.2'deki formülün WMC'si bunun yerine geçmez.
   **Tanım onaylandı, komut (2026-12-28) ve `advise --by hotspot` (2026-12-29) kodlandı
   (K26), korpusta sınandı (2026-12-31, `experiments/hardening/hotspots-corpus.md`);
-  yayımlanmadı.** Üç parça da bitti; sürüm kullanıcıya sorulacak.
+  yayın: 3.2.0.** Üç parça da bitti.
 - **Birlikte değişen dosyalar** **(öneri)**: "bu dosya genelde şununla birlikte
   değişir, ama bu değişiklikte yok". `diff`'e ve hotspot'a girer. Fikir
   code-maat ve repowise'dan.
 - `advise`'ın hedefi hotspot sırasına göre seçebilmesi (`advise --by hotspot`). Kodlandı
-  (2026-12-29), yayımlanmadı.
+  (2026-12-29); yayın: 3.2.0.
 - Tek dosyalık HTML rapor (`docs/03` Aşama 3).
 - **Bitti ⇔** her özellik için `docs/03`'teki ölçüt; birlikte değişim için
   korpus ölçümü.

@@ -28,9 +28,9 @@
 | arch | 2 | 2026-12-19 (yayın: 3.0.0) | `LV-CYCLE` yalnızca modül başı import'larla; `deferred_cycles` eklendi; import çözümü Python'un kuralıyla | K21 |
 | scan | 5 | 2026-12-27 (yayın: 3.1.0) | alan yapısı aynı; `from paket import altmodül` pakete bağımlılık sayılmaz: `ca`, `ce`, `instability`, `LV-CYCLE`, `deferred_cycles` değişir; pakete giden `LV-DIR`/`LV-SKIP` kalkar | K25 |
 | arch | 3 | 2026-12-27 (yayın: 3.1.0) | aynı kural; kenarlar, `depth` ve `in_cycle` de değişir | K25 |
-| hotspots | 1 | 2026-12-28 (yayımlanmadı) | yeni rapor, yalnızca stdout'ta (`HOTSPOTS_SCHEMA_VERSION`); `hotspots` ve `dormant` listeleri `--top`'tan bağımsız olarak tamdır | K26 |
+| hotspots | 1 | 2026-12-28 (yayın: 3.2.0) | yeni rapor, yalnızca stdout'ta (`HOTSPOTS_SCHEMA_VERSION`); `hotspots` ve `dormant` listeleri `--top`'tan bağımsız olarak tamdır | K26 |
 
-**advice'a eklenen alan (sürüm 2'de kaldı; 2026-12-29, yayımlanmadı, K26):** `selection`.
+**advice'a eklenen alan (sürüm 2'de kaldı; 2026-12-29, yayın: 3.2.0, K26):** `selection`.
 `by` (`severity` | `hotspot`), `window` (`days`, `head_commit`, `history_complete`,
 `exact_renames_only`, `rename_limit_exceeded`; `severity`'de `null`) ve `targets[]`
 (`target`, `path`, `changes`, `total_complexity`). Son ikisi dosyanındır, hedefin değil; `severity`'de `null`'dır, HEAD'de

@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0       # the base commit must be available
-      - uses: okngms/RefactorLens/action@v3.1.0
+      - uses: okngms/RefactorLens/action@v3.2.0
         with:
           fail-on: none        # comment only; new-violation turns the gate on
 ```

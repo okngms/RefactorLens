@@ -25,6 +25,7 @@ pip install refactorlens      # or into the current environment
 Requires Python 3.11 or newer.
 
 If you are upgrading, read the notes first:
+[from 3.1.0](https://github.com/okngms/RefactorLens/blob/main/CHANGELOG.md#upgrading-from-310),
 [from 3.0.x](https://github.com/okngms/RefactorLens/blob/main/CHANGELOG.md#upgrading-from-301),
 [from 2.x](https://github.com/okngms/RefactorLens/blob/main/CHANGELOG.md#upgrading-from-230).
 3.0.0 was the first stable release.
@@ -121,6 +122,9 @@ default thresholds and all smells:
 | [`rlens hotspots`](https://github.com/okngms/RefactorLens/blob/main/docs/commands.md#hotspots) | Rank files by how often they change times how complex they are, from the git history | no |
 | [`rlens baseline`](https://github.com/okngms/RefactorLens/blob/main/docs/commands.md#baseline-update) | Accept today's findings, so `diff` fails only on new ones | no |
 | [`rlens bench`](https://github.com/okngms/RefactorLens/blob/main/docs/commands.md#bench-run) | Research harness for comparing models; not needed for normal use | yes |
+
+`apply`, `chartests`, `loop`, `diff`, `hotspots` and `advise --by hotspot` need a git
+repository; the others do not.
 
 `rlens <command> --help` lists the options. Details and examples:
 [docs/commands.md](https://github.com/okngms/RefactorLens/blob/main/docs/commands.md).
@@ -249,7 +253,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0       # the base commit must be available
-      - uses: okngms/RefactorLens/action@v3.1.0
+      - uses: okngms/RefactorLens/action@v3.2.0
         with:
           fail-on: none        # comment only; new-violation turns the gate on
 ```

@@ -71,6 +71,7 @@ src/rlens/
 │   ├── architecture.py     Layer assignment and violations → ArchReport
 │   ├── interface.py        Public interface of a class (Goodhart check input)
 │   ├── smells.py           god_class, data_class, feature_envy, long_method, …
+│   ├── target_names.py     Wrong target names in errors: the module:Name form and "did you mean"
 │   ├── thresholds.py       Which metrics break which threshold level (table colours, target priority)
 │   ├── refactoring_types.py  v2.4: extract/move/inline/rename from a before/after ast diff
 │   └── scanner.py          Orchestration: sources → ProjectReport
@@ -234,6 +235,9 @@ tests/
 ├── test_prompts.py         Prompt construction
 ├── test_providers.py       Adapters, retry, .env (fake HTTP)
 ├── test_provider_resilience.py  openai_compatible, error messages, partial advise, cache (local HTTP server)
+├── test_python_warnings.py  Python's warnings about parsed code never reach the user or the result
+├── test_target_errors.py   Wrong targets, wrong --applied entries and missing git repositories say what to do
+├── test_names_verbatim.py  Target names that look like emoji codes or rich markup are printed as they are
 ├── test_prompt_privacy.py  no request carries the project's path (all model commands, local server)
 ├── test_docs.py            README and user docs against the CLI, the config loader and link targets
 ├── test_empty_scan.py      Commands and CI gates on a project where nothing is measured

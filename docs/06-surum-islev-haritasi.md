@@ -78,6 +78,11 @@ Katman **çıkarımı** (v2.1), tip çıkarımı, `apply`, Action, history.
 > adayı kapıyı düşürmez, taşınan kodun bulgusu yeni sayılmaz, yorumda aynı nedenli
 > bulgular tek satır. `diff` şeması 2. `from paket import altmodül` pakete bağımlılık
 > sayılmaz (K25): sahte döngüler kalkar, Ca/Ce değişir; scan şeması 5, arch şeması 3.
+>
+> **3.2.0:** `hotspots` komutu ve `advise --by hotspot` (K26; eski planın v4 işlerinden
+> öne alındı). `advise`, `--dry-run`'ın gösterdiği istemi gönderir ve ölçülen tanımın
+> kodunu kullanır; `apply`/`loop` patch'i ya bütün uygular ya reddeder. Öteki rapor
+> şemaları aynı.
 
 Konvansiyon + framework tanıma + bağımlılık yönü → katman + güven; `unknown`; `tentative` ihlaller. Kabul: 3 gerçek projede elle doğrulanmış doğruluk ≥%80; altında "weak signal".
 
@@ -116,7 +121,7 @@ FINDINGS-3 + LensBench tablosu: H1 geri besleme etkisi; H2 karakterizasyon testl
 | Komut | v4'te ne yapar |
 |---|---|
 | **`rlens history <path> --since <ref>`** (yeni) | Git geçmişinde örneklenen commit/tag'lerde `scan`+`arch`; zaman serisi; sınıf soy eşleme (`lineage: unknown` dürüstlüğü); erozyon göstergeleri (ihlal eğimi, god_class eğimi, domain Ce eğimi). *AGENTS.md'deki "no history" kilidi bu sürümde bilinçli açılır: `reports/` yerine git geçmişi kaynak olduğu için eski itiraz geçersizdir* |
-| **`rlens hotspots <path>`** (yeni) | Değişiklik sayısı × `total_complexity` (koku çarpanı ve eşik yok; `docs/03` §2.2.1, K26); sıralı liste; değişmeyen karmaşık dosyalar ayrı. Komut kodlandı (2026-12-28, yayımlanmadı); `advise --by hotspot` da kodlandı (2026-12-29, yayımlanmadı) |
+| **`rlens hotspots <path>`** (yeni) | Değişiklik sayısı × `total_complexity` (koku çarpanı ve eşik yok; `docs/03` §2.2.1, K26); sıralı liste; değişmeyen karmaşık dosyalar ayrı. Komut ve `advise --by hotspot` 3.2.0'da |
 | **`rlens report <path>`** (yeni) | Tek dosya HTML: özet, zaman serileri, katman haritası, ihlaller, hotspot'lar, son verify'lar; LLM yok |
 | **`rlens policy check`** (yeni) | `rlens-policy.yaml` kuralları (yeni LV-DIR yasak, hotspot'ta WMC artamaz, god_class bütçesi) → CI exit kodu |
 | **Python'a özgü kalite modeli** (`scan` genişlemesi) | Üç düzey: **fonksiyon** (mevcut + cognitive complexity, dönüş tipi çeşitliliği, mutable default), **sınıf** (mevcut + miras derinliği, mixin sayısı, dataclass ayrımı), **modül** (boyut, fan-in/out, public yüzey, anotasyon kapsamı, modül-düzeyi mutable durum, import-anı yan etkisi, modül-LCOM "çöplük modül"), **paket** (instability, soyutluk = Protocol/ABC oranı, katman uyumu). Tasarım özellikleri: modülerlik, kohezyon, kuplaj, kapsülleme (konvansiyonel), **açıklık** (Python'a özgü), sadelik. QMOOD ile örtüşen metrikler "uyumluluk alt kümesi"; NOP/MFA Python'da hesaplanmaz, gerekçesi belgelenir. Doğrulama: git vekilleri (churn, hata düzeltme yoğunluğu), küçük uzman değerlendirmesi, verify döngüsü korelasyonu (yeni yöntem) |

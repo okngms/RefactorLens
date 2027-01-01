@@ -1467,7 +1467,7 @@ kendiliğinden kabul edilmiş sayılmaz. O fikir `FUTURE.md`'de.
 
 ## K26 — `hotspots`: değişiklik sayısı × toplam karmaşıklık, eşiksiz
 
-> **Durum: tanımı kullanıcı onayladı (2026-12-28), uygulandı; yayımlanmadı.** Tanım
+> **Durum: tanımı kullanıcı onayladı (2026-12-28), uygulandı; yayın: 3.2.0.** Tanım
 > `docs/03` §2.2.1'de. Aşağıda "uygulama kararı" denenler Claude'un seçimidir.
 > `HOTSPOTS_SCHEMA_VERSION` 1; öteki şemalar aynı.
 
@@ -1548,7 +1548,7 @@ süresi `read_history`'nin tek başına süresidir (aynı makine, üç koşunun 
 - Commit alışkanlığı sayıyı değiştirir: işi tek commit'e sıkıştıran ekipte sayılar
   küçülür. Projeler arasında skor karşılaştırılmaz.
 
-### K26 eki — `advise --by hotspot` (2026-12-29, yayımlanmadı)
+### K26 eki — `advise --by hotspot` (2026-12-29; yayın: 3.2.0)
 
 **Kural.** Adaylar `advise`'ınkilerle aynıdır (eşik aşan sınıf ve fonksiyonlar); yalnızca
 sıra değişir ve **turludur**: dosyalar yukarıdaki skora göre azalan sırada, ilk turda her
@@ -1574,7 +1574,7 @@ ilk 5'te olup `severity`'nin ilk 5'inde olmayan hedef.
 
 Seçilen hedeflerin daha yararlı öneri ürettiği ölçülmedi.
 
-### K26 eki — eski adlar: küçük düzeltme ve bırakılan dal başına eşleme (2026-12-30, yayımlanmadı)
+### K26 eki — eski adlar: küçük düzeltme ve bırakılan dal başına eşleme (2026-12-30; yayın: 3.2.0)
 
 **Değişen.**
 
@@ -1635,8 +1635,10 @@ yeniden üretme: `experiments/hardening/hotspots-corpus.md`.
 
 Bu ölçüm sıralamanın yararını göstermez.
 
-**Açık sorular** (karar kullanıcınındır): Python'un taranan koda verdiği `SyntaxWarning`'ler
-ekrana düşmeli mi (`scan` ve `arch`'ta da var); varsayılan tarama `test/` dizinini de dışlamalı
+Ölçümde bulunan hata, Python'un taranan koda verdiği uyarıların ekrana düşmesi, 3.2.0'da
+düzeltildi.
+
+**Açık sorular** (karar kullanıcınındır): varsayılan tarama `test/` dizinini de dışlamalı
 mı; kopyalanarak açılan dosya kaynağın geçmişini almalı mı (yalnız yolov5'te ilk 10'u, 2
 dosyayla, değiştiriyor).
 

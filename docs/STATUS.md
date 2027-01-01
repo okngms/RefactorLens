@@ -1,6 +1,9 @@
-# STATUS — 2026-12-31
+# STATUS — 2027-01-01
 
 ## Sürüm
+**3.2.0 hazırlandı (2027-01-01), PyPI'a çıkmadı.** `hotspots`, `advise --by hotspot` ve
+denetçi düzeltmeleri (A, A2, B); scan şeması 5, arch 3, diff 2, advice aynı, hotspots 1.
+Etiket ve yayın kullanıcıda. PyPI'daki son sürüm 3.1.0.
 **3.1.0 PyPI'da (2026-12-27; aynı gün doğrulandı).** K24, K25 ve ekip belgesi; scan
 şeması 5, arch 3, diff 2. `v3.1.0` etiketi 27bfa20'yi gösteriyor; etiketin test
 (Python 3.11-3.14) ve yayın işleri ile main koşusu yeşil, PyPI'da wheel ve sdist var.
@@ -25,6 +28,40 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
 (2026-09-23), v2.1.0 (2026-09-22), v2.0.0 (2026-09-10).
 
 ## Bitenler
+- **3.2.0 sürüm hazırlığı (2027-01-01).** Denetçi bulguları dışında ürün davranışı değişmedi.
+  - `__version__`, CHANGELOG başlığı ve "Upgrading from 3.1.0", README ve
+    `action/README.md`'deki etiket, `publish.yml`'in baş yorumu 3.2.0; belgelerdeki
+    "yayımlanmadı" notları "yayın: 3.2.0" oldu.
+  - **Yükseltme notları 3.1.0 ile karşılaştırıldı:** `scan`, `arch` (10 proje) ve `diff`
+    (3 proje, son 25 commit) raporları tarih ve sürüm alanları dışında aynı. Yerel sahte
+    sunucuyla `advise`: katman beyanı olmayan 5 projede 3.1.0'ın önbelleği olduğu gibi
+    kullanıldı (yeni istek yok); `--metric-rules` ile 4 hedefin 4'ü, `god.py` ve
+    `reporting.py`'ye katman beyan edilince 4 hedefin 1'i yeniden soruldu.
+  - **Paket denemesi:** wheel ve sdist depo dışında üretildi, `twine check` geçti. Temiz
+    venv'de (Windows, Python 3.14) `rlens 3.2.0`; küçük bir git projesinde `scan`, `arch`,
+    `hotspots` (tablo ve JSON), `advise --by hotspot --dry-run`, `explain --no-llm`, `diff`
+    ve 3.1.0 raporuyla `verify` 0. Kurulan 81 `.py` dosyası satır sonları dışında
+    `src/rlens` ile aynı.
+  - **Denetçi: 5 doğrulandı, 0 elendi.** 3'ü bu sürümde düzeltildi ya da belgelendi, 2'si
+    açık ("Açık kararlar"da):
+    - Mimari blokta en çok 10 ihlal ve 10 koku listeleniyor (`advise/prompts.py::MAX_LISTED`).
+      Liste kesilince hedefin kendi kokuları metotlarınkinden önce geliyor.
+      60 ihlalli denemede blok 208 token ekliyor. Korpusun bakılan projelerinde bir sınıfta en
+      çok 71 koku var (sqlalchemy `SQLCompiler`). `budget.max_tokens_per_call`'un yalnız kod
+      bağlamını sınırladığı `docs/commands.md`'ye yazıldı.
+    - `app:key:` ve `[id].py` gibi adlar terminalde olduğu gibi yazılıyor.
+    - Patch blokunun sonu belirsizse ret, CHANGELOG'un yükseltme notuna eklendi.
+  - **İlk kullanıcı: kurulum ve ilk tarama 2 adımda, sorunsuz; 3 takılma düzeltildi, kalanı
+    açık** ("Açık kararlar"da). Düzeltilenler: `verify --applied`'ın eşleşmeyen girdisi hata
+    (`verify/prediction.py::check_applied`); yanlış hedef adında biçim ve "did you mean"
+    (`analysis/target_names.py`); git deposu olmayan yerde komuttan bağımsız mesaj.
+  - Dört kontrol yeşil: 3191 paket testi (10 atlandı), 91 fikstür testi.
+- **Python'un taranan koda verdiği uyarılar ekrana düşmüyor (2027-01-01).** Ayrıştırma
+  `analysis/parser.py::parse_source`'tan geçiyor; süzgeç yalnız o çağrıyı sarıyor.
+  `-W error` altında dosya atlanmıyor, string annotation'daki sınıf DCC'den düşmüyor.
+  Aynı hata `class_metrics`, `refactoring_types` ve `chartests/generator`'da da vardı,
+  düzeltildi. `architecture.py::_names_in` bırakıldı: metni `ast.unparse` üretiyor, denenen
+  13 örnekte uyarı çıkmadı. `tokenize` de uyarı üretmedi (Python 3.14'te denendi).
 - **`hotspots` korpusta sınandı (2026-12-31). Faz D parça 3; ürün davranışı değişmedi.**
   - **Kayıt:** `experiments/hardening/hotspots_corpus.py` ve `hotspots-corpus.md`; sonuçlar
     depodan yeniden üretilebiliyor (`.cache/_history` ister, ağ kullanmaz).
@@ -33,8 +70,8 @@ derlemeden önce karşılaştırıyor. İçerik: `CHANGELOG.md` 2.3.0. Önceki: 
     dosyanın eşleşmesi, açıklanamayan yok.
   - **Duyarlılık (ilk 10, ortanca ortak dosya):** karmaşıklıkla 8, 180 günle 8,5, 730 günle 9,
     toplu commit'ler çıkınca 10. Sıralamanın yararı ölçülmedi.
-  - **Bulunan hata, düzeltilmedi:** Python'un `SyntaxWarning`'leri ekrana düşüyor ("Açık
-    kararlar"da).
+  - **Bulunan hata:** Python'un `SyntaxWarning`'leri ekrana düşüyordu; 2027-01-01'de
+    düzeltildi.
   - Dört kontrol yeşil: 3117 paket testi (10 atlandı), 91 fikstür testi.
 - **Parça B: `hotspots` sayımında küçük düzeltmeler (2026-12-30). Yayımlanmadı.**
   - **Silinip yeniden açılan, sonra taşınan dosya** silinmeden önceki sayısını koruyor;
@@ -1648,10 +1685,11 @@ düzeltmeleriyle aynı sürümde yayımlanır.
 kopyalarında koştu (`docs/action-denemeleri.md`); gerçek ekip kullanımı Faz E'ye kaldı.
 PyPI'daki son sürüm 3.1.0.
 
-**Sıradaki iş: yeni sürüm; kullanıcıya sorulur.** Faz D'nin `hotspots` işinin üç parçası da
-bitti (2026-12-31, K26; `docs/03-v4-zaman-ve-platform.md` §2.2.1). 3.1.0'dan sonraki
-`hotspots`, `advise --by hotspot` ve denetçi düzeltmeleri (A, A2, B) yayımlanmadı
-(`CHANGELOG.md` "Unreleased"). Son commit edilen ürün kodu 77aaa2b.
+**Sıradaki iş: 3.2.0'ı yayımlamak (kullanıcı):** commit ve push, testler yeşilse
+`git tag v3.2.0 && git push origin v3.2.0`. Yayından sonra ayrı iş: PyPI'dan temiz kurulumla
+doğrulama; `.github/workflows/refactorlens.yml` (etiket ve `version`) ve AGENTS.md'nin
+sürüm satırları 3.2.0'a geçer; bu dosyanın "Sürüm" bölümü güncellenir. Faz D'nin
+`hotspots` işi bitti; Faz D'de sırada yol haritasına göre `history` var.
 
 **Kullanıcıya sorulacak:** `god_class` tanımı ne zaman ele alınacak ("Açık kararlar /
 bilinen sorunlar").
@@ -1746,10 +1784,30 @@ Deney protokolü: docs/v2-duzeltme-asama5.md. Metrik sınıfları:
 docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 
 ## Açık kararlar / bilinen sorunlar
-- **Python'un `SyntaxWarning`'leri kullanıcının ekranına düşüyor** (2026-12-31'de görüldü,
-  düzeltilmedi). Taranan dosyada `"\["` gibi geçersiz kaçış varsa `scan`, `arch` ve `hotspots`
-  stderr'e Python'un uyarısını yazıyor (`analysis/parser.py::parse_file`); JSON çıktısı
-  etkilenmiyor. Yeniden üretme: içeriği `X = "\["` olan bir dosya. Korpusta yalnız httpie.
+- **Katman ihlalini gideren öneri `rejected` olabiliyor** (2027-01-01'de denetçi buldu,
+  yönetici yeniden üretti; düzeltilmedi). `domain` modülü `infrastructure`'ı import ederken
+  model kodu oraya taşımayı önerip `target_layer_after: infrastructure` derse denetim
+  "domain → infrastructure, which the scheme forbids" diyor
+  (`advise/advisor.py::validate_constraints`). `advise`'da ilk kez 3.2.0'da görünür. Kural
+  değişikliği kullanıcıya sorulacak. `apply --advice` de `rejected` öneriyi not düşmeden
+  kullanıyor.
+- **Aynı dosyada iki kez tanımlanan hedefler `advise` çıktısında ve raporun `selection`
+  alanında aynı adla yineleniyor** (2027-01-01, düzeltilmedi). Satır numarası yazılmadığı
+  için hangisinin hangisi olduğu görünmüyor.
+- **İlk kullanıcı denemesinin kalanları** (2027-01-01, düzeltilmedi):
+  - `scan` çıktısı dosyaya ya da boruya gidince eşiği aşan değerler işaretsiz (yalnız renk).
+  - Sayılar farklı ve farkı açıklanmıyor: `scan` "8 items", `explain` "11 findings and 3
+    smells", `baseline` "14".
+  - `explain` aynı fonksiyonu iki başlıkta gösteriyor (nokta ve iki nokta ile).
+  - `--dry-run` hata vermeden önce istemin yarısını basıyor.
+  - README'nin 4-6. adımları, arada yeniden `scan` çalıştırmanın `verify`'ın tabanını
+    değiştirdiğini söylemiyor.
+  - `arch`'ın Depth, Ca, Ce ve I sütunları README'de açıklanmıyor.
+- **`chartests`, modülü doğru ama adı yanlış hedefte durmuyor** (2027-01-01'de koddan
+  görüldü, düzeltilmedi). `utils:clasify` için hata yok, model çağrılıyor:
+  `apply/runner.py::target_path` tek dosyalı modülde adın varlığına bakmıyor.
+- **`explain`'in istemindeki ihlal listesi sınırsız** (2027-01-01'de koddan görüldü,
+  `explain/prompts.py`; düzeltilmedi, ne kadar büyüdüğü ölçülmedi).
 - **`pkg.py` ve `pkg/__init__.py` aynı adı tanımlıyorsa `verify` ikisinden yalnız birini
   ölçüyor** (2026-12-29'da denendi, düzeltilmedi). Raporda **son** gelen dosyayı tutuyor
   (`verify/diff.py::_index_entities`): iki dosyada da `same` varken `pkg/__init__.py`'deki
@@ -1763,9 +1821,9 @@ docs/SPEC-duzeltme-2.5.md ve SPEC-duzeltme-2.5-v2.md.
 - **`loop` git'i ilk model çağrısından sonra arıyor** (2026-12-29'da görüldü,
   düzeltilmedi). Git yokken ve kirli ağaçta (koddan okunduğu kadarıyla depo dışında da)
   bir öneri çağrısı harcanıp sonra hata veriliyor; denetim `run_apply`'ın içinde.
-- **`budget.max_tokens_per_call` denetimi mimari bloğu saymıyor** (2026-12-29'da görüldü,
-  düzeltilmedi). `advise` yalnız bağlamın (kod ve imzalar) tahminine bakıyor
-  (`PromptContext.estimated_tokens`); kanıt bloğu, mimari blok, `--metric-rules` metni ve
+- **`budget.max_tokens_per_call` denetimi mimari bloğu saymıyor** (2026-12-29'da görüldü;
+  2027-01-01'de blok sınırlandı ve belgelendi, hesap aynı). `advise` yalnız bağlamın (kod ve
+  imzalar) tahminine bakıyor (`PromptContext.estimated_tokens`); kanıt bloğu, mimari blok, `--metric-rules` metni ve
   yanıt şeması dışarıda. Gönderilen istek tavanı aşabilir; mimari blok artık gerçekten
   gittiği için fark büyüdü. Ne kadar büyüdüğü ölçülmedi.
 - **Patch'te sessiz kayıp için kalan durum: hunk'ın sonundaki öneksiz satır**

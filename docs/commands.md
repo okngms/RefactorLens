@@ -21,7 +21,13 @@ Detailed usage of every `rlens` command, every option, and the full
 | [`bench run`](#bench-run), [`bench report`](#bench-report) | `run` only | `bench/results/` |
 
 `<file>` in the examples stands for a report name you fill in. Targets are
-written `module:Name`, exactly as the reports print them.
+written `module:Name`, as `advise` prints them: a class or a module-level function,
+for example `utils:classify_order`. The function table of `scan` prints the same
+function with a dot, `utils.classify_order`, and leaves out a package name that all
+modules share.
+
+`apply`, `chartests`, `loop`, `diff`, `hotspots` and `advise --by hotspot` need a git
+repository with at least one commit. The other commands do not.
 
 ## scan
 
@@ -148,7 +154,12 @@ target gave a readable reply.
 
 Replies are cached in `.rlens-cache/`, so asking the same question again makes
 no call. `--no-cache` ignores the cache. `budget` in `rlens.yaml` limits the
-calls per run and the size of one prompt.
+calls per run and the code sent in one prompt: the target's source and the signatures.
+The fixed instructions come on top of that limit, about 550 tokens or more by rlens's own
+estimate, and so do the architecture block, the change history and the 200 tokens of
+`--metric-rules`. The architecture block lists at most 10 violations and 10 smells and
+says how many more there are; when it cuts the smells, those of the class itself come
+before those of its methods.
 
 **`--by hotspot`** changes the order, not the candidates: they are still the classes and
 functions over a threshold. Files are taken by their [`hotspots`](#hotspots) score
@@ -238,7 +249,9 @@ the report directory.
 
 **`--applied` matters more than it looks.** If a target got three suggestions and
 you applied one, scoring all three punishes the model for advice you never
-followed. `"orders:OrderManager=1"` means: suggestion 1 of that target.
+followed. `"orders:OrderManager=1"` means: suggestion 1 of that target. A target or a
+number that is not in the advice file is an error, and so is `--applied` without
+`--advice`.
 
 **Verdicts.** Each class and function is `improved`, `regressed`, `mixed`,
 `unchanged`, `added` or `removed`. No verdict counts unless your behaviour tests
@@ -754,7 +767,7 @@ advise:
 
 budget:
   max_calls_per_run: 10
-  max_tokens_per_call: 4000    # a larger prompt is skipped, not sent
+  max_tokens_per_call: 4000    # limits the code in a prompt; the instructions are extra
 
 cache:
   enabled: true
